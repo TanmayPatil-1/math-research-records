@@ -13,6 +13,10 @@ record's `NOTE.md` is authoritative; this table is the index.
 | `records/sun-prime-pell-extension` | EXACT COMPUTATION + INDEPENDENT CROSS-VALIDATION | Sun prime+Pell class n ≡ 120 (mod 210): 100M values beyond 5×10¹³ checked by the C search (zero failures); head and tail portions (220,002 values) independently cross-validated in Python. |
 | `records/sun-60-verifications` | EXACT COMPUTATION (4 components) + PENDING EXACT CERTIFICATION (1 component) | Five domain-bounded verifications: Conj. 2.14(iii) exception set {25,35,44,46,105} within n ≤ 39,999; 2.10 equality exactly at n = 2, 26 within n ≤ 39,999; 2.3 tight cases (n = 1021: three witness pairs; n = 2617: one); 4.3(i)/4.10 margin tables. The 4.3(i) component used a probable-prime test for partition numbers and is marked pending exact primality certification in its note. Follow-up task: exact primality certification of the 122 prime partition values used by Conj. 4.3(i). |
 | `records/a306477-verification` | INDEPENDENTLY REPRODUCED | An additional independent computational reproduction of the A306477 counterexample discovered during the OEIS Open research effort (discovery credit: Adamczewski / Epoch AI; an earlier independent replication is Scott Sun's), with exhaustive search-domain documentation. |
+| `records/erdos-396-exclusion` | EXACT COMPUTATION | Windowed exclusion for the k = 17 witness step of Erdős #396: no witness in two disjoint contiguous windows totalling 50,600,000 candidates (19,600,000 at the Dehorty scale ≈ 2.0×10¹⁶; 31,000,000 at the 10¹⁵ scale), 0 witnesses. |
+| `records/shallit-19-pierce-scan` | EXACT COMPUTATION + INDEPENDENT CROSS-VALIDATION (partial scope) | Exact Pierce-expansion length table P(n) for n = 2..100,000 (99,999 rows; maximum 35, first attained at n = 93,596); 26 record-setting denominators; Shallit's lcm lower-bound construction verified for k = 3..42. Cross-validation covers the full segment n ≤ 2000, all 26 record-setting values, and 60 sampled values — scope stated in full in the note. |
+| `records/althofer-diagnostics` | EXACT COMPUTATION + INDEPENDENT CROSS-VALIDATION + HEURISTIC-NEGATIVE SCREEN (diagnostic only) | Althöfer Prizes 1 & 2 bounded orbit diagnostics: cycle census over odd X = 5..99 with 250 starts each (outcomes classified as cycle only at X = 5; 11,914 of 12,000 trajectories hit caps and are undecided); Prize 2 single-orbit screen to 50,000 steps with no cycle (diagnostic only, proves nothing). Prize 0 is not addressed by this record. |
+| `records/erdos-64-annealing` | SUPERSEDED — CALIBRATION DATA (EXACT COMPUTATION + INDEPENDENT CROSS-VALIDATION, scoped) | Erdős #64 (Erdős–Gyárfás) C₃₂ obstruction counts in simulated-annealing cubic graphs, kept as superseded calibration data: the search-side counts were overtaken by the 2026 verification frontier (Garcia; Ducoffe–Dumitru; Balaji), and the record's value is the documented calibration history, including its internal discrepancies. Claims nothing toward the $1,000 prize. |
 
 ## Pending — placeholder folders, no content yet
 
@@ -22,10 +26,6 @@ repository only after the program's standing publication gates clear.
 | Folder | Intended record |
 |---|---|
 | `records/sun-a304081-exclusion` (+ `zenodo/sun-a304081/`) | A304081 exclusion record and its frozen Zenodo deposit package — pending a coverage-accounting audit pass. |
-| `records/erdos-396-exclusion` | Erdős #396 exclusion record (50.6M candidates excluded, 0 witnesses) — pending gates. |
-| `records/shallit-19-pierce-scan` | Shallit #19 Pierce exact scan data note — pending gates. |
-| `records/erdos-64-annealing` | Erdős #64 C32 obstruction quantification, framed as superseded calibration data — pending gates. |
-| `records/althofer-diagnostics` | Althöfer Prizes 1 & 2 diagnostics — pending gates. |
 
 ## Not housed here
 
