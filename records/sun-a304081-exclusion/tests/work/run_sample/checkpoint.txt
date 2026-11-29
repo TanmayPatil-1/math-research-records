@@ -1,0 +1,6 @@
+A304081CKPT 1
+plan_items 2000 plan_hash 6509961940912072185
+elapsed_base 0
+tested 2000 candidates 0 low 0 claim_seq 2000
+SEALED 0 2000
+SEALED 1 0
