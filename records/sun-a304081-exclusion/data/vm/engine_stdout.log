@@ -1,0 +1,8 @@
+vmslice search: items=5624 maxhi=20000000000001 term_bound=20000001000001 terms(c1)=683 terms(c2)=640 deadline=1795829400
+vmslice search: items=5624 maxhi=20000000000001 term_bound=20000001000001 terms(c1)=683 terms(c2)=640 deadline=1795829400
+resumed: item=76 next_n=6643009997314 tested=145926622
+vmslice search: items=5624 maxhi=20000000000001 term_bound=20000001000001 terms(c1)=683 terms(c2)=640 deadline=1795829400
+resumed: item=213 next_n=0 tested=410899728
+SEARCH STOPPED reason=deadline tested=1468487813 elapsed=8004.4s
+vmslice search: items=5624 maxhi=20000000000001 term_bound=20000001000001 terms(c1)=683 terms(c2)=640 deadline=1795858200
+resumed: item=758 next_n=13476557982692 tested=1468487813
