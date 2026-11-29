@@ -1,0 +1,8 @@
+a(n) check n=1..80: ALL MATCH OEIS
+n=1: found 8 reps (OEIS says 1) MISMATCH e.g. [(2, 2, 2, 7), (2, 2, 3, 7)]
+n=4655: found 2 reps (OEIS says 2) OK e.g. [(85, 14, 9, 7), (94, 7, 9, 11)]
+n=9590: found 2 reps (OEIS says 2) OK e.g. [(35, 21, 7, 14), (136, 7, 10, 11)]
+n=24935: found 2 reps (OEIS says 2) OK e.g. [(49, 29, 7, 8), (140, 26, 10, 10)]
+n=33845: found 2 reps (OEIS says 2) OK e.g. [(104, 8, 19, 13), (148, 26, 16, 9)]
+n=192080: found 2 reps (OEIS says 2) OK e.g. [(7, 26, 25, 9), (414, 39, 8, 17)]
+n=23343989: found 1 reps (OEIS says 1) OK e.g. [(365, 76, 40, 34)]
