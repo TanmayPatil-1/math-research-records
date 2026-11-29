@@ -1,0 +1,10 @@
+{
+ "X": 9,
+ "n0": 1,
+ "outcome": "cap_steps",
+ "steps": 50000,
+ "max_bits": 58994,
+ "max_at_step": 49999,
+ "cycle": null,
+ "elapsed_s": 1.7
+}
