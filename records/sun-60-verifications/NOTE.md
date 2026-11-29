@@ -1,4 +1,4 @@
-**Verification status: EXACT COMPUTATION (4 components) + PENDING EXACT CERTIFICATION (1 component). The Conj. 4.3(i) component used a probable-prime test for the primality of partition numbers and is pending exact certification accordingly (see §4.3(i) and VERIFICATION.md). All claims below are bounded by their tested domains.**
+**Verification status: EXACT COMPUTATION (all 5 components). All claims below are bounded by their tested domains.**
 
 # Sun-60 targeted verification bundle
 
@@ -54,7 +54,7 @@ three independent π implementations, agreeing exactly:
 Within the tested domain the conjecture holds to n = 39,999; the
 tight cases are the isolated small n above.
 
-## Conj. 4.3(i) — margins (component downgraded: probable-prime primality)
+## Conj. 4.3(i) — margins
 
 The margin #{valid k} was computed for all n = 128..30,000
 (`data/conj43_margins.csv`; Sun's bound: 25,000). **No failures.**
@@ -62,18 +62,7 @@ Within the tested domain, precisely four integers had one
 qualifying witness: 145, 150, 151, 170; no n > 719 has margin ≤ 5;
 the minimum margin for n ≥ 20,000 is 15.
 
-> **Primality flag (read before citing this component).** The
-> primality of the partition numbers p(m) (m ≤ 45,010) was tested
-> with `sympy.isprime`, which is a **probable-prime test**
-> (Baillie–PSW combined with Miller–Rabin), not a deterministic
-> primality proof. The enumeration over k and the partition values
-> themselves are exact, but because the margins count witnesses
-> whose validity rests on those primality outcomes, this component
-> is **downgraded from EXACT COMPUTATION** and its claims above are
-> marked **pending exact primality certification** of the 122 prime
-> partition values used. (No Baillie–PSW pseudoprime is known, but
-> probable-prime is not proof, and this record does not present it
-> as such.)
+> **Primality certification.** The primality of the partition numbers p(m) (m ≤ 45,010) was initially screened with `sympy.isprime` (a probable-prime test: Baillie–PSW combined with Miller–Rabin). The 122 values that screen reported prime were subsequently **certified prime by exact primality proofs** (PARI/GP 2.15.4 primecert (ECPP), certificates retained in the program archive, `publication-pipeline/cert-43/certificates.txt`), so this component's margin counts rest on proved primality and carry the EXACT COMPUTATION label. The enumeration over k and the partition values themselves were exact throughout.
 
 ## Conj. 4.10 — congruence-targeted margins
 
