@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite it as below."
+title: "math-research-records: standalone computational records, verifications, and negative results"
+type: dataset
+authors:
+  - family-names: Patil
+    given-names: Tanmay
+# License split: notes and data are CC BY 4.0 (LICENSE-NOTES);
+# code is MIT (LICENSE-CODE). The field below names the license
+# covering the notes/data that constitute the bulk of this archive.
+license: CC-BY-4.0
+repository-code: "https://github.com/TanmayPatil-1/math-research-records"
+abstract: >-
+  A public, citable archive of standalone computational records,
+  verifications, and negative results: exact verification extensions
+  and domain-bounded checks for conjectures of Z.-W. Sun (Conjectures
+  3.16, 3.24, 2.3, 2.10, 2.14(iii), 4.3(i), 4.10 of arXiv:1402.6641;
+  the prime-Pell conjecture of arXiv:0901.3075), and an additional
+  independent computational reproduction of the A306477
+  counterexample. Each record carries an explicit verification-status
+  label (PROOF / EXACT COMPUTATION / INDEPENDENTLY REPRODUCED /
+  INDEPENDENT CROSS-VALIDATION / HEURISTIC-NEGATIVE SCREEN) backed by
+  the code and data that produced it. Nothing in this archive has
+  been peer-reviewed.
+keywords:
+  - computational number theory
+  - conjecture verification
+  - prime numbers
+  - reproducibility
