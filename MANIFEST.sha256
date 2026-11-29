@@ -3,9 +3,9 @@
 8472fd85c393391e90787d027e06ccc86689f804db01e84de71c14162aa62c29  ./CITATION.cff
 33c075d568d293ea959601746e44c1fba24e417927ccf858e4831c1e594bf59a  ./LICENSE-CODE
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSE-NOTES
-789d08524b31d2bb081ffaaa5cc418dfb7d5382caa992f477f138c85ee721de9  ./README.md
+cb189deafea44a3f2cd3bb30af882898fc4d7343bf2c99eb4bc4387adef6a1dd  ./README.md
 bc63ccb2cf76e78ff8f9dead69925f4abd35b0a5d99fbf1be6f2319c564629b9  ./REFERENCES.md
-9a9f9b8bca4cc6f2c4a4dc6a4d55d8152a3b7de8f92083195955b8bf61b12126  ./STATUS.md
+cd8cd85653ef71b222cfe5a5b81d7b4cd1e8d99883b45dab65e49d169c230ccf  ./STATUS.md
 34b58dfe598f626f769b1225870830330193b54f277bc9692c34f1b7af9f037e  ./records/a306477-verification/NOTE.md
 5b91757c2204b393e2afac7577524207773fe237be9d4e8abe0e458ec562383f  ./records/a306477-verification/VERIFICATION.md
 034164d244f19d7dbde3d345fe4c48a5a337f52f7144e5f0daecdf184760bf9d  ./records/a306477-verification/code/check.c
@@ -55,8 +55,8 @@ b4926345bfc985fe084e4e4830164ba88f9095b0a46a905dc5315e3d13c8306a  ./records/shal
 569c9d9fcdfdd27d81509e6f411de446487b402be9edbf9cbd806a119a354454  ./records/shallit-19-pierce-scan/data/NOTES.md
 bfb6ec773819c7ec887282764f14a1669415a80ebaeafa7cae66c8882e5f8271  ./records/shallit-19-pierce-scan/data/pierce_scan.csv
 16e573aa4b65842143a2bd71906c85c53ad759529d2671b60f233cc9d59f6328  ./records/shallit-19-pierce-scan/data/records.csv
-ca339497307dbdf8a18f1c02c9b99af1c3f23ccf47b67e4f12e1b3c5e8d93744  ./records/sun-60-verifications/NOTE.md
-eff99e4613efa9dedc90ad3a692d4ec22323dfcfe00103abe8b27c665563f4ce  ./records/sun-60-verifications/VERIFICATION.md
+7fcf2a9732e75d94c8610d14585143485bf5015d68588741c9f97290a6feb94d  ./records/sun-60-verifications/NOTE.md
+2bde1b1ac5e1b76c164da2b389dfc5e4b280e3dd1e91657a426652a9ade1d599  ./records/sun-60-verifications/VERIFICATION.md
 12611c24bcaa54ad21e69a49d8e064e3f0ca134bfb7d5a796e6a3960511c8c16  ./records/sun-60-verifications/code/conj23_fullcheck.py
 7a3a2c41a22701eb652136312f23d044dfce7e946dff522b9e6130af5ec44ca0  ./records/sun-60-verifications/code/conj23_search.py
 a67e785e08c73ae91262c4c8fded945e132002be3fe26a4e8e1d5d4f90b873af  ./records/sun-60-verifications/code/conj410_targeted.py
