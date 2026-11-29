@@ -48,15 +48,7 @@ repository at all.
 | `INDEPENDENT CROSS-VALIDATION` | A second, independent implementation re-checked specified portions of a result produced by a primary implementation. The cross-validated portions are stated exactly; the remainder rests on the primary implementation alone. |
 | `HEURISTIC-NEGATIVE SCREEN` | A computational screen that looked for an obstruction, counterexample, or pattern under stated conditions and found none. This is a negative computational result only: it does not prove that no obstruction/counterexample exists outside the screened conditions. |
 
-## Publication checklist (for the repository-creation step)
-
-- **Visibility: public.** This repository must be created as a PUBLIC
-  repository, and its visibility must be verified via the GitHub API
-  after creation. A private or unverified repository does not satisfy
-  the publication requirement — the records exist to be citable.
-- Creator/owner account: `TanmayPatil-1`.
-- Licenses in place at creation: [LICENSE-NOTES](LICENSE-NOTES)
-  (CC BY 4.0) and [LICENSE-CODE](LICENSE-CODE) (MIT).
+**Freeze manifests.** Formal freeze manifests (FREEZE.md) were introduced with records 6-9. Earlier records retain their original verification documentation and are covered by the repository integrity manifest (MANIFEST.sha256).
 
 ## Licensing
 
