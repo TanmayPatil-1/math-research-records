@@ -1,5 +1,0 @@
-cutoff, admissible closures, eligible terminal primes: 10000 472 35
-small-product upper floor (10^12): 1496797633756
-joint upper ceiling (10^12): 1517128175385
-required lower floor (10^12): 1654384942641
-gap floor (10^12): 137256767256

@@ -1,73 +1,17 @@
-# math-research-records
+# Erdős #781: explicit cubic upper bound
+This Palomar package states and proves the finite upper bound
+`f(k) ≤ 78m³ + 3m² + 7m` for positive `k`, `m = (k+7)/8` in natural
+arithmetic. The leading upper coefficient is 39/256. The package uses the
+Formal Conjectures definition of `f` and reuses the exact published forcing
+proof bytes from Tanmay Patil’s research record (commit
+797f8350c3ebe60048261a582a98b7b7b9cb1304). AI assisted the development
+and formalization; the coefficient is not a claim about the exact limit.
 
-A public, citable archive of standalone computational records,
-verifications, and negative results produced by Tanmay Patil's
-mathematical research program (2026). Each record is a self-contained
-folder with a note, the code that produced it, the underlying results
-or data, and a verification file backing the status label the note
-carries.
-
-This repository is an archive of records, **not** a journal: nothing
-here has been peer-reviewed, and no record should be cited as a proof
-of anything beyond what its own note and label state. See
-[AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) for how this work was
-produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
-
-## What lives elsewhere
-
-This repo deliberately does **not** house the program's platform-tree
-Lean work. That work goes through the fork
-[`TanmayPatil-1/open-math-agents`](https://github.com/TanmayPatil-1/open-math-agents)
-as pull requests into the Left to Solve platform repository — e.g. the
-Erdős #132 counting/multiplicity reduction, merged upstream as
-[PR #9268](https://github.com/lefttosolve2/open-math-agents/pull/9268)
-and since built on and cited by other contributors. Substantial
-standalone notes go to Zenodo instead — e.g. *Root spacing in 6 × 6
-magic squares of cubes*, DOI
-[10.5281/zenodo.24633192](https://doi.org/10.5281/zenodo.24633192).
-Only standalone computational records that belong to no platform tree
-live here.
-
-## Verification-status legend
-
-Every record carries one or more of the status labels below, printed
-at the top of its `NOTE.md`, indexed in [STATUS.md](STATUS.md), and
-backed by a `VERIFICATION.md` (or equivalent results file) in the
-record's folder. Where a record has several components with
-different epistemic strength, the labels are assigned per component
-and the note says exactly which part carries which label. A record
-whose honest label would be "unverified claim" does not enter this
-repository at all.
-
-| Label | Meaning |
-|---|---|
-| `PROOF` | A self-contained mathematical argument, checkable by hand, for the stated component. No computation is involved in that component, and none is claimed. |
-| `LEAN-VERIFIED` | A Lean kernel / platform checker accepted the formalized statement. (Not used by the records in this repository — that work lives in the fork; defined here so the label set is complete.) |
-| `EXACT COMPUTATION` | An exhaustive, exact enumeration or computation over an explicitly stated finite domain, by a single implementation, with the method fully described. All claims are bounded by the stated domain. |
-| `INDEPENDENTLY REPRODUCED` | The result was reproduced by an independently developed implementation (or by independent implementations within the record that agree), where "independent" means developed from the primary statement, not derived from the original code. |
-| `INDEPENDENT CROSS-VALIDATION` | A second, independent implementation re-checked specified portions of a result produced by a primary implementation. The cross-validated portions are stated exactly; the remainder rests on the primary implementation alone. |
-| `HEURISTIC-NEGATIVE SCREEN` | A computational screen that looked for an obstruction, counterexample, or pattern under stated conditions and found none. This is a negative computational result only: it does not prove that no obstruction/counterexample exists outside the screened conditions. |
-
-**Freeze manifests.** Formal freeze manifests (FREEZE.md) were introduced with records 6-9. Earlier records retain their original verification documentation and are covered by the repository integrity manifest (MANIFEST.sha256).
-
-## Licensing
-
-- Notes and data: CC BY 4.0 — see [LICENSE-NOTES](LICENSE-NOTES).
-- Code: MIT — see [LICENSE-CODE](LICENSE-CODE).
-- **Third-party material:** the licenses above cover only this
-  repository's original material (our notes, code, and data). They
-  do not relicense anyone else's material. Conjecture statements,
-  sequence data, and other third-party content quoted or referenced
-  here (e.g. Z.-W. Sun's conjectures, OEIS entries) remain under
-  their original terms and ownership; see [REFERENCES.md](REFERENCES.md)
-  and [ATTRIBUTION.md](ATTRIBUTION.md) for sources and credit.
-
-## Layout
-
-- `records/` — one folder per record (see [STATUS.md](STATUS.md) for
-  the index).
-- `zenodo/` — frozen deposit packages mirroring Zenodo records.
-- [REFERENCES.md](REFERENCES.md) — primary sources for each record.
-- [CITATION.cff](CITATION.cff) — citation metadata for this archive.
-- [MANIFEST.sha256](MANIFEST.sha256) — SHA-256 integrity manifest
-  over the record files in this release.
+Local verification: Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+`lake exe cache get Mathlib.Order.Lattice.Nat` followed by
+`lake build Challenge Solution` passed. Both statements and the Solution’s
+axioms are in LEAN-OUTPUT.txt. The Challenge has an intentional proof hole;
+the Solution depends only on propext, Classical.choice, and Quot.sound.
+The byte-preserved core emits one deprecation warning in Lean 4.35.0.
+Palomar’s independent Comparator run and registration have not occurred.
+The package is released under the Apache License 2.0.

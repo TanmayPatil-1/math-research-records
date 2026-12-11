@@ -1,0 +1,48 @@
+version: "v0.4"
+
+project:
+  name: "An explicit cubic upper bound for two-colour descending waves"
+  description: >-
+    For every positive k, this self-contained package states the verified bound
+    f(k) ≤ 78m³ + 3m² + 7m with m = ceil(k/8) for Erdős Problem 781.
+    The bound yields the leading upper coefficient 39/256. The Challenge
+    compares the finite inequality. Its limsup consequence is stated in prose.
+  authors: ["Tanmay Patil"]
+  responsible_maintainers: ["Tanmay Patil"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B25"]
+
+sources:
+  - title: "Lean-checked cubic upper bound for Erdős #781"
+    id: "https://github.com/TanmayPatil-1/math-research-records/commit/797f8350c3ebe60048261a582a98b7b7b9cb1304"
+    type: "other"
+    relationship: "formalizes"
+    note: "The full published constructive proof is included locally, byte for byte. No external proof is imported."
+  - title: "Erdős Problem 781 in Formal Conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/a1d76ef89faf1c1ddcb97a3539935e82e783ee34/FormalConjectures/ErdosProblems/781.lean"
+    type: "other"
+    relationship: "background"
+    note: "Source of the two definitions retained in Challenge and Solution."
+  - title: "On monochromatic ascending waves"
+    authors: ["T. LeSaulnier", "A. Robertson"]
+    id: "https://arxiv.org/abs/math/0506351"
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 1 gives leading upper coefficient 1/6 for two colours."
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI assisted development and formalization."
+  notes: "Tanmay Patil directed the project. The public baseline carries this credit and the recorded Lean replay."
+
+review:
+  status: "unchecked"
+  notes: >-
+    Challenge and Solution build under Lean 4.35.0 and pinned Mathlib.
+    The two elaborated theorem signatures match at check output; the Solution
+    uses only propext, Classical.choice, and Quot.sound. The Palomar protected
+    Comparator and independent kernel checks have not been run.

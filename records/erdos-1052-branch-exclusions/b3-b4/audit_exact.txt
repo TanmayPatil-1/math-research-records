@@ -1,9 +1,0 @@
-D has at least two distinct roots, all above 100000000.
-Closure counts [45, 219, 337]
-Exact packing families: 7892 zero subproblems: 228
-M0 = 19342813113834066795298816/18249884164728793942650583 tops = [127, 16381, 1048573, 1994623, 4194271]
-M2 = 8112963841460668169578900514406400/6974316037021653065238360389223007 tops = [127, 9343, 16381, 40903, 1048573, 1994623, 4194271]
-I=12 windows (V25,Z,X): [(1, 2, 400), (3, 0, 405)]
-I=12, V25=1 upper ceiling scaled by 10^12: 1059896690131 required floor scaled by 10^12: 1342157094522 gap floor scaled by 10^12: 282260404391
-all imports upper ceiling scaled by 10^12: 1163404832138 required floor scaled by 10^12: 1176452636718 gap floor scaled by 10^12: 13047804581
-I=12, V25=3 T-only gap floor scaled by 10^12: 342532098097

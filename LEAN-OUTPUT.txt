@@ -1,0 +1,5 @@
+Erdos781.erdos_781.variants.upper_bound_39_256 (k : ℕ) (hk : 1 ≤ k) :
+  Erdos781.f k ≤ 78 * ((k + 7) / 8) ^ 3 + 3 * ((k + 7) / 8) ^ 2 + 7 * ((k + 7) / 8)
+Erdos781.erdos_781.variants.upper_bound_39_256 (k : ℕ) (hk : 1 ≤ k) :
+  Erdos781.f k ≤ 78 * ((k + 7) / 8) ^ 3 + 3 * ((k + 7) / 8) ^ 2 + 7 * ((k + 7) / 8)
+'Erdos781.erdos_781.variants.upper_bound_39_256' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,0 @@
-term lists: |V8|=275 (max m=281, max v=871896500955975), |V6|=928 (max m=932, max v=895693597430352), |V4|=12110 (max m=12112, max v=896266258399820)
-pairs (v8,v6) tested: 248160
-triples (v8,v6,v4) tested: 2755643831
-representations found: 0
-wall time: 12.05 s
-VERDICT: CONFIRMED (no representation; a(n)=0)

@@ -1,0 +1,24 @@
+# Wave781 Palomar preparation (private draft, not submitted).
+name = "wave781_palomar"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# UNTESTED bump: Mathlib tag v4.35.0 (resolves to
+# mathlib4 56a005855ea17e0b0958f73ec801ae140b0a1679, whose lean-toolchain is v4.35.0).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Wave781"
+roots = ["Wave781.Forced"]
