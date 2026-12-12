@@ -1,0 +1,10 @@
+'Erdos1052.two_sources_conflict' depends on axioms: [propext]
+'Erdos1052.b25_collision_at_seven' depends on axioms: [propext, Quot.sound]
+Erdos1052.two_sources_conflict {n r : Nat} {a b : Nat × Nat} {entries : List (Nat × Nat)}
+  (hprod : successorProduct entries = 2 * n) (hvaluation : ¬r ^ 2 ∣ 2 * n) (ha : a ∈ entries) (hb : b ∈ entries)
+  (hne : a ≠ b) (hda : r ∣ a.fst ^ a.snd + 1) (hdb : r ∣ b.fst ^ b.snd + 1) : False
+Erdos1052.b25_collision_at_seven {n : Nat} {entries : List (Nat × Nat)} (hprod : successorProduct entries = 2 * n)
+  (hseven : 7 ∣ n ∧ ¬7 ^ 2 ∣ n) (h3 : (3, 25) ∈ entries) (hLarge : 22996651 ∣ n → (22996651, 1) ∈ entries)
+  (h223 : 223 ∣ n → (223, 1) ∈ entries) : False
+'Macedon.CubeResidueSieve.solutionResidues' depends on axioms: [propext]
+'Macedon.CubeResidueSieve.solutionDivisorSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
