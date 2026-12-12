@@ -1,6 +1,6 @@
 # math-research-records
 
-A public, citable archive of standalone computational records,
+A public archive of standalone formal proofs, computational records,
 verifications, and negative results produced by Tanmay Patil's
 mathematical research program (2026). Each record is a self-contained
 folder with a note, the code that produced it, the underlying results
@@ -12,6 +12,12 @@ here has been peer-reviewed, and no record should be cited as a proof
 of anything beyond what its own note and label state. See
 [AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) for how this work was
 produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
+
+## Start here
+
+- **Erdős #781:** [Palomar registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1) for the earlier Lean-checked cubic bound; [stronger 512-row bound and replay files](records/erdos-781-restart-certificates/NOTE.md) in this archive. The finite inequalities are checked in Lean; neither result solves the full problem.
+- **December 12 research release:** [Three checked research packages](records/december-12-2026-release.md) covering #781, #1052, and #470, plus [two scoped Lean helper files](records/lean-helpers-december-12/NOTE.md).
+- **Upstream contributions:** [#132 (PR #9268)](https://github.com/lefttosolve2/open-math-agents/pull/9268) and [#19 (PR #74740)](https://github.com/lefttosolve2/open-math-agents/pull/74740) are merged Open Math Agents reductions, separate from the archive and registry entries.
 
 ## What lives elsewhere
 
@@ -25,8 +31,7 @@ and since built on and cited by other contributors. Substantial
 standalone notes go to Zenodo instead — e.g. *Root spacing in 6 × 6
 magic squares of cubes*, DOI
 [10.5281/zenodo.24633192](https://doi.org/10.5281/zenodo.24633192).
-Only standalone computational records that belong to no platform tree
-live here.
+This archive also includes standalone Lean packages. A local or registry check is not an upstream merge.
 
 ## Verification-status legend
 
@@ -42,7 +47,7 @@ repository at all.
 | Label | Meaning |
 |---|---|
 | `PROOF` | A self-contained mathematical argument, checkable by hand, for the stated component. No computation is involved in that component, and none is claimed. |
-| `LEAN-VERIFIED` | A Lean kernel / platform checker accepted the formalized statement. (Not used by the records in this repository — that work lives in the fork; defined here so the label set is complete.) |
+| `LEAN-VERIFIED` | A Lean kernel / platform checker accepted the formalized statement. |
 | `EXACT COMPUTATION` | An exhaustive, exact enumeration or computation over an explicitly stated finite domain, by a single implementation, with the method fully described. All claims are bounded by the stated domain. |
 | `INDEPENDENTLY REPRODUCED` | The result was reproduced by an independently developed implementation (or by independent implementations within the record that agree), where "independent" means developed from the primary statement, not derived from the original code. |
 | `INDEPENDENT CROSS-VALIDATION` | A second, independent implementation re-checked specified portions of a result produced by a primary implementation. The cross-validated portions are stated exactly; the remainder rests on the primary implementation alone. |
