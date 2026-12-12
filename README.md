@@ -17,6 +17,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 - **Erdős #781:** [Palomar registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1) for the earlier Lean-checked cubic bound; [stronger 512-row bound and replay files](records/erdos-781-restart-certificates/NOTE.md) in this archive. The finite inequalities are checked in Lean; neither result solves the full problem.
 - **December 12 research release:** [Three checked research packages](records/december-12-2026-release.md) covering #781, #1052, and #470, plus [two scoped Lean helper files](records/lean-helpers-december-12/NOTE.md).
+- **OEIS A304081:** [Search coverage ledger](records/sun-a304081-exclusion/README.md), with exact scope, verification files, and the Zenodo archive link.
 - **Upstream contributions:** [#132 (PR #9268)](https://github.com/lefttosolve2/open-math-agents/pull/9268) and [#19 (PR #74740)](https://github.com/lefttosolve2/open-math-agents/pull/74740) are merged Open Math Agents reductions, separate from the archive and registry entries.
 
 ## What lives elsewhere
@@ -53,7 +54,7 @@ repository at all.
 | `INDEPENDENT CROSS-VALIDATION` | A second, independent implementation re-checked specified portions of a result produced by a primary implementation. The cross-validated portions are stated exactly; the remainder rests on the primary implementation alone. |
 | `HEURISTIC-NEGATIVE SCREEN` | A computational screen that looked for an obstruction, counterexample, or pattern under stated conditions and found none. This is a negative computational result only: it does not prove that no obstruction/counterexample exists outside the screened conditions. |
 
-**Freeze manifests.** Formal freeze manifests (FREEZE.md) were introduced with records 6-9. Earlier records retain their original verification documentation and are covered by the repository integrity manifest (MANIFEST.sha256).
+**Freeze manifests.** Formal freeze manifests (FREEZE.md) were introduced with records 6-9. Earlier records retain their original verification documentation. The repository integrity manifest (MANIFEST.sha256) covers the files it lists; later packages may carry their own SHA256SUMS.
 
 ## Licensing
 
