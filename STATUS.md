@@ -19,6 +19,17 @@ record's `NOTE.md` is authoritative; this table is the index.
 | `records/erdos-64-annealing` | SUPERSEDED — CALIBRATION DATA (EXACT COMPUTATION + INDEPENDENT CROSS-VALIDATION, scoped) | Erdős #64 (Erdős–Gyárfás) C₃₂ obstruction counts in simulated-annealing cubic graphs, kept as superseded calibration data: the search-side counts were overtaken by the 2026 verification frontier (Garcia; Ducoffe–Dumitru; Balaji), and the record's value is the documented calibration history, including its internal discrepancies. Claims nothing toward the $1,000 prize. |
 | `records/erdos-132-two-lines` | PROOF (independently verified, A6-R protocol) — journal submission in progress | Sharp asymptotic for the two-line cases of Erdős #132 ("Rare distances on two lines"): lim log(cn − r(n))·log log n / log n = 2 log 2, c = 1 (parallel) / c = 3/2 (intersecting). Gate chain: GPT final review PASS → blind Claude audit INVALID (fabricated quotation) → A6-R structured verification PASS → GPT Stage IV ratification → author review + authorization (Nov 29, 2026). Submitted to Acta Mathematica Hungarica; arXiv posting pending endorsement. Main theorem is not machine-verified; the record's Lean files cover the finite instance (complete, zero sorries, compile verdict pending) and an uncompiled three-line draft. |
 
+## December 12, 2026 release
+
+See the [release index](records/december-12-2026-release.md). Each entry below includes the exact scope of the claim and a replay path.
+
+| Record | Status |
+|---|---|
+| [Erdős #781 restart certificates](records/erdos-781-restart-certificates/NOTE.md) | LEAN-VERIFIED finite 256- and 512-row bounds |
+| [Erdős #1052 restricted exponent interval](records/erdos-1052-exponents-3-to-23/NOTE.md) | PROOF + EXACT COMPUTATION for the stated branch only |
+| [Erdős #470 three exact supports](records/erdos-470-three-exact-supports/NOTE.md) | EXACT COMPUTATION with offline certificates |
+| [Two Lean helper files](records/lean-helpers-december-12/NOTE.md) | LEAN-VERIFIED, conditional or necessary results only |
+
 ## Pending — placeholder folders, no content yet
 
 These folders exist as placeholders only. Their content enters the
