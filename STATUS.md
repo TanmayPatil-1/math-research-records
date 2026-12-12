@@ -30,18 +30,14 @@ See the [release index](records/december-12-2026-release.md). Each entry below i
 | Record | Status |
 |---|---|
 | [Erdős #781 restart certificates](records/erdos-781-restart-certificates/NOTE.md) | LEAN-VERIFIED finite 256- and 512-row bounds |
+| [Earlier Erdős #1052 branch exclusions](records/erdos-1052-branch-exclusions/README.md) | Earlier reproducible subcases; see the expanded package below |
 | [Erdős #1052 restricted exponent interval](records/erdos-1052-exponents-3-to-23/NOTE.md) | PROOF + EXACT COMPUTATION for the stated branch only |
 | [Erdős #470 three exact supports](records/erdos-470-three-exact-supports/NOTE.md) | EXACT COMPUTATION with offline certificates |
 | [Two Lean helper files](records/lean-helpers-december-12/NOTE.md) | LEAN-VERIFIED, conditional or necessary results only |
 
-## Pending — placeholder folders, no content yet
+## Archived computational coverage
 
-These folders exist as placeholders only. Their content enters the
-repository only after the program's standing publication gates clear.
-
-| Folder | Intended record |
-|---|---|
-| `records/sun-a304081-exclusion` (+ `zenodo/sun-a304081/`) | A304081 exclusion record and its frozen Zenodo deposit package — pending a coverage-accounting audit pass. |
+- [OEIS A304081 coverage ledger](records/sun-a304081-exclusion/README.md) · [Zenodo archive](https://doi.org/10.5281/zenodo.24644838). The search tested 38,908,043,824 distinct integers on a checkpoint basis in selected arithmetic progressions, with no candidates reported. This is not contiguous coverage or a solution. Lean checks the ledger arithmetic and associated lemmas, not the entire search.
 
 ## Not housed here
 
