@@ -1,0 +1,21 @@
+# Independent arithmetic check of the v₃(n)=13 leaf
+
+Assume n is even and unitary perfect, with v₃(n)=13, v₅(n)=4, v_P(n)=128 for P=25893760589, and all other odd primes simple. Let m=v₂(n). The exact prime powers p^e satisfy ∏(p^e+1)=2n. A simple prime therefore divides exactly one factor on the left, to valuation one.
+
+The 3-hub forces 398581, whose successor is 2·17·19·617. The remaining successors are 18, 20, 618, 104, 14, 8, along 617→103→13→7. The 5-hub forces 313→157→79. The P-hub forces 257→43→11. The checker trial-divides all these numbers as needed, including a primality test for P. These forced simple primes are distinct and all receive exactly one occurrence among the listed sources. The fixed successor product has valuations (27,5,2,0) at (2,3,5,P). Hence m≥26 and the remaining import budgets at (3,5,P) are (8,2,128), shared between 2^m+1 and successors of remaining simple primes.
+
+Set B=8000 and D=(P^128+1)/514. D is odd and congruent to 2 modulo 3. It has a prime divisor r congruent to 2 modulo 3. Every prime divisor of D has P of order 256, so is 1 modulo 256. The exact remainder check excludes every candidate through B, so r>B. It must lie outside the fixed primes because each fixed simple prime already has its incoming factor and D is odd and coprime to 3·5·P. The factor r+1 spends at least one factor of 3 above B. Thus the remaining primes below B have joint import capacities (7,2).
+
+## Independent small-prime check
+
+Connect a simple prime p to its child q if q divides p+1 and both are outside the fixed set. Edges descend and a prime cannot have two parents. A small prime's descendants stay small. Trial factoring p+1 in increasing prime order computes each candidate closure, including its top p. Reject unavailable children, multiplicities or overlapping subclosures and closures over budget. Any small configuration is a disjoint union of these closures, from the tops of its forest.
+
+The BigInt checker searches actual disjoint unions using bit masks. It enumerates every zero-cost packing and sorts these by exact product. For a positive-cost packing, a scan finds the best compatible zero-cost packing. Positive-cost subsets are searched in a fixed order. The suffix table gives an upper bound on additional product by a two-budget knapsack that allows all overlaps, multiplied by the best zero-cost product irrespective of compatibility. If that relaxed product times the product already selected is at most 1232/1000, pruning is sound. Otherwise the checker tests the best compatible zero-cost completion at the current node and extends by each admissible positive-cost closure in the remaining suffix. It asserts that no checked completion exceeds 1232/1000. All pruning comparisons are cross-products of integers.
+
+## Rational tail
+
+Choose one large child per large prime having any. This partitions all large primes into chains, also covering direct hub imports. Along a chain, an upward step from y to x has x≥2y−1≥(2−1/B)y. The sum of reciprocals along the chain is at most (2B−1)/(B−1) times the reciprocal of its smallest element t. First charge endpoints with P dividing t+1 to the total P budget, at cost ≤128/(2P−1). Remaining endpoints with a small child lead to distinct small terminals, since each vertex has at most one parent and all vertices below the endpoint on these paths are small. Their total cost is at most the terminal count divided by B. Every other endpoint has t+1=2^a·3^i·5^j with 0≤i≤8, 0≤j≤2, a≥1. For each coefficient 3^i·5^j, find the first eligible denominator 2^a·3^i·5^j−1≥B. The later denominators at least double, so charge at most twice its reciprocal. This bound includes the exceptional large 3-producing divisor and makes no uniqueness assumption about it.
+
+Let S be the resulting bound on the sum of reciprocals of large primes. The large product is at most 1/(1−S) by geometric-series comparison. Thus the total remaining product is at most (1232/1000)/(1−S). It must also be at least 2 divided by the exact fixed abundancy and by 1+2^-26. The checker verifies the strict comparison with rationals and prints outward-rounded endpoints scaled by 10^12.
+
+Run `node check.cjs` from this directory. The only runtime dependency is Node.js.

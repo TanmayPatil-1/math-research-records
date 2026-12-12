@@ -1,0 +1,17 @@
+Python 3.12.16
+$ python3 -B verify.py
+(5, 7, 11, 13, 17, 19, 73, 83): 61 primitive abundant, 61 semiperfect, 264 deficient box corners, 1348 certificate terms
+(5, 7, 11, 13, 17, 19, 43, 439): 100 primitive abundant, 100 semiperfect, 626 deficient box corners, 2224 certificate terms
+(5, 7, 11, 13, 17, 19, 43, 431): 78 primitive abundant, 78 semiperfect, 172 deficient box corners, 1628 certificate terms
+PASS: 239 primitive and semiperfect, 1062 deficient box corners across 3 supports
+
+real	0m0.209s
+user	0m0.182s
+sys	0m0.026s
+In-memory verifier mutation checks
+[73, 83]: deleted case rejected (uncovered corner)
+[73, 83]: deleted divisor rejected (bad semiperfect certificate)
+[43, 439]: deleted case rejected (uncovered corner)
+[43, 439]: deleted divisor rejected (bad semiperfect certificate)
+[43, 431]: deleted case rejected (uncovered corner)
+[43, 431]: deleted divisor rejected (bad semiperfect certificate)

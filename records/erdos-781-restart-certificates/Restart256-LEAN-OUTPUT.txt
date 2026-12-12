@@ -1,0 +1,5 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+d6daf0f1763e26cb441d9d07c03e0d97a189e906559db05eff9f6cf6ba23726d  Restart256.lean
+lean -j1 -DautoImplicit=false -o Restart256.olean Restart256.lean
+'Wave781.Restart.asc256' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0

@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+b4cb74b9dd154be4749ccf64a03c48f37ad9fa1ad68399c18c19f504d79658eb  Restart512.lean
+lean -j1 -DautoImplicit=false -o Restart512.olean Restart512.lean
+Erdos781.restart781_512 (k : ℕ) (hk : 1 ≤ k) : Erdos781.f k ≤ 88091562 * ((k + 511) / 512 + 1) ^ 3 / 6
+'Erdos781.restart781_512' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0

@@ -1,0 +1,26 @@
+{
+  "cutoff": 8000,
+  "fixedImports": [
+    27,
+    5,
+    2,
+    0
+  ],
+  "smallBudget": [
+    7,
+    2
+  ],
+  "closures": 260,
+  "leaves": 42,
+  "zeroPacks": 19,
+  "visits": 997129,
+  "checked": 930502,
+  "smallCap": [
+    "154",
+    "125"
+  ],
+  "tailCeil12": "18845619606",
+  "upperCeil12": "1255663761604",
+  "lowerFloor12": "1256299745197",
+  "gapFloor12": "635983594"
+}

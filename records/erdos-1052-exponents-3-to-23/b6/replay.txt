@@ -1,0 +1,5 @@
+fixed imports [v2,v3,v5,vP]: [18, 2, 3, 0]
+cutoff, closures, terminals: 10000 441 30
+small part <= 607985949695016960/408326733446098807
+reciprocal sum of large primes <= 147957021141889/14794954978537800
+upper ceiling, lower floor, gap floor, each scaled by 10^12: 1504010109734 1588198942573 84188832840
