@@ -21,7 +21,7 @@ record's `NOTE.md` is authoritative; this table is the index.
 
 ## External registry entry
 
-- [Erdős #781 on Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1): Lean-verified finite cubic upper bound registered on December 12, 2026 (leading upper coefficient 39/256). This is the earlier result, separate from the 512-row package below and from any upstream merge.
+- [Erdős #781 on Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1): Lean-verified finite cubic upper bound registered on December 12, 2026 (leading upper coefficient 39/256). The same earlier bound also has an [archive proof and replay record](records/erdos-781-cubic-bound/README.md) on the default branch. It is separate from the stronger 512-row package below and from any upstream merge.
 
 ## December 12, 2026 release
 
