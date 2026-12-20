@@ -1,0 +1,40 @@
+{
+  "local": true,
+  "checker_revision": "95f612d54c359d350b5b1b4f34e242a5e91ae9aa",
+  "catalogue_revision": "532a5afe79a78fae644422a0ee94b491f3d0faf1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "tools_and_catalogue": {
+    "tools/check.sh": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+    "tools/lint.py": "b9429d330d39ba8a17e9d1589ac3a80d08395201",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "data/catalog.json": "10e6e697b302cac7a54d10e514cf5295230a034a"
+  },
+  "checks": {
+    "Proof774.lean": {
+      "file": "proofs/Erdos774.erdos_774.lean",
+      "type": "proof",
+      "problem": "Erdos774.erdos_774",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "FormalConjectures.ErdosProblems.«774»",
+      "errors": [],
+      "target": "type_of% @Erdos774.erdos_774",
+      "decl": "Erdos774.erdos_774",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "wrapper_note": "The checker wrapper emitted one module docstring style warning. The standalone strict build emitted no warnings.",
+      "sha256": "4b47f82ec04811791765199b477ccf502222097bdbe641a3fd60dcc0659d9080",
+      "git_blob": "42d75fa0a44b240e966d6b17b6f2d69a83d5104a",
+      "guard": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}
