@@ -8,7 +8,7 @@ record's `NOTE.md` is authoritative; this table is the index.
 
 | Record | Status label | One-line content |
 |---|---|---|
-| [Erdős #614](records/erdos-614-local-stars/NOTE.md) | LEAN-VERIFIED | Exact values for $k+2\le n\le 2k$ and $2k+1\le n\le\lceil5k/2\rceil$ for $k\ge57$ in the latter range. Sharp stability for $k\ge32$ in the first range. |
+| [Erdős #614](records/erdos-614-local-stars/THREE.md) | LEAN-VERIFIED | Exact minimum for $k+2\le n\le2k$, extended through $3k-1$ for $k\ge57$. [Sharp stability](records/erdos-614-local-stars/NOTE.md) for $k\ge32$ up to $2k$. |
 | `records/sun-conj-3.16-strip` | PROOF + EXACT COMPUTATION | An elementary strip result for Sun Conj. 3.16 (proof, all m, §2) plus exact margins over 293,924,880 (m, n) pairs at m = 41..5000, zero failures (§3). |
 | `records/sun-conj-3.24-bound-extension` | EXACT COMPUTATION + HEURISTIC-NEGATIVE SCREEN | Sun Conj. 3.24(ii) verified to 5×10⁵, extending Sun's stated 3×10⁵; part (i) re-validated to 5×10⁵; modular-obstruction screen negative for all M ≤ 64 (negative computational result, §4). |
 | `records/sun-prime-pell-extension` | EXACT COMPUTATION + INDEPENDENT CROSS-VALIDATION | Sun prime+Pell class n ≡ 120 (mod 210): 100M values beyond 5×10¹³ checked by the C search (zero failures); head and tail portions (220,002 values) independently cross-validated in Python. |
