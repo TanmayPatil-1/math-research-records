@@ -3,9 +3,9 @@
 8472fd85c393391e90787d027e06ccc86689f804db01e84de71c14162aa62c29  ./CITATION.cff
 33c075d568d293ea959601746e44c1fba24e417927ccf858e4831c1e594bf59a  ./LICENSE-CODE
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSE-NOTES
-724a153d7a419ba85f7e750fb7fa187683d39d88025f7045680e3dc21e0c1803  ./README.md
+11eddaae68366286a0a8f550fe0561a946ec75aa35744f3a8e37cd7f61090d43  ./README.md
 bc63ccb2cf76e78ff8f9dead69925f4abd35b0a5d99fbf1be6f2319c564629b9  ./REFERENCES.md
-99bc6d50211a5c377bdffee5bae5f6b3c84ccb4dbb42e631f2f6163569d5bee8  ./STATUS.md
+a951ea58bb17475d4e116f12efa5bf56a65ac9dffc5589ac2be97e523091283c  ./STATUS.md
 34b58dfe598f626f769b1225870830330193b54f277bc9692c34f1b7af9f037e  ./records/a306477-verification/NOTE.md
 5b91757c2204b393e2afac7577524207773fe237be9d4e8abe0e458ec562383f  ./records/a306477-verification/VERIFICATION.md
 034164d244f19d7dbde3d345fe4c48a5a337f52f7144e5f0daecdf184760bf9d  ./records/a306477-verification/code/check.c
@@ -135,3 +135,9 @@ d99a23a512053c2294754b13e23175dabc65e4618d398f07bd118ba83f8164c0  ./records/erdo
 122f5012850eb6fcc09ee583e2dcbc8ebedf33d7990f159f616c914607d35fe3  ./records/erdos-640-fractional-paths/lakefile.toml
 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  ./records/erdos-640-fractional-paths/lean-toolchain
 79d9d198a1e74b0e9f4ff8dc73f5819c3247d85ad60d18065ea6116cb1f70931  ./records/erdos-640-fractional-paths/verify.py
+9d9d38a821c529b9c67b798a7249328a3efb8ebc389901799e5d09d33bdf02f9  ./records/erdos-640-fractional-paths/AuditFour.lean
+f84a925af2855d067c7d5f10441b47e27002f1df857103d5d53cd5a735e57752  ./records/erdos-640-fractional-paths/FOUR.md
+aae222d053d5f663f66a3ed24d93b6455202e760ed0ac0faf9bcf944e910ef7e  ./records/erdos-640-fractional-paths/FOUR.sha256
+19dde4ca19d62447811b35f17b78db95fba8539f5223b74e34f21a4c008888a0  ./records/erdos-640-fractional-paths/FourPaths.lean
+9e76862ab03dc94c980cb7a616d1f4e407de5499ba1101fd8236f93f25f16895  ./records/erdos-640-fractional-paths/audit-four.txt
+f0ab6a000dcbb0b18c191d7dbd68c05d6d73f82f888c38a204c54cedc9ac0a8f  ./records/erdos-640-fractional-paths/verify_four.py
