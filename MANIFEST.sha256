@@ -3,9 +3,9 @@
 8472fd85c393391e90787d027e06ccc86689f804db01e84de71c14162aa62c29  ./CITATION.cff
 33c075d568d293ea959601746e44c1fba24e417927ccf858e4831c1e594bf59a  ./LICENSE-CODE
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSE-NOTES
-80b6aed71ed09b40410e6442bcf6c30eacc9f3d679553a8ec249bf96b914fd09  ./README.md
+436dcaaeb5a6776f7c968c45935c6a8eaa66abe7d8fa608312bc5a2e99041fb6  ./README.md
 bc63ccb2cf76e78ff8f9dead69925f4abd35b0a5d99fbf1be6f2319c564629b9  ./REFERENCES.md
-2d7a4bfa59ae33d95ee44c3672e1b23df6431f685ba70fe92238b3fc2826eaef  ./STATUS.md
+957b3740e12a2f40de252ac694428921e399e47a3a1619152f2d7e90832c6dfe  ./STATUS.md
 34b58dfe598f626f769b1225870830330193b54f277bc9692c34f1b7af9f037e  ./records/a306477-verification/NOTE.md
 5b91757c2204b393e2afac7577524207773fe237be9d4e8abe0e458ec562383f  ./records/a306477-verification/VERIFICATION.md
 034164d244f19d7dbde3d345fe4c48a5a337f52f7144e5f0daecdf184760bf9d  ./records/a306477-verification/code/check.c
@@ -191,3 +191,13 @@ f2929ed8c2e81dd0597befd2df94b89084c7732f7909379d2e28a3f5d837eccc  ./records/erdo
 5595c6a774b9878996b92c734a354dec18a573b99b284c1b3f1330c1a2878e50  ./records/erdos-774-lean/local-verdict.json
 fea5987c115fe3a36f170513c9b66a678ae01039d57f121352a27520c4373217  ./records/erdos-774-lean/verified.json
 ceee4ef421f1b03abe1f17c2f1500858612e517f5db0e8cfc2110e1bec9bd7d9  ./records/erdos-774-lean/verify.py
+41e8d9cb91f22fcf9ba1f821f696ab6e23bcb227d6b2600bb2d83ffe1f0893e6  ./records/erdos-774-complete/GUIDE.md
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./records/erdos-774-complete/LICENSE
+0697c0a7c0ed010f6bb358f6c0c8735aae07d99118796d82b1a5c22791bd9329  ./records/erdos-774-complete/NOTICE
+4b47f82ec04811791765199b477ccf502222097bdbe641a3fd60dcc0659d9080  ./records/erdos-774-complete/Proof774.lean
+6b5066994890fae23adbda8467ab52063c4058c37c350d8d67306ca05b0825e8  ./records/erdos-774-complete/README.md
+4f416177ae52169ed36e41416f37005fa6524101a45f598928502872cd9d892d  ./records/erdos-774-complete/SHA256SUMS
+755267a6b40e291a862de877a063932aa02b41f888babaaa3c20b3b8879e1b80  ./records/erdos-774-complete/check_package.py
+672c9a0c73c11c876ffe5b59941d04c4557b5345cb7986b3221ab7e89ee614af  ./records/erdos-774-complete/local-verdict.json
+f4081eaacb5ff66fcf9bef7a3cede8fb725b8a9c44407d3fc20a7b51cb00200d  ./records/erdos-774-complete/verified.json
+23024b2b163da8e7955ccf2f504e6be0bd521fae8924e991c34b687c31cbb8c8  ./records/erdos-774-complete/verify.py
