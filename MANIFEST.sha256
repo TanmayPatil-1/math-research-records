@@ -3,9 +3,9 @@
 8472fd85c393391e90787d027e06ccc86689f804db01e84de71c14162aa62c29  ./CITATION.cff
 33c075d568d293ea959601746e44c1fba24e417927ccf858e4831c1e594bf59a  ./LICENSE-CODE
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSE-NOTES
-6067d37eebe3c98035da88cf761ef34295679c281ebcf43a7a25375738c8c2ff  ./README.md
+71c6e1772b9b31d4c5758bd32ddc1139446fcda9d1318281f27e8990f0391436  ./README.md
 bc63ccb2cf76e78ff8f9dead69925f4abd35b0a5d99fbf1be6f2319c564629b9  ./REFERENCES.md
-50857b958f6dbacbd0b0108f92eb2a60249ca2b37bcd7c7938b43052c4a1389d  ./STATUS.md
+766a75ba529ce0b7d5fb6d3e2a751856f4c8f931d431e9b31e71e93b367ba0d8  ./STATUS.md
 34b58dfe598f626f769b1225870830330193b54f277bc9692c34f1b7af9f037e  ./records/a306477-verification/NOTE.md
 5b91757c2204b393e2afac7577524207773fe237be9d4e8abe0e458ec562383f  ./records/a306477-verification/VERIFICATION.md
 034164d244f19d7dbde3d345fe4c48a5a337f52f7144e5f0daecdf184760bf9d  ./records/a306477-verification/code/check.c
@@ -175,3 +175,9 @@ b96122b7fd8e187eebf90f91560307656df2931da0918e98711e4977d82389be  ./records/erdo
 152db0099d3dc2a4d6584d30f1d9e799ad465f68582230078b7485ba480ce764  ./records/erdos-579-mask-optimum/check_mask.py
 bcaf4454bd496170f30f1c81d7b5bc32041862138cd36aa9e76304805bee76d5  ./records/erdos-579-mask-optimum/verified-mask.json
 dcb967d3e100fb61381dcfe5cc88d22927d96c1f5c22d14b89f2d4dfa5c81daf  ./records/erdos-579-mask-optimum/verify_mask.py
+af9861e512784072ea13a3cc6b6b40880274e3f0fcb0ccd2ce5774d6bd38dd3d  ./records/erdos-774-dissociated/README.md
+95389863ff191b022192eb0cc76530a6750b21f5a18860ccf9ba1edb8b5246d3  ./records/erdos-774-dissociated/SHA256SUMS
+3e9e3ebd55198c0d922f07c3eb2750eba943899589597570243f7071f7f44854  ./records/erdos-774-dissociated/VERIFICATION.md
+0b88082f6416aaf3d11c37d7b36cddd33069ab85ca593e04627ffc021b1d465a  ./records/erdos-774-dissociated/check.py
+e9b200f3a24213ca3d159ae820ef93a2d899cf39d76a3179a04099e5e412940d  ./records/erdos-774-dissociated/erdos-774.pdf
+4a16af72774819f65b989725a2bd5425f547fcb6ee314fb124ee090c4ea120bd  ./records/erdos-774-dissociated/erdos-774.tex
