@@ -1,0 +1,57 @@
+Stars614.join_formula {n k : ℕ} (hl : k + 2 ≤ n) (hu : n ≤ 2 * k) :
+  IsLeast
+    {m |
+      ∃ G,
+        G.edgeFinset.card = m ∧ ∀ (S : Finset (Fin n)), S.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑S) G).degree v}
+    ((n - (k + 1)) * k + (n - (k + 1)).choose 2)
+Stars614.beyond_band {n k : ℕ} (hk : 2 ≤ k) (hn : 2 * k + 1 ≤ n) :
+  ∃ G,
+    G.edgeFinset.card + 1 = Stars614.joinSize n k ∧
+      ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v
+Stars614.core_stability {n k : ℕ} (hk : 32 ≤ k) (hl : k + 2 ≤ n) (hu : n ≤ 2 * k) (G : SimpleGraph (Fin n))
+  (hg : ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v)
+  (hc : G.edgeFinset.card < Stars614.joinSize n k + (k - 2)) :
+  ∃ U,
+    U.card = k + 1 ∧
+      (∀ (v : ↥U), 2 ≤ (SimpleGraph.induce (↑U) Gᶜ).degree v) ∧
+        (∀ (W : Finset (Fin n)), (∀ (v : ↥W), 2 ≤ (SimpleGraph.induce (↑W) Gᶜ).degree v) → W ⊆ U) ∧
+          (k + 1).choose 2 - (SimpleGraph.induce (↑U) Gᶜ).edgeFinset.card ≤ G.edgeFinset.card - Stars614.joinSize n k
+Stars614.core_sharp {k : ℕ} (hk : 3 ≤ k) :
+  ∃ G,
+    (∀ (s : Finset (Fin (2 * k))), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v) ∧
+      G.edgeFinset.card = Stars614.joinSize (2 * k) k + (k - 2) ∧ ∀ (v : Fin (2 * k)), 2 ≤ Gᶜ.degree v
+Stars614.first_correction {k n : ℕ} (hk : 57 ≤ k) (hl : 2 * k + 1 ≤ n) (hu : 2 * n < 5 * k) :
+  IsLeast
+    {m |
+      ∃ G,
+        G.edgeFinset.card = m ∧ ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v}
+    ((n - (k + 1)) * k + (n - (k + 1)).choose 2 - 1)
+Stars614.second_correction {n k : ℕ} (hk : 57 ≤ k) (hn : n = (5 * k + 1) / 2) :
+  IsLeast
+    {m |
+      ∃ G,
+        G.edgeFinset.card = m ∧ ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v}
+    ((n - (k + 1)) * k + (n - (k + 1)).choose 2 - 2)
+'Stars614.join_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.beyond_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.core_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.core_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.first_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.second_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.upper_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Theta.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Theta.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Theta.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.upper_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.upper_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Largest.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Thick.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.short_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.short_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Thin.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.relative_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Flower.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Flower.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.cap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.exact_first' depends on axioms: [propext, Classical.choice, Quot.sound]
