@@ -1,0 +1,21 @@
+Ramsey–Turán density of the octahedron
+Tanmay Patil · 20 December 2026
+
+Tanmay Patil directed and authorized this research. OpenAI Codex developed
+the mathematical argument, wrote the Lean proof and verification tools,
+checked the sources and drafted the notes under that direction.
+
+Jordan with OpenAI Codex gave the first disproof of Erdős 579.
+https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa
+
+The construction here uses ideas described in accounts of that work,
+especially cube labels, masks, compatibility and the forbidden five
+cross edges. The present Lean source was written from scratch. It does
+not incorporate code from the earlier disproof. For the precise role
+of the prior work and further sources see NOTE.md.
+
+The formal statement is imported from Google DeepMind's Formal
+Conjectures project under the Apache License 2.0. Lean and Mathlib
+supply the proof environment. The bundled code is under Apache 2.0
+as given in LICENSE. Notes and reports are licensed CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,27 @@
+{
+  "file": "proofs/Erdos579.erdos_579.lean",
+  "type": "proof",
+  "problem": "Erdos579.erdos_579",
+  "ok": true,
+  "kind": "open",
+  "polarity": "disproof",
+  "theorem": "OMA.disproof",
+  "imports": "FormalConjectures.ErdosProblems.«579»",
+  "errors": [],
+  "target": "type_of% @Erdos579.erdos_579",
+  "decl": "Erdos579.erdos_579",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "sha256": "5d752e7808ec18d8780cef0cd630e226998907752d8566362db399e97dac165b",
+  "git_blob": "3dfb1fa43c6d16bf71bc961e2dfad4d1f2e253d8",
+  "guard": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checker_revision": "95f612d54c359d350b5b1b4f34e242a5e91ae9aa",
+  "catalogue_revision": "532a5afe79a78fae644422a0ee94b491f3d0faf1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "local": true
+}

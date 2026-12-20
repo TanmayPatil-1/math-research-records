@@ -1,0 +1,1348 @@
+{
+  "started": "2026-12-20T16:25:30+00:00",
+  "target": "Erdos579.erdos_579",
+  "sha256": "5d752e7808ec18d8780cef0cd630e226998907752d8566362db399e97dac165b",
+  "source_of_statement": "91436b46ceefc55ee5ca48493bffc4e65681feb8b29260917fea0e5955063386",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": {
+    "exit": 0,
+    "seconds": 21.34
+  },
+  "style_exception": "linter.style.moduleDocstring",
+  "compile": {
+    "exit": 0,
+    "seconds": 212.71
+  },
+  "kernel": {
+    "exit": 0,
+    "seconds": 179.99
+  },
+  "audit": {
+    "exit": 0,
+    "seconds": 208.0
+  },
+  "axioms": {
+    "Octa.mix_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mix_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mix_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_noise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_noise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_pin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_pin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.prob_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.prob_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_sq_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.real_cs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_cs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_keep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_diff_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_diff_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.diff_avg_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.noise_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.one_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.coord_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.poincare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.expand_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.average_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.projected_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.smooth_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.approximate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Bias.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.fourth_rem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mix_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.step_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.sq_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.bonami": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.IsBit.nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.IsBit.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.IsBit.sq_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.energy_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.dual_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.square_link": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Prob.squared": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Prob.times": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.interpolate_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.small_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.diff_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.truncate_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.bounded_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_yes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_no": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.flag_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.flag_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.update_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Upper.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Upper.diff_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_same_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_mono_bias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.IsBit.unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mass_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_diff_new": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.avg_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.min_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.global_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Meets.coupling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Meets.half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.below_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Meets.mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.choose_mask": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.size_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.size_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.size_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_prod_rev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.sum_mark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_mark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.missed_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mass_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.total_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.crop_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.crop_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.crop_miss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Off.meets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.penalty_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.crop_contradiction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mask_lemma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.double_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.union_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Thin.fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Thin.exceptional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_refresh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.rate_bool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.rate_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.rate_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.comp_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.uni_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mass_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.takeBit_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.rate_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.profile_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.screen_dom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.screen_rare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.screen_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.overlap_flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.overlap_inc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.variance_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.overlap_field": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.variance_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.apart_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.apart_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cube_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cube_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.many_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.wt_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.wt_ins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.wt_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.pot_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.pot_greedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.exists_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Budget.small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mem_big": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.univ_big": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Budget.select": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.undir_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Many.hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_filter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_or": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mark_and": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_or": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_and": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_rev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.supply_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.rich_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_raised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_raised_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.raised_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Short.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.edge_ins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Fresh.outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Fresh.restore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.ins_loop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.ins_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.ins_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.ins_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Sparse.insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.sparse_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.sum_deg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.deg_ins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Capped.insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.near_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_link": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Capped.short": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.many_sat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.unsafe_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.safe_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Safe.insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Safe.supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.above_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.size_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.size_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.cnt_present": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.raised_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.choose_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.choose_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.first_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.mem_put": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.distinct_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.fresh_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.fresh_used": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Spread.insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Distinct.insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.used_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.clash_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.many_raised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.raised_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.little_clash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.second_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.large_fin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.second_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.robust_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Pattern.missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Pattern.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.other_part": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.no_pattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.realize": [
+      "Quot.sound"
+    ],
+    "Octa.Matched.free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Matched.back": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Octa.Matched.edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.Matched.indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.link_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.count_link": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.linked_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.balanced_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.masked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.from_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.from_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.octahedron_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.disproof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Octa.upper_all": [],
+    "Octa.OK.symm": [],
+    "Octa.Spread.sparse": [],
+    "Octa.left_of": [],
+    "Octa.right_of": [],
+    "Octa.link_free": []
+  },
+  "success": true,
+  "finished": "2026-12-20T16:35:56+00:00"
+}
