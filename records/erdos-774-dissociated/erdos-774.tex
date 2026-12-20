@@ -1,0 +1,619 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.99in,bottom=1.02in,left=1.04in,right=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{teal}{RGB}{0,98,94}
+\definecolor{ink}{RGB}{22,45,68}
+\hypersetup{pdftitle={Dissociated partitions from proportional extraction},
+ pdfauthor={Tanmay Patil, with OpenAI Codex},pdfsubject={Erdos problem 774. Proposed proof for review.}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\linespread{1.04}
+\raggedbottom
+\pagestyle{plain}
+\hyphenpenalty=900
+\emergencystretch=1.5em
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\boxd}[1]{[-1,1]^{#1}}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\small\color{teal} ERD\H OS PROBLEM 774\quad /\quad PROPOSED PROOF FOR REVIEW}\\[11pt]
+{\LARGE\bfseries\color{ink} Dissociated partitions from\\[4pt] proportional extraction}\\[12pt]
+{\large Tanmay Patil's research project, with OpenAI Codex}\\[4pt]
+{\small 20 December 2026\quad $\cdot$\quad Version 1}
+\end{center}
+
+\begin{abstract}
+We give an argument that a hereditary lower bound $\delta$ for the proportion of
+a dissociated subset implies a partition into a bounded number of dissociated
+sets. The bound depends only on $\delta$. A counting argument makes large
+fractional matchings of signed relations unlikely for each fixed collection of
+sets. These sets themselves depend on the matching decisions. We handle that
+dependence by retaining a relative cycle of odd degree while imposing one
+condition at a time. A Gaussian partition argument ensures that the restriction
+to good choices preserves this degree.
+\end{abstract}
+
+\noindent\textbf{Status.} This is a proposed solution. The full argument has
+not undergone independent review or Lean verification. OpenAI Codex developed
+the argument and drafted the text under Tanmay Patil's research direction.
+We make no claim of priority or acceptance.
+
+\section{The statement and the difficulty}
+
+Call a finite subset of an abelian group \emph{dissociated} if its subset sums
+are distinct. Equivalently, it contains no nonempty signed relation, meaning
+an equality $\sum_{v\in B} s_v v=0$ with distinct elements and $s_v\in\{-1,1\}$.
+For an infinite set we require this of every finite subset.
+
+\begin{thm}\label{main}
+For every $0<\delta\le 1$ there is an integer $C(\delta)$ with the following
+property. Let $A$ be a subset of an abelian group. Suppose that every finite
+$B\subseteq A$ has a dissociated subset of size at least $\delta\card B$.
+Then $A$ can be partitioned into at most $C(\delta)$ dissociated sets.
+One may take $C(\delta)=b2^b$ with $b=2^{4t}$, for any integer $t\ge64$
+satisfying $\delta\ge2^{-t/2}$.
+\end{thm}
+
+The case of positive integers is \href{https://www.erdosproblems.com/774}{Erd\H os
+problem 774}. A zero element is excluded by the singleton test. For the
+connection with the Sidon decomposition problem and the earlier theorem for
+groups of bounded exponent, see Lewko \cite{Lewko}. We use only the stated
+extraction hypothesis.
+
+It suffices to treat finite $A$. Indeed, in the product of copies of the finite
+discrete palette indexed by $A$, the conditions forbidding monochromatic
+relations are closed. Every finite list is satisfiable by the finite statement,
+so compactness gives the conclusion.
+
+Here is the basic counting observation. Give each of $s$ distinct elements an
+independent uniform label from $q$ labels. Fix a sign on each element. The
+probability of any prescribed vector of $q$ signed sums, one per label, is at
+most $q^{-\delta s}$. Expose the labels off a dissociated subset of size
+at least $\delta s$. Within that subset the signed elements have distinct
+subset sums, since changing fixed signs preserves dissociation. The prescribed
+sums now determine the entire labeling.
+
+We will put each element at one of several levels and use the same palette at
+widely separated levels. If a relation survives, one of its levels has to send
+at least one of its elements higher. We determine who moves by a fractional
+matching. This produces a vector of loads, most of which can be ignored after
+a threshold. The counting observation controls the total load when the sets of
+elements available at each level are fixed. A union bound over all possible
+sets would cost too much at the small levels. Sections~\ref{waist} and
+\ref{degree} give the topological method that replaces this union bound.
+The counting estimate is in Section~\ref{count}.
+
+\section{A Gaussian partition lemma for cycles}\label{waist}
+
+Use coefficients in $\F$ throughout the topological argument. A finite
+polyhedral pair $(X,A_0)$ means a finite polyhedron with a subpolyhedron,
+with a common triangulation understood. A map of pairs
+$g:(X,A_0)\to (B,\bd B)$ to a $d$-box has \emph{odd degree on a relative
+cycle} $C$ if $g_*[C]$ is the nonzero element of $H_d(B,\bd B)$.
+We also use this convention for a point with empty boundary.
+No manifold assumption on $X$ is implicit.
+
+Let $P=\boxd N$ and let $\mu$ be the standard Gaussian conditioned on $P$.
+Thus the coordinates are independent, with even densities bounded by one.
+The following weak waist bound uses the partition method of Gromov
+\cite[Sections 5 and 6]{Gromov} and Klartag \cite[Sections 2 and 3]{Klartag}.
+We include the coincidence argument for relative cycles because the map to
+$P$ need not have a continuous section.
+
+\begin{lem}\label{fiber}
+Let $0<k<N$. Suppose $(Y,D)$ is a finite polyhedral pair with a relative
+$N$-cycle of odd degree under $p:(Y,D)\to(P,\bd P)$. For every continuous
+$f:Y\to\R^k$ there is $u\in\R^k$ such that
+\[
+ \mu\{z\in P:\dist(z,p(f^{-1}(u)))\le 2\sqrt{k+1}\}\ \ge\ 3/4 .
+\]
+Distances in $P$ are Euclidean.
+\end{lem}
+
+\begin{proof}
+\emph{Partitions.}
+Take a complete rooted binary tree of depth $a$ and write $s=2^a$ for its
+number of leaves. At depth $j$ prescribe a linear $(k+1)$-plane $E_j$ in
+$\R^N$, the same for all nodes of that depth. At each internal node choose a
+unit normal in this plane and bisect the incoming convex body by the hyperplane
+with this normal that divides its $\mu$-mass equally. The sign specifies the
+order of the two closed halves. Starting at $P$, all pieces have interior
+and there is no mass on a cutting plane. The median offset at each cut is
+unique and depends continuously on the previous cuts and the normal. Indeed,
+the masses converge by dominated convergence off the limiting hyperplanes,
+and the distribution function is strictly increasing in the interior of its
+range. Induction gives continuous barycenters $c_i(t)\in\operatorname{int}P$
+of the leaf measures for $t\in T=(S^k)^{s-1}$.
+
+The planes and a finite depth can be chosen so that every leaf, for every $t$,
+lies within distance one of an affine $k$-plane. To see this, take an infinite
+sequence of planes visiting every nonempty open subset of the Grassmannian
+infinitely often. If no depth suffices, pass to a limiting branch by compactness
+of the normals and choices of sides, using a subsequence at each fixed depth.
+A body strictly within distance one of an affine $k$-plane retains this property
+under small changes of its finitely many cuts, by compactness of $P$.
+Hence no prefix of the limiting branch is strictly within such a tube.
+The intersection $K$ of its nested bodies must have affine dimension at least
+$k+1$, since otherwise the bodies eventually lie in a smaller tube.
+
+Choose a $(k+1)$-plane parallel to directions in the affine hull of $K$.
+The projection of $K$ onto it contains a ball of positive radius. Thus, at
+infinitely many depths, in every allowed normal direction the width of $K$
+is bounded below by a fixed positive number. At each of these depths either
+half loses a fixed positive width in the cutting direction. In fact a cap
+of relative width $\lambda$ at either end of a convex body has volume fraction
+at most $1-(1-\lambda)^N$, by scaling from a point at the opposite end.
+The ratio of the maximum to minimum Gaussian density on $P$ is finite, so
+a cap of half the mass has relative width bounded away from zero. This contradicts
+Hausdorff convergence to $K$, which implies uniform convergence of widths.
+
+\emph{Variance.}
+For a standard Gaussian restricted to a convex body $Q$ each unit projection
+has variance at most one. Here is one proof. Take independent copies $X_1,X_2$
+and condition on $(X_1+X_2)/\sqrt2$. The difference $(X_1-X_2)/\sqrt2$
+then has the standard Gaussian law restricted to a centrally symmetric convex
+body about zero. Its marginal along any axis has density proportional to
+$e^{-t^2/2}$ times an even function decreasing for $t\ge 0$. Indeed, integrate
+the transverse Gaussian by layers of concentric balls. For each ball the
+section volumes are even and nonincreasing on the positive axis by the
+Brunn--Minkowski inequality. Reweighting by this function can only lower
+the second moment of a standard Gaussian, since it decreases as $t^2$ increases.
+Averaging proves the assertion.
+
+For a leaf within distance one of an affine $k$-plane, sum the variances in
+the $k$ parallel directions. In the orthogonal complement the mean squared
+distance to the projected barycenter is at most the mean squared distance to
+the projected plane. Thus the total mean squared distance to the barycenter
+is at most $k+1$. At least three quarters of each leaf's mass lies within
+$2\sqrt{k+1}$ of its barycenter.
+
+\emph{Coincidence.}
+We show that some $t$ admits $y_i\in Y$ with
+\[
+             p(y_i)=c_i(t) \quad(1\le i\le s),\qquad
+             f(y_1)=\cdots=f(y_s).
+\]
+This proves the lemma by summing the mass estimate over the leaves.
+
+Let $\Gamma$ be the group of rooted tree automorphisms. On $T$ it permutes
+the factors and reverses the sign of a normal when it exchanges that node's
+two children. This action is free, since a highest nontrivial exchange negates
+a fixed node's normal. It permutes the barycenters just as it permutes leaves.
+Put $W=\{(w_i)\in(\R^k)^s:\sum_i w_i=0\}$ and let $\pi$ subtract the mean
+of the entries. On $T\times Y^s$ consider the equivariant map to
+$V=(\R^N)^s\oplus W$ given by
+\[
+        \big((p(y_i)-c_i(t))_i,\ \pi((f(y_i))_i)\big).
+\]
+It is nonzero where some $y_i\in D$. On the free quotient this defines a
+section of the associated real vector bundle. Its rank
+$sN+k(s-1)$ equals the dimension of the product of $[T]$ with $s$ copies
+of the given relative cycle. Use the cycle downstairs formed by taking
+\emph{one} copy of each orbit of product cells, with boundary relative to
+the image of the set where some $y_i\in D$.
+
+For clarity, triangulate $T$ equivariantly using polyhedral spheres and
+subdivision. The product chain is invariant and has even incidence off
+the indicated boundary. The action is free, so after subdivision each
+cell downstairs has disjoint lifts. The incidence at one lifted face computes
+the incidence downstairs, with multiplicities. This gives the stated
+relative cycle without pushing it forward by an even-degree map.
+We evaluate the mod-two Thom class of the bundle on the section and this
+cycle. The value is unchanged by a homotopy nonzero on the relative boundary.
+It vanishes for a nowhere-zero section and counts isolated local zeros of
+degree one modulo two when the zeros are in interiors of top cells of the
+cycle. These facts follow from homotopy invariance, excision and the local
+generator property of the Thom class. They also apply with a singular base.
+
+Approximate $p$ by a piecewise linear map of pairs as closely as needed,
+keeping it on $\bd P$ on $D$ throughout the homotopy. This follows by
+simplicial approximation of pairs. Move all centers linearly to the same
+generic interior point $z_0$. Use for $z_0$ a point outside the images of
+the lower-dimensional faces and degenerate simplices of the cycle for the
+approximated map. Its inverse images counted on the cycle are interior
+points of $N$-simplices, odd in number by the degree assumption.
+
+At the same time we may homotope the $W$ component linearly to the following
+equivariant function of $t$ alone. At each internal node take the first $k$
+coordinates of the normal in a fixed orthonormal basis of $E_j$. Add that
+vector to all leaves of the left subtree and its negative to all leaves of
+the right subtree. Sum over nodes. The scalar contrast vectors on the leaves
+are nonzero and mutually orthogonal, and span the mean-zero subspace. Thus
+the zeros occur exactly when all normals are poles. Each is of local degree
+one mod two by the coordinate projections. There are $2^{s-1}$ such choices,
+one free orbit, since $\card\Gamma=2^{s-1}$. On the quotient, fixing one
+pole tuple therefore leaves an odd number of choices of the $s$ inverse
+images of $z_0$. Each contributes one to the evaluation. Equivalently the
+local calculation uses product charts on $T$ and those open $N$-simplices,
+so it does not require that the poles avoid a chosen triangulation of $T$.
+The evaluation is one. The original section consequently has a zero, as
+required.
+\end{proof}
+
+\section{Preserving a degree while making a choice}\label{degree}
+
+We use the standard relative cup, cap and product pairings over $\F$
+\cite[Chapter 3]{Hatcher}. We spell out how the supports and dimensions
+enter. Write $B$ for a closed box of dimension $d$, $\alpha_B$ for the
+generator of $H^d(B,\bd B)$, and suppose $(X,A_0)$ carries a relative cycle
+of odd degree for $g:(X,A_0)\to(B,\bd B)$ with $\dim X\le d$.
+
+\begin{lem}\label{choose}
+Let $k=2d+1<N$. Suppose $U\subseteq X\times P$ is relatively open.
+For each $x\in X$ put $D_x=\{z\in P:(x,z)\notin U\}$. Assume
+\[
+             \mu\{z:\dist(z,D_x)\le 2\sqrt{k+1}\}<3/4
+             \qquad\text{for every }x.
+\]
+Then $U$ contains a finite polyhedron of dimension at most $d$ carrying a
+relative $d$-cycle of odd degree under $g\circ\pr_X$, with boundary in
+$A_0\times P$.
+\end{lem}
+
+\begin{proof}
+Write $A'=A_0\times P$ and $\alpha=(g\circ\pr_X)^*\alpha_B$. If its
+restriction to $(U,U\cap A')$ is nonzero, a relative singular cycle there
+pairs to one with it, by the universal coefficient theorem over a field.
+The image of that finite chain is compact. A sufficiently fine triangulation
+of the pair has a subcomplex in $U$ containing this image. Passing to
+simplicial homology and taking the support of the resulting chain gives
+the conclusion.
+
+Suppose instead the restriction vanishes. Triangulate $X\times P$ respecting
+$A'$ and $X\times\bd P$, with arbitrarily small mesh. Let $L$ be the
+subcomplex of simplices contained in $U$. There is a simplicial cocycle
+representing $\alpha$ that vanishes on $L\cup A'$. Indeed, on $L$ the
+relative cocycle is a relative coboundary, and we can extend the correcting
+cochain by zero on the other simplices. Cap the product of the given cycle
+with $[P,\bd P]$ by this representative. The result is a relative $N$-cycle
+with boundary in $X\times\bd P$. Its support $Y$ is within the mesh of the
+closed set $(X\times P)\setminus U$, since each contributing simplex meets
+that set. The projection to $P$ has odd degree. Pairing with $\alpha_P$
+gives the pairing of the original product cycle with
+$\alpha\smile\pr_P^*\alpha_P$, which is one.
+
+Embed $X$ in $\R^{2d+1}$ by placing its finitely many vertices in general
+position and extending over simplices. Apply Lemma~\ref{fiber} to $Y$ with
+its indicated boundary, the projection to $P$, and the projection to $X$
+followed by this embedding. We get an $x$ for which the fiber in $Y$ has
+a $2\sqrt{k+1}$-neighborhood of mass at least $3/4$. As the mesh tends to
+zero, take a convergent subsequence of these $x$'s with limit $x_*$. Any
+limit of points of the corresponding fibers belongs to $D_{x_*}$ by
+compactness and closedness. Thus for each $\eta>0$ these fibers eventually
+lie in its $\eta$-neighborhood. Continuity from above of the finite measure,
+with $\eta$ decreasing to zero, contradicts the hypothesis at $x_*$.
+\end{proof}
+
+\begin{lem}\label{slice}
+Suppose $B=B_1\times B_2$ where $B_i=\boxd{d_i}$ and $g=(g_1,g_2)$.
+For any continuous $F:X\to[-1/2,1/2]^{d_1}$ and $\eps>0$, there is a
+finite subpolyhedron $X'\subseteq X$ of dimension at most $d_2$ on which
+$\norm{g_1-F}_\infty<\eps$, carrying a relative cycle of odd degree under
+$g_2$ with boundary mapping into $\bd B_2$.
+\end{lem}
+
+\begin{proof}
+Put $r=g_1-F$. The maps $(g_1-tF,g_2)$, $0\le t\le1$, take the relative
+boundary into the union of $\{\norm{r'}_\infty\ge1/2\}$ in the first factor
+and $\{g_2\in\bd B_2\}$ in the second. The product of a local generator
+at zero in the first factor with $\alpha_{B_2}$ therefore pairs to one
+throughout. Take a representative of the first generator supported in
+$\{\norm{r'}_\infty<\eta\}$ with $0<2\eta<\min(1/2,\eps)$, by using the
+cohomology relative to its complement. Subdivide so $r$ varies by less
+than $\eta$ on every simplex. Cap the original cycle by the pullback of
+this representative under $r$. Every simplex contributing to the result
+has $\norm r_\infty<2\eta$ throughout. Every boundary contribution comes
+from a simplex in $A_0$ on which $\norm r_\infty<2\eta$ throughout, hence
+$g_2$ takes that simplex to $\bd B_2$. The cup-cap identity gives the
+pairing one with $g_2^*\alpha_{B_2}$. In this calculation one can restrict
+singular cochains to ordered simplices after subdivision, so that the two
+relative conditions on the union are respected simplex by simplex.
+The support of the resulting chain has the required dimension.
+\end{proof}
+
+\section{Levels and continuous loads}\label{levels}
+
+Fix a nonempty finite set $A$ satisfying the hypothesis and put $n=\card A$.
+Choose an integer $t\ge64$ with $\delta\ge 2^{-t/2}$ and put
+$b=2^{4t}$, $q=2^b$ and $L=b$. We use labels in $\{-1,1\}^b$. The final color is a pair
+consisting of the level modulo $L$ and the label at that level.
+
+Let
+\[
+        M_i=n4^{-i-1},\qquad 0\le i\le H,\qquad
+        H=\max\{i\ge0:M_i\ge 1/32\}.
+\]
+Thus $1/32\le M_H<1/8$. For every level take an input vector
+$p_i\in[0,1]^A$ with $\sum_v p_i(v)\le M_i$.
+A vertex $v$ is available at $i$ if $p_j(v)>1/4$ for all $j<i$.
+Write $S_i$ for these vertices. Always
+\begin{equation}\label{size}
+              \card{S_i}\le16 M_i .
+\end{equation}
+For $i>0$ use the previous budget $M_{i-1}=4M_i$, and for $i=0$ use
+$n=4M_0$. The continuous availability weight at $i$ is the minimum over
+$j<i$ of $\max(0,\min(1,4p_j(v)-1))$, with empty minimum one.
+It is positive only on $S_i$ and equals one when all preceding inputs
+are at least $1/2$.
+
+A witness is a nonempty signed zero relation on distinct vertices, a
+level for each vertex such that the levels are congruent modulo $L$,
+and a proposed common label $c$ at its \emph{primary} level. If $m_j$
+is the number of vertices of the relation at $j$, choose as primary the
+least $h$ maximizing $2^{-j}m_j$. The primary set $B_e$ of a witness $e$
+consists of its $m_h$ vertices at $h$. In particular
+\begin{equation}\label{dominance}
+           m_j\le 2^{j-h} m_h.
+\end{equation}
+The label of a vertex outside $B_e$ is unrestricted.
+
+At level $h$ let $z\in P=\boxd{bn}$ have one coordinate $z_{v,l}$ per
+vertex and per bit $1\le l\le b$. For a witness with primary $h$ take
+the minimum of the following numbers as its weight $w_e$.
+\begin{itemize}
+\item The availability weight at the assigned level of every vertex in the
+relation.
+\item For each $v\in B_e$ and each bit $l$, the number
+$\max(0,\min(1,1+b c_l z_{v,l}))$.
+\end{itemize}
+In particular, positive weight requires availability at all assigned
+levels. If $c_l$ disagrees with the sign of $z_{v,l}$, positive weight
+requires $\card{z_{v,l}}<1/b$. We take the sign of zero to be $+1$.
+
+Start all loads at zero and process every witness with primary $h$ once
+in a fixed order. Given the current loads $a_v$, add the increment
+\[
+       \lambda_e=\max\big(0,w_e-\max_{v\in B_e} a_v\big)
+\]
+to each $a_v$ for $v\in B_e$. Denote the final vector by $a_h(p,z)$,
+where $p$ denotes all the input vectors. It is continuous and lies in
+$[0,1]^A$. For every such witness,
+\begin{equation}\label{hit}
+          \max_{v\in B_e} a_h(p,z)_v\ \ge\ w_e .
+\end{equation}
+Moreover $\sum_{e:v\in B_e}\lambda_e\le1$ for each $v$.
+Thus the increments form a fractional matching on primary sets, with
+total vertex load $\sum_e\lambda_e\card{B_e}=\sum_v a_h(p,z)_v$.
+
+\section{A uniform estimate for each fixed input}\label{count}
+
+\begin{lem}\label{rare}
+With these parameters, fix any admissible $p$
+and any $h$, and write $M=M_h$. For
+\[
+          D=\{z'\in P:\ \textstyle\sum_v a_h(p,z')_v\ge M\}
+\]
+we have
+$\mu\{z:\dist(z,D)\le\sqrt{768 M}\}<1/2$.
+Here $\mu$ is the conditioned Gaussian of Lemma~\ref{fiber} in dimension $bn$.
+\end{lem}
+
+\begin{proof}
+The signs of $z$ are independent fair bits. Among the at most $16bM$ bits
+on $S_h$, the expected number with $\card{z_{v,l}}\le b^{-1/4}$ is at most
+$32 b^{3/4}M$. With probability at least $7/8$ this number is at most
+$256 b^{3/4}M$. Work first on this event and suppose $z'\in D$ with
+$\norm{z'-z}_2^2\le768M$. The number of these coordinates on $S_h$ that
+move by at least $b^{-1/4}/2$ is at most $3072 b^{1/2}M$.
+Outside the union of the two exceptional sets, a positive-weight
+witness at $z'$ must use the original sign of $z$ at each primary bit,
+since $b^{-1/4}/2\ge 1/b$ for large $b$. If $t_v$ counts exceptional bits
+at $v\in S_h$, then
+\begin{equation}\label{exceptions}
+                 \sum_{v\in S_h} t_v\le3328 b^{3/4}M .
+\end{equation}
+
+\emph{Obtaining a finite list with many single occurrences.}
+Scale the fractional matching at $z'$ down to increments $\beta_e$ of
+total vertex load exactly $M$. Choose each witness independently with
+probability $\beta_e/4$. For this auxiliary experiment let $I$ count
+all primary occurrences, $S$ count vertices occurring exactly once as
+primary, and $J$ count disagreements of primary bits with signs at $z$,
+with repetitions. Then
+\[
+    \E I=M/4,\qquad \E S\ge3M/16,\qquad \E J\le832 b^{3/4}M .
+\]
+Indeed, conditional on selecting a particular incidence, the probability
+of any other selected incidence at the same primary vertex is at most
+$1/4$. For the last bound use \eqref{exceptions} and the unit load at each
+vertex. Some list therefore has
+\[
+       S-I/8-J/(32768 b^{3/4})\ge M/8 .
+\]
+Since $S\le16M$, it satisfies
+\begin{equation}\label{sample}
+       S\ge M/8,\qquad I\le128M,\qquad J\le 2^{19} b^{3/4}M .
+\end{equation}
+
+\emph{Encoding only aggregated equations.}
+Sum the selected equations separately for each proposed label. We describe
+enough data to test the resulting $q$ equations given the signs of $z$.
+It is unnecessary to specify which terms came from the same witness.
+All logarithms in the count below are to base two.
+
+For each vertex in $S_h$, record how many times it is primary. For each
+such occurrence record its sign in the relation and the set of bit positions
+to flip in its original label to obtain the proposed label. Use an arbitrary
+order within each vertex's list. The counts and signs cost at most $272M$ bits.
+Indeed, pad the primary counts with one slack bin to a total of
+$\lfloor128M\rfloor$ and use stars and bars to obtain at most $2^{144M}$
+count lists. Each has at most $2^{128M}$ sign choices.
+
+There are at most $128 b M$ places for flips and at most $2^{19} 2^{3t}M$
+flips. Give each place an independent flip probability $2^{-t}$. Every
+allowed pattern then has probability at least
+\[
+         2^{-t\,2^{19}2^{3t}M}(1-2^{-t})^{128 b M}
+       \ \ge\ 2^{-(t\,2^{19}+512)2^{3t}M},
+\]
+using $\log(1-x)\ge-4x$ for $0\le x\le1/2$. The reciprocal bounds
+the number of patterns. This is just a way of counting them.
+
+For level $j\ne h$, record the multiplicities of the outside terms by
+vertex, sign and proposed primary label. Only $j$ with $|j-h|\ge L$
+can contribute. With $u=|j-h|$, the number of bins is at most
+$2q\card{S_j}$ and the total multiplicity is at most $128M2^{j-h}$ by
+\eqref{dominance}. For $R$ bins and at most $T$ terms the count is
+$\binom{R+T}T$ with integer upper bounds. We use the smaller of the
+two bounds
+\[
+     \log\binom{R+T}T\le
+     T\log(e(1+R/T)),\qquad
+     \log\binom{R+T}T\le R\log(e(1+T/R)).
+\]
+Both right sides are increasing in both variables, so real upper bounds
+are allowed. If one variable is zero there is one choice.
+For $j<h$ use $R\le32q4^u M$, $T\le128M2^{-u}$ in the first bound.
+For $j>h$ use $R\le32q4^{-u}M$, $T\le128M2^u$ in the second. Here $u\ge b$, so the respective logarithmic factors are bounded by
+$2+b+3u\le6u$ and $5+3u\le8u$. The total logarithmic cost is at most
+\[
+  M\sum_{u\ge b}
+   \left(768u2^{-u}+256u2^b4^{-u}\right)
+   \ \le\ 1024 M\sum_{u\ge1}u2^{-u}=2048M .
+\]
+This accounts for repeated use of the same outside vertex even when
+it occurs with many different primary labels.
+
+\emph{Recovering signs of the random labels.}
+For each fixed record satisfying \eqref{sample} there is a fixed set of
+$S$ singleton primary vertices. Choose a dissociated subset of size at
+least $\delta S$ among them, and expose all original labels except on
+this subset. Every other primary term is now determined, as are the
+outside contributions by their recorded multiplicities. Each aggregated
+equation uniquely determines the subset of the unexposed signed elements
+assigned its label, if any such assignment exists. They are dissociated
+even after the fixed changes of sign. The recorded flips then determine
+the original labels on the whole unexposed subset. Its probability of
+success for this record is at most $2^{-b\delta M/8}$.
+
+The logarithm of the total number of records is bounded by
+\[
+    272M+2048M+(t\,2^{19}+512)2^{3t}M
+        \ \le\ 2^{20}t\,2^{3t}M
+        \ \le\ b\delta M/16 .
+\]
+For the last inequality use $2^{24}t\le 2^{t/2}$ for $t\ge64$.
+The count uses only the fixed sets $S_j$ and the budgets. It requires no
+advance knowledge of the random signs. A union bound, adding back the
+probability of too many small coordinates, gives at most
+$1/8+2^{-b\delta M/16}<1/2$ since $M\ge1/32$. Closedness of $D$ allows the use of a nearest
+point whenever $D$ is nonempty.
+\end{proof}
+
+\section{Choosing the levels}\label{finish}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We first explain the low-dimensional parameters. For each $i$ use the space
+\[
+  K_i=\{p\in[0,1]^A:\ \textstyle\sum_v p_v\le M_i,\
+                  \card{\operatorname{supp}p}\le \lfloor8M_i\rfloor\}.
+\]
+This is a finite polyhedron, by subdivision of the coordinate polytopes,
+of dimension at most $\lfloor8M_i\rfloor$. It is star-shaped about zero.
+By general position embed it via $e_i$ into $[-1/2,1/2]^{d_i}$ where
+$d_i=2\lfloor8M_i\rfloor+1$. On $B_i=\boxd{d_i}$ take a continuous
+decoder $r_i:B_i\to K_i$ with $r_i e_i$ the identity. For instance triangulate
+the box with the image as a subcomplex and subdivide barycentrically to
+make this subcomplex full. On the open star of the image, normalize the
+barycentric weights of the image vertices to sum to one and apply the inverse
+embedding. Multiply the resulting vector by the original total weight on
+those vertices and put zero elsewhere. This is continuous, takes values in
+$K_i$ and fixes the decoded vectors on the image.
+
+For inputs $u_i\in B_i$ let $p_i=r_i(u_i)$. We seek labels given by
+points $z_i\in P$ for which each load vector $a_i=a_i(p,z_i)$ has total
+strictly below $M_i$, and
+\begin{equation}\label{approx}
+           \norm{p_i-(a_i-1/8)_+}_\infty<1/16 .
+\end{equation}
+Here the positive part is coordinatewise. Under the load bound the thresholded
+vector belongs to $K_i$, since a positive entry required more than $1/8$
+of the budget.
+
+Proceed from $h=0$ to $H$. At the start of step $h$ we have a finite
+polyhedral pair carrying a relative cycle of odd degree over the remaining
+boxes $\prod_{i=h}^H B_i$ under the coordinate map $(u_i)_{i\ge h}$.
+All inputs, including earlier inputs, are continuous functions on that
+polyhedron, as are the earlier label points $z_i$. The earlier load bounds
+and \eqref{approx} hold throughout. The polyhedron has dimension at most
+$d=\sum_{i=h}^H d_i$. Initially take the product of all boxes relative to
+its boundary, with the identity map and its fundamental cycle.
+
+For $M=M_h$ the dimension bounds give
+\[
+   d_i\le48M_i,\qquad d\le64M,\qquad
+   k=2d+1\le160M,\qquad 4(k+1)\le768M .
+\]
+Here we used $M_i\ge1/32$ and the geometric series. Our choice of $b$ gives
+$bn>k$ at every step. Apply Lemma~\ref{choose} with the open
+condition $\sum_v a_h(p,z)_v<M$. At each point of the current polyhedron
+the input $p$ is fixed, so Lemma~\ref{rare} verifies the hypothesis. We
+obtain a new relative cycle of odd degree on which this condition holds,
+with $z_h=z$ now available.
+
+On its support use Lemma~\ref{slice} for the current box $B_h$, the
+remaining product, and the continuous function
+\[
+                 F=e_h\big((a_h(p,z_h)-1/8)_+\big).
+\]
+Choose the tolerance small enough that after applying the uniformly
+continuous decoder $r_h$ the error is less than $1/16$. This enforces
+\eqref{approx} at $h$. The new support has dimension at most $d-d_h$.
+All earlier functions are pulled back by projection and restriction.
+In particular the conditions already obtained are preserved pointwise.
+The induction thus continues to an odd zero-cycle over a point. Choose
+any point of its nonempty support.
+
+Give each vertex $v$ the least level $i$ with $p_i(v)<1/2$. This exists
+since $\sum_v p_H(v)\le M_H<1/8$. Assign the color consisting of $i$
+modulo $L$ and the signs of $(z_{i,v,l})_{l=1}^b$. Suppose there is a
+monochromatic signed relation. Use its assigned levels and common label
+to make a witness with primary $h$. All its vertices have availability
+weight one and all its primary bits agree, so its weight is one. By
+\eqref{hit}, some primary vertex has $a_h(p,z_h)_v=1$.
+By \eqref{approx}, it has $p_h(v)>7/8-1/16>1/2$, contradicting its
+assigned level. Every color class is therefore dissociated. We have used
+at most $b2^b$ colors for an integer $b$ depending only on $\delta$.
+\end{proof}
+
+\paragraph{Scope of the argument.}
+The counting estimate is uniform in each fixed input, even when the underlying
+set has very large cardinality. It asserts no simultaneous probability
+estimate over all inputs. The degree argument supplies that missing choice
+by keeping the unresolved dimension proportional to the current budget.
+The proof gives no practical bound on the number of colors.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gromov}
+M. Gromov, \href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/waists.pdf}{Isoperimetry
+of waists and concentration of maps}, Geom. Funct. Anal. 13 (2003), 178--215.
+See also the \href{https://doi.org/10.1007/s00039-009-0703-1}{erratum}.
+\bibitem{Hatcher}
+A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}{Algebraic
+Topology}, Cambridge University Press, 2002. In particular see Section 3.3
+for relative cap products.
+\bibitem{Klartag}
+B. Klartag, \href{https://arxiv.org/abs/1608.04121}{Convex geometry and
+waist inequalities}, arXiv:1608.04121.
+\bibitem{Lewko}
+M. Lewko, \href{https://arxiv.org/abs/2606.06669}{The Sidon decomposition problem
+in abelian groups of bounded torsion}, arXiv:2606.06669.
+\end{thebibliography}
+\end{document}
