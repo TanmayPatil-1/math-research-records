@@ -1,0 +1,380 @@
+{
+  "started": "2026-12-20T18:38:53+00:00",
+  "target": "Erdos774.erdos_774.R2.H2",
+  "sha256": {
+    "Target774.lean": "b00cf8a2b9d77b084a78622c4f65833fe7655d89f8031554f16eed1753b27904",
+    "Count774.lean": "b1b5f27c81e7af37b5e471dba22ebe53ad5c928f63833c8e7fc3bcae2c532cf8"
+  },
+  "source_of_statement": "4c214a264d1f9fe57662e4f7ef29aad6341e5c5e0703629b4b39ccf2d8514ed8",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": {
+    "exit": 0,
+    "seconds": 23.01
+  },
+  "style_exception": "linter.style.moduleDocstring",
+  "compile_OMAReductions.R_Erdos774_erdos_774_R2": {
+    "exit": 0,
+    "seconds": 272.18
+  },
+  "compile_Count774": {
+    "exit": 0,
+    "seconds": 255.15
+  },
+  "kernel_OMAReductions.R_Erdos774_erdos_774_R2": {
+    "exit": 0,
+    "seconds": 190.75
+  },
+  "kernel_Count774": {
+    "exit": 0,
+    "seconds": 171.82
+  },
+  "audit": {
+    "exit": 0,
+    "seconds": 199.9
+  },
+  "axioms": {
+    "OMA.R_Erdos774_erdos_774_R2.pass_to_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos774_erdos_774_R2.cancel_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos774_erdos_774_R2.dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos774_erdos_774_R2.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_two_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_half_le_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.two_le_exp_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_small_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_bound_of_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.charge_codes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fiber_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.unflip": [
+      "Quot.sound"
+    ],
+    "DissPart.flip_swap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DissPart.flip_cancel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DissPart.bitPrice_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bitPrice_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bitPrice_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bit_overhead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.spend_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.spend_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.spend_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.level_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.highPrice_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.highPrice_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.lowPrice_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_fees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.shrink_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.grow_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.slot_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.shrink_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.grow_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_slots_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_items_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_slots_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_items_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_side": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.choose_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.room_in_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.Valid.side_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.key_inj": [
+      "Quot.sound"
+    ],
+    "DissPart.equal_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.readCount_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.read_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.read_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.equal_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.single_atomic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.diss_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.atomic_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.atomic_identifies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.row_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.row_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.row_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.billAt_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_secondary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_primary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.volume_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.volume_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_main_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.projection_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.ticket_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.forbid_tickets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.complete_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.remaining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "success": true,
+  "finished": "2026-12-20T18:57:31+00:00"
+}

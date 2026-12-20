@@ -1,0 +1,16 @@
+Proportional extraction and dissociated partitions · Erdős 774
+Tanmay Patil · 20 December 2026
+
+Tanmay Patil directed the research and authorized publication.
+OpenAI Codex developed the argument, wrote and verified the formal
+proofs and prepared the documentation under that direction.
+
+Google DeepMind's Formal Conjectures project supplies the statement
+under Apache 2.0. Lean and Mathlib supply the proof environment.
+Open Math Agents supplies the local checking tools. Its maintainers
+have not been asked to endorse this record. See the accompanying
+manuscript for references and the role of earlier work.
+
+The code in this directory uses the Apache License 2.0 in LICENSE.
+Notes and reports are licensed CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/

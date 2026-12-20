@@ -1,0 +1,68 @@
+{
+  "local": true,
+  "checker_revision": "95f612d54c359d350b5b1b4f34e242a5e91ae9aa",
+  "catalogue_revision": "532a5afe79a78fae644422a0ee94b491f3d0faf1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "tools_and_catalogue": {
+    "tools/check.sh": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+    "tools/lint.py": "b9429d330d39ba8a17e9d1589ac3a80d08395201",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "data/catalog.json": "10e6e697b302cac7a54d10e514cf5295230a034a"
+  },
+  "checks": {
+    "Target774.lean": {
+      "file": "reductions/Erdos774.erdos_774.R2.lean",
+      "type": "reduction",
+      "problem": "Erdos774.erdos_774.R2",
+      "hypotheses": [
+        "∀ s : ℕ, 8 ≤ s →\n  let b := s ^ 4\n  ∀ F : Finset ℕ, F.Nonempty → ∃ k : ℕ,\n  ∀ R : Fin (k + 1) → (Fin (k + 1) → Finset ℕ) → Finset ℕ → Prop,\n  (∀ h S E, R h S E → E.Nonempty ∧ E ⊆ S h) →\n  (∀ h S T E, (∀ i, S i ⊆ T i) → R h S E → R h T E) →\n  (∀ (h : Fin (k + 1)) (S : Fin (k + 1) → Finset ℕ) (M : ℝ),\n    0 < M → (∀ j, S j ⊆ F) →\n    (∀ j, ((S j).card : ℝ) * 4 ^ j.val ≤ 16 * M * 4 ^ h.val) →\n    ∃ bad : Finset (↥(S h) → Fin b → Bool),\n      4 * bad.card ≤ Fintype.card (↥(S h) → Fin b → Bool) ∧\n      ∀ (f : ℕ → Fin b → Bool) (m : ℕ) (B : Fin m → Finset ℕ)\n        (c : Fin m → Fin b → Bool),\n        (∀ a, R h S (B a)) →\n        M ≤ 8 * (((S h).filter fun v =>\n          (univ.filter fun a : Fin m => v ∈ B a).card = 1).card : ℝ) →\n        (∑ a, ((B a).card : ℝ)) ≤ 128 * M →\n        (∑ a, ∑ v ∈ B a,\n          ((univ.filter fun l : Fin b => f v l ≠ c a l).card : ℝ))\n          ≤ 524288 * (s : ℝ) ^ 3 * M →\n        (fun v : ↥(S h) => f v.val) ∈ bad) →\n  ∃ (u : ℕ → Fin (k + 1)) (f : ℕ → Fin b → Bool),\n    ∀ h E, R h (fun j => F.filter (fun v => u v = j)) E →\n    ∀ c : Fin b → Bool, ¬ (∀ v ∈ E, f v = c)",
+        "∀ δ : ℝ, 0 < δ → ∃ s : ℕ, 8 ≤ s ∧\n  let b := s ^ 4\n  ∀ k : ℕ,\n  let R := fun (h : Fin (k + 1)) (S : Fin (k + 1) → Finset ℕ) (E : Finset ℕ) =>\n    E.Nonempty ∧\n    ∃ U W : Fin (k + 1) → Finset ℕ,\n      E = U h ∪ W h ∧\n      (∀ j, U j ⊆ S j ∧ W j ⊆ S j ∧ Disjoint (U j) (W j) ∧\n        (U j ∪ W j).card * 2 ^ h.val ≤ E.card * 2 ^ j.val ∧\n        ((U j ∪ W j).Nonempty → j.val % b = h.val % b)) ∧\n      (∑ j, ∑ v ∈ U j, v) = ∑ j, ∑ v ∈ W j, v\n  ∀ (h : Fin (k + 1)) (S : Fin (k + 1) → Finset ℕ) (M : ℝ),\n    0 < M →\n    (∀ j, ((S j).card : ℝ) * 4 ^ j.val ≤ 16 * M * 4 ^ h.val) →\n    (∀ B ⊆ S h, ∃ D ⊆ B, δ * B.card ≤ (D.card : ℝ) ∧\n      Set.IsDissociated (↑D : Set ℕ)) →\n    ∃ bad : Finset (↥(S h) → Fin b → Bool),\n      4 * bad.card ≤ Fintype.card (↥(S h) → Fin b → Bool) ∧\n      ∀ (f : ℕ → Fin b → Bool) (m : ℕ) (B : Fin m → Finset ℕ)\n        (c : Fin m → Fin b → Bool),\n        (∀ a, R h S (B a)) →\n        M ≤ 8 * (((S h).filter fun v =>\n          (univ.filter fun a : Fin m => v ∈ B a).card = 1).card : ℝ) →\n        (∑ a, ((B a).card : ℝ)) ≤ 128 * M →\n        (∑ a, ∑ v ∈ B a,\n          ((univ.filter fun l : Fin b => f v l ≠ c a l).card : ℝ))\n          ≤ 524288 * (s : ℝ) ^ 3 * M →\n        (fun v : ↥(S h) => f v.val) ∈ bad"
+      ],
+      "module": "OMAReductions.R_Erdos774_erdos_774_R2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.R_Erdos774_erdos_774_R2.main",
+      "imports": "FormalConjectures.ErdosProblems.«774»",
+      "errors": [],
+      "target": "type_of% @Erdos774.erdos_774",
+      "decl": "Erdos774.erdos_774",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "b00cf8a2b9d77b084a78622c4f65833fe7655d89f8031554f16eed1753b27904",
+      "git_blob": "5680911aa84c75e7c3bd05096efb1838348d0f6d",
+      "guard": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Count774.lean": {
+      "file": "proofs/Erdos774.erdos_774.R2.H2.lean",
+      "type": "step",
+      "problem": "Erdos774.erdos_774.R2.H2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos774_erdos_774_R2",
+      "errors": [],
+      "target": "OMA.R_Erdos774_erdos_774_R2.H2",
+      "prerequisite": "reductions/Erdos774.erdos_774.R2.lean",
+      "needsReduction": "Erdos774.erdos_774.R2",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "b1b5f27c81e7af37b5e471dba22ebe53ad5c928f63833c8e7fc3bcae2c532cf8",
+      "git_blob": "167d6110ed28d64af4ff086685d43d9a0bd3e828",
+      "guard": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}
