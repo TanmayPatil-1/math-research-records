@@ -15,6 +15,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Erdős #642.** [Few chords with large fractional chromatic number](records/erdos-642-fractional-chords/NOTE.md). One graph can have arbitrarily high girth and fractional chromatic number, with few chords on every path and cycle and no regular subgraph of degree three or higher. This extends the setting of the [earlier disproof by Phal and Gemini](https://github.com/lefttosolve2/open-math-agents/pull/200886).
 - **Erdős #640.** [Four-colorable unions of paths](records/erdos-640-fractional-paths/FOUR.md) with arbitrarily large fractional chromatic number and odd girth. Lean verifies the result for any prescribed number of overlapping paths. [Phal with Gemini](https://github.com/lefttosolve2/open-math-agents/pull/192872) solved the original ordinary-coloring problem.
 - **Erdős #614.** [The first three savings](records/erdos-614-local-stars/THREE.md) and [a sharp bound on the 2-core](records/erdos-614-local-stars/NOTE.md). Lean verifies the minimum for $k+2\le n\le 2k$ and, for $k\ge57$, through $n=3k-1$. The general problem remains open.
 - **Erdős #781:** [Palomar registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1) for the earlier Lean-checked cubic bound; [stronger 512-row bound and replay files](records/erdos-781-restart-certificates/NOTE.md) in this archive. The finite inequalities are checked in Lean; neither result solves the full problem.
@@ -61,7 +62,7 @@ repository at all.
 ## Licensing
 
 - Notes and data: CC BY 4.0 — see [LICENSE-NOTES](LICENSE-NOTES).
-- Code: MIT — see [LICENSE-CODE](LICENSE-CODE).
+- The [Erdős #642 code](records/erdos-642-fractional-chords/NOTICE) uses [Apache 2.0](records/erdos-642-fractional-chords/LICENSE). Other original code uses the [MIT license](LICENSE-CODE) unless specified in the record.
 - **Third-party material:** the licenses above cover only this
   repository's original material (our notes, code, and data). They
   do not relicense anyone else's material. Conjecture statements,

@@ -8,6 +8,7 @@ record's `NOTE.md` is authoritative; this table is the index.
 
 | Record | Status label | One-line content |
 |---|---|---|
+| [Erdős #642](records/erdos-642-fractional-chords/NOTE.md) | LEAN-VERIFIED | For any $N,g,p$ and $\varepsilon>0$, there is a graph with $\chi_f\ge N$ and girth above $g$ where any union of at most $p$ paths on $w\ge1$ vertices induces at most $(1+\varepsilon)(w-1)$ edges. [Statement and examples](records/erdos-642-fractional-chords/AuditChords.lean). |
 | [Erdős #640](records/erdos-640-fractional-paths/FOUR.md) | LEAN-VERIFIED | For every $N,p,g$, a graph with $\chi_f\ge N$ and odd girth above $g$ in which any union of at most $p$ simple paths induces a four-colorable graph. [Six-color base proof](records/erdos-640-fractional-paths/NOTE.md). |
 | [Erdős #614](records/erdos-614-local-stars/THREE.md) | LEAN-VERIFIED | Exact minimum for $k+2\le n\le2k$, extended through $3k-1$ for $k\ge57$. [Sharp stability](records/erdos-614-local-stars/NOTE.md) for $k\ge32$ up to $2k$. |
 | `records/sun-conj-3.16-strip` | PROOF + EXACT COMPUTATION | An elementary strip result for Sun Conj. 3.16 (proof, all m, §2) plus exact margins over 293,924,880 (m, n) pairs at m = 41..5000, zero failures (§3). |
