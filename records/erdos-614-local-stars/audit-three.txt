@@ -1,0 +1,46 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiling LocalStars.lean
+Replaying LocalStars.olean
+Compiling Three.lean
+Replaying Three.olean
+Stars614.through_three {n k : ℕ} (hk : 57 ≤ k) (hl : k + 2 ≤ n) (hu : n ≤ 3 * k - 1) :
+  IsLeast
+    {m |
+      ∃ G,
+        G.edgeFinset.card = m ∧ ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v}
+    ((n - (k + 1)) * k + (n - (k + 1)).choose 2 - Stars614.firstThree n k)
+Stars614.second_interval {n k : ℕ} (hk : 57 ≤ k) (hl : 5 * k ≤ 2 * n) (hu : n + 2 ≤ 3 * k) :
+  IsLeast
+    {m |
+      ∃ G,
+        G.edgeFinset.card = m ∧ ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v}
+    ((n - (k + 1)) * k + (n - (k + 1)).choose 2 - 2)
+Stars614.third_correction {n k : ℕ} (hk : 57 ≤ k) (hn : n = 3 * k - 1) :
+  IsLeast
+    {m |
+      ∃ G,
+        G.edgeFinset.card = m ∧ ∀ (s : Finset (Fin n)), s.card = k + 2 → ∃ v, k ≤ (SimpleGraph.induce (↑s) G).degree v}
+    ((n - (k + 1)) * k + (n - (k + 1)).choose 2 - 3)
+'Stars614.through_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.second_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.third_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.upper_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.upper_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.exact_second_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.exact_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Cycles.Double.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Cycles.Double.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Cycles.half_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Cycles.half_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Largest.ranked_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Largest.ranked_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Codeg.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Five.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.pack_books' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Sizes.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Lanes.count_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Lanes.two_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Lanes.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Lanes.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars614.Lanes.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay and all 22 axiom checks passed.
