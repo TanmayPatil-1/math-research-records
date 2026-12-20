@@ -1,0 +1,40 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiling FewChords.lean
+Replaying FewChords.olean
+Compiling FractionalChords.lean
+Replaying FractionalChords.olean
+Compiling FixedChords.lean
+Replaying FixedChords.olean
+'Light.compare_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.pow_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.weighted_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.rise_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.freq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.tilt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.tilt_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.small_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.uniform_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.wide_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.draws_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.draws_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.miss_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.hit_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.priced_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.priced_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.drift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.fixed_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.fixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.first_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.fixed_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.fixed_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Above.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.bounded_abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.log_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.erase_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sparse.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.fixed_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay and all 32 axiom checks passed.
