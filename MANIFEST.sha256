@@ -3,9 +3,9 @@
 8472fd85c393391e90787d027e06ccc86689f804db01e84de71c14162aa62c29  ./CITATION.cff
 33c075d568d293ea959601746e44c1fba24e417927ccf858e4831c1e594bf59a  ./LICENSE-CODE
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSE-NOTES
-1ffc884a682eacbd03f530e864815a114c75167e8f63b769d81c6e61b4f75d61  ./README.md
+f59d334928de2174f89c7915fab827bddbc9c777efd052520827e48de04b9bae  ./README.md
 bc63ccb2cf76e78ff8f9dead69925f4abd35b0a5d99fbf1be6f2319c564629b9  ./REFERENCES.md
-79a861d4e075445c9484a612bad786dbab2b6abbbcb880a1534a59d4558cc817  ./STATUS.md
+bde0a780be009da0c03d809522a783ca98364f7d69cdec16dc30232e0fa04516  ./STATUS.md
 34b58dfe598f626f769b1225870830330193b54f277bc9692c34f1b7af9f037e  ./records/a306477-verification/NOTE.md
 5b91757c2204b393e2afac7577524207773fe237be9d4e8abe0e458ec562383f  ./records/a306477-verification/VERIFICATION.md
 034164d244f19d7dbde3d345fe4c48a5a337f52f7144e5f0daecdf184760bf9d  ./records/a306477-verification/code/check.c
@@ -153,3 +153,9 @@ ce53ac1167ec73945c91b57ec69df959e4b96f9ec854581dae454cf65a2cc344  ./records/erdo
 391b452d58afed53c532cd5c4a62991c7dfa89a58ff3ae389df437967b953026  ./records/erdos-642-fractional-chords/lakefile.toml
 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  ./records/erdos-642-fractional-chords/lean-toolchain
 906fabee2d4f441fac51b6998e2f7884cf413596efe62548545ee2199870aaf8  ./records/erdos-642-fractional-chords/verify.py
+c747a8ae1e0849130e4bda90aded317d67c0d799588ee8bac2abbb9667be9928  ./records/erdos-642-fractional-chords/AuditFixed.lean
+a95fb04bb1f814331697d248635bc835c6182dda62655b1956553262b570c055  ./records/erdos-642-fractional-chords/FIXED.md
+79a9d6987d0ab12a0c9201cd5b764ee22e9d3f6670cf4dea5fe7e4794bed8a4e  ./records/erdos-642-fractional-chords/FIXED.sha256
+1ddee5fc247f5240ea560df156714f7af2123820445ff24cd2b5053fe7a06735  ./records/erdos-642-fractional-chords/FixedChords.lean
+71f0443cd77c7fc80982f3799a3dc9001df9cdfa3eee3abf5b34e4a751f1e231  ./records/erdos-642-fractional-chords/audit-fixed.txt
+8a74b7b721541d5cfd5da397772306c3f3df5638fc5c11cf417149aa5f57ad8e  ./records/erdos-642-fractional-chords/verify_fixed.py
