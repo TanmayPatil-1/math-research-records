@@ -15,13 +15,14 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Erdős #579.** [A lower bound of 1/16 for the Ramsey–Turán density of the octahedron](records/erdos-579-octahedron/README.md). Lean verifies counterexamples for every fixed edge coefficient below $1/16$. [Jordan with OpenAI Codex](https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa) gave the original disproof at $3/2048$. The upper bound is $1/8$.
 - **Erdős #642.** [Few chords at fixed degeneracy](records/erdos-642-fractional-chords/FIXED.md). One graph can have fractional chromatic number above 100 and degeneracy at most 459 while every cycle has fewer than one chord per hundred edges. The [general construction](records/erdos-642-fractional-chords/NOTE.md) extends the setting of the [earlier disproof by Phal and Gemini](https://github.com/lefttosolve2/open-math-agents/pull/200886).
 - **Erdős #640.** [Four-colorable unions of paths](records/erdos-640-fractional-paths/FOUR.md) with arbitrarily large fractional chromatic number and odd girth. Lean verifies the result for any prescribed number of overlapping paths. [Phal with Gemini](https://github.com/lefttosolve2/open-math-agents/pull/192872) solved the original ordinary-coloring problem.
 - **Erdős #614.** [The first three savings](records/erdos-614-local-stars/THREE.md) and [a sharp bound on the 2-core](records/erdos-614-local-stars/NOTE.md). Lean verifies the minimum for $k+2\le n\le 2k$ and, for $k\ge57$, through $n=3k-1$. The general problem remains open.
 - **Erdős #781:** [Palomar registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1) for the earlier Lean-checked cubic bound; [stronger 512-row bound and replay files](records/erdos-781-restart-certificates/NOTE.md) in this archive. The finite inequalities are checked in Lean; neither result solves the full problem.
 - **December 12 research release:** [Three checked research packages](records/december-12-2026-release.md) covering #781, #1052, and #470, plus [two scoped Lean helper files](records/lean-helpers-december-12/NOTE.md).
 - **OEIS A304081:** [Search coverage ledger](records/sun-a304081-exclusion/README.md), with exact scope, verification files, and the Zenodo archive link.
-- **Upstream contributions:** [#132 (PR #9268)](https://github.com/lefttosolve2/open-math-agents/pull/9268) and [#19 (PR #74740)](https://github.com/lefttosolve2/open-math-agents/pull/74740) are merged Open Math Agents reductions, separate from the archive and registry entries.
+- **Upstream contributions.** Open Math Agents merged the reductions for [#132](https://github.com/lefttosolve2/open-math-agents/pull/9268) and [#19](https://github.com/lefttosolve2/open-math-agents/pull/74740), and a [reduction](https://github.com/lefttosolve2/open-math-agents/pull/292634) and [lemma](https://github.com/lefttosolve2/open-math-agents/pull/303800) for #949.
 
 ## What lives elsewhere
 
