@@ -15,6 +15,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Erdős #614.** [Exact edge counts and a sharp bound on the 2-core](records/erdos-614-local-stars/NOTE.md). Lean verifies the minimum for $k+2\le n\le 2k$ and, for $k\ge57$, through $n=\lceil5k/2\rceil$. The general problem remains open.
 - **Erdős #781:** [Palomar registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000067&version=1) for the earlier Lean-checked cubic bound; [stronger 512-row bound and replay files](records/erdos-781-restart-certificates/NOTE.md) in this archive. The finite inequalities are checked in Lean; neither result solves the full problem.
 - **December 12 research release:** [Three checked research packages](records/december-12-2026-release.md) covering #781, #1052, and #470, plus [two scoped Lean helper files](records/lean-helpers-december-12/NOTE.md).
 - **OEIS A304081:** [Search coverage ledger](records/sun-a304081-exclusion/README.md), with exact scope, verification files, and the Zenodo archive link.
