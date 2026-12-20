@@ -1,0 +1,16 @@
+Few chords with large fractional chromatic number
+Tanmay Patil, with OpenAI Codex, 20 December 2026
+
+The opening part of FewChords.lean is adapted from Erdos642.lean by
+Shubham Milind Phal and Gemini, distributed under Apache License 2.0.
+https://github.com/shubhamphal/erdos-642/blob/c5de51e822b34a7128a7620ee8d7655c32449dd3/Erdos642.lean
+
+The adaptation retains the random matching, component counting, distance
+coloring and local sparsity arguments. It changes imports, visibility and
+namespace, and omits unused parts. The subsequent argument for arbitrary
+bounded-degree witnesses and the fractional chromatic extension were
+developed in this project with OpenAI Codex.
+
+Code in this directory is distributed under the included Apache License
+2.0. The notes and verification reports use the archive's CC BY 4.0
+license. See NOTE.md for mathematical credit and provenance.
