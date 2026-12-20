@@ -2,10 +2,8 @@
 
 A public archive of standalone formal proofs, computational records,
 verifications, and negative results produced by Tanmay Patil's
-mathematical research program (2026). Each record is a self-contained
-folder with a note, the code that produced it, the underlying results
-or data, and a verification file backing the status label the note
-carries.
+mathematical research program (2026). Each record links to its proof or code, the results
+and verification files, and any earlier record it requires.
 
 This repository is an archive of records, **not** a journal: nothing
 here has been peer-reviewed, and no record should be cited as a proof
@@ -15,7 +13,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
-- **Erdős #579.** [A lower bound of 1/16 for the Ramsey–Turán density of the octahedron](records/erdos-579-octahedron/README.md). Lean verifies counterexamples for every fixed edge coefficient below $1/16$. [Jordan with OpenAI Codex](https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa) gave the original disproof at $3/2048$. The upper bound is $1/8$.
+- **Erdős #579.** [Octahedron-free graphs at the 1/16 threshold](records/erdos-579-mask-optimum/README.md). The [base construction](records/erdos-579-octahedron/README.md) and its Lean extension give at least $(1/16+c/208)n^2$ edges with independence number below $cn$ for $0<c\le 1$. The limiting coefficient is sharp for the stated masking method. [Jordan with OpenAI Codex](https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa) gave the original disproof at $3/2048$. The general upper bound is $1/8$.
 - **Erdős #642.** [Few chords at fixed degeneracy](records/erdos-642-fractional-chords/FIXED.md). One graph can have fractional chromatic number above 100 and degeneracy at most 459 while every cycle has fewer than one chord per hundred edges. The [general construction](records/erdos-642-fractional-chords/NOTE.md) extends the setting of the [earlier disproof by Phal and Gemini](https://github.com/lefttosolve2/open-math-agents/pull/200886).
 - **Erdős #640.** [Four-colorable unions of paths](records/erdos-640-fractional-paths/FOUR.md) with arbitrarily large fractional chromatic number and odd girth. Lean verifies the result for any prescribed number of overlapping paths. [Phal with Gemini](https://github.com/lefttosolve2/open-math-agents/pull/192872) solved the original ordinary-coloring problem.
 - **Erdős #614.** [The first three savings](records/erdos-614-local-stars/THREE.md) and [a sharp bound on the 2-core](records/erdos-614-local-stars/NOTE.md). Lean verifies the minimum for $k+2\le n\le 2k$ and, for $k\ge57$, through $n=3k-1$. The general problem remains open.

@@ -8,7 +8,7 @@ record's `NOTE.md` is authoritative; this table is the index.
 
 | Record | Status label | One-line content |
 |---|---|---|
-| [Erdős #579](records/erdos-579-octahedron/NOTE.md) | LEAN-VERIFIED | For $d<1/16$ and $c>0$, arbitrarily large $K_{2,2,2}$-free graphs have at least $dn^2$ unordered edges and independence number below $cn$. [Exact theorem](records/erdos-579-octahedron/Proof579.lean#L2752). |
+| [Erdős #579](records/erdos-579-mask-optimum/README.md) | LEAN-VERIFIED | For $0<c\le1$, arbitrarily large $K_{2,2,2}$-free graphs have at least $(1/16+c/208)n^2$ unordered edges and independence number below $cn$. [Base proof](records/erdos-579-octahedron/NOTE.md), [finite theorem](records/erdos-579-mask-optimum/MaskOptimum.lean#L977) and [restricted optimum](records/erdos-579-mask-optimum/MaskOptimum.lean#L957). |
 | [Erdős #642](records/erdos-642-fractional-chords/FIXED.md) | LEAN-VERIFIED | For $T>1$, $d\ge2$ and $T(1-1/T)^d<1$, a $d$-degenerate graph of arbitrarily large girth can have $\chi_f>T$ while every union of at most $p$ paths on $w\ge1$ vertices induces at most $(1+\varepsilon)(w-1)$ edges, for any fixed $p$ and $\varepsilon>0$. [Exact statement](records/erdos-642-fractional-chords/AuditFixed.lean). |
 | [Erdős #640](records/erdos-640-fractional-paths/FOUR.md) | LEAN-VERIFIED | For every $N,p,g$, a graph with $\chi_f\ge N$ and odd girth above $g$ in which any union of at most $p$ simple paths induces a four-colorable graph. [Six-color base proof](records/erdos-640-fractional-paths/NOTE.md). |
 | [Erdős #614](records/erdos-614-local-stars/THREE.md) | LEAN-VERIFIED | Exact minimum for $k+2\le n\le2k$, extended through $3k-1$ for $k\ge57$. [Sharp stability](records/erdos-614-local-stars/NOTE.md) for $k\ge32$ up to $2k$. |
