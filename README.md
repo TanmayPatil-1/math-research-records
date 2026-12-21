@@ -13,6 +13,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Erdős #963.** [The unique 45-point obstruction in 1 through 47](records/erdos-963-seven/README.md). Lean verifies the seventh positive threshold is at least 46 and constructs real examples of every size through 91.
 - **Erdős #774.** [Complete Lean proof](records/erdos-774-complete/README.md) that proportional extraction gives a finite union of dissociated sets. [Proof guide](records/erdos-774-complete/GUIDE.md) and [kernel replay](records/erdos-774-complete/verified.json). [JenW1N’s earlier proof](https://conjectures.io/problems/erdos774-erdos-774) was approved on 15 December 2026.
 - **Earlier work on #774.** The [reduction and counting argument](records/erdos-774-lean/README.md) are now part of the complete proof. The [manuscript](records/erdos-774-dissociated/README.md) uses a different geometric argument. Its generalizations and explicit color bound still require review.
 - **Erdős #579.** [Octahedron-free graphs at the 1/16 threshold](records/erdos-579-mask-optimum/README.md). The [base construction](records/erdos-579-octahedron/README.md) and its Lean extension give at least $(1/16+c/208)n^2$ edges with independence number below $cn$ for $0<c\le 1$. The limiting coefficient is sharp for the stated masking method. [Jordan with OpenAI Codex](https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa) gave the original disproof at $3/2048$. The general upper bound is $1/8$.
