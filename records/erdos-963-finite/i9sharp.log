@@ -1,0 +1,14 @@
+progress 100 0.489546
+progress 200 0.805055
+progress 300 0.926826
+progress 400 1.18771
+progress 500 1.41853
+progress 600 1.76981
+progress 700 2.05824
+progress 800 2.5338
+progress 900 2.83209
+progress 1000 3.0646
+progress 1100 3.3201
+progress 1200 3.84104
+intersection strictly below 6 checked 28 1526 37751 92495 reductions 356 21299 85297 0
+complete 9 cases 1287 nodes 1287 20041 156345 366551 families 28 1170 16452 7198 cpu 4.42912

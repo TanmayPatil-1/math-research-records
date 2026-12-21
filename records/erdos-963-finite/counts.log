@@ -1,0 +1,5 @@
+'ResidueBounds.split21' depends on axioms: [propext, Quot.sound]
+'ResidueBounds.split24' depends on axioms: [propext, Quot.sound]
+'ResidueBounds.total_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueBounds.total_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Counts

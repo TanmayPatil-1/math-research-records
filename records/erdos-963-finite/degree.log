@@ -1,0 +1,4 @@
+'Degree.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Degree.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Degree.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Degree

@@ -1,0 +1,5 @@
+Direct [(10, 1084), (11, 1361), (12, 507), (13, 80)]
+Unequal parity classes 1948 all in the direct list, maximum diameter 28
+Equal parity classes 1084 including 41 rectangles
+Outside the rectangles, every direct example occurred again in the unbounded analysis.
+All checks complete.

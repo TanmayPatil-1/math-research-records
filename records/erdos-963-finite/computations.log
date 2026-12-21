@@ -1,0 +1,55 @@
+geo
+stats 3 1698 210212 5930
+stats 3 1638 107887 0
+stats 0 0 107887 5930
+stats 0 0 0 0
+stats 0 0 0 0
+complete 10 cases 2717 nodes 2717 45476 375638 990826 families 3 243 7595 5930 cpu 21.3155
+
+project
+complete 113817 lines 5930 residual 3561 directions 33725984 rows 237429 height 203 cpu 474.738
+
+canon
+raw 853 planes 75
+8 12 538 [(6, 19), (9, 16), (5, 15), (8, 13), (7, 5)]
+
+large
+total {'sectors': 813, 'mixed': 1462, 'common': 1120, 'perfect': 48}
+
+screen-lines
+tested 237429 height 203 common 155 mixed 298 retained 453 cpu 29.7294
+
+screen-planes
+tested 2361514 height 1257 common 12199 mixed 54375 retained 36086 cpu 157.211
+
+scalar20
+covered small candidates 200504
+complete 36195 1336.54 {'mixed': 1552269, 'symbolic rectangle': 1, 'trial family': 373, 'common': 821898, 'bounded': 208253, 'excluded': 1404865, 'rectangle': 17479}
+
+slabs20
+running total 1948 28
+
+check20
+Unequal parity classes 1948 all in the direct list, maximum diameter 28
+Equal parity classes 1084 including 41 rectangles
+Outside the rectangles, every direct example occurred again in the unbounded analysis.
+All checks complete.
+
+rect40
+complete 4916 and three generic projections [((11, 3), 4919)]
+
+uneven
+finished 21 shapes 223 cliques 3199311 running survivors 22 nodes 12520229
+Bank 346 survivors 22
+
+equal
+finished 20 shapes 3032 cliques 25314100 running survivors 28 nodes 105781657
+Bank 552 survivors 28
+
+windowcompare
+Individually checked 346 witnesses in witness40.txt
+Individually checked 552 witnesses in witnessEven.txt
+Agreed on all 50 types, from 82 placements with minimum zero.
+Larger side 20 count 28 diameters [(39, 1), (41, 1), (42, 4), (43, 5), (44, 8), (45, 9)]
+Larger side 21 count 16 diameters [(42, 2), (43, 2), (44, 7), (45, 5)]
+Larger side 22 count 6 diameters [(42, 2), (43, 2), (44, 1), (46, 1)]

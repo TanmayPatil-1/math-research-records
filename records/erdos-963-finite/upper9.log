@@ -1,0 +1,3 @@
+'Nine.only_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.force_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NineUpper

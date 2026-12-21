@@ -1,0 +1,12 @@
+Start 13 opposite 15 bound 8 1 0
+Ceiling 13 8 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+Complete 13 opposite 15 bound 8 max pairs 2490
+Start 12 opposite 15 bound 14 163 6
+Ceiling 12 14 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+Complete 12 opposite 15 bound 14 max pairs 666
+Start 11 opposite 15 bound 18 1397 27
+Ceiling 11 13 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+Ceiling 11 18 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11)
+Checked 11 500 18 1570
+Checked 11 1000 18 1570
+Complete 11 opposite 15 bound 18 max pairs 1570

@@ -1,0 +1,24 @@
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+disjoint four-lists, common threes at most 4 checked 3 342 14372 97886 reductions 99 6911 92983 0
+complete 10 cases 2717 nodes 2717 45476 375638 990826 families 3 243 7595 5930
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+patterns 3000
+patterns 3500
+patterns 4000
+disjoint four-lists, common threes at most 1 checked 0 0 1673 14586 reductions 0 0 12669 0
+complete 11 cases 4290 nodes 4290 76863 650842 1776489 families 0 0 1673 2087
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+patterns 3000
+complete 14 cases 3289 nodes 3289 72437 674518 1994071 families 0 0 0 0

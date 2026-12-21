@@ -1,0 +1,124 @@
+'Balanced.only_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.force_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BalancedUpper
+Compiling BalancedBase
+replaying BalancedBase
+Compiling BalancedPart0
+replaying BalancedPart0
+Compiling BalancedPart1
+replaying BalancedPart1
+Compiling BalancedPart2
+replaying BalancedPart2
+Compiling BalancedPart3
+replaying BalancedPart3
+Compiling BalancedPart4
+replaying BalancedPart4
+Compiling BalancedPart5
+replaying BalancedPart5
+Compiling Balanced
+'Balanced.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Balanced
+Compiling FortyPart0
+replaying FortyPart0
+Compiling FortyPart1
+replaying FortyPart1
+Compiling FortyPart2
+replaying FortyPart2
+Compiling FortyPart3
+replaying FortyPart3
+Compiling FortyCertificate
+'Balanced.Check.forty_certificate' depends on axioms: [propext]
+replaying FortyCertificate
+Compiling Forty
+'Balanced.Forty.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.Forty.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.Forty.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Forty
+Compiling FiftyBase
+replaying FiftyBase
+Compiling FiftyTree
+replaying FiftyTree
+Compiling FiftyBlock0
+replaying FiftyBlock0
+Compiling FiftyBlock1
+replaying FiftyBlock1
+Compiling FiftyBlock2
+replaying FiftyBlock2
+Compiling FiftyBlock3
+replaying FiftyBlock3
+Compiling FiftyBlock4
+replaying FiftyBlock4
+Compiling FiftyBlock5
+replaying FiftyBlock5
+Compiling FiftyBlock6
+replaying FiftyBlock6
+Compiling FiftyBlock7
+replaying FiftyBlock7
+Compiling FiftyBlock8
+replaying FiftyBlock8
+Compiling FiftyBlock9
+replaying FiftyBlock9
+Compiling FiftyUpper
+'Balanced.Fifty.cover' depends on axioms: [propext]
+replaying FiftyUpper
+Compiling FiftyScience
+'Balanced.Fifty.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.Fifty.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FiftyScience
+Compiling FiftyCount
+'Balanced.Fifty.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.Fifty.orientations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.Fifty.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FiftyCount
+Compiling FiftyPart0
+replaying FiftyPart0
+Compiling FiftyPart1
+replaying FiftyPart1
+Compiling FiftyPart2
+replaying FiftyPart2
+Compiling FiftyPart3
+replaying FiftyPart3
+Compiling FiftyPart4
+replaying FiftyPart4
+Compiling FiftyPart5
+replaying FiftyPart5
+Compiling FiftyPart6
+replaying FiftyPart6
+Compiling FiftyPart7
+replaying FiftyPart7
+Compiling FiftyPart8
+replaying FiftyPart8
+Compiling FiftyPart9
+replaying FiftyPart9
+Compiling FiftyPart10
+replaying FiftyPart10
+Compiling FiftyPart11
+replaying FiftyPart11
+Compiling FiftyPart12
+replaying FiftyPart12
+Compiling FiftyPart13
+replaying FiftyPart13
+Compiling FiftyPart14
+replaying FiftyPart14
+Compiling FiftyPart15
+replaying FiftyPart15
+Compiling FiftyPart16
+replaying FiftyPart16
+Compiling FiftyPart17
+replaying FiftyPart17
+Compiling FiftyPart18
+replaying FiftyPart18
+Compiling FiftyPart19
+replaying FiftyPart19
+Compiling FiftyPart20
+replaying FiftyPart20
+Compiling FiftyPart21
+replaying FiftyPart21
+Compiling FiftyCertificate
+'Balanced.Fifty.fifty_certificate' depends on axioms: [propext]
+replaying FiftyCertificate
+Compiling Fifty
+'Balanced.Fifty.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.Fifty.fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Fifty

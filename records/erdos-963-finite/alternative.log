@@ -1,0 +1,65 @@
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+patterns 3000
+patterns 3500
+patterns 4000
+patterns 4500
+patterns 5000
+patterns 5500
+patterns 6000
+patterns 6500
+patterns 7000
+patterns 7500
+patterns 8000
+patterns 8500
+patterns 9000
+patterns 9500
+bounds 9 0 9 paired-empty 0 checked 1170 52617 951049 3734802 reductions 24697 675449 3572553 0
+complete 8 cases 9880 nodes 9880 128293 986983 2044780 families 1170 27920 311702 236724
+patterns 500
+patterns 1000
+bounds 5 19 24 paired-empty 0 checked 28 3234 118924 858249 reductions 2064 103387 853278 0
+complete 9 cases 1287 nodes 1287 20041 157384 379848 families 28 1170 17159 7803
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+bounds 4 13 13 paired-empty 0 checked 3 472 23083 198854 reductions 229 15682 194127 0
+complete 10 cases 2717 nodes 2717 45476 375638 990826 families 3 243 7595 5930
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+patterns 3000
+patterns 3500
+patterns 4000
+bounds 0 11 11 paired-empty 0 checked 0 0 1673 20587 reductions 0 0 18697 0
+complete 11 cases 4290 nodes 4290 76863 650842 1776489 families 0 0 1673 2087
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+patterns 3000
+patterns 3500
+patterns 4000
+patterns 4500
+patterns 5000
+bounds 0 7 7 paired-empty 1 checked 0 0 190 2477 reductions 0 0 2115 0
+complete 12 cases 5148 nodes 5148 98872 861834 2423273 families 0 0 190 374
+patterns 500
+patterns 1000
+patterns 1500
+patterns 2000
+patterns 2500
+patterns 3000
+patterns 3500
+patterns 4000
+patterns 4500
+bounds 0 3 3 paired-empty 1 checked 0 0 0 24 reductions 0 0 0 0
+complete 13 cases 4719 nodes 4719 97115 874686 2528905 families 0 0 0 24

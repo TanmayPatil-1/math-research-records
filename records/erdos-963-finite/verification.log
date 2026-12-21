@@ -1,0 +1,20 @@
+Lean 4.33.1
+replaying EightBase
+'Eight.no_eight_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.only_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.force_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.symmetric_bound_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.real_lower_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EightSymmetric
+replaying EightTop
+replaying EightTheory
+443 / 443 generated parts compiled and replayed. Matching source, base and object digests verified.
+Checked 443 proof modules for 169876131 nonempty search nodes and 1072 joins.
+replaying EightCertificate
+'Eight.symmetric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.unique_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.no_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.positive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Eight
+Finished all eight-element proof checks.

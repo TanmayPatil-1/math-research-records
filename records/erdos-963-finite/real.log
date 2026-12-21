@@ -1,0 +1,6 @@
+'Small963.local_integer_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.real_lower_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.real_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BalancedReal
