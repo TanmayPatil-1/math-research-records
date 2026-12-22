@@ -1,0 +1,4140 @@
+{
+  "started": "2026-12-22T13:56:44+00:00",
+  "target": "Erdos774.erdos_774",
+  "sha256": {
+    "reductions/Erdos774.erdos_774.R2.lean": "b00cf8a2b9d77b084a78622c4f65833fe7655d89f8031554f16eed1753b27904",
+    "proofs/Erdos774.erdos_774.R2.H1.lean": "1fc62149032660b690021d00ea7a2ca0bcf4573727ee4b27277deb747541a440",
+    "proofs/Erdos774.erdos_774.R2.H2.lean": "a2642e04f051d5f6cfe2332f63a91cc256cebff5cba7f9fb1bcd50557e52e3d0",
+    "Joined774.lean": "611d5e4dd91cef5651fb4e3a52da41e705873d860b6237806ec611c74b924015",
+    "Uniform774.lean": "6d0f2b72589e63f2e08ba5beda989a37a4db81d5926ccf72cef9795414169cf4"
+  },
+  "source_of_statement": "4c214a264d1f9fe57662e4f7ef29aad6341e5c5e0703629b4b39ccf2d8514ed8",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": {
+    "exit": 0,
+    "seconds": 21.44
+  },
+  "staged": {
+    "OMAReductions.R_Erdos774_erdos_774_R2": {
+      "sha256": "b00cf8a2b9d77b084a78622c4f65833fe7655d89f8031554f16eed1753b27904",
+      "new_export": null
+    },
+    "Selection774": {
+      "sha256": "d9f260732a04070147bd74f40bdd8a3cca185f60831553a7e3c50f39591b3083",
+      "new_export": "OMA.selection774"
+    },
+    "Counting774": {
+      "sha256": "38a81f1b0e176bc6742ab374bcc279372a270e76386cb3b8e029071e63bdc220",
+      "new_export": "OMA.counting774"
+    },
+    "Joined774": {
+      "sha256": "611d5e4dd91cef5651fb4e3a52da41e705873d860b6237806ec611c74b924015",
+      "new_export": null
+    },
+    "Uniform774": {
+      "sha256": "6d0f2b72589e63f2e08ba5beda989a37a4db81d5926ccf72cef9795414169cf4",
+      "new_export": null
+    }
+  },
+  "style_exception": "linter.style.moduleDocstring for the 3 checker files only",
+  "compile_OMAReductions.R_Erdos774_erdos_774_R2": {
+    "exit": 0,
+    "seconds": 185.0
+  },
+  "compile_Selection774": {
+    "exit": 0,
+    "seconds": 199.08
+  },
+  "compile_Counting774": {
+    "exit": 0,
+    "seconds": 166.54
+  },
+  "compile_Joined774": {
+    "exit": 0,
+    "seconds": 159.33
+  },
+  "compile_Uniform774": {
+    "exit": 0,
+    "seconds": 173.79
+  },
+  "kernel_OMAReductions.R_Erdos774_erdos_774_R2": {
+    "exit": 0,
+    "seconds": 153.89
+  },
+  "kernel_Selection774": {
+    "exit": 0,
+    "seconds": 155.12
+  },
+  "kernel_Counting774": {
+    "exit": 0,
+    "seconds": 153.12
+  },
+  "kernel_Joined774": {
+    "exit": 0,
+    "seconds": 154.77
+  },
+  "kernel_Uniform774": {
+    "exit": 0,
+    "seconds": 157.82
+  },
+  "audit": {
+    "exit": 0,
+    "seconds": 171.77
+  },
+  "axioms": {
+    "OMA.R_Erdos774_erdos_774_R2.pass_to_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos774_erdos_774_R2.cancel_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos774_erdos_774_R2.dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos774_erdos_774_R2.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.casesK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.kk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.kcancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.ccancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.extend_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.chain_induction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.map_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.and": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cone_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cone_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.faces_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mask_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mask_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cut_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cut_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cut_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cut_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cut_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stokes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.chain_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.compare_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.zero_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.of_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.On.exists_origin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_carrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pull_length": [
+      "propext"
+    ],
+    "OddDegree.pull_twice": [
+      "propext"
+    ],
+    "OddDegree.cut_push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_same_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.cut_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.equivariant_pull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_equivariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_equivariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.atom_here": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.atom_not_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cone_tip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_nil_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_nil_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tip_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mass_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.plus_dup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rearrange_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Leib.cones": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.leib_atoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.swap_atoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.swap_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.map_atoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.map_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mask_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.shuffles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.mask": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Dim.no_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cut_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_prod_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Common.cons": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OddDegree.Common.excludes": [
+      "propext"
+    ],
+    "OddDegree.Common.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.change_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Anti.jumps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mask_push": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mask_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.paired_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Crosses.append_right": [
+      "propext"
+    ],
+    "OddDegree.Crosses.append_left": [
+      "propext"
+    ],
+    "OddDegree.rim_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.upstairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Crosses.map_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OddDegree.cuts_rim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_rim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rim_dim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.anti_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pull_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.descend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cap_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cap_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.correction_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.correction_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cap_zero_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.correction_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.slice_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.adjust_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_adjust": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.adjust_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cap_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.adjust_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.adjust_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.adjust_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.adjust_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.slice_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.length_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bits_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pull_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mem_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bits_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_relative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Inside.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fine.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dim_seg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_seg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.small_seg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dim_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dim_bar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_bar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_bar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_neg_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bar_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.half_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bar_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.last_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.last_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.last_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.last_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.last_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dim_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.degree_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.neg_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.full_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.full_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.boundary_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.at_vertex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bd_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.full_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_point_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.last_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.hemi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dim_hemi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.hemi_double": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dim_full_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.hemi_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.hemi_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_vertex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.opp_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.opp_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.toDir_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.opp_toDir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.has_axis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.axis_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.axis_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.anti_orient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.push_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.ladder_dim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.ladder_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.ladder_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.ladder_mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mesh_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.zip_app": [
+      "propext"
+    ],
+    "OddDegree.Common.appL": [
+      "propext"
+    ],
+    "OddDegree.Common.appR": [
+      "propext"
+    ],
+    "OddDegree.length_row": [
+      "propext"
+    ],
+    "OddDegree.common_row": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OddDegree.common_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.common_wall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.reads_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.reads_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tie_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.crossed_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.hit_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.length_tied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.length_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.common_tied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.outside_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.scalar_lock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pair_lock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pair_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.base_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fine.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fine.subVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fine.addVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.close_of_coords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.hit_tied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pair_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tied_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pair_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bits_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wall_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.fine_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.inside_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.card_empty_of_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Wall.pull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fine.pull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.swap_stage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.lower_stage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rim_stage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_dim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.faces_origin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Projects.inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Projects.fine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Projects.wall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Projects.up": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Projects.all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.quad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_scene": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_sides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.length_couple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.length_contrast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.couple_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.contrast_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_wall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.coincide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.split_vec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.front_pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rest_pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.front": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.rest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.OnSphere.opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.front": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.rest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.shrink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.shrink_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.shrink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.join_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.join_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mid_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.mid_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.mid_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Rich.point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.joint_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.contrast_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.sphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.tiny": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.branches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Scene.combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Well.graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Graph.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Rich.branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.BoxCycle.product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.split_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.split_wall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.BoxCycle.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.BoxCycle.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.BoxCycle.exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.MovedWall.lock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.moved_relative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.JointBox.moved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.JointBox.slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.near_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.JointBox.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_left_fine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_right_fine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prod_left_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.move_param": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Many.pullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.expand_shrink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.expand_front": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.expand_rest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Win.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.advance_join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Rich.imp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Many.play": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.restrict_pad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pad_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_pad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.InBox.restrict_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Close.dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.close_of_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.regular_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_front": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_rest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_expand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.advance_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Many.win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_add_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_sub_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_mul_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.zero_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.basis_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mv_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mv_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mv_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mv_ident": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.qform_ident": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mv_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.qform_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.qform_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tr_ident": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.good_ident": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.tr_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.tr_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.norm_mv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.sq_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.sq_dot_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mv_down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.qform_down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tr_down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Below.refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Below.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.down_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.remove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.remove_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.remove_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.remove_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pivot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pivot_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.scatter_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.scatter_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_scatter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.growth_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.growth_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.scatter_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Controls.tail_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Controls.extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.frames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Controls.direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.scatter_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.energy_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sqN_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.neg_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.down_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.jump_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continuous_jump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rate_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rate_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.trace_toss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.toss_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.move_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.step_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Travel.below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Travel.good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.drop_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.forced_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Travel.spent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tours_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.schedule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Drift.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Win.drift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sphere_pole": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.continue_drift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Many.walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.Carries.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.Carries.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.Carries.ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.Carries.exists_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.Carries.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Law.Carries.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fair.parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Drift.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cost_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Fair.cost_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Drift.extend_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Many.cloud": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.dot_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.norm_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Good.quad_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.small_fourth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.exp_neg_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.exp_neg_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cos_upper_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cos_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cos_fourth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.damp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.atten_err": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.osc_cos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.osc_sin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Osc.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Osc.pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Osc.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.penalty_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Osc.super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.noise_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Osc.final": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Cloud.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Cloud.wave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.reflect_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.reflect_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.mul_cos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.mul_sin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Osc.balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Balanced.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Balanced.scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Trig.balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.SmallFor.and": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.SmallFor.imp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.SmallFor.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.SmallFor.take": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.small_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.amp_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.amp_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.amp_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.amp_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.amp_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.amp_trig": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.chance_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.chance_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.chance_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.chance_reflect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prob_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prob_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prob_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prob_reflect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prob_trig": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.from_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.prob_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.kernelF_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.kernelF_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sin_times": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cos_peak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.kernelF_peak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.exp_freq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.geom_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.freq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wave_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.kernelF_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.fringe_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.fringe_peak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.small_ball": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.miss_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.miss_less": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.miss_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.small_wrong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.miss_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.flip_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.wrong_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.restrict_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.avg_wrong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.budget_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.expected_wrong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.escape_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.escape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.label_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.label_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.label_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.faults_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Many.waist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mark_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.mark_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.code_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.code_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.code_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.code_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.code_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.lower_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.lower_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.read_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.lookup_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.two_lookups": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.coord_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.unpack_ct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.unpack_code": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.uniform_vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.code_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Places.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Places.sparse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.basis_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.basis_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.place_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Places.drag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.drag_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.drag_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.drag_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.fill_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.fill_dim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Tiled.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.fill_tiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Length.faces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Length.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_tiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.forget_bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.deform_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.deform_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.deform_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tile_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cycle_admits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.JointBox.choose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Board.yes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Board.no": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.board_for": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stuck_or_can": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Places.large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tag_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.common_tag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.BoxCycle.select": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Multi.round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.multi_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.collision_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pay_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sum_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pay_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.pay_calc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.rounded_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.enumU_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.row_enum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.row_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.row_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Covers.from_load": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.load_bump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.load_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.load_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.load_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.load_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.bump_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.peak_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.peak_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.le_peak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.step_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Grew.insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.greedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.sum_load": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cont_load": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.budget_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.budget_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.budget_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.choose_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.offset_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.offset_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.left_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.left_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.RunTo.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.RunTo.fit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.clip_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.clip_hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.clip_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.clip_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.normalize_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.normalize_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.decode_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.decode_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.decode_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.shaved_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.shaved_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.shaved_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.shaved_sparse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.read_shaved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.feedback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.joint_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.layer_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tail_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.input_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.input_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.input_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.input_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.available_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.available_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.profile_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.nearby_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Nearby.subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.RunTo.level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.nBits_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.embed_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tone_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tone_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.tag_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.error_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.restore_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.total_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.cost_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Compatible.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Smooth.and": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Smooth.change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Smooth.forall_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Smooth.all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Smooth.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.smooth_avail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.smooth_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.smooth_tone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.smooth_color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.proposed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.has_ticket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.allocate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.values_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.heavy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.query_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.forbid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.choose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.aim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.pass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_init": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.next_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.along_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Along.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Allocation.slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.stage_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.all_pass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.paint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.selection774": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_two_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_half_le_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.two_le_exp_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_small_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.exp_bound_of_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.charge_codes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fiber_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.unflip": [
+      "Quot.sound"
+    ],
+    "DissPart.flip_swap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DissPart.flip_cancel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DissPart.bitPrice_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bitPrice_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bitPrice_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bit_overhead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.spend_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.spend_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.spend_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.level_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.highPrice_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.highPrice_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.lowPrice_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_fees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.shrink_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.grow_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.slot_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.shrink_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.grow_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_slots_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_items_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_slots_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_items_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.fee_side": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.choose_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.room_in_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.Valid.side_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.key_inj": [
+      "Quot.sound"
+    ],
+    "DissPart.equal_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.readCount_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.read_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.read_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.equal_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.single_atomic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.diss_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.atomic_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.atomic_identifies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.row_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.row_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.row_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.kraft_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.billAt_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_secondary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_primary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.volume_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.volume_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_main_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.bill_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.projection_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.ticket_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.forbid_tickets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DissPart.complete_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.counting774": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Review774.raw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.Balanced.side_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.read_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.read_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.equal_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.diss_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.single_atomic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.row_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.row_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.billAt_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.bill_secondary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.bill_primary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.volume_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.volume_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.bill_main_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.bill_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.projection_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.ticket_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.forbid_tickets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.cancel_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.palette_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.finite_word": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.pull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.extract_sample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.finite_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.dyadic_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.exponential_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.manuscript_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.quantitative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.manuscript": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Uniform774.abelian_group": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddDegree.Crosses.mono": [],
+    "OddDegree.Common.mono": []
+  },
+  "success": true,
+  "finished": "2026-12-22T14:27:39+00:00"
+}

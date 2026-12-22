@@ -1,0 +1,20 @@
+Erdős 774. The two finite steps and uniform partitions
+Tanmay Patil, 20–22 December 2026
+
+Tanmay Patil directed the research. OpenAI Codex developed the argument,
+wrote the Lean and verification code, ran the local checks and prepared
+the exposition under that direction.
+
+Conjectures.io records an earlier affirmative solution by JenW1N,
+approved 15 December 2026. We learned of that result after assembling
+our proof. The record below gives credit for the earlier result.
+https://conjectures.io/problems/erdos774-erdos-774
+
+The statement and definitions come from Google DeepMind's Formal Conjectures
+project under Apache 2.0. Lean and Mathlib supply the proof environment.
+Open Math Agents supplies the tools used to produce the local verdict.
+Publication here makes no claim of priority or endorsement.
+
+The code in this directory uses Apache 2.0 as reproduced in LICENSE.
+The notes and reports are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/

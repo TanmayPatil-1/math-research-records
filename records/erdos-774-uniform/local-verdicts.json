@@ -1,0 +1,84 @@
+{
+  "local": true,
+  "checker_revision": "723d40658463e078256b7cfd856481145b91066f",
+  "tools_and_catalogue": {
+    "tools/check.sh": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+    "tools/lint.py": "5ea391d2a3596c1f8a701a61e4ba43542d514b2e",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/proof_checkout.py": "b91d1e222e0b978927fbc5d13ec75f12a2d48464",
+    "data/catalog.json": "04f90f9f9f421802b15f38e048e1b7b4d40ff873",
+    "data/twins.json": "ab1a432733b10afe22170d54e94ab285bc512681"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checks": {
+    "reductions/Erdos774.erdos_774.R2.lean": {
+      "sha256": "b00cf8a2b9d77b084a78622c4f65833fe7655d89f8031554f16eed1753b27904",
+      "blob": "5680911aa84c75e7c3bd05096efb1838348d0f6d",
+      "result": {
+        "file": "reductions/Erdos774.erdos_774.R2.lean",
+        "type": "reduction",
+        "problem": "Erdos774.erdos_774.R2",
+        "hypotheses": [
+          "∀ s : ℕ, 8 ≤ s →\n  let b := s ^ 4\n  ∀ F : Finset ℕ, F.Nonempty → ∃ k : ℕ,\n  ∀ R : Fin (k + 1) → (Fin (k + 1) → Finset ℕ) → Finset ℕ → Prop,\n  (∀ h S E, R h S E → E.Nonempty ∧ E ⊆ S h) →\n  (∀ h S T E, (∀ i, S i ⊆ T i) → R h S E → R h T E) →\n  (∀ (h : Fin (k + 1)) (S : Fin (k + 1) → Finset ℕ) (M : ℝ),\n    0 < M → (∀ j, S j ⊆ F) →\n    (∀ j, ((S j).card : ℝ) * 4 ^ j.val ≤ 16 * M * 4 ^ h.val) →\n    ∃ bad : Finset (↥(S h) → Fin b → Bool),\n      4 * bad.card ≤ Fintype.card (↥(S h) → Fin b → Bool) ∧\n      ∀ (f : ℕ → Fin b → Bool) (m : ℕ) (B : Fin m → Finset ℕ)\n        (c : Fin m → Fin b → Bool),\n        (∀ a, R h S (B a)) →\n        M ≤ 8 * (((S h).filter fun v =>\n          (univ.filter fun a : Fin m => v ∈ B a).card = 1).card : ℝ) →\n        (∑ a, ((B a).card : ℝ)) ≤ 128 * M →\n        (∑ a, ∑ v ∈ B a,\n          ((univ.filter fun l : Fin b => f v l ≠ c a l).card : ℝ))\n          ≤ 524288 * (s : ℝ) ^ 3 * M →\n        (fun v : ↥(S h) => f v.val) ∈ bad) →\n  ∃ (u : ℕ → Fin (k + 1)) (f : ℕ → Fin b → Bool),\n    ∀ h E, R h (fun j => F.filter (fun v => u v = j)) E →\n    ∀ c : Fin b → Bool, ¬ (∀ v ∈ E, f v = c)",
+          "∀ δ : ℝ, 0 < δ → ∃ s : ℕ, 8 ≤ s ∧\n  let b := s ^ 4\n  ∀ k : ℕ,\n  let R := fun (h : Fin (k + 1)) (S : Fin (k + 1) → Finset ℕ) (E : Finset ℕ) =>\n    E.Nonempty ∧\n    ∃ U W : Fin (k + 1) → Finset ℕ,\n      E = U h ∪ W h ∧\n      (∀ j, U j ⊆ S j ∧ W j ⊆ S j ∧ Disjoint (U j) (W j) ∧\n        (U j ∪ W j).card * 2 ^ h.val ≤ E.card * 2 ^ j.val ∧\n        ((U j ∪ W j).Nonempty → j.val % b = h.val % b)) ∧\n      (∑ j, ∑ v ∈ U j, v) = ∑ j, ∑ v ∈ W j, v\n  ∀ (h : Fin (k + 1)) (S : Fin (k + 1) → Finset ℕ) (M : ℝ),\n    0 < M →\n    (∀ j, ((S j).card : ℝ) * 4 ^ j.val ≤ 16 * M * 4 ^ h.val) →\n    (∀ B ⊆ S h, ∃ D ⊆ B, δ * B.card ≤ (D.card : ℝ) ∧\n      Set.IsDissociated (↑D : Set ℕ)) →\n    ∃ bad : Finset (↥(S h) → Fin b → Bool),\n      4 * bad.card ≤ Fintype.card (↥(S h) → Fin b → Bool) ∧\n      ∀ (f : ℕ → Fin b → Bool) (m : ℕ) (B : Fin m → Finset ℕ)\n        (c : Fin m → Fin b → Bool),\n        (∀ a, R h S (B a)) →\n        M ≤ 8 * (((S h).filter fun v =>\n          (univ.filter fun a : Fin m => v ∈ B a).card = 1).card : ℝ) →\n        (∑ a, ((B a).card : ℝ)) ≤ 128 * M →\n        (∑ a, ∑ v ∈ B a,\n          ((univ.filter fun l : Fin b => f v l ≠ c a l).card : ℝ))\n          ≤ 524288 * (s : ℝ) ^ 3 * M →\n        (fun v : ↥(S h) => f v.val) ∈ bad"
+        ],
+        "module": "OMAReductions.R_Erdos774_erdos_774_R2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos774_erdos_774_R2.main",
+        "imports": "FormalConjectures.ErdosProblems.«774»",
+        "errors": [],
+        "target": "type_of% @Erdos774.erdos_774",
+        "decl": "Erdos774.erdos_774",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_d77aa332bcea8e18d68a7493da80519f\n'OMA.R_Erdos774_erdos_774_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    "proofs/Erdos774.erdos_774.R2.H1.lean": {
+      "sha256": "1fc62149032660b690021d00ea7a2ca0bcf4573727ee4b27277deb747541a440",
+      "blob": "2bc47d43197004e216a2d926d9a1e3b70295a144",
+      "result": {
+        "file": "proofs/Erdos774.erdos_774.R2.H1.lean",
+        "type": "step",
+        "problem": "Erdos774.erdos_774.R2.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos774_erdos_774_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos774_erdos_774_R2.H1",
+        "prerequisite": "reductions/Erdos774.erdos_774.R2.lean",
+        "needsReduction": "Erdos774.erdos_774.R2",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_b2d1b687250226b53a6a1c331da2ccbd\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    "proofs/Erdos774.erdos_774.R2.H2.lean": {
+      "sha256": "a2642e04f051d5f6cfe2332f63a91cc256cebff5cba7f9fb1bcd50557e52e3d0",
+      "blob": "6cd514c89585289946d771bacb9e7d2db4a389d1",
+      "result": {
+        "file": "proofs/Erdos774.erdos_774.R2.H2.lean",
+        "type": "step",
+        "problem": "Erdos774.erdos_774.R2.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos774_erdos_774_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos774_erdos_774_R2.H2",
+        "prerequisite": "reductions/Erdos774.erdos_774.R2.lean",
+        "needsReduction": "Erdos774.erdos_774.R2",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_4dfc58097bb966deeb1b2bb56b2347e1\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  }
+}
