@@ -1,10 +1,12 @@
-# Erdős 774 in Lean · one premise remains
+# Erdős 774 in Lean · Reduction and counting proof
 
 **LEAN-VERIFIED** for the reduction and the counting theorem · 20 December 2026
 
+**Earlier proofs.** [Mark Lewko’s project](https://github.com/mrklwk/sidon-decomposition/blob/da9acc7e8752b9d75def28d6ed71bece592f771b/Solution.lean#L12-L18) already proves a uniform partition theorem for arbitrary abelian groups. [JenW1N’s solution](https://conjectures.io/problems/erdos774-erdos-774) covers the integer question. See the [comparison of the proofs](../erdos-774-prior-work.md). We make no priority claim.
+
 The [proposed manuscript](../erdos-774-dissociated/README.md) asks whether a set of positive integers can be partitioned into finitely many dissociated sets if every finite sample contains a dissociated subset of at least a fixed positive proportion. Distinct finite subsets of a dissociated set have distinct sums.
 
-The exact formal result here is **if the selection principle H1 holds, the original statement follows**. The selection principle is still unproved in this package. The label covers the formal implication and its component proofs. Full verification of the proposed solution and independent mathematical review remain outstanding.
+This historical package proves the reduction and H2. The [later package](../erdos-774-uniform/README.md) proves both H1 and H2, composes them with the reduction and gives an explicit bound for abelian groups.
 
 | Source | What Lean checks |
 | --- | --- |

@@ -4,7 +4,9 @@
 
 [Proof source](Proof774.lean) · [Proof guide](GUIDE.md) · [Kernel replay and axiom report](verified.json) · [Local checker verdict](local-verdict.json)
 
-**Prior result.** [Conjectures.io](https://conjectures.io/problems/erdos774-erdos-774) records an affirmative Lean proof by **JenW1N**, approved 15 December 2026. [The Erdős problem page](https://www.erdosproblems.com/774) links to it. We found that record after developing and assembling this proof. The earlier [statement](https://github.com/google-deepmind/formal-conjectures/blob/7d1a8c9912747679d0093f6d1216420c33ee5ffa/FormalConjectures/ErdosProblems/774.lean) uses a question wrapper. Its affirmative reading has the same mathematical content as the [statement checked here](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/774.lean). This record makes no claim of priority.
+**Earlier proofs.** [Mark Lewko’s project](https://github.com/mrklwk/sidon-decomposition/blob/da9acc7e8752b9d75def28d6ed71bece592f771b/Solution.lean#L12-L18) proves the uniform theorem for arbitrary abelian groups, which covers the integer case. See the [comparison of the proofs](../erdos-774-prior-work.md).
+
+[Conjectures.io](https://conjectures.io/problems/erdos774-erdos-774) records an affirmative Lean proof by **JenW1N**, approved 15 December 2026. [The Erdős problem page](https://www.erdosproblems.com/774) links to it. We found JenW1N’s record after developing and assembling this proof. The earlier [statement](https://github.com/google-deepmind/formal-conjectures/blob/7d1a8c9912747679d0093f6d1216420c33ee5ffa/FormalConjectures/ErdosProblems/774.lean) uses a question wrapper. Its affirmative reading has the same mathematical content as the [statement checked here](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/774.lean). This record makes no claim of priority.
 
 ## The result
 

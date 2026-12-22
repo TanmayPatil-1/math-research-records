@@ -5,10 +5,14 @@ Tanmay Patil directed the research. OpenAI Codex developed the argument,
 wrote the Lean and verification code, ran the local checks and prepared
 the exposition under that direction.
 
-Conjectures.io records an earlier affirmative solution by JenW1N,
-approved 15 December 2026. We learned of that result after assembling
-our proof. The record below gives credit for the earlier result.
+Earlier work, updated 22 December 2026
+Mark Lewko's project with OpenAI Codex already proves a uniform
+partition theorem for arbitrary abelian groups, including the integers.
+https://github.com/mrklwk/sidon-decomposition/blob/da9acc7e8752b9d75def28d6ed71bece592f771b/Solution.lean#L12-L18
+Conjectures.io records JenW1N's affirmative integer proof, approved
+15 December 2026.
 https://conjectures.io/problems/erdos774-erdos-774
+See records/erdos-774-prior-work.md in the repository for the comparison.
 
 The statement and definitions come from Google DeepMind's Formal Conjectures
 project under Apache 2.0. Lean and Mathlib supply the proof environment.

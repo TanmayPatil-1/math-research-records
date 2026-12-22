@@ -4,12 +4,12 @@
 
 A set is **dissociated** if two different finite subsets always have different sums. Suppose every finite sample contains a dissociated subset comprising at least a fixed fraction $\delta>0$ of that sample. Then one can color the whole set with finitely many colors so that each color class is dissociated. The number of colors can be chosen using $\delta$ alone.
 
-[JenW1N’s affirmative answer](https://conjectures.io/problems/erdos774-erdos-774) to the integer question predates this independent argument. [The Erdős problem page](https://www.erdosproblems.com/774) links to that formalization. We make no priority claim.
+**Earlier proofs.** [Mark Lewko’s project](https://github.com/mrklwk/sidon-decomposition/blob/da9acc7e8752b9d75def28d6ed71bece592f771b/Solution.lean#L12-L18) already proves a uniform partition theorem for arbitrary abelian groups. [JenW1N’s solution](https://conjectures.io/problems/erdos774-erdos-774) covers the integer question. See the [comparison of the proofs](../erdos-774-prior-work.md). We make no priority claim.
 
 ## What the verification covers
 
-* The [reduction](reductions/Erdos774.erdos_774.R2.lean) is the exact file from [Open Math Agents PR #328519](https://github.com/lefttosolve2/open-math-agents/pull/328519). It separates the problem into two finite statements.
-* [Selection](proofs/Erdos774.erdos_774.R2.H1.lean) proves the first statement for monotone families of forbidden groups. [Counting](proofs/Erdos774.erdos_774.R2.H2.lean) proves the second by recording signed relations and bounding the number of assignments with the same record. Both files import the reduction directly.
+* The [reduction](reductions/Erdos774.erdos_774.R2.lean) is the exact file merged in [Open Math Agents PR #328519](https://github.com/lefttosolve2/open-math-agents/pull/328519). It separates the problem into two finite statements.
+* [Selection](proofs/Erdos774.erdos_774.R2.H1.lean) proves the first statement for monotone families of forbidden groups. [Counting](proofs/Erdos774.erdos_774.R2.H2.lean) proves the second by recording signed relations and bounding the number of assignments with the same record. Both files import the reduction directly. [PR #335890](https://github.com/lefttosolve2/open-math-agents/pull/335890) contains both proofs.
 * [Joined774.lean](Joined774.lean) applies the reduction to the two theorems. It proves the exact [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/774.lean) and restates it using finite subset sums. Both step files use the required export name `OMA.solution`. To import them together, the verifier renames just those two exports in temporary copies. The [local Open Math Agents verdicts](local-verdicts.json) are for the unmodified files.
 * [Uniform774.lean](Uniform774.lean) proves the quantitative result for arbitrary abelian groups and, more generally, weights indexed by any set in an additive cancellative commutative monoid. This includes groups with torsion. A color is assigned to each index. Different indices may carry the same weight.
 

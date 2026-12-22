@@ -5,6 +5,15 @@ Tanmay Patil directed the research and authorized publication.
 OpenAI Codex developed the argument, wrote and verified the formal
 proofs and prepared the documentation under that direction.
 
+Earlier work, updated 22 December 2026
+Mark Lewko's project with OpenAI Codex already proves a uniform
+partition theorem for arbitrary abelian groups, including the integers.
+https://github.com/mrklwk/sidon-decomposition/blob/da9acc7e8752b9d75def28d6ed71bece592f771b/Solution.lean#L12-L18
+Conjectures.io records JenW1N's affirmative integer proof, approved
+15 December 2026.
+https://conjectures.io/problems/erdos774-erdos-774
+See records/erdos-774-prior-work.md in the repository for the comparison.
+
 Google DeepMind's Formal Conjectures project supplies the statement
 under Apache 2.0. Lean and Mathlib supply the proof environment.
 Open Math Agents supplies the local checking tools. Its maintainers
