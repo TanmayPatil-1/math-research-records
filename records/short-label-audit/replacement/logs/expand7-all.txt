@@ -1,0 +1,18 @@
+directed 166266744 degree 8473..12393
+sample 0 anchors 2500 subsets 10000 all 2560 pool 1739899 peak 1463 visits 11347239 total 0 expected 0 alternatives 0
+sample 0 anchors 5000 subsets 20000 all 5081 pool 3346892 peak 1463 visits 18623015 total 0 expected 0 alternatives 0
+sample 0 anchors 7500 subsets 30000 all 8061 pool 4890054 peak 1463 visits 29084770 total 0 expected 0 alternatives 0
+sample 0 anchors 10000 subsets 40000 all 10974 pool 6216877 peak 1463 visits 34083484 total 0 expected 0 alternatives 0
+sample 0 anchors 12500 subsets 50000 all 14739 pool 7869912 peak 1463 visits 47134952 total 0 expected 0 alternatives 0
+sample 0 anchors 15000 subsets 60000 all 20860 pool 9503188 peak 1463 visits 59232418 total 0 expected 0 alternatives 0
+sample 0 anchors 17500 subsets 70000 all 28610 pool 10667573 peak 1463 visits 62204053 total 0 expected 0 alternatives 0
+END sample 0 anchors 19380 subsets 77520 all 77520 pool 11690836 peak 1463 visits 65679721 total 0 expected 0 alternatives 0
+sample 1 anchors 2500 subsets 10000 all 2620 pool 1645407 peak 1408 visits 6774872 total 0 expected 0 alternatives 0
+sample 1 anchors 5000 subsets 20000 all 5225 pool 3133902 peak 1469 visits 12249131 total 0 expected 0 alternatives 0
+sample 1 anchors 7500 subsets 30000 all 8497 pool 4347177 peak 1469 visits 14402231 total 0 expected 0 alternatives 0
+sample 1 anchors 10000 subsets 40000 all 12145 pool 5473016 peak 1469 visits 17388348 total 0 expected 0 alternatives 0
+sample 1 anchors 12500 subsets 50000 all 15500 pool 7063511 peak 1482 visits 26156591 total 0 expected 0 alternatives 0
+sample 1 anchors 15000 subsets 60000 all 20540 pool 8364817 peak 1482 visits 30033180 total 0 expected 0 alternatives 0
+sample 1 anchors 17500 subsets 70000 all 29987 pool 9764109 peak 1482 visits 35140019 total 0 expected 0 alternatives 0
+END sample 1 anchors 19380 subsets 77520 all 77520 pool 10866560 peak 1482 visits 38204008 total 0 expected 0 alternatives 0
+PASS all representatives

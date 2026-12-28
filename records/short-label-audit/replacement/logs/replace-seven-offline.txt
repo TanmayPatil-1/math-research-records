@@ -1,0 +1,120 @@
+image sha256:4f0772b85aab8f3efea6a209f4aea6e1240a1676079dd946745cdba4dd39b9d5
+No network, one CPU, 2 GiB, read-only mounts, timeout 600 seconds
+DP row representatives 715 graph size 83133372
+END family 0 retained 20 index 1 total 1 branches 1 possible 0 max 0 live 0 nodes 0 accepted 0 classes 0
+END family 0 retained 19 index 5 total 20 branches 5 possible 0 max 0 live 0 nodes 0 accepted 0 classes 0
+END family 0 retained 18 index 55 total 190 branches 55 possible 0 max 0 live 0 nodes 0 accepted 0 classes 0
+END family 0 retained 17 index 285 total 1140 branches 285 possible 21 max 2 live 0 nodes 0 accepted 0 classes 0
+END family 0 retained 16 index 1245 total 4845 branches 1245 possible 512 max 7 live 4 nodes 4 accepted 0 classes 0
+END family 0 retained 15 index 3876 total 15504 branches 3876 possible 5826 max 16 live 168 nodes 168 accepted 0 classes 0
+family 0 retained 14 index 5000 total 5634 branches 5000 possible 24167 max 37 live 1262 nodes 1262 accepted 0 classes 0
+END family 0 retained 14 index 9780 total 38760 branches 9780 possible 41741 max 46 live 2034 nodes 2034 accepted 0 classes 0
+family 0 retained 13 index 5000 total 5118 branches 5000 possible 62103 max 73 live 3156 nodes 3156 accepted 0 classes 0
+family 0 retained 13 index 10000 total 11279 branches 10000 possible 113011 max 73 live 5781 nodes 5781 accepted 0 classes 0
+family 0 retained 13 index 15000 total 20587 branches 15000 possible 163871 max 95 live 8371 nodes 8371 accepted 0 classes 0
+END family 0 retained 13 index 19380 total 77520 branches 19380 possible 206820 max 95 live 10539 nodes 10539 accepted 0 classes 0
+family 0 retained 12 index 5000 total 5054 branches 5000 possible 160909 max 140 live 4849 nodes 4849 accepted 0 classes 0
+family 0 retained 12 index 10000 total 10403 branches 10000 possible 273911 max 145 live 8859 nodes 8859 accepted 0 classes 0
+family 0 retained 12 index 15000 total 17009 branches 15000 possible 385982 max 145 live 12977 nodes 12977 accepted 0 classes 0
+family 0 retained 12 index 20000 total 24254 branches 20000 possible 496467 max 145 live 17288 nodes 17288 accepted 0 classes 0
+family 0 retained 12 index 25000 total 34410 branches 25000 possible 619596 max 160 live 21550 nodes 21550 accepted 0 classes 0
+family 0 retained 12 index 30000 total 56240 branches 30000 possible 733367 max 160 live 25782 nodes 25782 accepted 0 classes 0
+END family 0 retained 12 index 31650 total 125970 branches 31650 possible 759977 max 160 live 26990 nodes 26990 accepted 0 classes 0
+family 0 retained 11 index 5000 total 5034 branches 5000 possible 291856 max 230 live 4983 nodes 5010 accepted 0 classes 0
+family 0 retained 11 index 10000 total 10286 branches 10000 possible 625497 max 262 live 9976 nodes 10070 accepted 0 classes 0
+family 0 retained 11 index 15000 total 15986 branches 15000 possible 884823 max 262 live 14895 nodes 14996 accepted 0 classes 0
+family 0 retained 11 index 20000 total 22054 branches 20000 possible 1086815 max 282 live 19647 nodes 19766 accepted 0 classes 0
+family 0 retained 11 index 25000 total 30462 branches 25000 possible 1324482 max 282 live 24520 nodes 24653 accepted 0 classes 0
+family 0 retained 11 index 30000 total 38689 branches 30000 possible 1550461 max 282 live 29436 nodes 29572 accepted 0 classes 0
+family 0 retained 11 index 35000 total 51878 branches 35000 possible 1819779 max 290 live 34389 nodes 34543 accepted 0 classes 0
+family 0 retained 11 index 40000 total 79105 branches 40000 possible 2052462 max 290 live 39221 nodes 39383 accepted 0 classes 0
+END family 0 retained 11 index 41990 total 167960 branches 41990 possible 2120061 max 290 live 41145 nodes 41307 accepted 0 classes 0
+family 0 retained 10 index 5000 total 5032 branches 5000 possible 583026 max 388 live 5000 nodes 6895 accepted 0 classes 0
+family 0 retained 10 index 10000 total 10185 branches 10000 possible 1125665 max 402 live 10000 nodes 14350 accepted 0 classes 0
+family 0 retained 10 index 15000 total 15827 branches 15000 possible 1750866 max 402 live 15000 nodes 23781 accepted 0 classes 0
+family 0 retained 10 index 20000 total 21812 branches 20000 possible 2305496 max 415 live 20000 nodes 31126 accepted 0 classes 0
+family 0 retained 10 index 25000 total 28386 branches 25000 possible 2694531 max 415 live 24994 nodes 37084 accepted 0 classes 0
+family 0 retained 10 index 30000 total 36367 branches 30000 possible 3112935 max 437 live 29985 nodes 43117 accepted 0 classes 0
+family 0 retained 10 index 35000 total 47398 branches 35000 possible 3578684 max 437 live 34984 nodes 49020 accepted 0 classes 0
+family 0 retained 10 index 40000 total 60169 branches 40000 possible 4033721 max 437 live 39981 nodes 54870 accepted 0 classes 0
+family 0 retained 10 index 45000 total 95507 branches 45000 possible 4538074 max 437 live 44974 nodes 61276 accepted 0 classes 0
+END family 0 retained 10 index 46378 total 184756 branches 46378 possible 4628738 max 437 live 46348 nodes 62709 accepted 0 classes 0
+family 0 retained 9 index 5000 total 5060 branches 5000 possible 1103427 max 589 live 5000 nodes 43417 accepted 0 classes 0
+family 0 retained 9 index 10000 total 10189 branches 10000 possible 2045838 max 619 live 10000 nodes 84762 accepted 0 classes 0
+family 0 retained 9 index 15000 total 15683 branches 15000 possible 3124399 max 619 live 15000 nodes 144273 accepted 0 classes 0
+family 0 retained 9 index 20000 total 22240 branches 20000 possible 4206591 max 650 live 20000 nodes 203909 accepted 0 classes 0
+family 0 retained 9 index 25000 total 29081 branches 25000 possible 5099806 max 650 live 25000 nodes 237645 accepted 0 classes 0
+family 0 retained 9 index 30000 total 38703 branches 30000 possible 5842633 max 650 live 30000 nodes 259721 accepted 0 classes 0
+family 0 retained 9 index 35000 total 52417 branches 35000 possible 6715412 max 650 live 35000 nodes 288715 accepted 0 classes 0
+family 0 retained 9 index 40000 total 76141 branches 40000 possible 7619583 max 650 live 40000 nodes 319285 accepted 0 classes 0
+END family 0 retained 9 index 41990 total 167960 branches 41990 possible 7931905 max 650 live 41990 nodes 328043 accepted 0 classes 0
+family 0 retained 8 index 5000 total 5022 branches 5000 possible 1967841 max 940 live 5000 nodes 521228 accepted 0 classes 0
+family 0 retained 8 index 10000 total 10381 branches 10000 possible 3696328 max 940 live 10000 nodes 1045982 accepted 0 classes 0
+family 0 retained 8 index 15000 total 16411 branches 15000 possible 5469931 max 940 live 15000 nodes 1629085 accepted 0 classes 0
+family 0 retained 8 index 20000 total 24191 branches 20000 possible 7403198 max 946 live 20000 nodes 2414438 accepted 0 classes 0
+family 0 retained 8 index 25000 total 33611 branches 25000 possible 8815714 max 946 live 25000 nodes 2674484 accepted 0 classes 0
+family 0 retained 8 index 30000 total 54360 branches 30000 possible 10323092 max 946 live 30000 nodes 2933545 accepted 0 classes 0
+END family 0 retained 8 index 31650 total 125970 branches 31650 possible 10846190 max 946 live 31650 nodes 3044191 accepted 0 classes 0
+family 0 retained 7 index 5000 total 5081 branches 5000 possible 3346892 max 1463 live 5000 nodes 13423600 accepted 0 classes 0
+family 0 retained 7 index 10000 total 10974 branches 10000 possible 6216877 max 1463 live 10000 nodes 24561384 accepted 0 classes 0
+family 0 retained 7 index 15000 total 20860 branches 15000 possible 9503188 max 1463 live 15000 nodes 42132034 accepted 0 classes 0
+END family 0 retained 7 index 19380 total 77520 branches 19380 possible 11690836 max 1463 live 19380 nodes 46764654 accepted 0 classes 0
+END family 1 retained 20 index 1 total 1 branches 1 possible 0 max 0 live 0 nodes 0 accepted 0 classes 0
+END family 1 retained 19 index 5 total 20 branches 5 possible 0 max 0 live 0 nodes 0 accepted 0 classes 0
+END family 1 retained 18 index 50 total 190 branches 50 possible 0 max 0 live 0 nodes 0 accepted 0 classes 0
+END family 1 retained 17 index 285 total 1140 branches 285 possible 16 max 2 live 0 nodes 0 accepted 0 classes 0
+END family 1 retained 16 index 1225 total 4845 branches 1225 possible 405 max 9 live 5 nodes 5 accepted 0 classes 0
+END family 1 retained 15 index 3876 total 15504 branches 3876 possible 4748 max 24 live 129 nodes 129 accepted 0 classes 0
+family 1 retained 14 index 5000 total 5663 branches 5000 possible 18676 max 42 live 839 nodes 839 accepted 0 classes 0
+END family 1 retained 14 index 9720 total 38760 branches 9720 possible 34499 max 42 live 1511 nodes 1511 accepted 0 classes 0
+family 1 retained 13 index 5000 total 5187 branches 5000 possible 49418 max 86 live 2462 nodes 2462 accepted 0 classes 0
+family 1 retained 13 index 10000 total 11339 branches 10000 possible 94124 max 86 live 4595 nodes 4595 accepted 0 classes 0
+family 1 retained 13 index 15000 total 20967 branches 15000 possible 135185 max 86 live 6585 nodes 6585 accepted 0 classes 0
+END family 1 retained 13 index 19380 total 77520 branches 19380 possible 173953 max 86 live 8529 nodes 8529 accepted 0 classes 0
+family 1 retained 12 index 5000 total 5097 branches 5000 possible 111934 max 126 live 4253 nodes 4253 accepted 0 classes 0
+family 1 retained 12 index 10000 total 10453 branches 10000 possible 222219 max 168 live 8198 nodes 8198 accepted 0 classes 0
+family 1 retained 12 index 15000 total 17360 branches 15000 possible 299235 max 168 live 11391 nodes 11391 accepted 0 classes 0
+family 1 retained 12 index 20000 total 24434 branches 20000 possible 422078 max 168 live 15710 nodes 15710 accepted 0 classes 0
+family 1 retained 12 index 25000 total 36133 branches 25000 possible 520508 max 168 live 19556 nodes 19556 accepted 0 classes 0
+family 1 retained 12 index 30000 total 57178 branches 30000 possible 612508 max 168 live 23501 nodes 23501 accepted 0 classes 0
+END family 1 retained 12 index 31550 total 125970 branches 31550 possible 648226 max 168 live 24738 nodes 24738 accepted 0 classes 0
+family 1 retained 11 index 5000 total 5040 branches 5000 possible 282777 max 235 live 4984 nodes 5010 accepted 0 classes 0
+family 1 retained 11 index 10000 total 10348 branches 10000 possible 470393 max 235 live 9833 nodes 9864 accepted 0 classes 0
+family 1 retained 11 index 15000 total 15914 branches 15000 possible 687205 max 242 live 14589 nodes 14637 accepted 0 classes 0
+family 1 retained 11 index 20000 total 22412 branches 20000 possible 901430 max 266 live 19302 nodes 19428 accepted 0 classes 0
+family 1 retained 11 index 25000 total 30884 branches 25000 possible 1068047 max 266 live 23832 nodes 23961 accepted 0 classes 0
+family 1 retained 11 index 30000 total 39064 branches 30000 possible 1322982 max 266 live 28768 nodes 28909 accepted 0 classes 0
+family 1 retained 11 index 35000 total 52469 branches 35000 possible 1560665 max 266 live 33705 nodes 33853 accepted 0 classes 0
+family 1 retained 11 index 40000 total 80828 branches 40000 possible 1743771 max 266 live 38433 nodes 38592 accepted 0 classes 0
+END family 1 retained 11 index 41990 total 167960 branches 41990 possible 1841620 max 266 live 40384 nodes 40556 accepted 0 classes 0
+family 1 retained 10 index 5000 total 5067 branches 5000 possible 554693 max 420 live 5000 nodes 6588 accepted 0 classes 0
+family 1 retained 10 index 10000 total 10226 branches 10000 possible 1043914 max 420 live 10000 nodes 13337 accepted 0 classes 0
+family 1 retained 10 index 15000 total 15840 branches 15000 possible 1415026 max 420 live 14992 nodes 18488 accepted 0 classes 0
+family 1 retained 10 index 20000 total 21939 branches 20000 possible 1845795 max 430 live 19989 nodes 24501 accepted 0 classes 0
+family 1 retained 10 index 25000 total 28791 branches 25000 possible 2242350 max 430 live 24939 nodes 30945 accepted 0 classes 0
+family 1 retained 10 index 30000 total 36991 branches 30000 possible 2633280 max 430 live 29900 nodes 37094 accepted 0 classes 0
+family 1 retained 10 index 35000 total 47845 branches 35000 possible 3079334 max 430 live 34893 nodes 42777 accepted 0 classes 0
+family 1 retained 10 index 40000 total 60884 branches 40000 possible 3560167 max 430 live 39892 nodes 49025 accepted 0 classes 0
+family 1 retained 10 index 45000 total 96961 branches 45000 possible 3957316 max 430 live 44877 nodes 54544 accepted 0 classes 0
+END family 1 retained 10 index 46252 total 184756 branches 46252 possible 4084594 max 430 live 46128 nodes 56016 accepted 0 classes 0
+family 1 retained 9 index 5000 total 5062 branches 5000 possible 966234 max 585 live 5000 nodes 28882 accepted 0 classes 0
+family 1 retained 9 index 10000 total 10262 branches 10000 possible 1910679 max 617 live 10000 nodes 67340 accepted 0 classes 0
+family 1 retained 9 index 15000 total 16007 branches 15000 possible 2767027 max 667 live 15000 nodes 97458 accepted 0 classes 0
+family 1 retained 9 index 20000 total 22384 branches 20000 possible 3511797 max 667 live 20000 nodes 112979 accepted 0 classes 0
+family 1 retained 9 index 25000 total 29554 branches 25000 possible 4299897 max 692 live 25000 nodes 138660 accepted 0 classes 0
+family 1 retained 9 index 30000 total 39014 branches 30000 possible 5086122 max 692 live 29996 nodes 167526 accepted 0 classes 0
+family 1 retained 9 index 35000 total 52891 branches 35000 possible 5926697 max 692 live 34996 nodes 192647 accepted 0 classes 0
+family 1 retained 9 index 40000 total 77469 branches 40000 possible 6811892 max 692 live 39996 nodes 220526 accepted 0 classes 0
+END family 1 retained 9 index 41990 total 167960 branches 41990 possible 7133932 max 692 live 41986 nodes 228722 accepted 0 classes 0
+family 1 retained 8 index 5000 total 5166 branches 5000 possible 1718388 max 894 live 5000 nodes 326764 accepted 0 classes 0
+family 1 retained 8 index 10000 total 10566 branches 10000 possible 3414283 max 974 live 10000 nodes 749566 accepted 0 classes 0
+family 1 retained 8 index 15000 total 16547 branches 15000 possible 5011159 max 1036 live 15000 nodes 1133697 accepted 0 classes 0
+family 1 retained 8 index 20000 total 24323 branches 20000 possible 6424773 max 1036 live 20000 nodes 1306391 accepted 0 classes 0
+family 1 retained 8 index 25000 total 34573 branches 25000 possible 7810503 max 1036 live 25000 nodes 1583745 accepted 0 classes 0
+family 1 retained 8 index 30000 total 55090 branches 30000 possible 9406723 max 1036 live 30000 nodes 1879074 accepted 0 classes 0
+END family 1 retained 8 index 31550 total 125970 branches 31550 possible 9900224 max 1036 live 31550 nodes 1957802 accepted 0 classes 0
+family 1 retained 7 index 5000 total 5343 branches 5000 possible 2949773 max 1426 live 5000 nodes 7879362 accepted 0 classes 0
+family 1 retained 7 index 10000 total 11099 branches 10000 possible 5865078 max 1482 live 10000 nodes 17322692 accepted 0 classes 0
+family 1 retained 7 index 15000 total 20200 branches 15000 possible 8517525 max 1482 live 15000 nodes 23857921 accepted 0 classes 0
+END family 1 retained 7 index 19380 total 77520 branches 19380 possible 10866560 max 1482 live 19380 nodes 28956259 accepted 0 classes 0
+COMPLETE 0 0

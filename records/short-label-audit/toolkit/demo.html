@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recover a token · Macedon</title>
+<style>
+:root{--ink:#142d39;--sub:#465e69;--blue:#1550ae;--line:#d7e0e3;--paper:#fff;--mint:#a5e8ce;--orange:#ffcd87}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 32px 42px}
+nav,header,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{font-size:.76rem;font-weight:650;color:var(--sub);padding-bottom:19px;border-bottom:1px solid #cbd7d9}
+.logo{color:var(--ink);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+mark{display:inline-grid;grid-template-columns:repeat(2,7px);gap:3px;background:none}
+mark i{display:block;height:7px;background:var(--blue)}
+mark i:last-child{background:#168068;border-radius:50%}
+header{margin:34px 0 24px;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font-weight:660;letter-spacing:-.045em;font-size:clamp(2rem,4vw,3rem);line-height:1.12}
+h2{font-size:1.04rem;font-weight:660;letter-spacing:-.01em}
+header p,.muted,footer{color:var(--sub);font-size:.9rem}header p{margin-top:11px}
+select,button,input{font:inherit;color:inherit}
+label,.small{display:block;font-size:.8rem;font-weight:640}
+select{color:var(--ink);font-size:.92rem;display:block;background:white;margin-top:4px;padding:8px 32px 8px 10px;border:1px solid #b8c9ce;border-radius:7px}
+button{font-size:.86rem;cursor:pointer;border:1px solid var(--line);padding:8px 11px;border-radius:6px;background:#fff}
+button:hover{background:#edf4ff;border-color:#739cdb;color:var(--blue)}
+:focus-visible{outline:3px solid #5382e2;outline-offset:3px}
+form{margin:0}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;border-radius:16px;background:white;border:1px solid var(--line);overflow:hidden}
+.enter,.answer{padding:clamp(20px,3vw,34px);min-width:0}
+.enter label{font-size:1.02rem}
+input{width:100%;margin:12px 0 8px;font:600 1.75rem/1.4 ui-monospace,monospace;letter-spacing:.105em;background:#f7f9fb;border:1px solid #acbec7;padding:11px 14px;border-radius:8px}
+#count{font-variant-numeric:tabular-nums}
+.examples{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
+.mini{font-size:.8rem;color:var(--sub)}
+.answer{background:#123340;color:white;display:flex;flex-direction:column;justify-content:center}
+.answer p{color:#d2e5eb;font-size:.88rem}
+#word{font:580 clamp(1.6rem,3.5vw,2.4rem)/1.24 ui-monospace,monospace;letter-spacing:.09em;margin:6px 0}
+#state{color:var(--mint);font-size:.8rem;font-weight:660;letter-spacing:.04em}
+#state[data-warn="true"]{color:var(--orange)}
+#explain{margin:10px 0 0}
+#trace{display:grid;gap:5px;margin-top:18px}
+.line{display:grid;align-items:center;gap:4px;font:550 1.06rem ui-monospace,monospace}
+.line span{background:#264753;text-align:center;border-radius:4px;padding:6px 0}
+.line span.edit{background:var(--orange);color:#552b05}
+.line b{font:500 .76rem system-ui;color:#e5f0f2}
+#warning{display:none;margin-top:12px;padding:12px 16px;border-radius:8px;background:#ffead0;font-size:.9rem;color:#673c13}
+.white{border-radius:14px;background:white;border:1px solid var(--line);padding:22px 28px;margin-top:18px}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px}
+#choices button{display:flex;align-items:center;justify-content:space-between;gap:4px;font:540 1.02rem ui-monospace,monospace;letter-spacing:.03em}
+#choices button small{font:500 .74rem system-ui;color:#526771;letter-spacing:0}
+#choices button[aria-pressed=true]{background:#e3f6ed;border-color:#198161;color:#085542}
+#choices button[aria-pressed=true] small{color:#085542}
+.notes{margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.notes p{margin-top:5px;color:var(--sub);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.8rem}
+a{color:var(--blue)}strong{font-weight:660}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.enter,.answer{padding:22px}.answer{min-height:232px}#choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:670px){main{padding:18px 13px}.notes{grid-template-columns:1fr;gap:16px}.white{padding:18px 14px}#choices{grid-template-columns:repeat(2,minmax(0,1fr))}#choices button{font-size:.95rem;padding:9px 8px}.line{gap:2px}.line b{font-size:.68rem}header{margin:24px 0 18px}.enter,.answer{padding:19px 15px}.mini{font-size:.77rem}nav{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project"><span class="logo"><mark aria-hidden="true"><i></i><i></i><i></i><i></i></mark>Macedon</span><span>Edit codes &nbsp; / &nbsp; Offline demo</span></nav>
+<header><div><h1>Recover a seven-digit token</h1><p>Type a damaged token. The decoder can correct up to two insertions, deletions or substitutions.</p></div>
+<label>Codebook<select id="book"><option>Yeung’s published set</option><option>Second symmetric set</option></select></label></header>
+<div class="grid">
+<section class="enter">
+<label for="received">Received digits</label>
+<input id="received" type="text" spellcheck="false" autocomplete="off" inputmode="numeric" value="003312" aria-describedby="hint">
+<div class="row mini"><span id="hint">Use only 0, 1, 2 and 3.</span><span id="count"></span></div>
+<div class="small" style="margin-top:24px">Try an example</div>
+<div class="examples">
+<button data-example="one">One deletion</button><button data-example="two">Two insertions</button>
+<button data-example="far">No match</button><button data-example="limit">Three edits</button>
+</div>
+</section>
+<section class="answer" aria-label="Decoding result" aria-live="polite" aria-atomic="true">
+<div id="state"></div><div id="word"></div><p id="detail"></p>
+<div id="trace"></div><p id="explain"></p>
+</section></div>
+<div role="status" id="warning"></div>
+<section class="white">
+<div class="row"><h2>The 20 valid tokens</h2><p class="mini">Select a token to try it. The small number is its edit distance from your input.</p></div>
+<div id="choices"></div>
+</section>
+<div class="notes">
+<section><h2>Why two edits?</h2><p>Each pair of tokens is at least five edits apart. If two tokens were both within two edits of your input, they would be at most four edits apart. Only one can qualify.</p></section>
+<section><h2>What the test covered</h2><p id="coverage"></p></section>
+</div>
+<footer><strong>Limits</strong> &nbsp; Three or more errors can produce a plausible but incorrect answer. Try “Three edits” to see one. The two codebooks are examples. Whether 21 tokens are possible remains open here.
+<p style="margin-top:10px">User-directed, AI-assisted work. Original example by <a href="https://abrahamyeung.com/edit-codes/codes/edit4_n7_d5_size20.txt" target="_blank" rel="noopener noreferrer">Abraham Yeung</a>. This file works offline. It never sends or stores your input.</p></footer>
+<noscript>This demo needs JavaScript enabled locally.</noscript>
+</main>
+<script id="engine">
+"use strict";
+const books=[["0003332","0031211","0110012","0222202","0311320","1001103","1112223","1120300","1200231","1333313","2000020","2133102","2213033","2221110","2332230","3022013","3111131","3223321","3302122","3330001"],["0001100","0020031","0110222","0233133","0303012","1032323","1113003","1122111","1200020","1311132","2011311","2121230","2202213","2223322","2332000","3022202","3133310","3210101","3300333","3331221"]];
+function edit(x,y) {
+  const dp=[0,1,2,3,4,5,6,7];
+  for (let i=0; i<x.length; i++) {
+    let old=dp[0]++;
+    for (let j=0;j<7;j++){
+      const prev=dp[j+1];
+      dp[j+1]=Math.min(prev+1,dp[j]+1,old+Number(x[i]!==y[j]));
+      old=prev;
+    }
+  }
+  return dp[7];
+}
+function solve(token,book){
+  const distances=book.map(w=>edit(token,w));
+  const best=Math.min(...distances);
+  const index=best>2?-1:distances.indexOf(best);
+  return {distances,best,index};
+}
+function trace(x,y){
+  const tab=Array.from({length:x.length+1},(_,i)=>Array.from({length:y.length+1},(_,j)=>i+j));
+  for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)
+    tab[i][j]=Math.min(tab[i-1][j]+1,tab[i][j-1]+1,tab[i-1][j-1]+Number(x[i-1]!==y[j-1]));
+  const cols=[];
+  let i=x.length,j=y.length;
+  while(i||j){
+    if(i && j && tab[i][j]===tab[i-1][j-1]+Number(x[i-1]!==y[j-1]))
+      cols.push([x[--i],y[--j]]);
+    else if(i && tab[i][j]===tab[i-1][j]+1)cols.push([x[--i],"–"]);
+    else cols.push(["–",y[--j]]);
+  }
+  return cols.reverse();
+}
+</script>
+<script id="interface">
+"use strict";
+const get=id=>document.getElementById(id);
+const box=get("received");
+let number=0;
+const line=(label,cols,k)=>{
+  const div=document.createElement("div");
+  div.className="line";
+  div.style.gridTemplateColumns="minmax(54px,75px) repeat("+cols.length+", minmax(0,1fr))";
+  const tag=document.createElement("b");
+  tag.textContent=label;
+  div.append(tag);
+  for(const c of cols){
+    const cell=document.createElement("span");
+    cell.textContent=c[k];
+    if(c[0]!==c[1])cell.className="edit";
+    div.append(cell);
+  }
+  return div;
+};
+function render(){
+  const token=box.value, book=books[number];
+  get("trace").replaceChildren();
+  get("warning").style.display="none";
+  get("count").textContent=token.length+" digit"+(token.length===1?"":"s");
+  get("explain").textContent="";
+  get("word").textContent="";
+  const invalid=/[^0-3]/.test(token);
+  const answer=invalid||token.length>32?null:solve(token,book);
+  const id=answer?answer.index:-1;
+  get("state").dataset.warn=String(id<0);
+  get("choices").replaceChildren();
+  book.forEach((w,k)=>{
+    const button=document.createElement("button");
+    button.textContent=w;
+    const small=document.createElement("small");
+    small.textContent=answer?String(answer.distances[k]):"–";
+    button.setAttribute("aria-label","Try "+w+(answer?", distance "+answer.distances[k]:""));
+    button.setAttribute("aria-pressed",String(k===id));
+    button.append(small);
+    button.addEventListener("click",()=>{box.value=w;render();box.focus();});
+    get("choices").append(button);
+  });
+  if(invalid||!token.length||token.length>32){
+    get("state").textContent=!token.length?"Waiting for input":invalid?"Invalid symbol":"Outside the correction range";
+    get("detail").textContent=invalid?"Remove spaces and any characters other than 0, 1, 2 and 3.":"A token affected by up to two edits has five to nine digits.";
+  }else if(id<0){
+    get("state").textContent="Outside the correction range";
+    get("word").textContent="No match";
+    get("detail").textContent="The closest valid token is "+answer.best+" edits away. The decoder only accepts distances up to two.";
+  }else{
+    get("state").textContent=answer.best===0?"Exact match":"Within correction range";
+    get("word").textContent=book[id];
+    get("detail").textContent=answer.best===0?"Your input is a valid token.":"A single token is within two edits. One possible alignment is shown below.";
+    const cols=trace(token,book[id]);
+    get("trace").append(line("Received",cols,0),line("Decoded",cols,1));
+    const ops=cols.filter(([a,b])=>a!==b).map(([a,b])=>a==="–"?"insert "+b:b==="–"?"remove "+a:"change "+a+" to "+b);
+    if(ops.length)get("explain").textContent="To recover it, "+ops.join(" and ")+".";
+  }
+  const bad=number?"0000001":"0000012";
+  if(token===bad){
+    get("warning").textContent="A misleading match. Start with "+book[0]+" and change three digits to get "+bad+". The result is only two edits from "+book[id]+", so the decoder selects a different token. The guarantee ends at two errors.";
+    get("warning").style.display="block";
+  }
+  get("coverage").textContent="We checked all 349,184 strings of length five through nine. With this set, "+(number?"22,668":"22,408")+" are within two edits of a token. Every answer matched an independent calculation.";
+}
+get("book").addEventListener("change",()=>{number=get("book").selectedIndex;box.value=books[number][0];render();});
+box.addEventListener("input",render);
+document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{
+  const w=books[number][0];
+  box.value={one:w.slice(1),two:w+"11",far:"0000",limit:number?"0000001":"0000012"}[b.dataset.example];
+  render();
+}));
+render();
+</script>
+</body>
+</html>

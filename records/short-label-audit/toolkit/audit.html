@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Check a codebook · Macedon</title>
+<style>
+:root{--fg:#153343;--muted:#48616e;--line:#cbd8d9;--blue:#174f9b;--good:#11644a;--fail:#953718;--paper:#fff;--font:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#f4f6f3;font:16px/1.5 var(--font)}
+main{max-width:1120px;margin:auto;padding:24px 32px 40px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.14;letter-spacing:-.046em;font-weight:660}
+h2{font-size:1.15rem;line-height:1.25;letter-spacing:-.02em}
+h3{font-size:.9rem;margin:0 0 6px}
+header{margin:30px 0 24px}
+header p{max-width:680px;margin-top:10px;color:var(--muted)}
+nav,footer,.row,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav{border-bottom:1px solid var(--line);padding:4px 0 17px;color:var(--muted);font-size:.81rem}
+.logo{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:680;color:var(--fg)}
+.logo span{display:grid;grid-template-columns:repeat(2,7px);gap:3px}
+.logo i{height:7px;background:var(--blue)}
+.logo i:last-child{background:var(--good);border-radius:50%}
+small,.caption,footer{font-size:.835rem;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);padding:24px 25px;border-radius:14px;min-width:0}
+.columns{display:grid;grid-template-columns:minmax(310px,.83fr) minmax(0,1.17fr);gap:18px;align-items:start}
+label{font-size:.875rem;font-weight:625;display:block}
+button,select,input,textarea{font-family:inherit;color:inherit;font-size:.88rem;border:1px solid #acbec6;background:white;border-radius:7px}
+button,select,input{padding:9px 12px;min-height:39px}
+button,select{cursor:pointer}
+button{font-weight:575}
+button:hover:not(:disabled){border-color:#3479c9;background:#edf4ff}
+button:disabled{cursor:default;opacity:.55}
+button.run{background:var(--blue);color:white;border-color:var(--blue);flex-grow:1}
+button.run:hover:not(:disabled){background:#0e3d83}
+button.minor{background:transparent;border-color:transparent;color:var(--blue);padding:6px}
+:focus-visible{outline:3px solid #5382e2;outline-offset:3px}
+select{max-width:100%;width:100%;margin-top:5px}
+input,textarea,code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+input{width:100%;margin-top:5px;letter-spacing:.18em}
+textarea{width:100%;display:block;padding:11px 14px;min-height:248px;resize:vertical;font-size:1rem;line-height:1.5;letter-spacing:.075em;background:#f9fbfa;white-space:pre-wrap;overflow-wrap:anywhere}
+.config{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;margin:18px 0 10px}
+.controls{margin-top:14px}
+#warning{padding:12px 14px;margin-top:12px;border-radius:8px;background:#fff1e8;color:#7c3117;font-size:.87rem;overflow-wrap:anywhere}
+.verdict{border-top:5px solid #7a8b96}
+.verdict[data-state=pass]{border-top-color:var(--good)}
+.verdict[data-state=fail]{border-top-color:var(--fail)}
+.verdict[data-state=pass] h2{color:var(--good)}
+.verdict[data-state=fail] h2{color:var(--fail)}
+#verdict{font-size:1.33rem}
+#context{margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:19px 0;margin:14px 0 17px;border-block:1px solid #dbe5e6}
+.stats span{display:block;font-size:.8rem;color:var(--muted)}
+.stats strong{display:block;font-size:1.65rem;line-height:1.22;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+#meter{display:flex;align-items:end;height:80px;gap:6px;margin:4px 0 1px}
+.bin{display:flex;flex:1;height:100%;flex-direction:column;justify-content:end;gap:4px;font-size:.74rem;text-align:center;font-variant-numeric:tabular-nums;min-width:0}
+.bin i{display:block;border-radius:3px 3px 0 0;background:#36947b}
+.bin i.low{background:#cd6849}
+.bin i.none{background:#dce5e7}
+#axis{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.8rem;color:var(--muted)}
+#focus{background:#123442;border-radius:10px;color:white;margin:18px 0 12px;padding:16px 18px}
+#focus h3{font-weight:620}
+.strip{display:grid;gap:4px;align-items:center;margin:5px 0}
+.strip b{font:500 .77rem var(--font);color:#d6e5e6}
+.strip span{text-align:center;background:#284957;border-radius:4px;font:550 1rem/1.8 ui-monospace,monospace}
+.strip .different{background:#ffd493;color:#552a00}
+#explanation{font-size:.82rem;color:#e3edef;margin-top:9px}
+#pair{margin:10px 0 0}
+#pair:disabled{cursor:default}
+#repairPanel{margin-top:18px;padding:16px;border-radius:10px;background:#eff6f7;border:1px solid #c9dcdf}
+#repairPanel p+p{margin-top:7px}
+#removed{overflow-wrap:anywhere;font-size:.85rem;margin:9px 0}
+#files{justify-content:flex-start}
+#files button{font-size:.8rem}
+#repairPanel button.run{margin-top:10px}
+#repairTitle{font-weight:670;color:var(--fg);font-size:1.02rem}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:24px 2px;color:var(--muted);font-size:.9rem}
+.notes h3{color:var(--fg)}
+footer{border-top:1px solid var(--line);padding:15px 0;align-items:start}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:810px){main{padding:18px 17px}.columns,.notes{grid-template-columns:1fr}.notes{gap:16px}textarea{min-height:150px;max-height:230px}.panel{padding:20px}.stats strong{font-size:1.45rem}}
+@media(max-width:440px){main{padding:12px 10px}.panel{padding:16px}.config{grid-template-columns:minmax(0,1fr) 82px;gap:8px}input{padding-inline:8px}select{padding-left:7px}.strip{gap:2px}.strip span{font-size:.88rem}.stats span{font-size:.74rem}#focus{padding:12px}.controls{gap:6px}button{font-size:.82rem;padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project"><div class="logo"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Macedon</div><div>Codebook audit &nbsp; / &nbsp; Works offline</div></nav>
+<header><h1>Check a codebook</h1><p>Can these seven-character tokens survive any two edits? Check every pair, find a largest usable subset and save the evidence.</p></header>
+<div class="columns">
+<section class="panel">
+<h2>Your tokens</h2>
+<div class="config"><label>Example<select id="sample"><option value="published">Yeung · 20 tokens</option><option value="second">Second set · 20</option><option value="inserted">Insertion study · 17</option><option value="damaged">Repair a list · 28</option><option value="shift">A hidden conflict</option><option value="custom">Custom input</option></select></label>
+<label>Alphabet<input id="alphabet" value="0123" autocomplete="off" spellcheck="false" aria-describedby="instructions"></label></div>
+<div class="row"><label for="words">Token list</label><button id="clear" class="minor">Clear list</button></div>
+<textarea id="words" rows="10" spellcheck="false" autocomplete="off" aria-describedby="instructions"></textarea>
+<p class="caption" style="margin-top:9px" id="instructions">Use four distinct letters or digits. Paste 2 to 128 tokens separated by spaces or lines, or use a JSON array of strings. Keep leading zeros.</p>
+<div class="controls"><button class="run" id="check">Check all pairs</button><button id="export" disabled>Save JSON</button></div>
+<p role="alert" id="warning" hidden></p>
+</section>
+<section class="panel verdict" id="panel" data-state="idle" aria-labelledby="verdict">
+<div aria-live="polite" aria-atomic="true"><h2 id="verdict">Ready to check</h2><p id="context" class="caption">Check the list to see its minimum edit distance.</p></div>
+<div id="results" hidden>
+<div class="stats">
+<div><strong id="size"></strong><span>Tokens</span></div>
+<div><strong id="pairs"></strong><span>Pairs checked</span></div>
+<div><strong id="minimum"></strong><span>Min. distance</span></div>
+</div>
+<div class="row"><h3>Pairs by edit distance</h3><span class="caption">Minimum required &nbsp; 5</span></div>
+<div id="meter" role="img"></div><div id="axis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+<div id="focus">
+<h3 id="comparison">Closest pair</h3>
+<div id="alignment"></div>
+<p id="explanation"></p>
+</div>
+<label for="pair" id="pairTitle">Inspect another pair</label>
+<select id="pair"></select>
+<p class="caption" style="margin-top:10px" id="verified">Two distance calculations agreed on every pair.</p>
+<div id="repairPanel" hidden>
+<h3 id="repairTitle">Keep as many tokens as possible</h3>
+<p class="caption">Remove the fewest entries needed to separate every pair by at least five edits. Your original list stays intact.</p>
+<button class="run" id="repair">Find a largest subset</button>
+<div aria-live="polite" id="repairDetail" hidden>
+<p id="removed" class="mono"></p>
+<p id="reason" class="caption"></p>
+<div id="files" class="controls">
+<button id="saveList">Save kept list</button><button id="saveProof">Save proof</button><button id="saveSource">Save original</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="notes">
+<div><h3>Why five edits?</h3>An insertion, deletion or substitution costs one. If a damaged token could be within two edits of two originals, those originals would be at most four edits apart. A minimum of five rules that out.</div>
+<div><h3>Try the hidden conflict</h3>The digits in <code>0123012</code> and <code>1230123</code> differ at all seven positions. Delete the first digit and add one at the end. That takes just two edits. The audit catches this shift.</div>
+</div>
+<footer><div>All calculations run on this device. Save buttons download local JSON files.</div><div>AI-assisted project · <a href="https://abrahamyeung.com/edit-codes/" target="_blank" rel="noopener noreferrer">Published set by Abraham Yeung</a></div></footer>
+<noscript>Enable JavaScript locally to use this checker.</noscript>
+</main>
+<script id="engine">
+"use strict";
+const samples={"published":["0003332","0031211","0110012","0222202","0311320","1001103","1112223","1120300","1200231","1333313","2000020","2133102","2213033","2221110","2332230","3022013","3111131","3223321","3302122","3330001"],"second":["0001100","0020031","0110222","0233133","0303012","1032323","1113003","1122111","1200020","1311132","2011311","2121230","2202213","2223322","2332000","3022202","3133310","3210101","3300333","3331221"],"inserted":["0000113","0132120","0211330","0333003","1022301","1101222","1120033","1330211","2011023","2203311","2220100","2232233","3003030","3131313","3210012","3312200","3323322"],"damaged":["0003332","0031211","0110012","0222202","0311320","1001103","1112223","1120300","1200231","1333313","2000020","2133102","2213033","2221110","2332230","3022013","3111131","3223321","3302122","3330001","0003331","0031212","0110011","1230123","0123012","2200100","1231231","0202020"],"shift":["0123012","1230123"]};
+function parse(source,letters) {
+  if(!/^[A-Za-z0-9]{4}$/.test(letters)||new Set(letters).size!==4)
+    throw Error("Enter four distinct ASCII letters or digits for the alphabet.");
+  const value=source.trim();
+  let rows=[];
+  if(value.startsWith("[") || value.startsWith("{")){
+    try { rows=JSON.parse(value); }
+    catch { throw Error("The JSON is incomplete. Check the quotes, commas and brackets."); }
+  } else if(value) rows=value.split(/\s+/);
+  if(!Array.isArray(rows)||rows.length<2||rows.length>128)
+    throw Error("Enter 2 to 128 tokens. For JSON, use an array of strings.");
+  const seen=new Map();
+  rows.forEach((w,i)=>{
+    const name="Token "+(i+1);
+    if(typeof w!=="string")throw Error(name+" must be a string. Keep leading zeros inside quotes.");
+    if(w.length!==7)throw Error(name+" must have seven characters.");
+    if([...w].some(c=>!letters.includes(c)))throw Error(name+" contains a character outside the alphabet.");
+    if(seen.has(w))throw Error(name+" duplicates token "+seen.get(w)+". Each token must be unique.");
+    seen.set(w,i+1);
+  });
+  return rows;
+}
+function cost(a,b,trace=false) {
+  const d=Array.from({length:8},(_,r)=>[r,1,2,3,4,5,6,7]);
+  for(let i=1;i<=7;i++)for(let j=1;j<=7;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));
+  if(!trace)return d[7][7];
+  let i=7,j=7;
+  const out=[];
+  while(i||j){
+    if(i&&j&&d[i][j]===d[i-1][j-1]+Number(a[i-1]!==b[j-1]))out.push([a[--i],b[--j]]);
+    else if(i&&d[i][j]===1+d[i-1][j])out.push([a[--i],null]);
+    else out.push([null,b[--j]]);
+  }
+  return out.reverse();
+}
+const keep=Array.from({length:4},()=>[]);
+for(let mask=0;mask<128;mask++){
+  const indices=[];
+  for(let j=0;j<7;j++)if(mask&(1<<j))indices.push(j);
+  if(indices.length>=4)keep[7-indices.length].push(indices);
+}
+function survivors(w,letters){
+  const v=[...w].map(c=>letters.indexOf(c));
+  return keep.map(K=>[...new Set(K.map(row=>row.reduce((x,i)=>x*4+v[i],0)))]);
+}
+function alignmentCost(a,b){
+  let best=7;
+  for(let k=0;k<4&&2*k<best;k++){
+    for(let u of a[k])for(let v of b[k]){
+      const h=u^v;
+      let mismatch=(h|(h>>>1))&0x1555;
+      let score=k*2;
+      while(mismatch&&score<best){score++;mismatch&=mismatch-1;}
+      if(score<best)best=score;
+      if(best===k*2)return best;
+    }
+  }
+  return best;
+}
+function audit(source,letters){
+  const words=parse(source,letters),parts=words.map(w=>survivors(w,letters));
+  const pairTable=[],histogram={},conflicts=[];
+  for(let i=0;i<words.length;i++)for(let j=i+1;j<words.length;j++){
+    const d=cost(words[i],words[j]);
+    if(d!==alignmentCost(parts[i],parts[j]))throw Error("The distance checks disagree. This report has been withheld.");
+    pairTable.push([i,j,d]);histogram[d]=(histogram[d]||0)+1;
+    if(d<5)conflicts.push([i,j,d]);
+  }
+  pairTable.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1]);
+  return {alphabet:letters,words,size:words.length,pairs:pairTable.length,minimum:pairTable[0][2],
+    histogram,valid:conflicts.length===0,meets_21_target:!conflicts.length&&words.length>=21,
+    conflicts,pairTable,index_origin:0,required_distance:5,
+    metric:"Levenshtein with unit insertions, deletions and substitutions",
+    checks:["prefix dynamic programming","all equal-length survivor alignments"]};
+}
+// The proof bounds the number of words in the supplied list only.
+// A leaf partitions the remaining words into pairwise conflicting groups.
+// An internal node splits into the cases with and without one token.
+function largest(out,limit=20000){
+  const {words,alphabet,size}=out;
+  const ids=words.map((_,i)=>i);
+  const links=ids.map(()=>new Uint8Array(size));
+  for(const [i,j,d] of out.pairTable)if(d>=5)links[i][j]=links[j][i]=1;
+  function degrees(pool){
+    const count=new Uint8Array(size);
+    for(const i of pool)for(const j of pool)count[i]+=links[i][j];
+    return count;
+  }
+  let best=[],nodes=0;
+  for(const i of ids){
+    let pool=ids.filter(j=>links[i][j]);
+    const keep=[i];
+    while(pool.length){
+      const count=degrees(pool);
+      const v=pool.reduce((a,b)=>count[a]>=count[b]?a:b);
+      keep.push(v);pool=pool.filter(x=>links[x][v]);
+    }
+    if(keep.length>best.length)best=keep;
+  }
+  function bound(pool,kept){
+    if(++nodes>limit)throw Error("The local search limit was reached. No optimum was certified. Try a smaller list.");
+    if(kept.length>best.length)best=kept;
+    if(pool.length+kept.length<=best.length)return null;
+    const count=degrees(pool),groups=[];
+    for(const i of [...pool].sort((a,b)=>count[b]-count[a])){
+      const group=groups.find(g=>g.every(j=>!links[i][j]));
+      if(group)group.push(i);else groups.push([i]);
+    }
+    if(groups.length+kept.length<=best.length){
+      for(const g of groups)g.sort((a,b)=>a-b);
+      return {groups};
+    }
+    const pivot=groups[groups.length-1].at(-1);
+    const take=bound(pool.filter(j=>links[pivot][j]),kept.concat(pivot));
+    const skip=bound(pool.filter(j=>j!==pivot),kept);
+    return {pivot,take,skip};
+  }
+  const proof=bound(ids,[]);
+  best.sort((i,j)=>i-j);
+  const removed=ids.filter(i=>!best.includes(i));
+  for(const [i,j] of out.conflicts){
+    if(!removed.includes(i)&&!removed.includes(j))throw Error("The proposed subset failed a pair check.");
+  }
+  return {format:"macedon-repair-1",alphabet,words,minimum_required:5,kept_indices:best,
+    removed_indices:removed,minimum_removals:removed.length,nodes,proof};
+}
+</script>
+<script id="interface">
+"use strict";
+const get=id=>document.getElementById(id);
+function item(tag,text,cls){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  el.textContent=text;
+  return el;
+}
+let report=null,repair=null;
+function reset(){
+  repair=null;get("repairPanel").hidden=true;get("repairDetail").hidden=true;get("repair").hidden=false;
+  report=null;get("export").disabled=true;get("results").hidden=true;get("warning").hidden=true;
+  get("panel").dataset.state="idle";get("verdict").textContent="Ready to check";
+  get("context").textContent="Run the check to see this list’s minimum edit distance.";
+}
+function inspect(){
+  if(!report)return;
+  const [i,j,d]=report.pairTable[Number(get("pair").value)];
+  const cells=cost(report.words[i],report.words[j],true);
+  get("comparison").textContent="Tokens "+(i+1)+" and "+(j+1)+" · distance "+d;
+  const view=get("alignment");view.replaceChildren();
+  [i,j].forEach((idx,k)=>{
+    const strip=item("div","","strip");
+    strip.style.gridTemplateColumns="34px repeat("+cells.length+", minmax(0,1fr))";
+    strip.append(item("b","#"+(idx+1)));
+    for(const c of cells)strip.append(item("span",c[k]===null?"–":c[k],c[0]!==c[1]?"different":""));
+    view.append(strip);
+  });
+  const counts=[0,0,0];
+  for(let [u,v] of cells)if(u!==v)counts[u===null?0:v===null?1:2]++;
+  const names=["insertion","deletion","substitution"];
+  const ops=counts.map((n,i)=>n?n+" "+names[i]+(n===1?"":"s"):"").filter(Boolean).join(", ");
+  get("explanation").textContent=ops+". A dash marks a gap. Highlighted columns cost one edit each.";
+}
+function run(){
+  reset();
+  let out;
+  try{out=audit(get("words").value,get("alphabet").value);}
+  catch(err){
+    get("warning").textContent=err.message;get("warning").hidden=false;
+    get("verdict").textContent="Check the input";get("context").textContent="No report was produced.";
+    get("panel").dataset.state="fail";return;
+  }
+  get("repairPanel").hidden=out.valid;
+  report=out;get("export").disabled=false;get("results").hidden=false;
+  get("panel").dataset.state=out.valid?"pass":"fail";
+  get("verdict").textContent=out.valid?"Two edits are correctable":"Conflicting tokens";
+  get("context").textContent=out.valid
+    ?(out.meets_21_target?"At least 21 tokens meet the distance requirement. Save this report for independent review.":"All pairs meet the distance requirement. This set has fewer than 21 tokens.")
+    :out.conflicts.length+(out.conflicts.length===1?" pair is":" pairs are")+" fewer than five edits apart. Check the closest pairs below.";
+  for(const key of ["size","pairs","minimum"])get(key).textContent=String(out[key]);
+  const bars=get("meter");bars.replaceChildren();
+  const high=Math.max(...Object.values(out.histogram));
+  const desc=[];
+  for(let j=1;j<=7;j++){
+    const val=out.histogram[j]||0;
+    desc.push(val+" pairs at distance "+j);
+    const box=item("div","","bin"),bar=item("i","",val?(j<5?"low":""):"none");
+    bar.style.height=(val?Math.max(4,Math.round(val*54/high)):2)+"px";
+    box.append(item("span",String(val)),bar);bars.append(box);
+  }
+  bars.setAttribute("aria-label",desc.join(", "));
+  const selector=get("pair");
+  selector.replaceChildren();
+  out.pairTable.forEach(([i,j,v],k)=>{
+    const option=item("option","#"+(i+1)+" and #"+(j+1)+" · "+v+(v===1?" edit":" edits"));
+    option.value=String(k);selector.append(option);
+  });
+  selector.disabled=out.pairTable.length===1;selector.value="0";inspect();
+}
+function loadExample(){
+  const name=get("sample").value;
+  reset();
+  if(name==="custom"){get("words").value="";get("words").focus();return;}
+  get("alphabet").value="0123";
+  get("words").value=samples[name].join("\n");
+  run();
+}
+get("check").addEventListener("click",run);
+get("sample").addEventListener("change",loadExample);
+get("pair").addEventListener("change",inspect);
+get("clear").addEventListener("click",()=>{get("sample").value="custom";loadExample();});
+for(const key of ["words","alphabet"])get(key).addEventListener("input",()=>{get("sample").value="custom";reset();});
+function download(data,filename){
+  if(!data)return;
+  const payload=new Blob([JSON.stringify(data)+"\n"],{type:"application/json"});
+  const anchor=document.createElement("a"),addr=URL.createObjectURL(payload);
+  anchor.href=addr;anchor.download=filename;
+  document.body.append(anchor);anchor.click();anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(addr),1500);
+}
+get("export").addEventListener("click",()=>download(report,"codebook-audit.json"));
+get("repair").addEventListener("click",()=>{
+  if(!report||report.valid)return;
+  get("repairDetail").hidden=false;get("files").hidden=true;
+  get("removed").textContent="";
+  try{repair=largest(report);}
+  catch(err){get("reason").textContent=err.message;return;}
+  get("repair").hidden=true;get("files").hidden=false;
+  const keep=repair.kept_indices,remove=repair.removed_indices;
+  get("removed").textContent="Keep "+keep.length+" of "+report.size+". Remove "+
+    remove.map(i=>"#"+(i+1)+" ("+report.words[i]+")").join(", ")+".";
+  const groups=repair.proof&&repair.proof.groups;
+  const pairs=groups&&groups.filter(g=>g.length===2);
+  let why;
+  if(pairs&&pairs.length===remove.length){
+    why=pairs.length===1?"There is a conflicting pair. At least one entry has to go.":
+      pairs.length+" disjoint pairs conflict. Every repair must remove one or both entries from each pair.";
+  }else if(groups){
+    why="The proof divides the list into "+groups.length+" groups. At most one token from each can stay.";
+  }else{
+    why="The proof checks both choices at each split, keeping or dropping a token.";
+  }
+  get("reason").textContent=why+" This is one optimal subset. Other choices may tie.";
+});
+get("saveList").addEventListener("click",()=>{if(repair)download(repair.kept_indices.map(i=>repair.words[i]),"kept.json");});
+get("saveProof").addEventListener("click",()=>download(repair,"repair.json"));
+get("saveSource").addEventListener("click",()=>{if(repair)download(repair.words,"original.json");});
+loadExample();
+</script>
+</body>
+</html>

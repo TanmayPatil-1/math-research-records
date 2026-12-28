@@ -1,0 +1,46 @@
+PASS audit examples, pair alignments, invalid input, custom alphabet, 128-token list and JSON export
+PASS repair actions, downloads, limit, reset and four additional lists through size 128
+PASS Python verification of all six JavaScript repair proofs and kept lists
+PASS JSON exports, independent Python replay, supplied source, target and deliberate alterations
+test_command_line (__main__.Tests.test_command_line) ... ok
+test_custom_and_invalid (__main__.Tests.test_custom_and_invalid) ... ok
+test_direct_subsets (__main__.Tests.test_direct_subsets) ... ok
+test_fixture (__main__.Tests.test_fixture) ... ok
+test_largest_input (__main__.Tests.test_largest_input) ... ok
+test_limit_and_both_branches (__main__.Tests.test_limit_and_both_branches) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.248s
+
+OK
+[
+  {
+    "edits": 0,
+    "index": 0,
+    "received": "0003332",
+    "status": "exact",
+    "word": "0003332"
+  },
+  {
+    "edits": 1,
+    "index": 0,
+    "received": "003332",
+    "status": "corrected",
+    "word": "0003332"
+  },
+  {
+    "edits": 2,
+    "index": 0,
+    "received": "013332",
+    "status": "corrected",
+    "word": "0003332"
+  },
+  {
+    "edits": 2,
+    "index": 2,
+    "received": "0000012",
+    "status": "corrected",
+    "word": "0110012"
+  }
+]
+PASS all user steps from the tools ZIP

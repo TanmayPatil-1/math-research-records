@@ -13,6 +13,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Short labels.** [Try the browser checker](https://macedon-labels.shimmeringdahlia6.chatgpt.site/) or [verify the repair of a 28-label list](records/short-label-audit/README.md). The [overlap study](records/short-label-audit/replacement/replace/README.md) rules out keeping seven labels from either of two known examples in any 21-label solution.
 - **Erdős #963.** [Exact threshold of 41 for eight elements with distinct four-term sums](records/erdos-963-finite/Forty.md). [All 50 extremizers](records/erdos-963-finite/Fifty.md), [finite bounds through 511](records/erdos-963-finite/README.md) and a Lean proof of the unique 86-point example inside 1 through 91.
 - **Erdős #963.** [The unique 45-point obstruction in 1 through 47](records/erdos-963-seven/README.md). Lean verifies the seventh positive threshold is at least 46 and constructs real examples of every size through 91.
 - **Erdős #774.** [Complete Lean proof](records/erdos-774-complete/README.md), [guide](records/erdos-774-complete/GUIDE.md) and [kernel replay](records/erdos-774-complete/verified.json). [Earlier proofs and attribution](records/erdos-774-prior-work.md) cover Mark Lewko’s general theorem and JenW1N’s integer solution.

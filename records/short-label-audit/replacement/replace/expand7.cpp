@@ -1,0 +1,170 @@
+// Seven retained words, with every other reference word excluded.
+// Use together with the eight-word run to cover all larger overlaps.
+#include "../symmetry/graph.hpp"
+#include <set>
+#include <tuple>
+#include <stdexcept>
+using Perm=array<int,20>;
+constexpr int K=7,target=21;
+U steps,checks,success,different_count,capacity,roots;
+int maximum;
+vector<int> reference_words;
+Bits typed;
+int answer[21];
+template<int W>struct Clique{
+    struct Set{
+        U d[W]{};
+        int count()const{int n=0;for(U v:d)n+=popcount(v);return n;}
+        bool enough(int m)const{
+            for(int j=0;j<W;j++)if((m-=popcount(d[j]))<=0)return true;
+            return false;
+        }
+        bool nonempty()const{U s=0;for(U v:d)s|=v;return s;}
+        void disable(int x){d[x/64]&=~(U(1)<<(x%64));}
+        Set meet(const Set& q)const{Set z;for(int j=0;j<W;j++)z.d[j]=d[j]&q.d[j];return z;}
+        void subtract(const Set& q){for(int j=0;j<W;j++)d[j]&=~q.d[j];}
+    };
+    Set neighbors[64*W];
+    int words[64*W],que[22][64*W];
+    int found=0;
+    void complete(){
+        checks++;bool novel=false;
+        for(int i=K;i<target;i++)novel|=!typed.at(answer[i]);
+        if(novel){
+            different_count++;
+            vector<int> v(answer,answer+target);
+            cout<<"different ";display(v);cout<<flush;
+            throw runtime_error("a distinct completion was found");
+        }
+        success++;found++;
+    }
+    void recurse(Set available,int need){
+        steps++;
+        auto& stack=que[need];
+        int n=0;
+        Set rest=available;
+        int idx=1;
+        while(rest.nonempty()){
+            if(idx<need && !rest.enough(need-idx+1))return;
+            Set layer=rest;
+            for(int i=0;i<W;i++)while(layer.d[i]){
+                int x=64*i+countr_zero(layer.d[i]);
+                layer.d[i]&=layer.d[i]-1;
+                layer.subtract(neighbors[x]);
+                rest.disable(x);
+                if(idx>=need)stack[n++]=x;
+            }
+            idx++;
+        }
+        while(n){
+            int x=stack[--n];
+            available.disable(x);
+            answer[target-need]=words[x];
+            if(need==1){complete();continue;}
+            Set next=available.meet(neighbors[x]);
+            if(next.enough(need-1))recurse(next,need-1);
+        }
+    }
+    void solve(Bits possible,int size){
+        vector<pair<int,int>> order;
+        possible.each([&](int v){
+            int d=0;
+            for(int j=0;j<int(B);j++)d+=popcount(g[v].d[j]&possible.d[j]);
+            order.emplace_back(-d,v);
+        });
+        sort(order.begin(),order.end());
+        int n=int(order.size());
+        assert(size==n&&n<=64*W);
+        Set start;
+        for(int i=0;i<n;i++){
+            words[i]=order[i].second;
+            start.d[i/64]|=U(1)<<(i%64);
+            Set& out=neighbors[i];out=Set{};
+            auto& row=g[words[i]];
+            for(int j=0;j<n;j+=64){
+                U s=0;for(int u=min(64,n-j)-1;u>=0;u--)s=(s<<1)|U(row.at(order[j+u].second));
+                out.d[j/64]=s;
+            }
+            assert(out.count()==-order[i].first);
+        }
+        found=0;
+        recurse(start,target-K);
+        assert(found==(target==20));
+    }
+};
+template<int W>void plan(Bits p,int n){
+    if(W*64>=n){
+        static Clique<W> q;
+        q.solve(p,n);
+    }else{
+        if constexpr(W<8)plan<W+1>(p,n);
+        else if constexpr(W<256)plan<W*2>(p,n);
+        else throw runtime_error("overflow");
+    }
+}
+void status(int family,U masks,U all){
+    cout<<"sample "<<family<<" anchors "<<roots<<" subsets "<<masks
+        <<" all "<<all<<" pool "<<capacity<<" peak "<<maximum<<" visits "<<steps
+        <<" total "<<checks<<" expected "<<success<<" alternatives "<<different_count<<endl;
+}
+int main(int argc,char**argv){
+    if(argc!=3)return 2;
+    int which=stoi(argv[1]);U limit=stoull(argv[2]);
+    assert(K>=1&&K<20&&target>=20&&target<=21&&which>=0&&which<=2);
+    graph(true);
+    for(int run=0;run<2;run++){
+        reference_words.clear();typed.clear();
+        for(int i=0;i<20;i++){
+            string token;cin>>token;assert(cin);
+            reference_words.push_back(word(token));typed.add(reference_words.back());
+        }
+        if(which!=2&&which!=run)continue;
+        assert(correct(reference_words)&&typed.size()==20);
+        sort(reference_words.begin(),reference_words.end(),greater<>());
+        array<int,4> p={0,1,2,3};
+        vector<Perm> sym;
+        do{for(bool r:{true,false}){
+            Perm tab;
+            bool legal=true;
+            for(int i=0;i<20;i++){
+                int z=act(reference_words[i],p,r);
+                auto it=find(reference_words.begin(),reference_words.end(),z);
+                if(it==reference_words.end()){legal=false;break;}
+                tab[i]=it-reference_words.begin();
+            }
+            if(legal)sym.push_back(tab);
+        }}while(next_permutation(p.begin(),p.end()));
+        assert(sym.size()==4);
+        vector<bool> seen(1<<20,false);
+        U all=0,masks=0;
+        steps=checks=success=different_count=capacity=roots=0;maximum=0;
+        for(unsigned current=0;current<(1u<<20);current++)if(popcount(current)==K){
+            all++;
+            if(seen[current])continue;
+            for(auto& tab:sym){
+                unsigned key=0;
+                for(int j=0;j<20;j++)if(current>>j&1)key|=1u<<tab[j];
+                if(!seen[key]){masks++;seen[key]=true;}
+            }
+            assert(seen[current]);
+            Bits pool;pool.fillall();
+            int n=0;
+            for(int j=0;j<20;j++)if(current>>j&1){
+                int x=reference_words[j];answer[n++]=x;pool.meet(g[x]);
+            }
+            for(int v:reference_words)pool.drop(v);
+            int size=pool.size();
+            assert(n==K);
+            if(size>=target-K)plan<1>(pool,size);
+            capacity+=size;maximum=max(maximum,size);
+            roots++;
+            if(roots%2500==0)status(run,masks,all);
+            if(roots==limit){
+                status(run,masks,all);cout<<"sample limit"<<endl;return 0;
+            }
+        }
+        assert(all==masks);
+        cout<<"END ";status(run,masks,all);
+    }
+    cout<<"PASS all representatives"<<endl;
+}
