@@ -8,6 +8,7 @@ record's `NOTE.md` is authoritative; this table is the index.
 
 | Record | Status label | One-line content |
 |---|---|---|
+| [Five-state perfect phylogeny](records/perfect-phylogeny-five/NOTE.md) | LEAN-VERIFIED (reduction) and EXACT COMPUTATION (finite cases) | The [proposed five-state upper bound](records/perfect-phylogeny-five/Research-note.md) awaits independent review. |
 | [Railcheck](records/digitraffic-platforms/README.md) | EXACT COMPUTATION and INDEPENDENT CROSS-VALIDATION | [Six platform IDs](records/digitraffic-platforms/NOTE.md) absent from a paired schedule across 1,225 real-time updates. [Two source fixes](records/digitraffic-platforms/patch/README.md) checked against 95 selected tests and 3,645 synthetic cases. |
 | [Transit platform warnings](records/transit-platform-warnings/README.md) | EXACT COMPUTATION and INDEPENDENT CROSS-VALIDATION | [One real-time bulletin](records/transit-platform-warnings/NOTE.md) referenced four flagged platform IDs on scheduled trips. [Four earlier schedules](records/transit-platform-warnings/static/README.md) show a risk in two proposed warning exemptions. |
 | [Short label checker](records/short-label-audit/README.md) | EXACT COMPUTATION and INDEPENDENT CROSS-VALIDATION | [32,728 one-extra-entry repairs](records/short-label-audit/VALIDATION.md) on two fixed examples. A 21-label solution can retain [at most six labels](records/short-label-audit/NOTE.md) from either example. |

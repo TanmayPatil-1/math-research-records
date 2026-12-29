@@ -3,9 +3,9 @@
 8472fd85c393391e90787d027e06ccc86689f804db01e84de71c14162aa62c29  ./CITATION.cff
 33c075d568d293ea959601746e44c1fba24e417927ccf858e4831c1e594bf59a  ./LICENSE-CODE
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSE-NOTES
-4b23af92ebbfbcd609262ab8dbe98b9ac5d12fbb624671fd5cf048712a191c3f  ./README.md
+72be5521fc3fb712fdcdb06965e046d4448901b65d1b804716a3e51548e2b6f8  ./README.md
 bc63ccb2cf76e78ff8f9dead69925f4abd35b0a5d99fbf1be6f2319c564629b9  ./REFERENCES.md
-dfee11aa23111e41638072004cc756078a97d91ee92a5063de7727dd02486870  ./STATUS.md
+075965bc3162aafd2b026df270563ba911815e39f4ad463be7e818b484536a2b  ./STATUS.md
 34b58dfe598f626f769b1225870830330193b54f277bc9692c34f1b7af9f037e  ./records/a306477-verification/NOTE.md
 5b91757c2204b393e2afac7577524207773fe237be9d4e8abe0e458ec562383f  ./records/a306477-verification/VERIFICATION.md
 034164d244f19d7dbde3d345fe4c48a5a337f52f7144e5f0daecdf184760bf9d  ./records/a306477-verification/code/check.c
@@ -458,3 +458,13 @@ f5787dec5992f5faf4f9789ed5d97b2ba1c5ab21524375109df2dd5a5ea9280a  ./records/digi
 7f472f3f8c8ee11b112797a4ded6db3e4daecf2308c4e5bc05a2b771548d925b  ./records/digitraffic-platforms/web/style.css
 01620cd5910e7978e99980aa3ee9802b3c6d6c30b491a25719d393dc5fa52a6f  ./records/digitraffic-platforms/web/test.mjs
 a00318120508089d0baa508ade12b4dd754b6315b5246aa2f9cca68f6942fe17  ./records/digitraffic-platforms/SHA256SUMS
+13cbb5d434ce3128ed16bd272a19731d10563a9f914d691246751cdd6416ad12  ./records/perfect-phylogeny-five/FREEZE.md
+b811cf274e00433967be46a46a420a559d1ceb2c90879003f1156858e268eb6e  ./records/perfect-phylogeny-five/Finite-threshold-tests.pdf
+c10a3e67678acea7099b7e4520ad18054a8de32984ef166cc931cdb756f44304  ./records/perfect-phylogeny-five/Five-state-compatibility.pdf
+e00007a7343def1d2276ca563976b0639fcbe8e388bf9e4b9e0a50ab31b2b545  ./records/perfect-phylogeny-five/Four-rigid-cores.pdf
+d5bc6a0d874fcaa6813e713777ad82531a64cb546d5565e8e28892a807d66923  ./records/perfect-phylogeny-five/NOTE.md
+0b984e2e6f4d64c141004f9f403c99c9ac62b6664e119d74c217c42107a80885  ./records/perfect-phylogeny-five/OpenBio-five-state-2026-12-28.zip
+8bf7bed2c3b78f241df6aefc9031f2ec3442d56c5062c41ad605e354560d5d08  ./records/perfect-phylogeny-five/Research-note.md
+6556af0eb066c151080c48c723bda6c4f0efd2ecfc487f9db973452b69531b3b  ./records/perfect-phylogeny-five/SHA256SUMS
+bd0f03fcd52e0fedb67f5da8e6111897eb3e493e47ef24a30e9e633fd6c35013  ./records/perfect-phylogeny-five/Sharp-local-tests.pdf
+54e7e72cdcff170cb467c32449f0ab91de41e717da0a36729d251cae8b72ac26  ./records/perfect-phylogeny-five/VERIFICATION.md
