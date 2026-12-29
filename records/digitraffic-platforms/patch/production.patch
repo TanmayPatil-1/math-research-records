@@ -1,0 +1,55 @@
+diff --git a/AvoinDataUpdater/src/main/java/fi/livi/rata/avoindata/updater/service/gtfs/realtime/FeedMessageService.java b/AvoinDataUpdater/src/main/java/fi/livi/rata/avoindata/updater/service/gtfs/realtime/FeedMessageService.java
+index d3f6970..1fa5927 100644
+--- a/AvoinDataUpdater/src/main/java/fi/livi/rata/avoindata/updater/service/gtfs/realtime/FeedMessageService.java
++++ b/AvoinDataUpdater/src/main/java/fi/livi/rata/avoindata/updater/service/gtfs/realtime/FeedMessageService.java
+@@ -253,26 +253,12 @@ public class FeedMessageService {
+             return updates; // return empty list, yes
+         }
+ 
+-        // this is then previous stop that was added to updates-list
++        // Reference for delay comparisons, independent of extra updates carrying only a platform change.
+         GtfsRealtime.TripUpdate.StopTimeUpdate previous = createStopTimeUpdate(stopSequence++, null, activeRows.get(0));
+         if(previous != null) {
+-            // if first stop and delay is negative, then
+-            // we generate a new stop with fabricated arrival that has the same delay as the departure
+-            // this is done because stop_times.txt has arrival and departure times for each stop, even for the first and last
++            // Mirror an early departure in the arrival without dropping the platform assignment.
+             if(previous.getDeparture().getDelay() < 0) {
+-                final GtfsRealtime.TripUpdate.StopTimeUpdate.Builder builder = GtfsRealtime.TripUpdate.StopTimeUpdate.newBuilder()
+-                        .setStopId(previous.getStopId())
+-                        .setStopSequence(previous.getStopSequence());
+-
+-                builder.setArrival(GtfsRealtime.TripUpdate.StopTimeEvent.newBuilder()
+-                        .setDelay(previous.getDeparture().getDelay())
+-                        .build());
+-
+-                builder.setDeparture(GtfsRealtime.TripUpdate.StopTimeEvent.newBuilder()
+-                        .setDelay(previous.getDeparture().getDelay())
+-                        .build());
+-
+-                previous = builder.build();
++                previous = previous.toBuilder().setArrival(previous.getDeparture()).build();
+             }
+ 
+             updates.add(previous);
+@@ -286,11 +272,17 @@ public class FeedMessageService {
+             if(includeStop(arrival, departure)) {
+                 final GtfsRealtime.TripUpdate.StopTimeUpdate current = createStopTimeUpdate(stopSequence++, arrival, departure);
+ 
+-                // always include cancelled rows
+-                if (current != null && (delaysDiffer(previous, current) || current.getScheduleRelationship() == GtfsRealtime.TripUpdate.StopTimeUpdate.ScheduleRelationship.SKIPPED)) {
+-                    updates.add(current);
++                if (current == null) {
++                    continue;
++                }
+ 
++                if (delaysDiffer(previous, current) || current.getScheduleRelationship() == GtfsRealtime.TripUpdate.StopTimeUpdate.ScheduleRelationship.SKIPPED) {
++                    updates.add(current);
+                     previous = current;
++                } else if (current.getStopTimeProperties().hasAssignedStopId()) {
++                    // Platform assignments apply to a single stop even when the delay is unchanged.
++                    // Keep the delay reference even if this update only has an arrival.
++                    updates.add(current);
+                 }
+             }
+         }

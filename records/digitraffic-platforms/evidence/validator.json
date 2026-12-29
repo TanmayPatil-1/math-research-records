@@ -1,0 +1,47 @@
+{
+  "jar_sha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+  "notices": [
+    {
+      "code": "big_gap_in_service",
+      "severity": "INFO",
+      "totalNotices": 25
+    },
+    {
+      "code": "missing_feed_contact_email_and_url",
+      "severity": "WARNING",
+      "totalNotices": 1
+    },
+    {
+      "code": "non_ascii_or_non_printable_char",
+      "severity": "WARNING",
+      "totalNotices": 8169
+    },
+    {
+      "code": "service_has_no_active_day_of_the_week",
+      "severity": "WARNING",
+      "totalNotices": 74
+    },
+    {
+      "code": "stop_too_far_from_shape",
+      "severity": "WARNING",
+      "totalNotices": 64
+    },
+    {
+      "code": "stops_too_close",
+      "severity": "WARNING",
+      "totalNotices": 14
+    },
+    {
+      "code": "unexpected_enum_value",
+      "severity": "WARNING",
+      "totalNotices": 598
+    }
+  ],
+  "schedule_sha256": "08cd91516de5bab08ee9495c74ea31eabedf7da0a6612e935a559d8576765e82",
+  "summary": {
+    "threads": 2,
+    "validatedAt": "2026-12-29T03:22:38Z",
+    "validatorVersion": "9.0.1"
+  },
+  "system_errors": 0
+}

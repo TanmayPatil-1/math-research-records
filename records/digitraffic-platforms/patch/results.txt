@@ -1,0 +1,30 @@
+Upstream with the five new tests only
+[ERROR] Tests run: 5, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 3.399 s <<< FAILURE! -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServicePlatformTest
+[ERROR]   FeedMessageServicePlatformTest.earlyDepartureKeepsAssignedPlatformAndBothDelays:53 expected: <A_2> but was: <>
+[ERROR]   FeedMessageServicePlatformTest.retainingAnArrivalOnlyAssignmentDoesNotHideTheNextDelayChange:101 expected: <3> but was: <2>
+[ERROR]   FeedMessageServicePlatformTest.unchangedDelayStillReportsReassignmentAtNextStop:76 expected: <2> but was: <1>
+[ERROR] Tests run: 5, Failures: 3, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+
+Patched with both existing feed message test classes
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 71.58 s -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServiceTrainUpdateTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.551 s -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServiceVehicleLocationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServicePlatformTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Patched with the twelve GTFS service test classes
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.036 s -- in fi.livi.rata.avoindata.updater.service.gtfs.TrakediaRouteServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.479 s -- in fi.livi.rata.avoindata.updater.service.gtfs.RealtimeFeedCleanupServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in fi.livi.rata.avoindata.updater.service.gtfs.GTFSWritingServiceDeleteOldZipsTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.193 s -- in fi.livi.rata.avoindata.updater.service.gtfs.GTFSShapeServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in fi.livi.rata.avoindata.updater.service.gtfs.observability.GtfsRunMetricsTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 58.17 s -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServiceTrainUpdateTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.71 s -- in fi.livi.rata.avoindata.updater.service.gtfs.GTFSDtoServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.073 s -- in fi.livi.rata.avoindata.updater.service.gtfs.GTFSServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.004 s -- in fi.livi.rata.avoindata.updater.service.gtfs.GtfsCachingTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.081 s -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServiceVehicleLocationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in fi.livi.rata.avoindata.updater.service.gtfs.InfraApiPlatformServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in fi.livi.rata.avoindata.updater.service.gtfs.FeedMessageServicePlatformTest
+[INFO] Tests run: 95, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

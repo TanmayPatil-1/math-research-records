@@ -1,0 +1,3044 @@
+{
+  "22_update_293817604987": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:18:05Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T03:14:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:15:00.000Z",
+        "stationShortCode": "ROI",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:13.000Z",
+        "scheduledTime": "2026-12-29T03:31:00.000Z",
+        "stationShortCode": "MUL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:32:13.000Z",
+        "scheduledTime": "2026-12-29T03:32:00.000Z",
+        "stationShortCode": "MUL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T04:00:00.000Z",
+        "scheduledTime": "2026-12-29T04:00:00.000Z",
+        "stationShortCode": "TRV",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T04:01:00.000Z",
+        "scheduledTime": "2026-12-29T04:01:00.000Z",
+        "stationShortCode": "TRV",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T04:35:00.000Z",
+        "scheduledTime": "2026-12-29T04:35:00.000Z",
+        "stationShortCode": "KEM",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T04:38:00.000Z",
+        "scheduledTime": "2026-12-29T04:38:00.000Z",
+        "stationShortCode": "KEM",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T05:36:00.000Z",
+        "scheduledTime": "2026-12-29T05:36:00.000Z",
+        "stationShortCode": "OL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T05:46:00.000Z",
+        "scheduledTime": "2026-12-29T05:46:00.000Z",
+        "stationShortCode": "OL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T06:45:00.000Z",
+        "scheduledTime": "2026-12-29T06:45:00.000Z",
+        "stationShortCode": "YV",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T06:47:00.000Z",
+        "scheduledTime": "2026-12-29T06:47:00.000Z",
+        "stationShortCode": "YV",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T07:24:00.000Z",
+        "scheduledTime": "2026-12-29T07:24:00.000Z",
+        "stationShortCode": "KOK",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T07:27:00.000Z",
+        "scheduledTime": "2026-12-29T07:27:00.000Z",
+        "stationShortCode": "KOK",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T08:31:00.000Z",
+        "scheduledTime": "2026-12-29T08:31:00.000Z",
+        "stationShortCode": "SK",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T08:35:00.000Z",
+        "scheduledTime": "2026-12-29T08:35:00.000Z",
+        "stationShortCode": "SK",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T09:51:00.000Z",
+        "scheduledTime": "2026-12-29T09:51:00.000Z",
+        "stationShortCode": "TPE",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T10:00:00.000Z",
+        "scheduledTime": "2026-12-29T10:00:00.000Z",
+        "stationShortCode": "TPE",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T11:22:09.000Z",
+        "scheduledTime": "2026-12-29T11:22:00.000Z",
+        "stationShortCode": "TKL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T11:23:09.000Z",
+        "scheduledTime": "2026-12-29T11:23:00.000Z",
+        "stationShortCode": "TKL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "5",
+        "liveEstimateTime": "2026-12-29T11:32:15.000Z",
+        "scheduledTime": "2026-12-29T11:32:00.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "5",
+        "liveEstimateTime": "2026-12-29T11:33:15.000Z",
+        "scheduledTime": "2026-12-29T11:33:00.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "9",
+        "liveEstimateTime": "2026-12-29T11:39:00.000Z",
+        "scheduledTime": "2026-12-29T11:39:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 22,
+    "version": 293817604987
+  },
+  "8402_update_293817604913": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:12:11Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T02:26:48.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T02:27:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:29:14.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:29:06.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:29:35.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:29:30.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:31:57.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:31:54.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:32:15.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:32:18.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:34:24.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:34:24.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:34:37.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:34:48.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:38:40.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:38:36.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:39:08.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:39:00.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:42:30.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:42:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:43:04.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:43:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:44:55.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:44:36.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:45:25.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:45:00.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:46:47.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:46:36.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:47:10.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:47:00.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:48:53.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:49:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:49:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:49:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:50:58.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:51:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:51:19.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:51:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:52:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:53:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:53:35.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:53:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:55:27.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:55:36.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:55:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:56:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:57:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:57:42.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:58:16.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:58:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:27.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:59:18.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:41.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:59:42.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:01:05.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:00:54.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:01:19.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:01:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:02:36.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:02:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:03:07.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:03:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:05:05.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:05:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:05:25.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:05:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:06:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "scheduledTime": "2026-12-29T03:07:36.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:08:11.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "scheduledTime": "2026-12-29T03:08:00.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:39.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "16",
+        "scheduledTime": "2026-12-29T03:13:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8402,
+    "version": 293817604913
+  },
+  "8404_update_293817605019": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:20:27Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T02:56:52.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T02:57:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:22.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:59:06.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:43.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:59:30.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:02:08.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:01:54.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:02:19.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:02:18.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:04:30.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:04:24.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:04:44.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:04:48.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:08:54.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:08:36.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:09:05.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:09:00.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:26.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:12:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:13:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:13:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:53.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:14:36.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:15:21.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:15:00.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:42.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:16:36.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:17:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:00.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:18:53.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:19:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:19:01.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:19:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:20:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:21:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "liveEstimateTime": "2026-12-29T03:21:35.000Z",
+        "scheduledTime": "2026-12-29T03:21:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "liveEstimateTime": "2026-12-29T03:23:08.000Z",
+        "scheduledTime": "2026-12-29T03:23:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "liveEstimateTime": "2026-12-29T03:23:32.000Z",
+        "scheduledTime": "2026-12-29T03:23:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "liveEstimateTime": "2026-12-29T03:25:36.000Z",
+        "scheduledTime": "2026-12-29T03:25:36.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "liveEstimateTime": "2026-12-29T03:26:00.000Z",
+        "scheduledTime": "2026-12-29T03:26:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:50.000Z",
+        "scheduledTime": "2026-12-29T03:27:42.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:28:14.000Z",
+        "scheduledTime": "2026-12-29T03:28:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:29:21.000Z",
+        "scheduledTime": "2026-12-29T03:29:18.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:29:45.000Z",
+        "scheduledTime": "2026-12-29T03:29:42.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:30:54.000Z",
+        "scheduledTime": "2026-12-29T03:30:54.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:31:18.000Z",
+        "scheduledTime": "2026-12-29T03:31:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:32:36.000Z",
+        "scheduledTime": "2026-12-29T03:32:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:33:00.000Z",
+        "scheduledTime": "2026-12-29T03:33:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:35:24.000Z",
+        "scheduledTime": "2026-12-29T03:35:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:35:48.000Z",
+        "scheduledTime": "2026-12-29T03:35:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "liveEstimateTime": "2026-12-29T03:37:36.000Z",
+        "scheduledTime": "2026-12-29T03:37:36.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "liveEstimateTime": "2026-12-29T03:38:00.000Z",
+        "scheduledTime": "2026-12-29T03:38:00.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "18",
+        "liveEstimateTime": "2026-12-29T03:43:00.000Z",
+        "scheduledTime": "2026-12-29T03:43:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8404,
+    "version": 293817605019
+  },
+  "8404_update_293817605104": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:26:46Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T02:56:52.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T02:57:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:22.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:59:06.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:43.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T02:59:30.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:02:08.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:01:54.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:02:19.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:02:18.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:04:30.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:04:24.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:04:44.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:04:48.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:08:54.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:08:36.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:09:05.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:09:00.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:26.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:12:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:13:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:13:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:53.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:14:36.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:15:21.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "scheduledTime": "2026-12-29T03:15:00.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:42.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:16:36.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:17:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:00.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:18:53.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:19:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:19:01.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:19:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:20:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:21:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:21:08.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:21:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:22:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:23:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:23:16.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:23:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:25:16.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:25:36.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:26:02.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:26:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:50.000Z",
+        "scheduledTime": "2026-12-29T03:27:42.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:28:14.000Z",
+        "scheduledTime": "2026-12-29T03:28:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:29:21.000Z",
+        "scheduledTime": "2026-12-29T03:29:18.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:29:45.000Z",
+        "scheduledTime": "2026-12-29T03:29:42.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:30:54.000Z",
+        "scheduledTime": "2026-12-29T03:30:54.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:31:18.000Z",
+        "scheduledTime": "2026-12-29T03:31:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:32:36.000Z",
+        "scheduledTime": "2026-12-29T03:32:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:33:00.000Z",
+        "scheduledTime": "2026-12-29T03:33:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:35:24.000Z",
+        "scheduledTime": "2026-12-29T03:35:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:35:48.000Z",
+        "scheduledTime": "2026-12-29T03:35:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "liveEstimateTime": "2026-12-29T03:37:36.000Z",
+        "scheduledTime": "2026-12-29T03:37:36.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "liveEstimateTime": "2026-12-29T03:38:00.000Z",
+        "scheduledTime": "2026-12-29T03:38:00.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "18",
+        "liveEstimateTime": "2026-12-29T03:43:00.000Z",
+        "scheduledTime": "2026-12-29T03:43:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8404,
+    "version": 293817605104
+  },
+  "8405_update_293817605008": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:19:46Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T02:33:08.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "17",
+        "scheduledTime": "2026-12-29T02:33:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:37:30.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T02:37:06.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:37:51.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T02:37:30.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:39:20.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:39:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:39:43.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:39:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:41:38.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:41:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:42:13.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:42:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:43:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:43:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:44:10.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:43:42.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:44:48.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:45:06.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:45:06.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:45:30.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:46:33.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:47:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:47:05.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:47:30.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:49:06.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:50:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:51:10.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T02:51:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:53:15.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:53:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:53:45.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:53:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:55:26.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:55:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:55:51.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:55:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:57:46.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:57:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T02:58:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:57:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T02:59:39.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:59:18.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:00:04.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T02:59:42.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:01:31.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:01:06.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:02:02.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:01:30.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:03:43.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:03:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:04:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:04:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:30.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:07:06.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:55.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:07:30.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:11:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:11:36.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:22.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:12:00.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:20.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:14:12.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:20.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:14:36.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:17:26.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:17:18.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:17:58.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:17:42.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:19:58.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "scheduledTime": "2026-12-29T03:20:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8405,
+    "version": 293817605008
+  },
+  "8577_update_293817604993": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:18:35Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T03:02:57.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "17",
+        "scheduledTime": "2026-12-29T03:03:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T03:07:06.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:20.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T03:07:30.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:08:51.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:09:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:09:17.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:09:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:11:14.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:11:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:15.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:12:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:13:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:12.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:13:42.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:15:06.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:15:30.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:31.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:30.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:19:00.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:20:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "liveEstimateTime": "2026-12-29T03:21:00.000Z",
+        "scheduledTime": "2026-12-29T03:21:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:23:06.000Z",
+        "scheduledTime": "2026-12-29T03:23:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:23:30.000Z",
+        "scheduledTime": "2026-12-29T03:23:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:25:06.000Z",
+        "scheduledTime": "2026-12-29T03:25:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:25:30.000Z",
+        "scheduledTime": "2026-12-29T03:25:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:19.000Z",
+        "scheduledTime": "2026-12-29T03:27:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:43.000Z",
+        "scheduledTime": "2026-12-29T03:27:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:29:18.000Z",
+        "scheduledTime": "2026-12-29T03:29:18.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:29:42.000Z",
+        "scheduledTime": "2026-12-29T03:29:42.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:06.000Z",
+        "scheduledTime": "2026-12-29T03:31:06.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:30.000Z",
+        "scheduledTime": "2026-12-29T03:31:30.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:33:36.000Z",
+        "scheduledTime": "2026-12-29T03:33:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:34:00.000Z",
+        "scheduledTime": "2026-12-29T03:34:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:37:13.000Z",
+        "scheduledTime": "2026-12-29T03:37:06.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:37:37.000Z",
+        "scheduledTime": "2026-12-29T03:37:30.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:41:36.000Z",
+        "scheduledTime": "2026-12-29T03:41:36.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:42:00.000Z",
+        "scheduledTime": "2026-12-29T03:42:00.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:44:12.000Z",
+        "scheduledTime": "2026-12-29T03:44:12.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:44:36.000Z",
+        "scheduledTime": "2026-12-29T03:44:36.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:47:20.000Z",
+        "scheduledTime": "2026-12-29T03:47:18.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:47:44.000Z",
+        "scheduledTime": "2026-12-29T03:47:42.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:50:00.000Z",
+        "scheduledTime": "2026-12-29T03:50:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:51:00.000Z",
+        "scheduledTime": "2026-12-29T03:51:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:59:00.000Z",
+        "scheduledTime": "2026-12-29T03:59:00.000Z",
+        "stationShortCode": "STI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8577,
+    "version": 293817604993
+  },
+  "8577_update_293817605036": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:21:37Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T03:02:57.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "17",
+        "scheduledTime": "2026-12-29T03:03:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T03:07:06.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:20.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T03:07:30.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:08:51.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:09:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:09:17.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:09:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:11:14.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:11:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:15.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:12:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:13:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:12.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:13:42.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:15:06.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:15:30.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:31.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:30.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:19:00.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:20:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:20:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:21:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:23:06.000Z",
+        "scheduledTime": "2026-12-29T03:23:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:23:30.000Z",
+        "scheduledTime": "2026-12-29T03:23:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:25:06.000Z",
+        "scheduledTime": "2026-12-29T03:25:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:25:30.000Z",
+        "scheduledTime": "2026-12-29T03:25:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:19.000Z",
+        "scheduledTime": "2026-12-29T03:27:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:43.000Z",
+        "scheduledTime": "2026-12-29T03:27:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:29:18.000Z",
+        "scheduledTime": "2026-12-29T03:29:18.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:29:42.000Z",
+        "scheduledTime": "2026-12-29T03:29:42.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:06.000Z",
+        "scheduledTime": "2026-12-29T03:31:06.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:30.000Z",
+        "scheduledTime": "2026-12-29T03:31:30.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:33:36.000Z",
+        "scheduledTime": "2026-12-29T03:33:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:34:00.000Z",
+        "scheduledTime": "2026-12-29T03:34:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:37:13.000Z",
+        "scheduledTime": "2026-12-29T03:37:06.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:37:37.000Z",
+        "scheduledTime": "2026-12-29T03:37:30.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:41:36.000Z",
+        "scheduledTime": "2026-12-29T03:41:36.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:42:00.000Z",
+        "scheduledTime": "2026-12-29T03:42:00.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:44:12.000Z",
+        "scheduledTime": "2026-12-29T03:44:12.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:44:36.000Z",
+        "scheduledTime": "2026-12-29T03:44:36.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:47:20.000Z",
+        "scheduledTime": "2026-12-29T03:47:18.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:47:44.000Z",
+        "scheduledTime": "2026-12-29T03:47:42.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:50:00.000Z",
+        "scheduledTime": "2026-12-29T03:50:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:51:00.000Z",
+        "scheduledTime": "2026-12-29T03:51:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:59:00.000Z",
+        "scheduledTime": "2026-12-29T03:59:00.000Z",
+        "stationShortCode": "STI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8577,
+    "version": 293817605036
+  },
+  "8577_update_293817605104": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:26:46Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T03:02:57.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "17",
+        "scheduledTime": "2026-12-29T03:03:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:09.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T03:07:06.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:07:20.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "11",
+        "scheduledTime": "2026-12-29T03:07:30.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:08:51.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:09:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:09:17.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:09:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:11:14.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:11:36.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:12:15.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:12:00.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:13:18.000Z",
+        "stationShortCode": "VMO",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:12.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:13:42.000Z",
+        "stationShortCode": "VMO",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:49.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:15:06.000Z",
+        "stationShortCode": "PJM",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:14:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:15:30.000Z",
+        "stationShortCode": "PJM",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:31.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:06.000Z",
+        "stationShortCode": "MÄK",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:16:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:17:30.000Z",
+        "stationShortCode": "MÄK",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:19:00.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:20:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:20:59.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "4",
+        "scheduledTime": "2026-12-29T03:21:00.000Z",
+        "stationShortCode": "LPV",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:23:03.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:23:06.000Z",
+        "stationShortCode": "KIL",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:23:21.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:23:30.000Z",
+        "stationShortCode": "KIL",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:25:00.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:25:06.000Z",
+        "stationShortCode": "KEA",
+        "type": "ARRIVAL"
+      },
+      {
+        "actualTime": "2026-12-29T03:25:22.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:25:30.000Z",
+        "stationShortCode": "KEA",
+        "type": "DEPARTURE"
+      },
+      {
+        "actualTime": "2026-12-29T03:27:18.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "scheduledTime": "2026-12-29T03:27:06.000Z",
+        "stationShortCode": "KNI",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:27:43.000Z",
+        "scheduledTime": "2026-12-29T03:27:30.000Z",
+        "stationShortCode": "KNI",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:29:18.000Z",
+        "scheduledTime": "2026-12-29T03:29:18.000Z",
+        "stationShortCode": "KVH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:29:42.000Z",
+        "scheduledTime": "2026-12-29T03:29:42.000Z",
+        "stationShortCode": "KVH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:06.000Z",
+        "scheduledTime": "2026-12-29T03:31:06.000Z",
+        "stationShortCode": "TRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:31:30.000Z",
+        "scheduledTime": "2026-12-29T03:31:30.000Z",
+        "stationShortCode": "TRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:33:36.000Z",
+        "scheduledTime": "2026-12-29T03:33:36.000Z",
+        "stationShortCode": "EPO",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:34:00.000Z",
+        "scheduledTime": "2026-12-29T03:34:00.000Z",
+        "stationShortCode": "EPO",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:37:13.000Z",
+        "scheduledTime": "2026-12-29T03:37:06.000Z",
+        "stationShortCode": "KLH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:37:37.000Z",
+        "scheduledTime": "2026-12-29T03:37:30.000Z",
+        "stationShortCode": "KLH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:41:36.000Z",
+        "scheduledTime": "2026-12-29T03:41:36.000Z",
+        "stationShortCode": "MAS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:42:00.000Z",
+        "scheduledTime": "2026-12-29T03:42:00.000Z",
+        "stationShortCode": "MAS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:44:12.000Z",
+        "scheduledTime": "2026-12-29T03:44:12.000Z",
+        "stationShortCode": "JRS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:44:36.000Z",
+        "scheduledTime": "2026-12-29T03:44:36.000Z",
+        "stationShortCode": "JRS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:47:20.000Z",
+        "scheduledTime": "2026-12-29T03:47:18.000Z",
+        "stationShortCode": "TOL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:47:44.000Z",
+        "scheduledTime": "2026-12-29T03:47:42.000Z",
+        "stationShortCode": "TOL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:50:00.000Z",
+        "scheduledTime": "2026-12-29T03:50:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "1",
+        "liveEstimateTime": "2026-12-29T03:51:00.000Z",
+        "scheduledTime": "2026-12-29T03:51:00.000Z",
+        "stationShortCode": "KKN",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:59:00.000Z",
+        "scheduledTime": "2026-12-29T03:59:00.000Z",
+        "stationShortCode": "STI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8577,
+    "version": 293817605104
+  },
+  "8811_update_293817605103": {
+    "date": "2026-12-29",
+    "fetched": "2026-12-29T03:26:36Z",
+    "rows": [
+      {
+        "actualTime": "2026-12-29T03:25:55.000Z",
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "5",
+        "scheduledTime": "2026-12-29T03:26:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:29:37.000Z",
+        "scheduledTime": "2026-12-29T03:29:42.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:30:06.000Z",
+        "scheduledTime": "2026-12-29T03:30:06.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:32:36.000Z",
+        "scheduledTime": "2026-12-29T03:32:36.000Z",
+        "stationShortCode": "KÄP",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:33:00.000Z",
+        "scheduledTime": "2026-12-29T03:33:00.000Z",
+        "stationShortCode": "KÄP",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:34:36.000Z",
+        "scheduledTime": "2026-12-29T03:34:36.000Z",
+        "stationShortCode": "OLK",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:35:00.000Z",
+        "scheduledTime": "2026-12-29T03:35:00.000Z",
+        "stationShortCode": "OLK",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:37:06.000Z",
+        "scheduledTime": "2026-12-29T03:37:06.000Z",
+        "stationShortCode": "PMK",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:37:30.000Z",
+        "scheduledTime": "2026-12-29T03:37:30.000Z",
+        "stationShortCode": "PMK",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:39:06.000Z",
+        "scheduledTime": "2026-12-29T03:39:06.000Z",
+        "stationShortCode": "ML",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:39:30.000Z",
+        "scheduledTime": "2026-12-29T03:39:30.000Z",
+        "stationShortCode": "ML",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:41:06.000Z",
+        "scheduledTime": "2026-12-29T03:41:06.000Z",
+        "stationShortCode": "TNA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:41:30.000Z",
+        "scheduledTime": "2026-12-29T03:41:30.000Z",
+        "stationShortCode": "TNA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:43:06.000Z",
+        "scheduledTime": "2026-12-29T03:43:06.000Z",
+        "stationShortCode": "PLA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:43:30.000Z",
+        "scheduledTime": "2026-12-29T03:43:30.000Z",
+        "stationShortCode": "PLA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "5",
+        "liveEstimateTime": "2026-12-29T03:45:47.000Z",
+        "scheduledTime": "2026-12-29T03:45:36.000Z",
+        "stationShortCode": "TKL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "5",
+        "liveEstimateTime": "2026-12-29T03:46:11.000Z",
+        "scheduledTime": "2026-12-29T03:46:00.000Z",
+        "stationShortCode": "TKL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:47:51.000Z",
+        "scheduledTime": "2026-12-29T03:47:36.000Z",
+        "stationShortCode": "HKH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T03:48:15.000Z",
+        "scheduledTime": "2026-12-29T03:48:00.000Z",
+        "stationShortCode": "HKH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:50:38.000Z",
+        "scheduledTime": "2026-12-29T03:50:30.000Z",
+        "stationShortCode": "LNÄ",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:51:02.000Z",
+        "scheduledTime": "2026-12-29T03:50:54.000Z",
+        "stationShortCode": "LNÄ",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:53:57.000Z",
+        "scheduledTime": "2026-12-29T03:53:54.000Z",
+        "stationShortCode": "LEN",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:54:21.000Z",
+        "scheduledTime": "2026-12-29T03:54:18.000Z",
+        "stationShortCode": "LEN",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:55:48.000Z",
+        "scheduledTime": "2026-12-29T03:55:48.000Z",
+        "stationShortCode": "AVP",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T03:56:12.000Z",
+        "scheduledTime": "2026-12-29T03:56:12.000Z",
+        "stationShortCode": "AVP",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:00:36.000Z",
+        "scheduledTime": "2026-12-29T04:00:36.000Z",
+        "stationShortCode": "KTÖ",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:01:00.000Z",
+        "scheduledTime": "2026-12-29T04:01:00.000Z",
+        "stationShortCode": "KTÖ",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:02:56.000Z",
+        "scheduledTime": "2026-12-29T04:02:54.000Z",
+        "stationShortCode": "VEH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:03:20.000Z",
+        "scheduledTime": "2026-12-29T04:03:18.000Z",
+        "stationShortCode": "VEH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:04:40.000Z",
+        "scheduledTime": "2026-12-29T04:04:36.000Z",
+        "stationShortCode": "VKS",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:05:04.000Z",
+        "scheduledTime": "2026-12-29T04:05:00.000Z",
+        "stationShortCode": "VKS",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:06:18.000Z",
+        "scheduledTime": "2026-12-29T04:06:18.000Z",
+        "stationShortCode": "MRL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:06:42.000Z",
+        "scheduledTime": "2026-12-29T04:06:42.000Z",
+        "stationShortCode": "MRL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:07:56.000Z",
+        "scheduledTime": "2026-12-29T04:07:48.000Z",
+        "stationShortCode": "LOH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:08:20.000Z",
+        "scheduledTime": "2026-12-29T04:08:12.000Z",
+        "stationShortCode": "LOH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:09:36.000Z",
+        "scheduledTime": "2026-12-29T04:09:36.000Z",
+        "stationShortCode": "MYR",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:10:00.000Z",
+        "scheduledTime": "2026-12-29T04:10:00.000Z",
+        "stationShortCode": "MYR",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:11:39.000Z",
+        "scheduledTime": "2026-12-29T04:11:36.000Z",
+        "stationShortCode": "MLO",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:12:03.000Z",
+        "scheduledTime": "2026-12-29T04:12:00.000Z",
+        "stationShortCode": "MLO",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:13:43.000Z",
+        "scheduledTime": "2026-12-29T04:13:36.000Z",
+        "stationShortCode": "KAN",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:14:07.000Z",
+        "scheduledTime": "2026-12-29T04:14:00.000Z",
+        "stationShortCode": "KAN",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:15:39.000Z",
+        "scheduledTime": "2026-12-29T04:15:36.000Z",
+        "stationShortCode": "POH",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "2",
+        "liveEstimateTime": "2026-12-29T04:16:03.000Z",
+        "scheduledTime": "2026-12-29T04:16:00.000Z",
+        "stationShortCode": "POH",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T04:17:48.000Z",
+        "scheduledTime": "2026-12-29T04:17:48.000Z",
+        "stationShortCode": "HPL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T04:18:12.000Z",
+        "scheduledTime": "2026-12-29T04:18:12.000Z",
+        "stationShortCode": "HPL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T04:20:24.000Z",
+        "scheduledTime": "2026-12-29T04:20:06.000Z",
+        "stationShortCode": "ILA",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "3",
+        "liveEstimateTime": "2026-12-29T04:20:48.000Z",
+        "scheduledTime": "2026-12-29T04:20:30.000Z",
+        "stationShortCode": "ILA",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "liveEstimateTime": "2026-12-29T04:22:36.000Z",
+        "scheduledTime": "2026-12-29T04:22:36.000Z",
+        "stationShortCode": "PSL",
+        "type": "ARRIVAL"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "10",
+        "liveEstimateTime": "2026-12-29T04:23:00.000Z",
+        "scheduledTime": "2026-12-29T04:23:00.000Z",
+        "stationShortCode": "PSL",
+        "type": "DEPARTURE"
+      },
+      {
+        "cancelled": false,
+        "commercialStop": true,
+        "commercialTrack": "16",
+        "liveEstimateTime": "2026-12-29T04:28:00.000Z",
+        "scheduledTime": "2026-12-29T04:28:00.000Z",
+        "stationShortCode": "HKI",
+        "type": "ARRIVAL"
+      }
+    ],
+    "train": 8811,
+    "version": 293817605103
+  }
+}

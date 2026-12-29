@@ -1,0 +1,3 @@
+before cases=3645 controls=135 failed_cases=1734 early_loss=810 missing_update=1188 changed_base_timing=0
+after cases=3645 controls=135 failed_cases=0 early_loss=0 missing_update=0 changed_base_timing=0
+PASS identical control rows ordinary_sha256=05e779cd5dc2316598fc908c22b7385fe10ade50f8bd9610abdf5e5395dcb344

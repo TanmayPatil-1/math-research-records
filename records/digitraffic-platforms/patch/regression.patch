@@ -1,0 +1,114 @@
+diff --git a/AvoinDataUpdater/src/test/java/fi/livi/rata/avoindata/updater/service/gtfs/FeedMessageServicePlatformTest.java b/AvoinDataUpdater/src/test/java/fi/livi/rata/avoindata/updater/service/gtfs/FeedMessageServicePlatformTest.java
+new file mode 100644
+index 0000000..73e3e18
+--- /dev/null
++++ b/AvoinDataUpdater/src/test/java/fi/livi/rata/avoindata/updater/service/gtfs/FeedMessageServicePlatformTest.java
+@@ -0,0 +1,108 @@
++package fi.livi.rata.avoindata.updater.service.gtfs;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.when;
++
++import java.time.LocalDate;
++import java.time.LocalTime;
++import java.time.ZoneOffset;
++import java.util.List;
++
++import org.junit.jupiter.api.Test;
++
++import com.google.transit.realtime.GtfsRealtime.TripUpdate.StopTimeUpdate;
++
++import fi.livi.rata.avoindata.common.dao.gtfs.GTFSTripRepository;
++import fi.livi.rata.avoindata.common.domain.common.TrainId;
++import fi.livi.rata.avoindata.common.domain.gtfs.GTFSTrain;
++import fi.livi.rata.avoindata.common.domain.gtfs.GTFSTrip;
++import fi.livi.rata.avoindata.updater.service.gtfs.realtime.FeedMessageService;
++
++class FeedMessageServicePlatformTest {
++    // Keep every row outside the past-stop filter, including near midnight.
++    private final LocalDate date = LocalDate.now(ZoneOffset.UTC).plusDays(1);
++
++    private GTFSTrain train(final long delayMinutes) {
++        return new GTFSTrainBuilder(new TrainId(1, date), LocalTime.NOON)
++                .departure("A", 0).rowActualTime(delayMinutes)
++                .arrival("B", 10).rowActualTime(delayMinutes)
++                .departure("B", 11).rowActualTime(delayMinutes)
++                .arrival("C", 20).rowActualTime(delayMinutes)
++                .build();
++    }
++
++    private List<StopTimeUpdate> updates(final GTFSTrain train) {
++        final GTFSTripRepository trips = mock(GTFSTripRepository.class);
++        when(trips.findAll()).thenReturn(List.of(new GTFSTrip(1L, date, date, "trip", "route", 2L)));
++        return new FeedMessageService(trips).createTripUpdateFeedMessage(List.of(train))
++                .getEntity(0).getTripUpdate().getStopTimeUpdateList();
++    }
++
++    @Test
++    void earlyDepartureKeepsAssignedPlatformAndBothDelays() {
++        final GTFSTrain train = train(-1);
++        final var first = train.timeTableRows.get(0);
++        first.commercialTrack = "2";
++        first.commercialTrackChanged = first.scheduledTime.minusMinutes(5);
++
++        final StopTimeUpdate update = updates(train).getFirst();
++        assertEquals(1, update.getStopSequence());
++        assertEquals("A_2", update.getStopTimeProperties().getAssignedStopId());
++        assertFalse(update.hasStopId());
++        assertEquals(-60, update.getArrival().getDelay());
++        assertEquals(-60, update.getDeparture().getDelay());
++    }
++
++    @Test
++    void earlyDepartureKeepsOrdinaryStopId() {
++        final StopTimeUpdate update = updates(train(-1)).getFirst();
++        assertEquals("A_0", update.getStopId());
++        assertFalse(update.hasStopTimeProperties());
++        assertEquals(-60, update.getArrival().getDelay());
++        assertEquals(-60, update.getDeparture().getDelay());
++    }
++
++    @Test
++    void unchangedDelayStillReportsReassignmentAtNextStop() {
++        final GTFSTrain train = train(2);
++        final var arrival = train.timeTableRows.get(1);
++        arrival.commercialTrack = "3";
++        arrival.commercialTrackChanged = arrival.scheduledTime.minusMinutes(5);
++
++        final List<StopTimeUpdate> updates = updates(train);
++        assertEquals(2, updates.size());
++        final StopTimeUpdate second = updates.get(1);
++        assertEquals(2, second.getStopSequence());
++        assertEquals("B_3", second.getStopTimeProperties().getAssignedStopId());
++        assertFalse(second.hasStopId());
++        assertEquals(120, second.getArrival().getDelay());
++        assertEquals(120, second.getDeparture().getDelay());
++    }
++
++    @Test
++    void unchangedDelayStillSuppressesOrdinaryStops() {
++        final List<StopTimeUpdate> updates = updates(train(2));
++        assertEquals(1, updates.size());
++        assertEquals("A_0", updates.getFirst().getStopId());
++    }
++
++    @Test
++    void retainingAnArrivalOnlyAssignmentDoesNotHideTheNextDelayChange() {
++        final GTFSTrain train = train(2);
++        train.timeTableRows.get(1).unknownTrack = true;
++        train.timeTableRows.get(2).actualTime = null;
++        final var last = train.timeTableRows.get(3);
++        last.actualTime = last.scheduledTime;
++
++        final List<StopTimeUpdate> updates = updates(train);
++        assertEquals(3, updates.size());
++        assertEquals("B_0", updates.get(1).getStopTimeProperties().getAssignedStopId());
++        assertFalse(updates.get(1).hasDeparture());
++        assertEquals(3, updates.get(2).getStopSequence());
++        assertTrue(updates.get(2).getArrival().hasDelay());
++        assertEquals(0, updates.get(2).getArrival().getDelay());
++    }
++}

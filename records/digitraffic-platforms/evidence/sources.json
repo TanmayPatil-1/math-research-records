@@ -1,0 +1,129 @@
+{
+  "archive": {
+    "request": "2026-12-29T03:29:37.394226+00:00",
+    "response": "2026-12-29T03:29:39.439444+00:00",
+    "sha256": "08cd91516de5bab08ee9495c74ea31eabedf7da0a6612e935a559d8576765e82",
+    "size": 3139255,
+    "url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger-stops.zip?on_date=2026-12-29"
+  },
+  "credit": "Source: Fintraffic / digitraffic.fi, license CC BY 4.0",
+  "documentation": "https://www.digitraffic.fi/en/railway-traffic/#gtfs",
+  "history": {
+    "22": {
+      "request": "2026-12-29T03:25:53.678697+00:00",
+      "response": "2026-12-29T03:25:54.681139+00:00",
+      "sha256": "9bb961ee8c157655da3f257d14318b33fcf68437d22eaf740e716cb249b2ab53",
+      "size": 347356,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/history/2026-12-29/22"
+    },
+    "8402": {
+      "request": "2026-12-29T03:27:06.110485+00:00",
+      "response": "2026-12-29T03:27:06.869044+00:00",
+      "sha256": "629b65c168b032301b2684a0a0a9c21e69bfaaf93b7b7fdd515e6a09395c3e21",
+      "size": 682122,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/history/2026-12-29/8402"
+    },
+    "8404": {
+      "request": "2026-12-29T03:29:49.273311+00:00",
+      "response": "2026-12-29T03:29:49.678535+00:00",
+      "sha256": "e3db3ca5b9ac02331b8b8fa303d49cab336f8afc77e202956695842ab6116fa9",
+      "size": 498504,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/history/2026-12-29/8404"
+    },
+    "8405": {
+      "request": "2026-12-29T03:27:07.315557+00:00",
+      "response": "2026-12-29T03:27:07.828690+00:00",
+      "sha256": "5e945c2d43311cec394504f01db7c5161e39d8a320e854bf058d007372c6d752",
+      "size": 641601,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/history/2026-12-29/8405"
+    },
+    "8577": {
+      "request": "2026-12-29T03:27:06.870470+00:00",
+      "response": "2026-12-29T03:27:07.314465+00:00",
+      "sha256": "5de0ff2e59a7a94133fcfaa70986c29526eab18acd32c76ce119700bf6cd2331",
+      "size": 393413,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/history/2026-12-29/8577"
+    },
+    "8811": {
+      "request": "2026-12-29T03:29:27.748500+00:00",
+      "response": "2026-12-29T03:29:28.739346+00:00",
+      "sha256": "572a37f1d8926c21260bf08118639370abc1637b9b9bf990fddcbe7202755c9a",
+      "size": 95574,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/history/2026-12-29/8811"
+    }
+  },
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "netex": {
+    "request": "2026-12-29T03:53:10.629298+00:00",
+    "response": "2026-12-29T03:53:11.989930+00:00",
+    "sha256": "fcbbd19bc1e4831c4d6a67a229e1e0c5f1348c474cbd62acfc8a5048909e92b6",
+    "size": 1686524,
+    "url": "https://rata.digitraffic.fi/api/v1/netex/FTR-netex.zip"
+  },
+  "schedule": {
+    "request": "2026-12-29T03:22:16.777776+00:00",
+    "response": "2026-12-29T03:22:18.338888+00:00",
+    "sha256": "08cd91516de5bab08ee9495c74ea31eabedf7da0a6612e935a559d8576765e82",
+    "size": 3139255,
+    "url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger-stops.zip"
+  },
+  "tables": {
+    "calendar.txt": {
+      "sha256": "5a445258f3b54ebe17d9eacbed763838b068c25de19f2cfb84465b5f882d3196",
+      "size": 712036
+    },
+    "calendar_dates.txt": {
+      "sha256": "dcf60ac8392a9e8008053d2f393a35c0297a227930d78c0c56343ee686f31d06",
+      "size": 196391
+    },
+    "feed_info.txt": {
+      "sha256": "e8b2d57296d9f072feff28174ee9252ca5a288519bb4312de5dddc8302c679ae",
+      "size": 194
+    },
+    "stop_times.txt": {
+      "sha256": "fcb73e5ec2dea1e405d442d57a76844ee7079dc138dd9f2ebadc45adac43805c",
+      "size": 6903363
+    },
+    "stops.txt": {
+      "sha256": "d1dc01de1d043648ef43c222e92e3b732c819ac6533eba43d5b2553c91820896",
+      "size": 39682
+    },
+    "trips.txt": {
+      "sha256": "51e6d29235c49fdbbcd657a22988f0e2547c2b2e2f794d19f6f6c52adf7ab7fd",
+      "size": 1202167
+    }
+  },
+  "updates": {
+    "20261229T032048Z.pb": {
+      "request": "2026-12-29T03:21:52.806761+00:00",
+      "response": "2026-12-29T03:21:53.178222+00:00",
+      "sha256": "bb6c0c6ef6d9007d9acea7d4c19f7f6dd5ebde82f0d4a8eff65c85626b57fb31",
+      "size": 11477,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-rt-updates"
+    },
+    "20261229T032148Z.pb": {
+      "request": "2026-12-29T03:23:37.141511+00:00",
+      "response": "2026-12-29T03:23:37.539753+00:00",
+      "sha256": "42d9ce8b0639620fd1eb985294067105c75849696301152054ffbfbd59b4dccd",
+      "size": 11659,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-rt-updates"
+    },
+    "20261229T032648Z.pb": {
+      "request": "2026-12-29T03:27:07.829863+00:00",
+      "response": "2026-12-29T03:27:08.132611+00:00",
+      "sha256": "15bde5dd44e31b228241c444a63d31f3fff5824364048ec744dda45ca7f4d5ab",
+      "size": 12805,
+      "url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-rt-updates"
+    }
+  },
+  "xml": {
+    "FTR_L_Helsinki-Kirkkonummi-Siuntio.xml": {
+      "sha256": "1bd02236febc116e16e94dc8be0acd72b1e1cd0650392ce9e9bd302c24cfa0ae",
+      "size": 1637854
+    },
+    "_FTR_shared_data.xml": {
+      "sha256": "0c70c692bf33c0248db2ac90dd61ae4fe24f5258b6a8f7551c8ff8580ba9f4af",
+      "size": 2738667
+    }
+  }
+}

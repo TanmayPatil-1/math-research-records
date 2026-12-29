@@ -13,6 +13,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Railcheck.** [Check real-time stop IDs offline](records/digitraffic-platforms/README.md) or inspect [11 train visits](records/digitraffic-platforms/NOTE.md) with platform IDs missing from the timetable. A separate [tested Java patch](records/digitraffic-platforms/patch/README.md) preserves assignments when a train leaves early or a delay stays the same.
 - **Transit data.** [Four platforms in live predictions](records/transit-platform-warnings/README.md) had no scheduled stop times. The [one-page example](records/transit-platform-warnings/brief.pdf) shows why a feed editor should check real-time references before removing a stop ID.
 - **Short labels.** [Try the browser checker](https://macedon-labels.shimmeringdahlia6.chatgpt.site/) or [verify the repair of a 28-label list](records/short-label-audit/README.md). The [overlap study](records/short-label-audit/replacement/replace/README.md) rules out keeping seven labels from either of two known examples in any 21-label solution.
 - **Erdős #963.** [Exact threshold of 41 for eight elements with distinct four-term sums](records/erdos-963-finite/Forty.md). [All 50 extremizers](records/erdos-963-finite/Fifty.md), [finite bounds through 511](records/erdos-963-finite/README.md) and a Lean proof of the unique 86-point example inside 1 through 91.

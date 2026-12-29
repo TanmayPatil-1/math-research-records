@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Railcheck · GTFS stop ID checker</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="brandline">
+      <div class="brand"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#a6f1b9"/><g stroke="#123e35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8v18M10 21c0-6 14-5 14-13M24 26v-9"/><circle cx="10" cy="8" r="2" fill="#123e35"/><circle cx="24" cy="26" r="2" fill="#123e35"/></g></svg> Railcheck</div>
+      <span class="local"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg> Offline · Files stay on this device</span>
+    </div>
+    <div class="intro">
+      <div><h1>Can your schedule find every stop?</h1>
+      <p>Compare GTFS Realtime stop IDs and platform assignments with <code>stops.txt</code>.</p></div>
+      <button id="pick" class="accent" aria-expanded="false" aria-controls="form" type="button">Check your files</button>
+    </div>
+    <div id="form" hidden>
+      <div class="fileline">
+        <label>1 &nbsp; Schedule ZIP or stops.txt<input id="schedule" type="file" accept=".txt,.zip,.csv"></label>
+        <label>2 &nbsp; Full TripUpdates files<input id="feeds" type="file" multiple></label>
+        <button id="run" class="accent" type="button">Compare files</button>
+      </div>
+      <p>Choose a matching schedule and 1–8 full protobuf bulletins. Use trusted files up to 128 MiB for the ZIP, 32 MiB for stops.txt and 64 MiB total for bulletins.</p>
+      <p id="warning" role="alert" hidden></p>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <noscript>This offline checker needs JavaScript. You can also use the Python edition.</noscript>
+  <section id="report" aria-labelledby="heading">
+    <div class="topline">
+      <div><div id="kind" class="eyebrow"></div>
+      <h2 id="heading">Reading the example…</h2><p id="source"></p></div>
+      <div class="actions">
+        <button id="demo" type="button" hidden>Load example</button>
+        <button id="save" type="button" disabled><span aria-hidden="true">↓</span> Export all JSON</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="primary"><span>Missing stop IDs</span><strong id="missing">—</strong><small id="affected"></small></div>
+      <div><span>Stop updates</span><strong id="updates">—</strong><small id="nfiles"></small></div>
+      <div><span>Assignments</span><strong id="assignments">—</strong><small>Explicit platform IDs</small></div>
+      <div><span>Blank fields</span><strong id="blanks">—</strong><small>Rows with an empty ID</small></div>
+    </div>
+    <div class="note" id="notice" aria-live="polite"></div>
+    <div class="panel">
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter stop updates">
+          <button type="button" value="missing" aria-pressed="true">Missing</button>
+          <button type="button" value="blank" aria-pressed="false">Blank</button>
+          <button type="button" value="assigned" aria-pressed="false">Assigned</button>
+          <button type="button" value="all" aria-pressed="false">All updates</button>
+        </div>
+        <label class="search"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg><input id="query" type="search" placeholder="Search trip, stop or file" aria-label="Search by trip, stop or file" maxlength="150"></label>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Stop updates">
+        <table role="table"><thead role="rowgroup"><tr role="row"><th>Stop ID</th><th>Assigned ID</th><th>Trip ID</th><th>Seq.</th><th>Bulletin · UTC</th><th>Lookup</th></tr></thead><tbody id="rows" role="rowgroup"></tbody></table>
+      </div>
+      <div class="pagination"><span id="range" aria-live="polite"></span><div><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div></div>
+    </div>
+    <p class="help">An em dash means the field is absent. “Blank” means it was sent empty. A stop sequence alone can identify a visit. Rows can repeat across bulletins.</p>
+  </section>
+  <details id="method">
+    <summary>What the check covers</summary>
+    <p>Each nonempty <code>stop_id</code> and <code>stop_time_properties.assigned_stop_id</code> is looked up exactly in the supplied stop list. A missing ID might reflect a schedule mismatch. A match establishes only that the ID exists. The table includes updates with any trip or stop status, including skipped stops.</p>
+    <p>The JSON includes every row, its source index, original values, status codes and flags. Distinct missing IDs count once. Blank, conflicting and missing flags can overlap. An assignment counts only when its ID is nonempty.</p>
+    <p>For service dates, stop sequences and parent stations, use the <a href="https://github.com/TanmayPatil-1/math-research-records/tree/main/records/digitraffic-platforms" target="_blank" rel="noreferrer">Python checker and case study</a>. This page does no routing, schedule validation or live tracking.</p>
+    <ol id="filelist" class="mono"></ol>
+  </details>
+  <footer>
+    <span>Macedon / Railcheck 1.0</span>
+    <div>Example data from <a href="https://www.digitraffic.fi/en/railway-traffic/#gtfs" target="_blank" rel="noreferrer">Fintraffic / digitraffic.fi</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a><br>Extracted stop list and three archived bulletins, 29 Dec 2026.</div>
+  </footer>
+  <details><summary>Credits and software licenses</summary><p>Tanmay Patil directed the project. OpenAI Codex wrote and tested the software. An independent analysis with no agency endorsement.</p><pre><!--LICENSES--></pre></details>
+</main>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

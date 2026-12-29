@@ -1,0 +1,12 @@
+train,sequence,station,planned_departure,scheduled_gtfs,scheduled_quay,realtime_gtfs,candidate_quay
+8402,10,Kera,4:51:30,KEA_2,FSR:Quay:2377,KEA_4,FSR:Quay:101150
+8402,11,Kilo,4:53:30,KIL_2,FSR:Quay:101151,KIL_4,FSR:Quay:754
+8404,8,Koivuhovi,5:17:00,KVH_2,FSR:Quay:101147,KVH_4,FSR:Quay:841
+8404,10,Kera,5:21:30,KEA_2,FSR:Quay:2377,KEA_4,FSR:Quay:101150
+8404,11,Kilo,5:23:30,KIL_2,FSR:Quay:101151,KIL_4,FSR:Quay:754
+8405,9,Kilo,4:53:30,KIL_1,FSR:Quay:101152,KIL_3,FSR:Quay:751
+8405,10,Kera,4:55:30,KEA_1,FSR:Quay:2374,KEA_3,FSR:Quay:101149
+8405,12,Koivuhovi,4:59:42,KVH_1,FSR:Quay:101148,KVH_3,FSR:Quay:844
+8577,9,Kilo,5:23:30,KIL_1,FSR:Quay:101152,KIL_3,FSR:Quay:751
+8577,10,Kera,5:25:30,KEA_1,FSR:Quay:2374,KEA_3,FSR:Quay:101149
+8577,12,Koivuhovi,5:29:42,KVH_1,FSR:Quay:101148,KVH_3,FSR:Quay:844
