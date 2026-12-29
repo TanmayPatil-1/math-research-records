@@ -1,0 +1,11 @@
+PASS all official warning IDs
+Full schedule verified
+142 warnings | 22723 stop updates | 6 references | 4 matched
+79951504 70001 -> Forest Hills-01 direct-reference
+79951505 70001 -> Forest Hills-02 direct-reference
+80072546 70504 -> Union Square-02 direct-reference
+80151661 70061 -> Alewife-02 direct-reference
+ADDED-1585205064 - -> Oak Grove-02 excluded-trip-ADDED
+NorthFall26WKDYBase-882022-3039 BNT-0000 -> BNT-0000-08 excluded-trip-CANCELED
+PASS 1,690 entities and 22,723 stop updates agree on the projected fields
+PASS 142 warnings, 6 references, 1 added, 1 canceled, 4 exact transitions

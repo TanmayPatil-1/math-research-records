@@ -1,0 +1,27 @@
+# What was checked
+
+This is an engineering audit of two proposed changes to one warning. The baseline is [MobilityData GTFS Schedule Validator v9.0.1](https://github.com/MobilityData/gtfs-validator/releases/tag/v9.0.1). The [rule source](https://github.com/MobilityData/gtfs-validator/blob/037da041e995dd27fff6851a74a964bd205cc610/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidator.java) was byte-identical at the release tag and the checked master revision. The source blob ID is `282faa293d3de1dd5b184b721645d72fc2a3f3b0`.
+
+## Sample and provenance
+
+The initial example came from the public [Mobility Database catalog](https://files.mobilitydatabase.org/feeds_v2.csv), feed mdb-437. Its downloaded schedule was byte-identical to the MBTA archive starting December 17. After observing the effect, we selected three earlier service dates at three-month intervals in 2026, June 1, September 1 and December 1. We used the schedule covering each date in the [MBTA archive index](https://cdn.mbta.com/archive/archived_feeds.txt). These are retrospective checks within one agency. Operator schedules overlap in stops, services and definitions.
+
+Archive dates represent service coverage. The [MBTA documentation](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/reference/gtfs-archive.md) explains how corrected archives can replace earlier versions. The archives may change. [sources.json](sources.json) gives each ZIP digest, four input table digests and the date passed to the validator. The offline replay stops on a digest mismatch. A fresh run on a revised feed is a new observation.
+
+To investigate a changed feed, download it separately and run `python3 -IB audit.py path/to/feed.zip --details`. This reports the recalculation without marking it as an official comparison. The script expects the MBTA fields listed below, a complete set of route, trip and stop references, and the standard files at the root of the ZIP.
+
+## Method
+
+1. Run the official CLI on each schedule. Require no validator system errors and no ERROR-level findings. For the selected warning, require the number of distinct reported stop IDs to equal the full notice total. A truncated sample stops verification.
+2. Independently reconstruct the warning set. Keep stops of type 0 or blank. Subtract all direct `stop_times.stop_id` references and all members of a location group referenced in `stop_times.txt`. Compare IDs exactly against the official set. The four scheduled feeds contain 18,086,053 stop-time rows in aggregate.
+3. Among those warnings, consider only a stop with a nonempty `platform_code` and station parent. Require another type 0 or blank stop under that parent that occurs directly in `stop_times.txt`. This defines the broad rule. The narrow rule also requires at least one such sibling without a platform code. All schedules in the feed count, including trips on other service days. The date parameter anchors the validator's date-sensitive rules.
+4. For each narrow candidate, collect the scheduled modes of **every** qualifying sibling. Join `stop_times.trip_id` to `trips`, then `trips.route_id` to `routes`. Use `trips.trip_route_type` where supplied, otherwise `routes.route_type`. Count a mismatch only if the platform's recorded `vehicle_type` is known and absent from the full set. In the [MBTA fields](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/reference/gtfs.md#stopstxt), 1 means subway, 2 rail and 3 bus. Using only route types gives the same mismatch count in each schedule.
+5. [A separate SQL query](independent.py) starts from the official warning IDs and the stops table. With no location-group membership file, an eligible stop free of a warning has a direct schedule reference. The query joins these stops by station and repeats the mode test using the sibling stops' declared modes. This check rejects schedules with a membership file. It compares the exact sets of broad, narrow and different-mode IDs against the primary implementation. It does not independently verify every trip assignment.
+
+The test fixture covers both kinds of sibling and two controls. The tests additionally check that an indirect group link does not trigger the warning, a mixed set with one same-mode trip passes the mode check, unknown platform modes are excluded from mismatches, and changed stop IDs fail comparison even with the correct totals.
+
+## Interpretation and reuse
+
+The [GTFS Realtime specification](https://gtfs.org/documentation/realtime/reference/#message-stoptimeproperties) allows assignment of a specific stop under the same station. Neither static test can determine whether a given platform ever receives such an assignment. The MBTA extensions provide evidence of a difference in mode and cannot be assumed present in other feeds. A platform with no same-mode sibling may still be intentional. The study measures the impact on warnings, without classifying them as right or wrong.
+
+Only code, stop identifiers needed for replication, aggregate results and source links are supplied. MBTA data and the official validator retain their original terms. See the [MBTA developer agreement](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/developers-license-agreement.pdf) and [validator license](https://github.com/MobilityData/gtfs-validator/blob/v9.0.1/LICENSE).

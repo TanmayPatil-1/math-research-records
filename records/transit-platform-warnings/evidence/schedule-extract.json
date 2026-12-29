@@ -1,0 +1,194 @@
+{
+  "calendar": {
+    "FALL 2026-NORTHWKD-Weekday-1B-S7d8482ee": {
+      "end_date": "20270402",
+      "friday": "1",
+      "monday": "1",
+      "saturday": "0",
+      "start_date": "20261221",
+      "sunday": "0",
+      "thursday": "1",
+      "tuesday": "1",
+      "wednesday": "1"
+    },
+    "LRV20271-hlb17011-Weekday-01": {
+      "end_date": "20270401",
+      "friday": "0",
+      "monday": "1",
+      "saturday": "0",
+      "start_date": "20261221",
+      "sunday": "0",
+      "thursday": "1",
+      "tuesday": "1",
+      "wednesday": "1"
+    },
+    "RTL20271-hmo17011-Weekday-01": {
+      "end_date": "20270401",
+      "friday": "0",
+      "monday": "1",
+      "saturday": "0",
+      "start_date": "20261221",
+      "sunday": "0",
+      "thursday": "1",
+      "tuesday": "1",
+      "wednesday": "1"
+    },
+    "RTL20271-hms17011-Weekday-01": {
+      "end_date": "20270331",
+      "friday": "0",
+      "monday": "1",
+      "saturday": "0",
+      "start_date": "20261221",
+      "sunday": "0",
+      "thursday": "1",
+      "tuesday": "1",
+      "wednesday": "1"
+    }
+  },
+  "exceptions": {},
+  "stop_time_rows": 3251303,
+  "stops": {
+    "70001": {
+      "code": "",
+      "kind": "0",
+      "mode": "1",
+      "parent": "place-forhl"
+    },
+    "70061": {
+      "code": "",
+      "kind": "0",
+      "mode": "1",
+      "parent": "place-alfcl"
+    },
+    "70504": {
+      "code": "",
+      "kind": "0",
+      "mode": "0",
+      "parent": "place-unsqu"
+    },
+    "Alewife-02": {
+      "code": "2",
+      "kind": "0",
+      "mode": "1",
+      "parent": "place-alfcl"
+    },
+    "BNT-0000": {
+      "code": "",
+      "kind": "0",
+      "mode": "2",
+      "parent": "place-north"
+    },
+    "BNT-0000-08": {
+      "code": "8",
+      "kind": "0",
+      "mode": "2",
+      "parent": "place-north"
+    },
+    "Forest Hills-01": {
+      "code": "1",
+      "kind": "0",
+      "mode": "1",
+      "parent": "place-forhl"
+    },
+    "Forest Hills-02": {
+      "code": "2",
+      "kind": "0",
+      "mode": "1",
+      "parent": "place-forhl"
+    },
+    "Oak Grove-02": {
+      "code": "2",
+      "kind": "0",
+      "mode": "1",
+      "parent": "place-ogmnl"
+    },
+    "Union Square-02": {
+      "code": "2",
+      "kind": "0",
+      "mode": "0",
+      "parent": "place-unsqu"
+    },
+    "place-alfcl": {
+      "code": "",
+      "kind": "1",
+      "mode": "",
+      "parent": ""
+    },
+    "place-forhl": {
+      "code": "",
+      "kind": "1",
+      "mode": "",
+      "parent": ""
+    },
+    "place-north": {
+      "code": "",
+      "kind": "1",
+      "mode": "",
+      "parent": ""
+    },
+    "place-ogmnl": {
+      "code": "",
+      "kind": "1",
+      "mode": "",
+      "parent": ""
+    },
+    "place-unsqu": {
+      "code": "",
+      "kind": "1",
+      "mode": "",
+      "parent": ""
+    }
+  },
+  "trips": {
+    "79951504": {
+      "direction": "1",
+      "first_sequence": 1,
+      "route": "Orange",
+      "service": "RTL20271-hmo17011-Weekday-01",
+      "start": "20:40:00",
+      "stops": {
+        "1": "70001"
+      }
+    },
+    "79951505": {
+      "direction": "1",
+      "first_sequence": 1,
+      "route": "Orange",
+      "service": "RTL20271-hmo17011-Weekday-01",
+      "start": "20:45:00",
+      "stops": {
+        "1": "70001"
+      }
+    },
+    "80072546": {
+      "direction": "0",
+      "first_sequence": 1,
+      "route": "Green-D",
+      "service": "LRV20271-hlb17011-Weekday-01",
+      "start": "20:30:00",
+      "stops": {
+        "1": "70504"
+      }
+    },
+    "80151661": {
+      "direction": "0",
+      "first_sequence": 1,
+      "route": "Red",
+      "service": "RTL20271-hms17011-Weekday-01",
+      "start": "20:17:00",
+      "stops": {
+        "1": "70061"
+      }
+    },
+    "NorthFall26WKDYBase-882022-3039": {
+      "direction": "0",
+      "first_sequence": 0,
+      "route": "CR-Lowell",
+      "service": "FALL 2026-NORTHWKD-Weekday-1B-S7d8482ee",
+      "start": "20:45:00",
+      "stops": {
+        "0": "BNT-0000"
+      }
+    }
+  }
+}

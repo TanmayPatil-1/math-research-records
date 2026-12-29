@@ -1,0 +1,6 @@
+synthetic  warnings=4  broad=3  narrow=2  cross_mode=1  official+SQL=match
+20260529  warnings=138  broad=46  narrow=46  cross_mode=10  official+SQL=match
+20260830  warnings=141  broad=46  narrow=44  cross_mode=10  official+SQL=match
+20261130  warnings=141  broad=45  narrow=44  cross_mode=10  official+SQL=match
+20261217  warnings=142  broad=46  narrow=45  cross_mode=10  official+SQL=match
+PASS requested comparisons

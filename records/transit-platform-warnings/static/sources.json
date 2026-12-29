@@ -1,0 +1,56 @@
+{
+  "jar": {
+    "sha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "url": "https://github.com/MobilityData/gtfs-validator/releases/download/v9.0.1/gtfs-validator-9.0.1-cli.jar"
+  },
+  "snapshots": [
+    {
+      "id": "20260529",
+      "sha256": "bcbe90f62abaefccb210495c871a54a49dd1c7279c00541fca24b0b4554133f9",
+      "tables": {
+        "routes": "1c047110f0328c89c27a39e92552b70effc6ed6d9b2fd8ecc424e01e03fcf5cb",
+        "stop_times": "7d346f1f64c83c994bcc5e97a6a4060fa4bc8cac177075d2c8f6bfe6dce1de20",
+        "stops": "9ec62ab4a162e848fc55cd7d00e2579009e36e658ecb3e6b5819e5e935c728a4",
+        "trips": "c13c831a18a630ca227328d429e7e3c3cd612410af0744b3392ec91c4751fc42"
+      },
+      "url": "https://cdn.mbtace.com/archive/20260529.zip",
+      "validation_date": "2026-06-01"
+    },
+    {
+      "id": "20260830",
+      "sha256": "2b807c432ee80fef621fdda7525e7d50aeedad482e83c13ff27b2e4f1d3736ce",
+      "tables": {
+        "routes": "06f0a65c75ea7ddad6e76a18270e4dcee37d7bc6ce5bc8bbdd2feb514717d246",
+        "stop_times": "73b8554bc7b988e95e884bd17838cd3f1ae05f8197a3ed7a76182c0d13a4577c",
+        "stops": "0a11eb601d08deefd0fc48071ea7307c9075b02430b4c9d0db91ec5431e2300a",
+        "trips": "3da5c99d620229ea033e3435cf81c48d04f363fc4615089022205e761d8754f3"
+      },
+      "url": "https://cdn.mbtace.com/archive/20260830.zip",
+      "validation_date": "2026-09-01"
+    },
+    {
+      "id": "20261130",
+      "sha256": "c345b9f842c6abe59ea8ccf705e40d5ec9223b1ce143ee7a2e530a02fd5442c4",
+      "tables": {
+        "routes": "e307bdd1adf54348856390b1717be1b29e8ab5db4b3af35e3d222ffc2311a64b",
+        "stop_times": "ae1b99d1bf6e10e11892ad28da4a1e4592c947088516d122350637fa6d1d7407",
+        "stops": "b5da9fee9667284c42ab86a4f8b4ad51368bfa177ffe11461aa65e0d0719f225",
+        "trips": "505512137eda250a830e30b460378405f45ee0935958c482e7098069c9c43055"
+      },
+      "url": "https://cdn.mbtace.com/archive/20261130.zip",
+      "validation_date": "2026-12-01"
+    },
+    {
+      "id": "20261217",
+      "sha256": "9f5e3a6b599dfb446a2491711e000ac7cba736e47a892de255cdd7afcc126e01",
+      "tables": {
+        "routes": "598f34f2a89c38db818046b396512baa07604c0a6c985ccca2d62316a5b25978",
+        "stop_times": "db072e04cd1ae9c3e800a361326f02b64b7a153d36a85fd627b11a699170cc21",
+        "stops": "038ca2f644e0c651dc3973f57351af624936b8ec9a886e616dd9fbb2ef35e7e7",
+        "trips": "8d7e7cb0a5a73071de50ee47f4433ac38690e6d5e1a4c9161dd4f599f8116c66"
+      },
+      "url": "https://cdn.mbtace.com/archive/20261217.zip",
+      "validation_date": "2026-12-28"
+    }
+  ]
+}

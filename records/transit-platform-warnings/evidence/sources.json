@@ -1,0 +1,45 @@
+{
+  "bulletins": {
+    "trips.json.gz": {
+      "requested": "2026-12-29T01:39:58.444966+00:00",
+      "response": "2026-12-29T01:39:59.034765+00:00",
+      "server_time": "Tue, 29 Dec 2026 01:39:58 GMT",
+      "sha256": "b42431d602add9e74e1ea7f5070e77b63726cab6d87c4004b2a77c36848fdf42",
+      "size": 2677218,
+      "url": "https://cdn.mbta.com/realtime/TripUpdates.json"
+    },
+    "trips.pb.gz": {
+      "requested": "2026-12-29T01:39:59.160685+00:00",
+      "response": "2026-12-29T01:39:59.690022+00:00",
+      "server_time": "Tue, 29 Dec 2026 01:39:59 GMT",
+      "sha256": "84b9780c83358de559874567ef04dade2c67c1435a8058fd4795dfb715f02ea0",
+      "size": 706253,
+      "url": "https://cdn.mbta.com/realtime/TripUpdates.pb"
+    }
+  },
+  "feed_timestamp": 1798508396,
+  "provider": "Massachusetts Department of Transportation (MassDOT)",
+  "schedule": {
+    "broad": 46,
+    "broad_only": 1,
+    "broad_remaining": 96,
+    "end": "20270403",
+    "feed_version": "Winter 2027, 2026-12-28T20:58:54+00:00, version D",
+    "mismatch_by_route": 10,
+    "mismatch_by_stop": 10,
+    "mode_mismatch": 10,
+    "narrow": 45,
+    "narrow_remaining": 97,
+    "official_ids_match": true,
+    "rail_and_bus_only": 9,
+    "start": "20261221",
+    "stations_with_mismatch": 7,
+    "stop_time_rows": 3251303,
+    "url": "https://cdn.mbtace.com/archive/20261221.zip",
+    "validation_date": "2026-12-28",
+    "validator": "9.0.1",
+    "warning_ids_sha256": "f5376c2dbad77d767af13a2deb65e774f6a52a2549d4c534aaa2011717b308f2",
+    "warnings": 142,
+    "zip_sha256": "a21264e080294e9515cc8ef5a1953a3534eec7c5cae65d8843ea6f27c379efde"
+  }
+}

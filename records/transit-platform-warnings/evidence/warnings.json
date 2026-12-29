@@ -1,0 +1,725 @@
+{
+  "notices": [
+    {
+      "code": "stop_without_stop_time",
+      "sampleNotices": [
+        {
+          "csvRowNumber": 6816,
+          "stopId": "Boat-George",
+          "stopName": "Georges Island"
+        },
+        {
+          "csvRowNumber": 6829,
+          "stopId": "NEC-2287-B3",
+          "stopName": "South Station - Bus Terminal Gates 3-6"
+        },
+        {
+          "csvRowNumber": 6839,
+          "stopId": "DB-0095",
+          "stopName": "Readville"
+        },
+        {
+          "csvRowNumber": 6845,
+          "stopId": "DB-2205",
+          "stopName": "Fairmount"
+        },
+        {
+          "csvRowNumber": 6851,
+          "stopId": "DB-2222",
+          "stopName": "Blue Hill Avenue"
+        },
+        {
+          "csvRowNumber": 6857,
+          "stopId": "DB-2230",
+          "stopName": "Morton Street"
+        },
+        {
+          "csvRowNumber": 6863,
+          "stopId": "DB-2240",
+          "stopName": "Talbot Avenue"
+        },
+        {
+          "csvRowNumber": 6869,
+          "stopId": "DB-2249",
+          "stopName": "Four Corners/Geneva"
+        },
+        {
+          "csvRowNumber": 6875,
+          "stopId": "DB-2258",
+          "stopName": "Uphams Corner"
+        },
+        {
+          "csvRowNumber": 6881,
+          "stopId": "DB-2265",
+          "stopName": "Newmarket"
+        },
+        {
+          "csvRowNumber": 6886,
+          "stopId": "ER-0099",
+          "stopName": "River Works"
+        },
+        {
+          "csvRowNumber": 6891,
+          "stopId": "ER-0115",
+          "stopName": "Lynn"
+        },
+        {
+          "csvRowNumber": 6892,
+          "stopId": "ER-0115-01",
+          "stopName": "Lynn"
+        },
+        {
+          "csvRowNumber": 6893,
+          "stopId": "ER-0115-02",
+          "stopName": "Lynn"
+        },
+        {
+          "csvRowNumber": 6898,
+          "stopId": "ER-0128",
+          "stopName": "Swampscott"
+        },
+        {
+          "csvRowNumber": 6908,
+          "stopId": "ER-0183",
+          "stopName": "Beverly"
+        },
+        {
+          "csvRowNumber": 6913,
+          "stopId": "ER-0208",
+          "stopName": "North Beverly"
+        },
+        {
+          "csvRowNumber": 6930,
+          "stopId": "ER-0362",
+          "stopName": "Newburyport"
+        },
+        {
+          "csvRowNumber": 6932,
+          "stopId": "ER-0362-02",
+          "stopName": "Newburyport"
+        },
+        {
+          "csvRowNumber": 6935,
+          "stopId": "FB-0109",
+          "stopName": "Endicott"
+        },
+        {
+          "csvRowNumber": 6939,
+          "stopId": "FB-0118",
+          "stopName": "Dedham Corporate Center"
+        },
+        {
+          "csvRowNumber": 6943,
+          "stopId": "FB-0125",
+          "stopName": "Islington"
+        },
+        {
+          "csvRowNumber": 6947,
+          "stopId": "FB-0143",
+          "stopName": "Norwood Depot"
+        },
+        {
+          "csvRowNumber": 6951,
+          "stopId": "FB-0148",
+          "stopName": "Norwood Central"
+        },
+        {
+          "csvRowNumber": 6957,
+          "stopId": "FB-0177-S",
+          "stopName": "Plimptonville"
+        },
+        {
+          "csvRowNumber": 6972,
+          "stopId": "FR-0064",
+          "stopName": "Belmont"
+        },
+        {
+          "csvRowNumber": 6978,
+          "stopId": "FR-0074",
+          "stopName": "Waverley"
+        },
+        {
+          "csvRowNumber": 6983,
+          "stopId": "FR-0098",
+          "stopName": "Waltham"
+        },
+        {
+          "csvRowNumber": 6989,
+          "stopId": "FR-0115",
+          "stopName": "Brandeis/Roberts"
+        },
+        {
+          "csvRowNumber": 6995,
+          "stopId": "FR-0132",
+          "stopName": "Kendal Green"
+        },
+        {
+          "csvRowNumber": 6999,
+          "stopId": "FR-0137",
+          "stopName": "Hastings"
+        },
+        {
+          "csvRowNumber": 7000,
+          "stopId": "FR-0137-01",
+          "stopName": "Hastings"
+        },
+        {
+          "csvRowNumber": 7001,
+          "stopId": "FR-0137-02",
+          "stopName": "Hastings"
+        },
+        {
+          "csvRowNumber": 7003,
+          "stopId": "FR-0147",
+          "stopName": "Silver Hill"
+        },
+        {
+          "csvRowNumber": 7007,
+          "stopId": "FR-0167",
+          "stopName": "Lincoln"
+        },
+        {
+          "csvRowNumber": 7012,
+          "stopId": "FR-0201",
+          "stopName": "Concord"
+        },
+        {
+          "csvRowNumber": 7018,
+          "stopId": "FR-0219",
+          "stopName": "West Concord"
+        },
+        {
+          "csvRowNumber": 7023,
+          "stopId": "FR-0253",
+          "stopName": "South Acton"
+        },
+        {
+          "csvRowNumber": 7028,
+          "stopId": "FR-0301",
+          "stopName": "Littleton/Route 495"
+        },
+        {
+          "csvRowNumber": 7033,
+          "stopId": "FR-0361",
+          "stopName": "Ayer"
+        },
+        {
+          "csvRowNumber": 7039,
+          "stopId": "FR-0394",
+          "stopName": "Shirley"
+        },
+        {
+          "csvRowNumber": 7045,
+          "stopId": "FR-0451",
+          "stopName": "North Leominster"
+        },
+        {
+          "csvRowNumber": 7062,
+          "stopId": "GB-0198",
+          "stopName": "Montserrat"
+        },
+        {
+          "csvRowNumber": 7068,
+          "stopId": "GB-0222",
+          "stopName": "Prides Crossing"
+        },
+        {
+          "csvRowNumber": 7069,
+          "stopId": "GB-0222-01",
+          "stopName": "Prides Crossing"
+        },
+        {
+          "csvRowNumber": 7070,
+          "stopId": "GB-0222-02",
+          "stopName": "Prides Crossing"
+        },
+        {
+          "csvRowNumber": 7072,
+          "stopId": "GB-0229",
+          "stopName": "Beverly Farms"
+        },
+        {
+          "csvRowNumber": 7078,
+          "stopId": "GB-0254",
+          "stopName": "Manchester"
+        },
+        {
+          "csvRowNumber": 7084,
+          "stopId": "GB-0296",
+          "stopName": "West Gloucester"
+        },
+        {
+          "csvRowNumber": 7124,
+          "stopId": "MM-0186",
+          "stopName": "Montello"
+        },
+        {
+          "csvRowNumber": 7128,
+          "stopId": "MM-0200",
+          "stopName": "Brockton"
+        },
+        {
+          "csvRowNumber": 7207,
+          "stopId": "NEC-1851",
+          "stopName": "Providence"
+        },
+        {
+          "csvRowNumber": 7208,
+          "stopId": "NEC-1851-01",
+          "stopName": "Providence"
+        },
+        {
+          "csvRowNumber": 7209,
+          "stopId": "NEC-1851-02",
+          "stopName": "Providence"
+        },
+        {
+          "csvRowNumber": 7211,
+          "stopId": "NEC-1851-05",
+          "stopName": "Providence"
+        },
+        {
+          "csvRowNumber": 7216,
+          "stopId": "NEC-1891",
+          "stopName": "Pawtucket/Central Falls"
+        },
+        {
+          "csvRowNumber": 7224,
+          "stopId": "NEC-1919",
+          "stopName": "South Attleboro"
+        },
+        {
+          "csvRowNumber": 7228,
+          "stopId": "NEC-1969",
+          "stopName": "Attleboro"
+        },
+        {
+          "csvRowNumber": 7233,
+          "stopId": "NEC-2040",
+          "stopName": "Mansfield"
+        },
+        {
+          "csvRowNumber": 7237,
+          "stopId": "NEC-2108",
+          "stopName": "Sharon"
+        },
+        {
+          "csvRowNumber": 7248,
+          "stopId": "NEC-2173",
+          "stopName": "Route 128"
+        },
+        {
+          "csvRowNumber": 7252,
+          "stopId": "NEC-2203",
+          "stopName": "Hyde Park"
+        },
+        {
+          "csvRowNumber": 7256,
+          "stopId": "NHRML-0055",
+          "stopName": "West Medford"
+        },
+        {
+          "csvRowNumber": 7262,
+          "stopId": "NHRML-0073",
+          "stopName": "Wedgemere"
+        },
+        {
+          "csvRowNumber": 7267,
+          "stopId": "NHRML-0078",
+          "stopName": "Winchester Center"
+        },
+        {
+          "csvRowNumber": 7309,
+          "stopId": "NHRML-0116",
+          "stopName": "Mishawum"
+        },
+        {
+          "csvRowNumber": 7310,
+          "stopId": "NHRML-0116-01",
+          "stopName": "Mishawum"
+        },
+        {
+          "csvRowNumber": 7311,
+          "stopId": "NHRML-0116-02",
+          "stopName": "Mishawum"
+        },
+        {
+          "csvRowNumber": 7313,
+          "stopId": "NHRML-0127",
+          "stopName": "Anderson/Woburn"
+        },
+        {
+          "csvRowNumber": 7318,
+          "stopId": "NHRML-0152",
+          "stopName": "Wilmington"
+        },
+        {
+          "csvRowNumber": 7323,
+          "stopId": "NHRML-0218",
+          "stopName": "North Billerica"
+        },
+        {
+          "csvRowNumber": 7330,
+          "stopId": "NHRML-0254",
+          "stopName": "Lowell"
+        },
+        {
+          "csvRowNumber": 7331,
+          "stopId": "NHRML-0254-03",
+          "stopName": "Lowell"
+        },
+        {
+          "csvRowNumber": 7344,
+          "stopId": "PB-0281",
+          "stopName": "Halifax"
+        },
+        {
+          "csvRowNumber": 7346,
+          "stopId": "PB-0281-CS",
+          "stopName": "Halifax"
+        },
+        {
+          "csvRowNumber": 7349,
+          "stopId": "PB-0356-S",
+          "stopName": "Plymouth"
+        },
+        {
+          "csvRowNumber": 7355,
+          "stopId": "WML-0025",
+          "stopName": "Lansdowne"
+        },
+        {
+          "csvRowNumber": 7359,
+          "stopId": "WML-0035",
+          "stopName": "Boston Landing"
+        },
+        {
+          "csvRowNumber": 7382,
+          "stopId": "WML-0125",
+          "stopName": "Wellesley Farms"
+        },
+        {
+          "csvRowNumber": 7386,
+          "stopId": "WML-0135",
+          "stopName": "Wellesley Hills"
+        },
+        {
+          "csvRowNumber": 7390,
+          "stopId": "WML-0147",
+          "stopName": "Wellesley Square"
+        },
+        {
+          "csvRowNumber": 7394,
+          "stopId": "WML-0177",
+          "stopName": "Natick Center"
+        },
+        {
+          "csvRowNumber": 7398,
+          "stopId": "WML-0199",
+          "stopName": "West Natick"
+        },
+        {
+          "csvRowNumber": 7402,
+          "stopId": "WML-0214",
+          "stopName": "Framingham"
+        },
+        {
+          "csvRowNumber": 7407,
+          "stopId": "WML-0252",
+          "stopName": "Ashland"
+        },
+        {
+          "csvRowNumber": 7412,
+          "stopId": "WML-0274",
+          "stopName": "Southborough"
+        },
+        {
+          "csvRowNumber": 7416,
+          "stopId": "WML-0340",
+          "stopName": "Westborough"
+        },
+        {
+          "csvRowNumber": 7420,
+          "stopId": "WML-0364",
+          "stopName": "Grafton"
+        },
+        {
+          "csvRowNumber": 7424,
+          "stopId": "WML-0442",
+          "stopName": "Worcester"
+        },
+        {
+          "csvRowNumber": 7425,
+          "stopId": "WML-0442-01",
+          "stopName": "Worcester"
+        },
+        {
+          "csvRowNumber": 7426,
+          "stopId": "WML-0442-B",
+          "stopName": "Worcester Union Station - Bus Terminal Bays 1-3"
+        },
+        {
+          "csvRowNumber": 7429,
+          "stopId": "WR-0062",
+          "stopName": "Wyoming Hill"
+        },
+        {
+          "csvRowNumber": 7437,
+          "stopId": "WR-0067",
+          "stopName": "Melrose/Cedar Park"
+        },
+        {
+          "csvRowNumber": 7443,
+          "stopId": "WR-0075",
+          "stopName": "Melrose Highlands"
+        },
+        {
+          "csvRowNumber": 7450,
+          "stopId": "WR-0085",
+          "stopName": "Greenwood"
+        },
+        {
+          "csvRowNumber": 7456,
+          "stopId": "WR-0099",
+          "stopName": "Wakefield"
+        },
+        {
+          "csvRowNumber": 7478,
+          "stopId": "WR-0264-01",
+          "stopName": "Lawrence"
+        },
+        {
+          "csvRowNumber": 7482,
+          "stopId": "WR-0325",
+          "stopName": "Bradford"
+        },
+        {
+          "csvRowNumber": 7487,
+          "stopId": "WR-0329",
+          "stopName": "Haverhill"
+        },
+        {
+          "csvRowNumber": 7500,
+          "stopId": "Alewife-01",
+          "stopName": "Alewife"
+        },
+        {
+          "csvRowNumber": 7501,
+          "stopId": "Alewife-02",
+          "stopName": "Alewife"
+        },
+        {
+          "csvRowNumber": 8015,
+          "stopId": "Braintree-01",
+          "stopName": "Braintree"
+        },
+        {
+          "csvRowNumber": 8016,
+          "stopId": "Braintree-02",
+          "stopName": "Braintree"
+        },
+        {
+          "csvRowNumber": 8017,
+          "stopId": "MM-0109",
+          "stopName": "Braintree"
+        },
+        {
+          "csvRowNumber": 8018,
+          "stopId": "MM-0109-CS",
+          "stopName": "Braintree"
+        },
+        {
+          "csvRowNumber": 8092,
+          "stopId": "ER-0042",
+          "stopName": "Chelsea"
+        },
+        {
+          "csvRowNumber": 8453,
+          "stopId": "Forest Hills-01",
+          "stopName": "Forest Hills"
+        },
+        {
+          "csvRowNumber": 8454,
+          "stopId": "Forest Hills-02",
+          "stopName": "Forest Hills"
+        },
+        {
+          "csvRowNumber": 8455,
+          "stopId": "NEC-2237",
+          "stopName": "Forest Hills"
+        },
+        {
+          "csvRowNumber": 8515,
+          "stopId": "Government Center-Brattle",
+          "stopName": "Government Center"
+        },
+        {
+          "csvRowNumber": 9041,
+          "stopId": "BNT-0000-01",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9042,
+          "stopId": "BNT-0000-02",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9043,
+          "stopId": "BNT-0000-03",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9044,
+          "stopId": "BNT-0000-04",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9045,
+          "stopId": "BNT-0000-05",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9046,
+          "stopId": "BNT-0000-06",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9047,
+          "stopId": "BNT-0000-07",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9048,
+          "stopId": "BNT-0000-08",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9049,
+          "stopId": "BNT-0000-09",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9050,
+          "stopId": "BNT-0000-10",
+          "stopName": "North Station"
+        },
+        {
+          "csvRowNumber": 9197,
+          "stopId": "Oak Grove-01",
+          "stopName": "Oak Grove"
+        },
+        {
+          "csvRowNumber": 9198,
+          "stopId": "Oak Grove-02",
+          "stopName": "Oak Grove"
+        },
+        {
+          "csvRowNumber": 9269,
+          "stopId": "71199",
+          "stopName": "Park Street"
+        },
+        {
+          "csvRowNumber": 9343,
+          "stopId": "FR-0034",
+          "stopName": "Porter"
+        },
+        {
+          "csvRowNumber": 9563,
+          "stopId": "river-B",
+          "stopName": "Riverside"
+        },
+        {
+          "csvRowNumber": 9755,
+          "stopId": "NEC-2287-01",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9756,
+          "stopId": "NEC-2287-02",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9757,
+          "stopId": "NEC-2287-03",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9758,
+          "stopId": "NEC-2287-04",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9759,
+          "stopId": "NEC-2287-05",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9760,
+          "stopId": "NEC-2287-06",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9761,
+          "stopId": "NEC-2287-07",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9762,
+          "stopId": "NEC-2287-08",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9763,
+          "stopId": "NEC-2287-09",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9764,
+          "stopId": "NEC-2287-10",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9765,
+          "stopId": "NEC-2287-11",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9766,
+          "stopId": "NEC-2287-12",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9767,
+          "stopId": "NEC-2287-13",
+          "stopName": "South Station"
+        },
+        {
+          "csvRowNumber": 9769,
+          "stopId": "NEC-2287-B2",
+          "stopName": "South Station - Bus Terminal Gates 28-29"
+        },
+        {
+          "csvRowNumber": 9772,
+          "stopId": "NEC-2287-B4",
+          "stopName": "South Station - Bus Terminal Gates 4-6"
+        },
+        {
+          "csvRowNumber": 10098,
+          "stopId": "Union Square-01",
+          "stopName": "Union Square"
+        },
+        {
+          "csvRowNumber": 10099,
+          "stopId": "Union Square-02",
+          "stopName": "Union Square"
+        }
+      ],
+      "severity": "WARNING",
+      "totalNotices": 142
+    }
+  ],
+  "summary": {
+    "dateForValidation": "2026-12-28",
+    "validatorVersion": "9.0.1"
+  }
+}

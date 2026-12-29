@@ -13,6 +13,7 @@ produced and [ATTRIBUTION.md](ATTRIBUTION.md) for who did what.
 
 ## Start here
 
+- **Transit data.** [Four platforms in live predictions](records/transit-platform-warnings/README.md) had no scheduled stop times. The [one-page example](records/transit-platform-warnings/brief.pdf) shows why a feed editor should check real-time references before removing a stop ID.
 - **Short labels.** [Try the browser checker](https://macedon-labels.shimmeringdahlia6.chatgpt.site/) or [verify the repair of a 28-label list](records/short-label-audit/README.md). The [overlap study](records/short-label-audit/replacement/replace/README.md) rules out keeping seven labels from either of two known examples in any 21-label solution.
 - **Erdős #963.** [Exact threshold of 41 for eight elements with distinct four-term sums](records/erdos-963-finite/Forty.md). [All 50 extremizers](records/erdos-963-finite/Fifty.md), [finite bounds through 511](records/erdos-963-finite/README.md) and a Lean proof of the unique 86-point example inside 1 through 91.
 - **Erdős #963.** [The unique 45-point obstruction in 1 through 47](records/erdos-963-seven/README.md). Lean verifies the seventh positive threshold is at least 46 and constructs real examples of every size through 91.
