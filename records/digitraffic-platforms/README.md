@@ -2,7 +2,7 @@
 
 **Check whether real-time train updates point to stops that a timetable can identify.** Railcheck reads GTFS Schedule and GTFS Realtime files locally. It includes a Finnish passenger rail example and a tested patch for two ways a feed generator can drop a platform assignment.
 
-[Download the offline checker](https://github.com/TanmayPatil-1/math-research-records/raw/refs/heads/main/records/digitraffic-platforms/railcheck.html) · [Read the findings](NOTE.md) · [Review the Java patch](patch/README.md) · [Reproduce the checks](VERIFICATION.md)
+[Download the offline checker](https://github.com/TanmayPatil-1/math-research-records/raw/refs/heads/main/records/digitraffic-platforms/railcheck.html) · [One-page brief](brief.pdf) · [Read the findings](NOTE.md) · [Review the Java patch](patch/README.md) · [Reproduce the checks](VERIFICATION.md)
 
 ## Try it in a browser
 
