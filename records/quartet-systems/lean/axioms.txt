@@ -1,0 +1,17 @@
+'Five.Parity.sums_length' depends on axioms: [propext]
+'Five.Parity.Tri.free' depends on axioms: [propext, Quot.sound]
+'Five.Parity.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.Parity.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.Universal.product_linear' depends on axioms: [Quot.sound]
+'Five.Universal.product_tensor' depends on axioms: [propext, Quot.sound]
+'Five.Universal.distinguish_linear' does not depend on any axioms
+'Five.Universal.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.Universal.coord_size' depends on axioms: [propext]
+'Five.Universal.coord_all' depends on axioms: [propext, Quot.sound]
+'Five.Universal.CutData.back' does not depend on any axioms
+'Five.Universal.Query.linear_on' depends on axioms: [propext]
+'Five.Universal.Query.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.Universal.Entry.linear' depends on axioms: [Quot.sound]
+'Five.Universal.Entry.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.Universal.cross_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.Universal.crossed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
