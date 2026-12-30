@@ -1,0 +1,18 @@
+formula 25 K 7 incompatible 165 definitive 206
+formula 100 K 11 incompatible 3950 definitive 4377
+formula 1000 K 18 incompatible 482248 definitive 490523
+formula 10000 K 25 incompatible 49754021 definitive 49871383
+formula 100000 K 32 incompatible 4996878239 definitive 4998381071
+formula 1000000 K 38 incompatible 499962122218 definitive 499980548575
+rank samples 10000
+tree witnesses 21 incompatible 108 definitive 136
+tree witnesses 25 incompatible 165 definitive 206
+tree witnesses 31 incompatible 276 definitive 341
+tree witnesses 32 incompatible 298 definitive 367
+tree witnesses 33 incompatible 321 definitive 393
+tree witnesses 47 incompatible 729 definitive 862
+tree witnesses 64 incompatible 1472 definitive 1695
+tree witnesses 73 incompatible 1976 definitive 2244
+tree witnesses 96 incompatible 3612 definitive 4015
+tree witnesses 127 incompatible 6632 definitive 7239
+tree witnesses 128 incompatible 6745 definitive 7359

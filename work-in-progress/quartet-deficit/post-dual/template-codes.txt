@@ -1,0 +1,52 @@
+TEMPLATE 0 l
+L+ abdfg ehijl .
+L- abefg hijl a
+L+ bdfgi aehjl .
+L- befgi ahjl b
+L+ adfgi bhjl c
+L- dfgj behl d
+L+ efgj bdhkl .
+L- efgjk bdhl e
+L+ abfgi dehjl .
+L- bfgj dehl f
+L+ gh efl .
+L- egh fl g
+L+ fh gl .
+R- hl gi h
+R+ il gh .
+R- gil fhj i
+R+ gjl cfhi .
+R- cgjl fhi j
+R+ fgl ahij .
+R- afgl bhij kl
+
+TEMPLATE 1 i
+L+ bef dgi .
+L- bd gi b
+L+ dg bfi c
+L- dfg bei d
+L+ efg abdi .
+L- aefg bdi e
+L+ bfg cdei .
+L- bcfg dei f
+L+ beg dfi .
+R- gi dfh g
+R+ hi dfg .
+R- fhi bdg h
+R+ di bgh .
+R- bfi degh ia
+
+TEMPLATE 2 h
+L+ abcf degh .
+L- adf egh a
+L* bcef adgh b
+L* cdef abgh c
+L* bdef acgh d
+L+ aef cdgh .
+L- acef bdgh e
+L* fg aeh f
+L+ eg afh .
+L- ag fh g
+R+ h fg .
+R- fh aeg h
+

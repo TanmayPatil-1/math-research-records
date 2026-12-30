@@ -1,0 +1,7 @@
+n,diagonals,allowed_graphs,triangulations,binary_trees,saturated_graphs,min_edges,minimizers,max_edges,max_blocker
+4,2,4,2,3,1,4,1,4,2
+5,5,32,5,15,5,7,5,7,3
+6,9,512,14,105,21,10,3,11,5
+7,14,16384,42,945,106,14,22,16,7
+8,20,1048576,132,10395,722,18,4,22,10
+9,27,134217728,429,135135,6789,23,216,29,13

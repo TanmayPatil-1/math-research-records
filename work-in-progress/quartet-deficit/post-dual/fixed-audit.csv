@@ -1,0 +1,9 @@
+taxa,hosts,minimal_saturated,optimal_saturated,optimal_without_universal_vertex
+2,1,1,1,0
+3,1,1,1,0
+4,2,2,2,0
+5,3,4,4,0
+6,6,10,9,0
+7,11,43,21,2
+8,23,264,44,2
+9,47,2633,157,34
