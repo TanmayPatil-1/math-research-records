@@ -1,0 +1,19 @@
+# Sources, terms and attribution
+
+## Transit data
+
+**Eurostar** published [EUROSTAR GTFS (plan de transport et temps reel)](https://www.data.gouv.fr/datasets/eurostar-gtfs-plan-de-transport-et-temps-reel). The publisher lists [Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2.0) for the dataset. The [schedule](https://www.data.gouv.fr/api/1/datasets/r/bfd97acd-63f3-4ea4-bfe8-70e4c7fd8d13) and [real-time resource](https://www.data.gouv.fr/api/1/datasets/r/9c3a3d5c-a52c-451e-89c8-32822af20bee) were captured on December 29, 2026 UTC. The original schedule ZIP is included. The real-time data were concatenated chronologically and compressed losslessly. We derived the visit tables and the graphic. Preserve the source and date on reuse.
+
+**The Massachusetts Department of Transportation (MassDOT)** supplied the MBTA [schedule](https://cdn.mbta.com/MBTA_GTFS.zip) and [real-time data](https://cdn.mbta.com/realtime/TripUpdates.pb) collected on December 29, 2026 UTC. MassDOT retains rights in the data. Its [Developers License Agreement](https://www.mass.gov/files/documents/2017/10/27/develop_license_agree_0.pdf) governs the snapshots and schedule extract. The real-time data were concatenated and compressed losslessly. The MBTA index is a derived projection, documented in [the replay guide](VERIFICATION.md). The [archived schedule](https://cdn.mbtace.com/archive/20261221.zip) matched the downloaded schedule byte for byte. See the [archive documentation](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/reference/gtfs-archive.md) and [vehicle type extension](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/reference/gtfs.md#L412).
+
+[Download receipts](evidence/sources.json) give the public addresses, dates, times, byte lengths and SHA-256 digests. The live URLs change over time. Data are provided as observed, without warranties. This study is independent of both providers. No partnership, endorsement or claim of ownership over their data is implied.
+
+## Standards and prior proposals
+
+- The GTFS [Schedule reference](https://github.com/google/transit/blob/68a4380eff479acf29f8feaa48eb002706f1868c/gtfs/spec/en/reference.md#L212-L250) places `route_type` on routes. The [Realtime reference](https://github.com/google/transit/blob/68a4380eff479acf29f8feaa48eb002706f1868c/gtfs-realtime/spec/en/reference.md#L204-L235) and [protobuf schema](https://github.com/google/transit/blob/68a4380eff479acf29f8feaa48eb002706f1868c/gtfs-realtime/proto/gtfs-realtime.proto#L271-L285) document the experimental assignment field.
+- The broad rule comes from [MobilityData #2262](https://github.com/MobilityData/gtfs-validator/issues/2262). The uncoded-sibling rule comes from [gmann14's comment](https://github.com/MobilityData/gtfs-validator/issues/2262#issuecomment-8007305470). Both were simulated without altering upstream code.
+- [MobilityData validator 9.0.1](https://github.com/MobilityData/gtfs-validator/releases/tag/v9.0.1) produced the included notice excerpts. [Validator source](https://github.com/MobilityData/gtfs-validator/blob/v9.0.1/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidator.java) and [license](https://github.com/MobilityData/gtfs-validator/blob/v9.0.1/LICENSE). The validator binary and third-party libraries are obtained separately.
+
+## Original work
+
+Tanmay Patil directed the audit. OpenAI Codex generated the code, calculations, tests, figure and text and ran the replays. Original code is covered by [MIT](LICENSE-CODE). Original notes and derived analysis are covered by [CC BY 4.0](LICENSE-NOTES). Third-party materials remain under their own terms. These results have no independent human certification.

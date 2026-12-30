@@ -1,0 +1,100 @@
+{
+  "eurostar": {
+    "only_no_data_platform_ids": [
+      "paris_nord_14"
+    ],
+    "platform_ids": [
+      "paris_nord_10",
+      "paris_nord_14",
+      "paris_nord_7",
+      "paris_nord_8",
+      "paris_nord_9",
+      "st_pancras_international_8",
+      "st_pancras_international_9"
+    ],
+    "totals": {
+      "accepted_rows": 2860,
+      "all_assignment_ids": 15,
+      "all_assignment_rows": 3267,
+      "assignment_keys": 70,
+      "broad": 113,
+      "canceled_rows": 47,
+      "changed_positions": 7,
+      "changes_only_no_data": 5,
+      "delay_rows": 273,
+      "distinct_trips": 63,
+      "keys_only_no_data": 57,
+      "narrow": 113,
+      "no_data_rows": 2587,
+      "positions": 63,
+      "positions_only_no_data": 50,
+      "positions_with_delay": 13,
+      "static_trips_with_time_errors": 4,
+      "stop_updates": 89044,
+      "trip_updates": 47548,
+      "warning_assignment_rows": 2907,
+      "warnings": 113
+    }
+  },
+  "fixture": [
+    "RAIL_TRK_1",
+    "RAIL_TRK_2"
+  ],
+  "mbta": {
+    "all_assignment_rows": 0,
+    "broad": {
+      "filtered_count": 46,
+      "filtered_inferred_rail_other_modes": [
+        "ER-0115-01",
+        "ER-0115-02"
+      ],
+      "inferred_rail_other_modes": [
+        "ER-0115-01",
+        "ER-0115-02"
+      ],
+      "only_replacement": [],
+      "suppressed": 46
+    },
+    "direct_raw_rows": {
+      "71199": 2,
+      "Forest Hills-01": 10,
+      "Forest Hills-02": 21,
+      "NEC-2287-03": 5,
+      "Oak Grove-02": 6
+    },
+    "lynn_active_ordinary_bus_routes": 10,
+    "narrow": {
+      "filtered_count": 38,
+      "filtered_inferred_rail_other_modes": [
+        "ER-0115-01",
+        "ER-0115-02",
+        "MM-0109-CS"
+      ],
+      "inferred_rail_other_modes": [
+        "ER-0115-01",
+        "ER-0115-02",
+        "ER-0362-02",
+        "MM-0109-CS",
+        "NEC-1851-01",
+        "NEC-1851-02",
+        "NEC-1851-05",
+        "NHRML-0254-03",
+        "PB-0281-CS",
+        "WR-0264-01"
+      ],
+      "only_replacement": [
+        "ER-0362-02",
+        "NEC-1851-01",
+        "NEC-1851-02",
+        "NEC-1851-05",
+        "NHRML-0254-03",
+        "PB-0281-CS",
+        "WR-0264-01"
+      ],
+      "suppressed": 45
+    },
+    "stop_updates": 260100,
+    "trip_updates": 27252,
+    "warnings": 142
+  }
+}

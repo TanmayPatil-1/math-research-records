@@ -1,0 +1,1378 @@
+{
+  "eurostar": {
+    "dateForValidation": "2026-12-29",
+    "notices": [
+      {
+        "code": "start_and_end_range_out_of_order",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 6451,
+            "endFieldName": "departure_time",
+            "endValue": "07:20:00",
+            "filename": "stop_times.txt",
+            "startFieldName": "arrival_time",
+            "startValue": "07:23:00"
+          },
+          {
+            "csvRowNumber": 8242,
+            "endFieldName": "departure_time",
+            "endValue": "11:20:00",
+            "filename": "stop_times.txt",
+            "startFieldName": "arrival_time",
+            "startValue": "11:23:00"
+          },
+          {
+            "csvRowNumber": 9561,
+            "endFieldName": "departure_time",
+            "endValue": "15:20:00",
+            "filename": "stop_times.txt",
+            "startFieldName": "arrival_time",
+            "startValue": "15:23:00"
+          },
+          {
+            "csvRowNumber": 11596,
+            "endFieldName": "departure_time",
+            "endValue": "19:20:00",
+            "filename": "stop_times.txt",
+            "startFieldName": "arrival_time",
+            "startValue": "19:23:00"
+          }
+        ],
+        "severity": "ERROR",
+        "totalNotices": 4
+      },
+      {
+        "code": "stop_without_stop_time",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 9,
+            "stopId": "amsterdam_centraal_1",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 10,
+            "stopId": "amsterdam_centraal_10",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 11,
+            "stopId": "amsterdam_centraal_10a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 12,
+            "stopId": "amsterdam_centraal_10b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 13,
+            "stopId": "amsterdam_centraal_11",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 14,
+            "stopId": "amsterdam_centraal_11a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 15,
+            "stopId": "amsterdam_centraal_11b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 16,
+            "stopId": "amsterdam_centraal_13",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 17,
+            "stopId": "amsterdam_centraal_13a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 18,
+            "stopId": "amsterdam_centraal_13b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 19,
+            "stopId": "amsterdam_centraal_14",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 20,
+            "stopId": "amsterdam_centraal_14a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 21,
+            "stopId": "amsterdam_centraal_14b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 22,
+            "stopId": "amsterdam_centraal_15",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 23,
+            "stopId": "amsterdam_centraal_15a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 24,
+            "stopId": "amsterdam_centraal_15b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 25,
+            "stopId": "amsterdam_centraal_2",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 26,
+            "stopId": "amsterdam_centraal_2a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 27,
+            "stopId": "amsterdam_centraal_2b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 28,
+            "stopId": "amsterdam_centraal_4",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 29,
+            "stopId": "amsterdam_centraal_4a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 30,
+            "stopId": "amsterdam_centraal_4b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 31,
+            "stopId": "amsterdam_centraal_5",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 32,
+            "stopId": "amsterdam_centraal_5a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 33,
+            "stopId": "amsterdam_centraal_5b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 34,
+            "stopId": "amsterdam_centraal_7",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 35,
+            "stopId": "amsterdam_centraal_7a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 36,
+            "stopId": "amsterdam_centraal_7b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 37,
+            "stopId": "amsterdam_centraal_8",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 38,
+            "stopId": "amsterdam_centraal_8a",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 39,
+            "stopId": "amsterdam_centraal_8b",
+            "stopName": "Amsterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 42,
+            "stopId": "antwerpen_centraal_21",
+            "stopName": "Antwerpen-Centraal"
+          },
+          {
+            "csvRowNumber": 51,
+            "stopId": "bruxelles_midi_10",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 52,
+            "stopId": "bruxelles_midi_11",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 53,
+            "stopId": "bruxelles_midi_12",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 54,
+            "stopId": "bruxelles_midi_13",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 55,
+            "stopId": "bruxelles_midi_14",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 56,
+            "stopId": "bruxelles_midi_15",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 57,
+            "stopId": "bruxelles_midi_16",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 58,
+            "stopId": "bruxelles_midi_17",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 59,
+            "stopId": "bruxelles_midi_18",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 60,
+            "stopId": "bruxelles_midi_19",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 62,
+            "stopId": "bruxelles_midi_20",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 63,
+            "stopId": "bruxelles_midi_21",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 64,
+            "stopId": "bruxelles_midi_22",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 70,
+            "stopId": "bruxelles_midi_8",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 71,
+            "stopId": "bruxelles_midi_9",
+            "stopName": "Bruxelles-Midi"
+          },
+          {
+            "csvRowNumber": 96,
+            "stopId": "paris_nord_1",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 97,
+            "stopId": "paris_nord_10",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 98,
+            "stopId": "paris_nord_11",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 99,
+            "stopId": "paris_nord_12",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 100,
+            "stopId": "paris_nord_13",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 101,
+            "stopId": "paris_nord_14",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 102,
+            "stopId": "paris_nord_15",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 103,
+            "stopId": "paris_nord_16",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 104,
+            "stopId": "paris_nord_17",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 105,
+            "stopId": "paris_nord_18",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 106,
+            "stopId": "paris_nord_19",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 107,
+            "stopId": "paris_nord_2",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 108,
+            "stopId": "paris_nord_3",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 109,
+            "stopId": "paris_nord_4",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 110,
+            "stopId": "paris_nord_5",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 111,
+            "stopId": "paris_nord_6",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 112,
+            "stopId": "paris_nord_7",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 113,
+            "stopId": "paris_nord_8",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 114,
+            "stopId": "paris_nord_9",
+            "stopName": "Paris-Nord"
+          },
+          {
+            "csvRowNumber": 119,
+            "stopId": "rotterdam_centraal_11",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 120,
+            "stopId": "rotterdam_centraal_11a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 121,
+            "stopId": "rotterdam_centraal_11b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 122,
+            "stopId": "rotterdam_centraal_12",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 123,
+            "stopId": "rotterdam_centraal_12a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 124,
+            "stopId": "rotterdam_centraal_12b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 125,
+            "stopId": "rotterdam_centraal_13",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 126,
+            "stopId": "rotterdam_centraal_13a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 127,
+            "stopId": "rotterdam_centraal_13b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 128,
+            "stopId": "rotterdam_centraal_14",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 129,
+            "stopId": "rotterdam_centraal_14a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 130,
+            "stopId": "rotterdam_centraal_14b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 131,
+            "stopId": "rotterdam_centraal_15",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 132,
+            "stopId": "rotterdam_centraal_15a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 133,
+            "stopId": "rotterdam_centraal_15b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 134,
+            "stopId": "rotterdam_centraal_16",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 135,
+            "stopId": "rotterdam_centraal_16a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 136,
+            "stopId": "rotterdam_centraal_16b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 137,
+            "stopId": "rotterdam_centraal_2",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 138,
+            "stopId": "rotterdam_centraal_2a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 139,
+            "stopId": "rotterdam_centraal_2b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 140,
+            "stopId": "rotterdam_centraal_3",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 141,
+            "stopId": "rotterdam_centraal_3a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 142,
+            "stopId": "rotterdam_centraal_3b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 143,
+            "stopId": "rotterdam_centraal_4",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 144,
+            "stopId": "rotterdam_centraal_4a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 145,
+            "stopId": "rotterdam_centraal_4b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 146,
+            "stopId": "rotterdam_centraal_6",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 147,
+            "stopId": "rotterdam_centraal_6a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 148,
+            "stopId": "rotterdam_centraal_6b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 149,
+            "stopId": "rotterdam_centraal_7",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 150,
+            "stopId": "rotterdam_centraal_7a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 151,
+            "stopId": "rotterdam_centraal_7b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 152,
+            "stopId": "rotterdam_centraal_8",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 153,
+            "stopId": "rotterdam_centraal_8a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 154,
+            "stopId": "rotterdam_centraal_8b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 155,
+            "stopId": "rotterdam_centraal_9",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 156,
+            "stopId": "rotterdam_centraal_9a",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 157,
+            "stopId": "rotterdam_centraal_9b",
+            "stopName": "Rotterdam-Centraal"
+          },
+          {
+            "csvRowNumber": 160,
+            "stopId": "schiphol_airport_1",
+            "stopName": "Schiphol Airport"
+          },
+          {
+            "csvRowNumber": 161,
+            "stopId": "schiphol_airport_2",
+            "stopName": "Schiphol Airport"
+          },
+          {
+            "csvRowNumber": 162,
+            "stopId": "schiphol_airport_3",
+            "stopName": "Schiphol Airport"
+          },
+          {
+            "csvRowNumber": 163,
+            "stopId": "schiphol_airport_4",
+            "stopName": "Schiphol Airport"
+          },
+          {
+            "csvRowNumber": 164,
+            "stopId": "schiphol_airport_5",
+            "stopName": "Schiphol Airport"
+          },
+          {
+            "csvRowNumber": 165,
+            "stopId": "schiphol_airport_6",
+            "stopName": "Schiphol Airport"
+          },
+          {
+            "csvRowNumber": 172,
+            "stopId": "st_pancras_international_8",
+            "stopName": "St-Pancras-International"
+          },
+          {
+            "csvRowNumber": 173,
+            "stopId": "st_pancras_international_9",
+            "stopName": "St-Pancras-International"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 113
+      }
+    ],
+    "validatorVersion": "9.0.1"
+  },
+  "fixture": {
+    "dateForValidation": "2026-12-29",
+    "notices": [
+      {
+        "code": "missing_recommended_file",
+        "sampleNotices": [
+          {
+            "filename": "feed_info.txt"
+          },
+          {
+            "filename": "shapes.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      },
+      {
+        "code": "stop_without_stop_time",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 4,
+            "stopId": "RAIL_TRK_1",
+            "stopName": "Test Junction Track 1"
+          },
+          {
+            "csvRowNumber": 5,
+            "stopId": "RAIL_TRK_2",
+            "stopName": "Test Junction Track 2"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      }
+    ],
+    "validatorVersion": "9.0.1"
+  },
+  "mbta": {
+    "dateForValidation": "2026-12-29",
+    "notices": [
+      {
+        "code": "stop_without_stop_time",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 6816,
+            "stopId": "Boat-George",
+            "stopName": "Georges Island"
+          },
+          {
+            "csvRowNumber": 6829,
+            "stopId": "NEC-2287-B3",
+            "stopName": "South Station - Bus Terminal Gates 3-6"
+          },
+          {
+            "csvRowNumber": 6839,
+            "stopId": "DB-0095",
+            "stopName": "Readville"
+          },
+          {
+            "csvRowNumber": 6845,
+            "stopId": "DB-2205",
+            "stopName": "Fairmount"
+          },
+          {
+            "csvRowNumber": 6851,
+            "stopId": "DB-2222",
+            "stopName": "Blue Hill Avenue"
+          },
+          {
+            "csvRowNumber": 6857,
+            "stopId": "DB-2230",
+            "stopName": "Morton Street"
+          },
+          {
+            "csvRowNumber": 6863,
+            "stopId": "DB-2240",
+            "stopName": "Talbot Avenue"
+          },
+          {
+            "csvRowNumber": 6869,
+            "stopId": "DB-2249",
+            "stopName": "Four Corners/Geneva"
+          },
+          {
+            "csvRowNumber": 6875,
+            "stopId": "DB-2258",
+            "stopName": "Uphams Corner"
+          },
+          {
+            "csvRowNumber": 6881,
+            "stopId": "DB-2265",
+            "stopName": "Newmarket"
+          },
+          {
+            "csvRowNumber": 6886,
+            "stopId": "ER-0099",
+            "stopName": "River Works"
+          },
+          {
+            "csvRowNumber": 6891,
+            "stopId": "ER-0115",
+            "stopName": "Lynn"
+          },
+          {
+            "csvRowNumber": 6892,
+            "stopId": "ER-0115-01",
+            "stopName": "Lynn"
+          },
+          {
+            "csvRowNumber": 6893,
+            "stopId": "ER-0115-02",
+            "stopName": "Lynn"
+          },
+          {
+            "csvRowNumber": 6898,
+            "stopId": "ER-0128",
+            "stopName": "Swampscott"
+          },
+          {
+            "csvRowNumber": 6908,
+            "stopId": "ER-0183",
+            "stopName": "Beverly"
+          },
+          {
+            "csvRowNumber": 6913,
+            "stopId": "ER-0208",
+            "stopName": "North Beverly"
+          },
+          {
+            "csvRowNumber": 6930,
+            "stopId": "ER-0362",
+            "stopName": "Newburyport"
+          },
+          {
+            "csvRowNumber": 6932,
+            "stopId": "ER-0362-02",
+            "stopName": "Newburyport"
+          },
+          {
+            "csvRowNumber": 6935,
+            "stopId": "FB-0109",
+            "stopName": "Endicott"
+          },
+          {
+            "csvRowNumber": 6939,
+            "stopId": "FB-0118",
+            "stopName": "Dedham Corporate Center"
+          },
+          {
+            "csvRowNumber": 6943,
+            "stopId": "FB-0125",
+            "stopName": "Islington"
+          },
+          {
+            "csvRowNumber": 6947,
+            "stopId": "FB-0143",
+            "stopName": "Norwood Depot"
+          },
+          {
+            "csvRowNumber": 6951,
+            "stopId": "FB-0148",
+            "stopName": "Norwood Central"
+          },
+          {
+            "csvRowNumber": 6957,
+            "stopId": "FB-0177-S",
+            "stopName": "Plimptonville"
+          },
+          {
+            "csvRowNumber": 6972,
+            "stopId": "FR-0064",
+            "stopName": "Belmont"
+          },
+          {
+            "csvRowNumber": 6978,
+            "stopId": "FR-0074",
+            "stopName": "Waverley"
+          },
+          {
+            "csvRowNumber": 6983,
+            "stopId": "FR-0098",
+            "stopName": "Waltham"
+          },
+          {
+            "csvRowNumber": 6989,
+            "stopId": "FR-0115",
+            "stopName": "Brandeis/Roberts"
+          },
+          {
+            "csvRowNumber": 6995,
+            "stopId": "FR-0132",
+            "stopName": "Kendal Green"
+          },
+          {
+            "csvRowNumber": 6999,
+            "stopId": "FR-0137",
+            "stopName": "Hastings"
+          },
+          {
+            "csvRowNumber": 7000,
+            "stopId": "FR-0137-01",
+            "stopName": "Hastings"
+          },
+          {
+            "csvRowNumber": 7001,
+            "stopId": "FR-0137-02",
+            "stopName": "Hastings"
+          },
+          {
+            "csvRowNumber": 7003,
+            "stopId": "FR-0147",
+            "stopName": "Silver Hill"
+          },
+          {
+            "csvRowNumber": 7007,
+            "stopId": "FR-0167",
+            "stopName": "Lincoln"
+          },
+          {
+            "csvRowNumber": 7012,
+            "stopId": "FR-0201",
+            "stopName": "Concord"
+          },
+          {
+            "csvRowNumber": 7018,
+            "stopId": "FR-0219",
+            "stopName": "West Concord"
+          },
+          {
+            "csvRowNumber": 7023,
+            "stopId": "FR-0253",
+            "stopName": "South Acton"
+          },
+          {
+            "csvRowNumber": 7028,
+            "stopId": "FR-0301",
+            "stopName": "Littleton/Route 495"
+          },
+          {
+            "csvRowNumber": 7033,
+            "stopId": "FR-0361",
+            "stopName": "Ayer"
+          },
+          {
+            "csvRowNumber": 7039,
+            "stopId": "FR-0394",
+            "stopName": "Shirley"
+          },
+          {
+            "csvRowNumber": 7045,
+            "stopId": "FR-0451",
+            "stopName": "North Leominster"
+          },
+          {
+            "csvRowNumber": 7062,
+            "stopId": "GB-0198",
+            "stopName": "Montserrat"
+          },
+          {
+            "csvRowNumber": 7068,
+            "stopId": "GB-0222",
+            "stopName": "Prides Crossing"
+          },
+          {
+            "csvRowNumber": 7069,
+            "stopId": "GB-0222-01",
+            "stopName": "Prides Crossing"
+          },
+          {
+            "csvRowNumber": 7070,
+            "stopId": "GB-0222-02",
+            "stopName": "Prides Crossing"
+          },
+          {
+            "csvRowNumber": 7072,
+            "stopId": "GB-0229",
+            "stopName": "Beverly Farms"
+          },
+          {
+            "csvRowNumber": 7078,
+            "stopId": "GB-0254",
+            "stopName": "Manchester"
+          },
+          {
+            "csvRowNumber": 7084,
+            "stopId": "GB-0296",
+            "stopName": "West Gloucester"
+          },
+          {
+            "csvRowNumber": 7124,
+            "stopId": "MM-0186",
+            "stopName": "Montello"
+          },
+          {
+            "csvRowNumber": 7128,
+            "stopId": "MM-0200",
+            "stopName": "Brockton"
+          },
+          {
+            "csvRowNumber": 7207,
+            "stopId": "NEC-1851",
+            "stopName": "Providence"
+          },
+          {
+            "csvRowNumber": 7208,
+            "stopId": "NEC-1851-01",
+            "stopName": "Providence"
+          },
+          {
+            "csvRowNumber": 7209,
+            "stopId": "NEC-1851-02",
+            "stopName": "Providence"
+          },
+          {
+            "csvRowNumber": 7211,
+            "stopId": "NEC-1851-05",
+            "stopName": "Providence"
+          },
+          {
+            "csvRowNumber": 7216,
+            "stopId": "NEC-1891",
+            "stopName": "Pawtucket/Central Falls"
+          },
+          {
+            "csvRowNumber": 7224,
+            "stopId": "NEC-1919",
+            "stopName": "South Attleboro"
+          },
+          {
+            "csvRowNumber": 7228,
+            "stopId": "NEC-1969",
+            "stopName": "Attleboro"
+          },
+          {
+            "csvRowNumber": 7233,
+            "stopId": "NEC-2040",
+            "stopName": "Mansfield"
+          },
+          {
+            "csvRowNumber": 7237,
+            "stopId": "NEC-2108",
+            "stopName": "Sharon"
+          },
+          {
+            "csvRowNumber": 7248,
+            "stopId": "NEC-2173",
+            "stopName": "Route 128"
+          },
+          {
+            "csvRowNumber": 7252,
+            "stopId": "NEC-2203",
+            "stopName": "Hyde Park"
+          },
+          {
+            "csvRowNumber": 7256,
+            "stopId": "NHRML-0055",
+            "stopName": "West Medford"
+          },
+          {
+            "csvRowNumber": 7262,
+            "stopId": "NHRML-0073",
+            "stopName": "Wedgemere"
+          },
+          {
+            "csvRowNumber": 7267,
+            "stopId": "NHRML-0078",
+            "stopName": "Winchester Center"
+          },
+          {
+            "csvRowNumber": 7309,
+            "stopId": "NHRML-0116",
+            "stopName": "Mishawum"
+          },
+          {
+            "csvRowNumber": 7310,
+            "stopId": "NHRML-0116-01",
+            "stopName": "Mishawum"
+          },
+          {
+            "csvRowNumber": 7311,
+            "stopId": "NHRML-0116-02",
+            "stopName": "Mishawum"
+          },
+          {
+            "csvRowNumber": 7313,
+            "stopId": "NHRML-0127",
+            "stopName": "Anderson/Woburn"
+          },
+          {
+            "csvRowNumber": 7318,
+            "stopId": "NHRML-0152",
+            "stopName": "Wilmington"
+          },
+          {
+            "csvRowNumber": 7323,
+            "stopId": "NHRML-0218",
+            "stopName": "North Billerica"
+          },
+          {
+            "csvRowNumber": 7330,
+            "stopId": "NHRML-0254",
+            "stopName": "Lowell"
+          },
+          {
+            "csvRowNumber": 7331,
+            "stopId": "NHRML-0254-03",
+            "stopName": "Lowell"
+          },
+          {
+            "csvRowNumber": 7344,
+            "stopId": "PB-0281",
+            "stopName": "Halifax"
+          },
+          {
+            "csvRowNumber": 7346,
+            "stopId": "PB-0281-CS",
+            "stopName": "Halifax"
+          },
+          {
+            "csvRowNumber": 7349,
+            "stopId": "PB-0356-S",
+            "stopName": "Plymouth"
+          },
+          {
+            "csvRowNumber": 7355,
+            "stopId": "WML-0025",
+            "stopName": "Lansdowne"
+          },
+          {
+            "csvRowNumber": 7359,
+            "stopId": "WML-0035",
+            "stopName": "Boston Landing"
+          },
+          {
+            "csvRowNumber": 7382,
+            "stopId": "WML-0125",
+            "stopName": "Wellesley Farms"
+          },
+          {
+            "csvRowNumber": 7386,
+            "stopId": "WML-0135",
+            "stopName": "Wellesley Hills"
+          },
+          {
+            "csvRowNumber": 7390,
+            "stopId": "WML-0147",
+            "stopName": "Wellesley Square"
+          },
+          {
+            "csvRowNumber": 7394,
+            "stopId": "WML-0177",
+            "stopName": "Natick Center"
+          },
+          {
+            "csvRowNumber": 7398,
+            "stopId": "WML-0199",
+            "stopName": "West Natick"
+          },
+          {
+            "csvRowNumber": 7402,
+            "stopId": "WML-0214",
+            "stopName": "Framingham"
+          },
+          {
+            "csvRowNumber": 7407,
+            "stopId": "WML-0252",
+            "stopName": "Ashland"
+          },
+          {
+            "csvRowNumber": 7412,
+            "stopId": "WML-0274",
+            "stopName": "Southborough"
+          },
+          {
+            "csvRowNumber": 7416,
+            "stopId": "WML-0340",
+            "stopName": "Westborough"
+          },
+          {
+            "csvRowNumber": 7420,
+            "stopId": "WML-0364",
+            "stopName": "Grafton"
+          },
+          {
+            "csvRowNumber": 7424,
+            "stopId": "WML-0442",
+            "stopName": "Worcester"
+          },
+          {
+            "csvRowNumber": 7425,
+            "stopId": "WML-0442-01",
+            "stopName": "Worcester"
+          },
+          {
+            "csvRowNumber": 7426,
+            "stopId": "WML-0442-B",
+            "stopName": "Worcester Union Station - Bus Terminal Bays 1-3"
+          },
+          {
+            "csvRowNumber": 7429,
+            "stopId": "WR-0062",
+            "stopName": "Wyoming Hill"
+          },
+          {
+            "csvRowNumber": 7437,
+            "stopId": "WR-0067",
+            "stopName": "Melrose/Cedar Park"
+          },
+          {
+            "csvRowNumber": 7443,
+            "stopId": "WR-0075",
+            "stopName": "Melrose Highlands"
+          },
+          {
+            "csvRowNumber": 7450,
+            "stopId": "WR-0085",
+            "stopName": "Greenwood"
+          },
+          {
+            "csvRowNumber": 7456,
+            "stopId": "WR-0099",
+            "stopName": "Wakefield"
+          },
+          {
+            "csvRowNumber": 7478,
+            "stopId": "WR-0264-01",
+            "stopName": "Lawrence"
+          },
+          {
+            "csvRowNumber": 7482,
+            "stopId": "WR-0325",
+            "stopName": "Bradford"
+          },
+          {
+            "csvRowNumber": 7487,
+            "stopId": "WR-0329",
+            "stopName": "Haverhill"
+          },
+          {
+            "csvRowNumber": 7500,
+            "stopId": "Alewife-01",
+            "stopName": "Alewife"
+          },
+          {
+            "csvRowNumber": 7501,
+            "stopId": "Alewife-02",
+            "stopName": "Alewife"
+          },
+          {
+            "csvRowNumber": 8015,
+            "stopId": "Braintree-01",
+            "stopName": "Braintree"
+          },
+          {
+            "csvRowNumber": 8016,
+            "stopId": "Braintree-02",
+            "stopName": "Braintree"
+          },
+          {
+            "csvRowNumber": 8017,
+            "stopId": "MM-0109",
+            "stopName": "Braintree"
+          },
+          {
+            "csvRowNumber": 8018,
+            "stopId": "MM-0109-CS",
+            "stopName": "Braintree"
+          },
+          {
+            "csvRowNumber": 8092,
+            "stopId": "ER-0042",
+            "stopName": "Chelsea"
+          },
+          {
+            "csvRowNumber": 8453,
+            "stopId": "Forest Hills-01",
+            "stopName": "Forest Hills"
+          },
+          {
+            "csvRowNumber": 8454,
+            "stopId": "Forest Hills-02",
+            "stopName": "Forest Hills"
+          },
+          {
+            "csvRowNumber": 8455,
+            "stopId": "NEC-2237",
+            "stopName": "Forest Hills"
+          },
+          {
+            "csvRowNumber": 8515,
+            "stopId": "Government Center-Brattle",
+            "stopName": "Government Center"
+          },
+          {
+            "csvRowNumber": 9041,
+            "stopId": "BNT-0000-01",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9042,
+            "stopId": "BNT-0000-02",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9043,
+            "stopId": "BNT-0000-03",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9044,
+            "stopId": "BNT-0000-04",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9045,
+            "stopId": "BNT-0000-05",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9046,
+            "stopId": "BNT-0000-06",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9047,
+            "stopId": "BNT-0000-07",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9048,
+            "stopId": "BNT-0000-08",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9049,
+            "stopId": "BNT-0000-09",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9050,
+            "stopId": "BNT-0000-10",
+            "stopName": "North Station"
+          },
+          {
+            "csvRowNumber": 9197,
+            "stopId": "Oak Grove-01",
+            "stopName": "Oak Grove"
+          },
+          {
+            "csvRowNumber": 9198,
+            "stopId": "Oak Grove-02",
+            "stopName": "Oak Grove"
+          },
+          {
+            "csvRowNumber": 9269,
+            "stopId": "71199",
+            "stopName": "Park Street"
+          },
+          {
+            "csvRowNumber": 9343,
+            "stopId": "FR-0034",
+            "stopName": "Porter"
+          },
+          {
+            "csvRowNumber": 9563,
+            "stopId": "river-B",
+            "stopName": "Riverside"
+          },
+          {
+            "csvRowNumber": 9755,
+            "stopId": "NEC-2287-01",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9756,
+            "stopId": "NEC-2287-02",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9757,
+            "stopId": "NEC-2287-03",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9758,
+            "stopId": "NEC-2287-04",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9759,
+            "stopId": "NEC-2287-05",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9760,
+            "stopId": "NEC-2287-06",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9761,
+            "stopId": "NEC-2287-07",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9762,
+            "stopId": "NEC-2287-08",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9763,
+            "stopId": "NEC-2287-09",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9764,
+            "stopId": "NEC-2287-10",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9765,
+            "stopId": "NEC-2287-11",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9766,
+            "stopId": "NEC-2287-12",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9767,
+            "stopId": "NEC-2287-13",
+            "stopName": "South Station"
+          },
+          {
+            "csvRowNumber": 9769,
+            "stopId": "NEC-2287-B2",
+            "stopName": "South Station - Bus Terminal Gates 28-29"
+          },
+          {
+            "csvRowNumber": 9772,
+            "stopId": "NEC-2287-B4",
+            "stopName": "South Station - Bus Terminal Gates 4-6"
+          },
+          {
+            "csvRowNumber": 10098,
+            "stopId": "Union Square-01",
+            "stopName": "Union Square"
+          },
+          {
+            "csvRowNumber": 10099,
+            "stopId": "Union Square-02",
+            "stopName": "Union Square"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 142
+      }
+    ],
+    "validatorVersion": "9.0.1"
+  }
+}

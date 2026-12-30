@@ -1,0 +1,893 @@
+{
+  "cli": {
+    "browser_download_url": "https://github.com/MobilityData/gtfs-validator/releases/download/v9.0.1/gtfs-validator-9.0.1-cli.jar",
+    "digest": "sha256:59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "name": "gtfs-validator-9.0.1-cli.jar",
+    "tag_name": "v9.0.1"
+  },
+  "date": "2026-12-29",
+  "eurostar": {
+    "dataset": {
+      "licence": "lov2",
+      "matching_resource_ids": [
+        "9c3a3d5c-a52c-451e-89c8-32822af20bee",
+        "bfd97acd-63f3-4ea4-bfe8-70e4c7fd8d13"
+      ],
+      "name": "EUROSTAR GTFS (plan de transport et temps reel)",
+      "organisation": "Eurostar",
+      "url": "https://www.data.gouv.fr/datasets/eurostar-gtfs-plan-de-transport-et-temps-reel"
+    },
+    "snapshots": [
+      {
+        "downloaded_utc": "2026-12-29T06:13:32.358Z",
+        "header": "2026-12-29T06:13:15.000Z",
+        "requested_utc": "2026-12-29T06:13:30.002Z",
+        "sha256": "09fd131fa5a2aab5e5072c5da25d954f8cb9eaa3bbc4697cab8b126decafcbb2",
+        "size": 482486,
+        "slot": 0,
+        "slot_utc": "2026-12-29T06:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:18:32.449Z",
+        "header": "2026-12-29T06:18:15.000Z",
+        "requested_utc": "2026-12-29T06:18:30.010Z",
+        "sha256": "b53d8e54a7b0683b03178cd4944dca218e0f6a9a6710768e6c717c942dcf9d70",
+        "size": 482586,
+        "slot": 1,
+        "slot_utc": "2026-12-29T06:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:23:32.645Z",
+        "header": "2026-12-29T06:23:15.000Z",
+        "requested_utc": "2026-12-29T06:23:30.006Z",
+        "sha256": "01d8fff781810a8a42b1b9dbf7b2b98a6dd420cb297b9d204537fae639756148",
+        "size": 483612,
+        "slot": 2,
+        "slot_utc": "2026-12-29T06:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:28:32.612Z",
+        "header": "2026-12-29T06:28:15.000Z",
+        "requested_utc": "2026-12-29T06:28:30.007Z",
+        "sha256": "2ee2f49946a64822aadd33416f1bbf8c4e64deb1644396af13222d259c520953",
+        "size": 483612,
+        "slot": 3,
+        "slot_utc": "2026-12-29T06:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:33:32.512Z",
+        "header": "2026-12-29T06:33:15.000Z",
+        "requested_utc": "2026-12-29T06:33:30.004Z",
+        "sha256": "295074c472909be6accde28630bd783f7b9ffe386ce6b126542ff4a1f83a3377",
+        "size": 483612,
+        "slot": 4,
+        "slot_utc": "2026-12-29T06:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:38:32.422Z",
+        "header": "2026-12-29T06:38:15.000Z",
+        "requested_utc": "2026-12-29T06:38:30.002Z",
+        "sha256": "942f1b69ba6a0d3aecc9222b6291177e9b3d1249c1c4bb01cbe06ca139dfe2ce",
+        "size": 483612,
+        "slot": 5,
+        "slot_utc": "2026-12-29T06:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:43:32.407Z",
+        "header": "2026-12-29T06:43:15.000Z",
+        "requested_utc": "2026-12-29T06:43:30.008Z",
+        "sha256": "4c6b5528974cb3455e5330a3795d6dd38ddab40f7607b6f9233981d29c583e7b",
+        "size": 483612,
+        "slot": 6,
+        "slot_utc": "2026-12-29T06:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:48:32.249Z",
+        "header": "2026-12-29T06:48:15.000Z",
+        "requested_utc": "2026-12-29T06:48:30.009Z",
+        "sha256": "e762c085564c6828ff5fb449f2d7e0ade5c9ad4adbd615cc1af43b2e9648de4a",
+        "size": 483612,
+        "slot": 7,
+        "slot_utc": "2026-12-29T06:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:53:32.356Z",
+        "header": "2026-12-29T06:53:15.000Z",
+        "requested_utc": "2026-12-29T06:53:30.004Z",
+        "sha256": "f806f03955629c2e3882e4b19078bd348858516feca73e65b726dbd5ed4ccf1c",
+        "size": 483612,
+        "slot": 8,
+        "slot_utc": "2026-12-29T06:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:58:32.237Z",
+        "header": "2026-12-29T06:58:15.000Z",
+        "requested_utc": "2026-12-29T06:58:30.004Z",
+        "sha256": "37529c5d9ac41bc6c0eb0c422df1fd89ef6d4a4cf0131d47a5f63fce109cb7bb",
+        "size": 483612,
+        "slot": 9,
+        "slot_utc": "2026-12-29T06:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:03:32.263Z",
+        "header": "2026-12-29T07:03:15.000Z",
+        "requested_utc": "2026-12-29T07:03:30.003Z",
+        "sha256": "5da6d9b73608d1e90d350de1db84e34a7542f1f9d6dada42efe593b8a0b88152",
+        "size": 483711,
+        "slot": 10,
+        "slot_utc": "2026-12-29T07:03:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:08:32.312Z",
+        "header": "2026-12-29T07:08:15.000Z",
+        "requested_utc": "2026-12-29T07:08:30.004Z",
+        "sha256": "5660f18a2455e60939240646da751f28155e6a83bb74c4d5cb3c1608e1d872ff",
+        "size": 483810,
+        "slot": 11,
+        "slot_utc": "2026-12-29T07:08:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:13:32.335Z",
+        "header": "2026-12-29T07:13:15.000Z",
+        "requested_utc": "2026-12-29T07:13:30.006Z",
+        "sha256": "a53f8142b14a7aa0d71f0957d6812734a9f4797b2828324bda76106f12b8769a",
+        "size": 483810,
+        "slot": 12,
+        "slot_utc": "2026-12-29T07:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:18:32.302Z",
+        "header": "2026-12-29T07:18:15.000Z",
+        "requested_utc": "2026-12-29T07:18:30.004Z",
+        "sha256": "053c55d9a07fdffd2199a8af0c16899e2b5e50123692de5e37ee5c473497f6b2",
+        "size": 483810,
+        "slot": 13,
+        "slot_utc": "2026-12-29T07:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:23:32.187Z",
+        "header": "2026-12-29T07:23:15.000Z",
+        "requested_utc": "2026-12-29T07:23:30.004Z",
+        "sha256": "2b8f4c05ac10988fd5fe08c68ec2a16e89c70b5cd90a1351061ace8e5d965ecc",
+        "size": 483989,
+        "slot": 14,
+        "slot_utc": "2026-12-29T07:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:28:32.323Z",
+        "header": "2026-12-29T07:28:15.000Z",
+        "requested_utc": "2026-12-29T07:28:30.010Z",
+        "sha256": "163f5f3de91768a94e622947b3b11a01fda204eeb684e60308045cf2d5f84be5",
+        "size": 483989,
+        "slot": 15,
+        "slot_utc": "2026-12-29T07:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:33:32.363Z",
+        "header": "2026-12-29T07:33:15.000Z",
+        "requested_utc": "2026-12-29T07:33:30.004Z",
+        "sha256": "8ce8c3718ead992cd94c56fa17d8c9277e038736df680dacf3b7802b60665ae7",
+        "size": 483989,
+        "slot": 16,
+        "slot_utc": "2026-12-29T07:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:38:32.229Z",
+        "header": "2026-12-29T07:38:15.000Z",
+        "requested_utc": "2026-12-29T07:38:30.003Z",
+        "sha256": "15971af89a8a604c3097b7bb63f913629dab286d469a3d4b2ec4052f77abec0d",
+        "size": 489430,
+        "slot": 17,
+        "slot_utc": "2026-12-29T07:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:43:32.851Z",
+        "header": "2026-12-29T07:43:15.000Z",
+        "requested_utc": "2026-12-29T07:43:30.003Z",
+        "sha256": "324a6dd361e31594dc44e7e1e389f36346747f129e0a9b85731176a16f47ebee",
+        "size": 489430,
+        "slot": 18,
+        "slot_utc": "2026-12-29T07:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:48:32.333Z",
+        "header": "2026-12-29T07:48:15.000Z",
+        "requested_utc": "2026-12-29T07:48:30.006Z",
+        "sha256": "a49da293d5ec3f6b87d9963e29cad4649eaed264e9e4f60f57c22e062dbfbdbf",
+        "size": 486856,
+        "slot": 19,
+        "slot_utc": "2026-12-29T07:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:53:32.526Z",
+        "header": "2026-12-29T07:53:15.000Z",
+        "requested_utc": "2026-12-29T07:53:30.005Z",
+        "sha256": "31f159addb0e21855d2c80a27e6b89f66c927554e1b4420853d95a2acf4b4a6c",
+        "size": 488167,
+        "slot": 20,
+        "slot_utc": "2026-12-29T07:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:58:32.417Z",
+        "header": "2026-12-29T07:58:15.000Z",
+        "requested_utc": "2026-12-29T07:58:30.002Z",
+        "sha256": "1a70740d0d7aec30420093ac52c64f899887e41e4e63fd8f5c794b6383d7575b",
+        "size": 487868,
+        "slot": 21,
+        "slot_utc": "2026-12-29T07:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:03:32.321Z",
+        "header": "2026-12-29T08:03:15.000Z",
+        "requested_utc": "2026-12-29T08:03:30.004Z",
+        "sha256": "3e0625194d04b50a8291e5aa0c80d030c2e4e02afb648ed7809ee217ee2d7b64",
+        "size": 489946,
+        "slot": 22,
+        "slot_utc": "2026-12-29T08:03:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:08:32.301Z",
+        "header": "2026-12-29T08:08:15.000Z",
+        "requested_utc": "2026-12-29T08:08:30.002Z",
+        "sha256": "a4917da9e80a03eb0fd39ff92e1a3fcc0cc7842537b203769f70a1baf686befc",
+        "size": 489972,
+        "slot": 23,
+        "slot_utc": "2026-12-29T08:08:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:13:32.452Z",
+        "header": "2026-12-29T08:13:15.000Z",
+        "requested_utc": "2026-12-29T08:13:30.009Z",
+        "sha256": "322e3a289a40babf70fe6c2f12302f3ef280d4aab3f5009282d7849caa3acf75",
+        "size": 489972,
+        "slot": 24,
+        "slot_utc": "2026-12-29T08:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:18:32.457Z",
+        "header": "2026-12-29T08:18:15.000Z",
+        "requested_utc": "2026-12-29T08:18:30.005Z",
+        "sha256": "314bb4560e438ba6e59906d8f6307e5bfc981f66dd0310e6b2a6d61492243e27",
+        "size": 490071,
+        "slot": 25,
+        "slot_utc": "2026-12-29T08:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:23:32.356Z",
+        "header": "2026-12-29T08:23:15.000Z",
+        "requested_utc": "2026-12-29T08:23:30.004Z",
+        "sha256": "4340454d7833d2d1fcb44286f38859cc9b455228dd0f0da0e29717be283c9896",
+        "size": 490071,
+        "slot": 26,
+        "slot_utc": "2026-12-29T08:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:28:33.424Z",
+        "header": "2026-12-29T08:28:15.000Z",
+        "requested_utc": "2026-12-29T08:28:30.002Z",
+        "sha256": "d223a1a9ddc7481553c14a987279a5fc85e4203a449a380e07d1232d83779b5c",
+        "size": 490071,
+        "slot": 27,
+        "slot_utc": "2026-12-29T08:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:33:32.375Z",
+        "header": "2026-12-29T08:33:15.000Z",
+        "requested_utc": "2026-12-29T08:33:30.002Z",
+        "sha256": "3c5ee512a55edc0c0b0ed7630c39930718b596acb7baa467bca9b35ee708133b",
+        "size": 490071,
+        "slot": 28,
+        "slot_utc": "2026-12-29T08:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:38:32.315Z",
+        "header": "2026-12-29T08:38:15.000Z",
+        "requested_utc": "2026-12-29T08:38:30.006Z",
+        "sha256": "6f1413484e6af15144d5e33b052f827d759b454f2b12b3fd32cc233ec6261b0b",
+        "size": 490071,
+        "slot": 29,
+        "slot_utc": "2026-12-29T08:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:43:32.548Z",
+        "header": "2026-12-29T08:43:15.000Z",
+        "requested_utc": "2026-12-29T08:43:30.003Z",
+        "sha256": "ad79c7cfbbf28c7e07ca689cc74a99df1a44e0fa809a290358daff15ed6f3540",
+        "size": 490071,
+        "slot": 30,
+        "slot_utc": "2026-12-29T08:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:48:32.400Z",
+        "header": "2026-12-29T08:48:15.000Z",
+        "requested_utc": "2026-12-29T08:48:30.004Z",
+        "sha256": "f5cb89b6c7de6814384225e85e3eac689d947f5564230043d12fb984d8b27b09",
+        "size": 490170,
+        "slot": 31,
+        "slot_utc": "2026-12-29T08:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:53:32.200Z",
+        "header": "2026-12-29T08:53:15.000Z",
+        "requested_utc": "2026-12-29T08:53:30.007Z",
+        "sha256": "b0879eaca6ae2b0313c7d734266736368a5de74d4684a737199292dc0faaa8dd",
+        "size": 492084,
+        "slot": 32,
+        "slot_utc": "2026-12-29T08:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:58:32.429Z",
+        "header": "2026-12-29T08:58:15.000Z",
+        "requested_utc": "2026-12-29T08:58:30.002Z",
+        "sha256": "e7a870c5f506945d4fadfd8eb7eb032b33dc6eb3f028bf9f97dbcda5e30b31ab",
+        "size": 492110,
+        "slot": 33,
+        "slot_utc": "2026-12-29T08:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:03:32.345Z",
+        "header": "2026-12-29T09:03:15.000Z",
+        "requested_utc": "2026-12-29T09:03:30.004Z",
+        "sha256": "e14b5343d871420a260390a8fc7478758c002c6abc1d01ddd736468a9c685805",
+        "size": 492136,
+        "slot": 34,
+        "slot_utc": "2026-12-29T09:03:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:08:32.498Z",
+        "header": "2026-12-29T09:08:15.000Z",
+        "requested_utc": "2026-12-29T09:08:30.002Z",
+        "sha256": "a02266282022234cffb4efd8fa6fc67900e9eb2bf346dab12d9cba18c8733f01",
+        "size": 492235,
+        "slot": 35,
+        "slot_utc": "2026-12-29T09:08:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:13:32.205Z",
+        "header": "2026-12-29T09:13:15.000Z",
+        "requested_utc": "2026-12-29T09:13:30.004Z",
+        "sha256": "44f60888a567bdae2a3075ce568fa49d15bd2f3654606fbcee9be9a360aa1fed",
+        "size": 492334,
+        "slot": 36,
+        "slot_utc": "2026-12-29T09:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:18:32.265Z",
+        "header": "2026-12-29T09:18:15.000Z",
+        "requested_utc": "2026-12-29T09:18:30.004Z",
+        "sha256": "291e74b8ed8a3046c79f1ab4ff7c0198fbc01e2080a0bfe161b0b46d046173a3",
+        "size": 492434,
+        "slot": 37,
+        "slot_utc": "2026-12-29T09:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:23:32.217Z",
+        "header": "2026-12-29T09:23:15.000Z",
+        "requested_utc": "2026-12-29T09:23:30.003Z",
+        "sha256": "099594ff824d272d28144a243ea3db819152241182d55458b2c8b4dec733ddf8",
+        "size": 492434,
+        "slot": 38,
+        "slot_utc": "2026-12-29T09:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:28:32.355Z",
+        "header": "2026-12-29T09:28:15.000Z",
+        "requested_utc": "2026-12-29T09:28:30.004Z",
+        "sha256": "cd414996504a53eca4639869aff80b921fb9f4d3e0b128ff945a55936f786a20",
+        "size": 492434,
+        "slot": 39,
+        "slot_utc": "2026-12-29T09:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:33:32.239Z",
+        "header": "2026-12-29T09:33:15.000Z",
+        "requested_utc": "2026-12-29T09:33:30.004Z",
+        "sha256": "3d2b3bc229e51ca3683c7165fe537cb1b4ae691969a19e4a9be8586106fe64db",
+        "size": 496326,
+        "slot": 40,
+        "slot_utc": "2026-12-29T09:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:38:32.269Z",
+        "header": "2026-12-29T09:38:15.000Z",
+        "requested_utc": "2026-12-29T09:38:30.004Z",
+        "sha256": "fb4651835322787d524c1f5bd25b6afa3e0108abf7df4789a78e1b6782c2ce45",
+        "size": 496450,
+        "slot": 41,
+        "slot_utc": "2026-12-29T09:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:43:32.680Z",
+        "header": "2026-12-29T09:43:15.000Z",
+        "requested_utc": "2026-12-29T09:43:30.003Z",
+        "sha256": "e4396962af0ea12d62c6decce6207039a1dd499144afd3c25deba77ce95fd54c",
+        "size": 496450,
+        "slot": 42,
+        "slot_utc": "2026-12-29T09:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:48:32.265Z",
+        "header": "2026-12-29T09:48:15.000Z",
+        "requested_utc": "2026-12-29T09:48:30.004Z",
+        "sha256": "135a60c198ef24f8848395ca5bb057b4ed46f22201edc944d94a4119813e0ade",
+        "size": 496450,
+        "slot": 43,
+        "slot_utc": "2026-12-29T09:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:53:32.300Z",
+        "header": "2026-12-29T09:53:15.000Z",
+        "requested_utc": "2026-12-29T09:53:30.004Z",
+        "sha256": "801a38fdc688ccde495850e9a0fbec85734fd4bfaa06c582bf10181c11615c78",
+        "size": 496450,
+        "slot": 44,
+        "slot_utc": "2026-12-29T09:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:58:32.266Z",
+        "header": "2026-12-29T09:58:15.000Z",
+        "requested_utc": "2026-12-29T09:58:30.003Z",
+        "sha256": "75bde5e7f9d52b0ffc0eeefc1f9dfa22dfee5640108f34b95ac07854041cb60a",
+        "size": 496450,
+        "slot": 45,
+        "slot_utc": "2026-12-29T09:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T10:03:32.337Z",
+        "header": "2026-12-29T10:03:15.000Z",
+        "requested_utc": "2026-12-29T10:03:30.006Z",
+        "sha256": "8a3a9b979f93f6de56521e4b0a28ff1af655afccfde236c6ec8b3330f4c0df1d",
+        "size": 496450,
+        "slot": 46,
+        "slot_utc": "2026-12-29T10:03:30.000Z"
+      }
+    ],
+    "static": {
+      "downloaded_utc": "2026-12-29T06:12:45.517Z",
+      "requested_utc": "2026-12-29T06:12:42.955Z",
+      "sha256": "a8f77156eb235c67f5cf7af778c1e0c03784d8a75c7cb17024264aa1c7abf1a9",
+      "size": 637374,
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/bfd97acd-63f3-4ea4-bfe8-70e4c7fd8d13"
+    },
+    "url": "https://www.data.gouv.fr/api/1/datasets/r/9c3a3d5c-a52c-451e-89c8-32822af20bee"
+  },
+  "fixture_sha256": "7cad5b917e5d785151abdb9be894364ff69315ccae2a1325c5ab7781bc14d238",
+  "grid_start": "2026-12-29T06:13:30.000Z",
+  "interval_seconds": 300,
+  "mbta": {
+    "snapshots": [
+      {
+        "downloaded_utc": "2026-12-29T06:13:30.983Z",
+        "header": "2026-12-29T06:13:29.000Z",
+        "requested_utc": "2026-12-29T06:13:30.001Z",
+        "sha256": "30ced790264742028167dda07cfff461148753ab29c591168ff5e27a79af51ea",
+        "size": 215414,
+        "slot": 0,
+        "slot_utc": "2026-12-29T06:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:18:30.904Z",
+        "header": "2026-12-29T06:18:29.000Z",
+        "requested_utc": "2026-12-29T06:18:30.010Z",
+        "sha256": "22378c5239b68d1364b842769855946e8ffbe3f68d564f091a19ab03ce938d0e",
+        "size": 206015,
+        "slot": 1,
+        "slot_utc": "2026-12-29T06:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:23:30.651Z",
+        "header": "2026-12-29T06:23:28.000Z",
+        "requested_utc": "2026-12-29T06:23:30.006Z",
+        "sha256": "e77c3a561f0e20919065863a104ab54608b228d6c32697ae8afdaca49140d484",
+        "size": 189414,
+        "slot": 2,
+        "slot_utc": "2026-12-29T06:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:28:30.846Z",
+        "header": "2026-12-29T06:28:26.000Z",
+        "requested_utc": "2026-12-29T06:28:30.005Z",
+        "sha256": "a9e80932167f3a972cf21c4c8363bc952044c17f7bc8a44a586e6a7b3c53cd44",
+        "size": 172369,
+        "slot": 3,
+        "slot_utc": "2026-12-29T06:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:33:30.810Z",
+        "header": "2026-12-29T06:33:26.000Z",
+        "requested_utc": "2026-12-29T06:33:30.003Z",
+        "sha256": "cec7b237c08aea7a299253c212acd65d31ccfe6f35c5da1de8ae3c836eec58c0",
+        "size": 161927,
+        "slot": 4,
+        "slot_utc": "2026-12-29T06:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:38:30.843Z",
+        "header": "2026-12-29T06:38:28.000Z",
+        "requested_utc": "2026-12-29T06:38:30.001Z",
+        "sha256": "8bc8c344b5746bdc000df568769881dc0389ceab899641ebc98fb96b8c005d21",
+        "size": 148682,
+        "slot": 5,
+        "slot_utc": "2026-12-29T06:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:43:30.856Z",
+        "header": "2026-12-29T06:43:27.000Z",
+        "requested_utc": "2026-12-29T06:43:30.007Z",
+        "sha256": "4e43d900e1b273528888b9ae27d79afa92a644038dda21b723231641727dd6ce",
+        "size": 142151,
+        "slot": 6,
+        "slot_utc": "2026-12-29T06:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:48:30.626Z",
+        "header": "2026-12-29T06:48:28.000Z",
+        "requested_utc": "2026-12-29T06:48:30.008Z",
+        "sha256": "8ea2e0bcf90c28401b89b42502aded784304aaad99fe63b8de973527501f734c",
+        "size": 138178,
+        "slot": 7,
+        "slot_utc": "2026-12-29T06:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:53:30.738Z",
+        "header": "2026-12-29T06:53:27.000Z",
+        "requested_utc": "2026-12-29T06:53:30.004Z",
+        "sha256": "33d264799c657c20105fe7ad48b437f8d87559f6d4dbf8020b38dd856d65f7ce",
+        "size": 132034,
+        "slot": 8,
+        "slot_utc": "2026-12-29T06:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T06:58:30.836Z",
+        "header": "2026-12-29T06:58:27.000Z",
+        "requested_utc": "2026-12-29T06:58:30.004Z",
+        "sha256": "2cf755ed383c5abc100ae7680406b1c4c405d8584d8a60629b76403fd02c8ad5",
+        "size": 129731,
+        "slot": 9,
+        "slot_utc": "2026-12-29T06:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:03:30.780Z",
+        "header": "2026-12-29T07:03:27.000Z",
+        "requested_utc": "2026-12-29T07:03:30.003Z",
+        "sha256": "0855a46f95cd3daeb32fc697dd7f6b7bca66891e5e374c90eb3c852d53339d8a",
+        "size": 129880,
+        "slot": 10,
+        "slot_utc": "2026-12-29T07:03:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:08:30.848Z",
+        "header": "2026-12-29T07:08:27.000Z",
+        "requested_utc": "2026-12-29T07:08:30.004Z",
+        "sha256": "409f4c5369ec1b69a225a8a7bd177e835ffa8be8db33615ceceaaab9a1bf73d8",
+        "size": 127190,
+        "slot": 11,
+        "slot_utc": "2026-12-29T07:08:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:13:30.682Z",
+        "header": "2026-12-29T07:13:26.000Z",
+        "requested_utc": "2026-12-29T07:13:30.005Z",
+        "sha256": "0a39c8733953d63cf003b7e266d52e1c1d193f7f41f64dda47d6aa4d523e454d",
+        "size": 125059,
+        "slot": 12,
+        "slot_utc": "2026-12-29T07:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:18:30.816Z",
+        "header": "2026-12-29T07:18:27.000Z",
+        "requested_utc": "2026-12-29T07:18:30.003Z",
+        "sha256": "3b3509b0e5ca96e67eb87b608d2c4b54deac6c6b6d2f0503c3c34fc2dbd4307a",
+        "size": 123271,
+        "slot": 13,
+        "slot_utc": "2026-12-29T07:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:23:30.794Z",
+        "header": "2026-12-29T07:23:27.000Z",
+        "requested_utc": "2026-12-29T07:23:30.003Z",
+        "sha256": "371fb099121bde529a3387f44a0c8c661598c7fada9ee3ccbfba1e8b9811cab1",
+        "size": 121419,
+        "slot": 14,
+        "slot_utc": "2026-12-29T07:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:28:30.844Z",
+        "header": "2026-12-29T07:28:28.000Z",
+        "requested_utc": "2026-12-29T07:28:30.008Z",
+        "sha256": "d282a56f41cdffd7f78cdcc657860c9c40166e9567d4f7cc99b3233465bbeb92",
+        "size": 121021,
+        "slot": 15,
+        "slot_utc": "2026-12-29T07:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:33:30.812Z",
+        "header": "2026-12-29T07:33:28.000Z",
+        "requested_utc": "2026-12-29T07:33:30.003Z",
+        "sha256": "937ebbd2e5deef8ba9ef61e1faf58eff3ec2b19b4e82b0d50c2ecb4302069b78",
+        "size": 120083,
+        "slot": 16,
+        "slot_utc": "2026-12-29T07:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:38:30.801Z",
+        "header": "2026-12-29T07:38:27.000Z",
+        "requested_utc": "2026-12-29T07:38:30.003Z",
+        "sha256": "16caf92a3bb9a937c04d2aae828cf86dc0c34d22a113e000bf874ba799c37f62",
+        "size": 118972,
+        "slot": 17,
+        "slot_utc": "2026-12-29T07:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:43:30.625Z",
+        "header": "2026-12-29T07:43:27.000Z",
+        "requested_utc": "2026-12-29T07:43:30.002Z",
+        "sha256": "e6719cf0757754d988b75964d3abdcbfd21a71ad01e55a984c7b4b6ac41d4ae1",
+        "size": 117712,
+        "slot": 18,
+        "slot_utc": "2026-12-29T07:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:48:30.684Z",
+        "header": "2026-12-29T07:48:28.000Z",
+        "requested_utc": "2026-12-29T07:48:30.005Z",
+        "sha256": "40b8f543ecd8f1c3f04d86aaa85f4b2ba886ba597fd13a578a3fcec59713400d",
+        "size": 117773,
+        "slot": 19,
+        "slot_utc": "2026-12-29T07:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:53:30.711Z",
+        "header": "2026-12-29T07:53:28.000Z",
+        "requested_utc": "2026-12-29T07:53:30.003Z",
+        "sha256": "49d5cf6308a211213d152ef7feee8b7672da2205be62c0ab0e46160db63af6ac",
+        "size": 116605,
+        "slot": 20,
+        "slot_utc": "2026-12-29T07:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T07:58:30.816Z",
+        "header": "2026-12-29T07:58:27.000Z",
+        "requested_utc": "2026-12-29T07:58:30.002Z",
+        "sha256": "9fa4f10a7183eba57b0b61ab6fec666207708500eff44ddbc0737bb250a1a7e9",
+        "size": 117139,
+        "slot": 21,
+        "slot_utc": "2026-12-29T07:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:03:30.823Z",
+        "header": "2026-12-29T08:03:30.000Z",
+        "requested_utc": "2026-12-29T08:03:30.003Z",
+        "sha256": "a9119cd72f4a28f97334b6c791085e6d750c2d16db4b3890076d77190944b738",
+        "size": 13169,
+        "slot": 22,
+        "slot_utc": "2026-12-29T08:03:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:08:30.660Z",
+        "header": "2026-12-29T08:08:29.000Z",
+        "requested_utc": "2026-12-29T08:08:30.002Z",
+        "sha256": "85b4d8969e7ad5e7868ba6cd06752078ac6bdd2fe9a1b4671b2c159e9231f5f3",
+        "size": 14023,
+        "slot": 23,
+        "slot_utc": "2026-12-29T08:08:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:13:30.656Z",
+        "header": "2026-12-29T08:13:30.000Z",
+        "requested_utc": "2026-12-29T08:13:30.008Z",
+        "sha256": "e2957b434edbc9672e133f86af390ce4fd0ff969a4c183276e32642ce9a5ec9d",
+        "size": 13898,
+        "slot": 24,
+        "slot_utc": "2026-12-29T08:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:18:30.747Z",
+        "header": "2026-12-29T08:18:30.000Z",
+        "requested_utc": "2026-12-29T08:18:30.004Z",
+        "sha256": "47ddd01a8042719bd4b0b223910bce81f00f71f2dba81bbbb6ccb8430652a46a",
+        "size": 16235,
+        "slot": 25,
+        "slot_utc": "2026-12-29T08:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:23:30.672Z",
+        "header": "2026-12-29T08:23:29.000Z",
+        "requested_utc": "2026-12-29T08:23:30.004Z",
+        "sha256": "6155a871584aaefaa3a4b7f64a64afbd4689af7c2b6564cab96edeb3366ddf8b",
+        "size": 18536,
+        "slot": 26,
+        "slot_utc": "2026-12-29T08:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:28:30.460Z",
+        "header": "2026-12-29T08:28:29.000Z",
+        "requested_utc": "2026-12-29T08:28:30.002Z",
+        "sha256": "01aec184a35b6368a3e8bb4aad9021a66659a8ba9b6b11f5a2f4bc2048dd42ad",
+        "size": 24847,
+        "slot": 27,
+        "slot_utc": "2026-12-29T08:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:33:30.818Z",
+        "header": "2026-12-29T08:33:29.000Z",
+        "requested_utc": "2026-12-29T08:33:30.002Z",
+        "sha256": "796d2a7823b716a7c6aa3b4964e145ada919b4cc1a4607d8bf071a47ef4da91e",
+        "size": 14274,
+        "slot": 28,
+        "slot_utc": "2026-12-29T08:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:38:30.596Z",
+        "header": "2026-12-29T08:38:29.000Z",
+        "requested_utc": "2026-12-29T08:38:30.006Z",
+        "sha256": "3a28f697d87576f741a016d87723dbc918261b796cf6432f0c2e180cbcfbcb9e",
+        "size": 43601,
+        "slot": 29,
+        "slot_utc": "2026-12-29T08:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:43:30.694Z",
+        "header": "2026-12-29T08:43:30.000Z",
+        "requested_utc": "2026-12-29T08:43:30.003Z",
+        "sha256": "d29dc314d80b518f6cecfd97d4cc444b25ff240fbbe99b9ec2f92d48c845bbf5",
+        "size": 52943,
+        "slot": 30,
+        "slot_utc": "2026-12-29T08:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:48:30.591Z",
+        "header": "2026-12-29T08:48:30.000Z",
+        "requested_utc": "2026-12-29T08:48:30.003Z",
+        "sha256": "6e787214d031e7b2ef5b3d92497a719775dd3b4bac97b42c1dea551184aedb59",
+        "size": 65198,
+        "slot": 31,
+        "slot_utc": "2026-12-29T08:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:53:30.906Z",
+        "header": "2026-12-29T08:53:29.000Z",
+        "requested_utc": "2026-12-29T08:53:30.006Z",
+        "sha256": "08bb29b9351b779eba235c43a1f840d0d1a012f52f5c5dfac26298bb628e0ddc",
+        "size": 85691,
+        "slot": 32,
+        "slot_utc": "2026-12-29T08:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T08:58:30.653Z",
+        "header": "2026-12-29T08:58:30.000Z",
+        "requested_utc": "2026-12-29T08:58:30.002Z",
+        "sha256": "1845ed94a6dc11f883f2f48b43b537fe3b1a092459c7d43404f25442916e4d1f",
+        "size": 102965,
+        "slot": 33,
+        "slot_utc": "2026-12-29T08:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:03:30.769Z",
+        "header": "2026-12-29T09:03:29.000Z",
+        "requested_utc": "2026-12-29T09:03:30.003Z",
+        "sha256": "1dc38f0ce4b02a2e5e6daa6df40265b2b4add64ed105766193a4790584c3ada5",
+        "size": 138573,
+        "slot": 34,
+        "slot_utc": "2026-12-29T09:03:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:08:30.802Z",
+        "header": "2026-12-29T09:08:30.000Z",
+        "requested_utc": "2026-12-29T09:08:30.002Z",
+        "sha256": "effb251a4379ed72c0e91918552f4f27b8346f77a4c15cd535d1ce8476957ee4",
+        "size": 183902,
+        "slot": 35,
+        "slot_utc": "2026-12-29T09:08:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:13:30.905Z",
+        "header": "2026-12-29T09:13:29.000Z",
+        "requested_utc": "2026-12-29T09:13:30.003Z",
+        "sha256": "5ca6e8c20c26f58719c96c11d1ebd2c5e4cc07422bc9a1c27cb16f507c534f80",
+        "size": 212700,
+        "slot": 36,
+        "slot_utc": "2026-12-29T09:13:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:18:30.788Z",
+        "header": "2026-12-29T09:18:29.000Z",
+        "requested_utc": "2026-12-29T09:18:30.003Z",
+        "sha256": "10bbd44db3091c29cb217e95c893495e357149668623253e50345c90fe1ffbda",
+        "size": 256346,
+        "slot": 37,
+        "slot_utc": "2026-12-29T09:18:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:23:30.888Z",
+        "header": "2026-12-29T09:23:28.000Z",
+        "requested_utc": "2026-12-29T09:23:30.002Z",
+        "sha256": "c3f82934941abcffca1ad2a3d3a801e4ac7db883e821d551e87356eb62c7409a",
+        "size": 289594,
+        "slot": 38,
+        "slot_utc": "2026-12-29T09:23:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:28:30.936Z",
+        "header": "2026-12-29T09:28:29.000Z",
+        "requested_utc": "2026-12-29T09:28:30.004Z",
+        "sha256": "045bf901082e233ff72c8a96d902f25c3d04854ecccd917f12f7fbc2cd6f9dc7",
+        "size": 328251,
+        "slot": 39,
+        "slot_utc": "2026-12-29T09:28:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:33:30.926Z",
+        "header": "2026-12-29T09:33:29.000Z",
+        "requested_utc": "2026-12-29T09:33:30.004Z",
+        "sha256": "429b7bbed9d7baead1b5575f16bb4519cd631002fbb4533c9704c336a2b3ea6b",
+        "size": 393715,
+        "slot": 40,
+        "slot_utc": "2026-12-29T09:33:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:38:30.827Z",
+        "header": "2026-12-29T09:38:29.000Z",
+        "requested_utc": "2026-12-29T09:38:30.003Z",
+        "sha256": "703ad0eb1eb5fde2e4815c24894e8c3c74c32b28a354a95904fd1aa40130d3be",
+        "size": 435057,
+        "slot": 41,
+        "slot_utc": "2026-12-29T09:38:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:43:30.648Z",
+        "header": "2026-12-29T09:43:30.000Z",
+        "requested_utc": "2026-12-29T09:43:30.003Z",
+        "sha256": "87d6540ec1a4c1415ab613f9bb3f341440113e44540c00e6fa06e0381b7c5fe8",
+        "size": 476273,
+        "slot": 42,
+        "slot_utc": "2026-12-29T09:43:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:48:30.945Z",
+        "header": "2026-12-29T09:48:29.000Z",
+        "requested_utc": "2026-12-29T09:48:30.004Z",
+        "sha256": "ac148721bf0efa1c0f789c5c236ab994ccca8bbe2db28383d780d74de3ce0e97",
+        "size": 512189,
+        "slot": 43,
+        "slot_utc": "2026-12-29T09:48:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:53:30.830Z",
+        "header": "2026-12-29T09:53:29.000Z",
+        "requested_utc": "2026-12-29T09:53:30.004Z",
+        "sha256": "d69f212c8081488c6ea063df505cf6b2fa8a6fee153535115b461775dc399110",
+        "size": 547893,
+        "slot": 44,
+        "slot_utc": "2026-12-29T09:53:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T09:58:30.828Z",
+        "header": "2026-12-29T09:58:30.000Z",
+        "requested_utc": "2026-12-29T09:58:30.002Z",
+        "sha256": "07dcfd0bb766444edb92e2af44e4fac40029cd6f24dbb209b9d7cbb100a59d05",
+        "size": 607171,
+        "slot": 45,
+        "slot_utc": "2026-12-29T09:58:30.000Z"
+      },
+      {
+        "downloaded_utc": "2026-12-29T10:03:31.003Z",
+        "header": "2026-12-29T10:03:29.000Z",
+        "requested_utc": "2026-12-29T10:03:30.006Z",
+        "sha256": "442328ce2847485c68e138b9bc63a0a46f32d3651ed84d6d5b1131e032742378",
+        "size": 655998,
+        "slot": 46,
+        "slot_utc": "2026-12-29T10:03:30.000Z"
+      }
+    ],
+    "static": {
+      "archive": "https://cdn.mbtace.com/archive/20261221.zip",
+      "downloaded_utc": "2026-12-29T06:12:46.033Z",
+      "requested_utc": "2026-12-29T06:12:43.284Z",
+      "sha256": "a21264e080294e9515cc8ef5a1953a3534eec7c5cae65d8843ea6f27c379efde",
+      "size": 25129746,
+      "url": "https://cdn.mbta.com/MBTA_GTFS.zip"
+    },
+    "url": "https://cdn.mbta.com/realtime/TripUpdates.pb"
+  }
+}

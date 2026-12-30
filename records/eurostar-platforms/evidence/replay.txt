@@ -1,0 +1,39 @@
+Local verification on 2026-12-30 UTC
+Python 3.12.14
+SQLite 3.53.1
+openjdk version "21.0.13" 2026-10-20
+gtfs-realtime-bindings 3.0.0
+protobuf 7.37.1
+
+Standard library, including rebuild of the index from the original MassDOT ZIP
+Eurostar: 63 scheduled positions, 50 only NO_DATA
+7 positions changed platform ID, 5 only NO_DATA
+MBTA explicit assignment rows: 0
+PASS. Matched both ledgers, 94 bulletins, three warning sets and both sibling rules.
+
+Offline tests
+test_canceled_trip_excluded_and_repeats_collapse (__main__.Study.test_canceled_trip_excluded_and_repeats_collapse) ... ok
+test_delay_zero_is_present (__main__.Study.test_delay_zero_is_present) ... ok
+test_figure_matches_ledger (__main__.Study.test_figure_matches_ledger) ... ok
+test_fixture_and_coded_sibling_control (__main__.Study.test_fixture_and_coded_sibling_control) ... ok
+test_no_data_has_an_assignment (__main__.Study.test_no_data_has_an_assignment) ... ok
+test_no_prediction_does_not_mean_no_platform (__main__.Study.test_no_prediction_does_not_mean_no_platform) ... ok
+test_reject_bad_context (__main__.Study.test_reject_bad_context) ... ok
+test_simultaneous_ids_are_not_changes (__main__.Study.test_simultaneous_ids_are_not_changes) ... ok
+test_switch_is_one_visit_two_keys (__main__.Study.test_switch_is_one_visit_two_keys) ... ok
+test_warning_identity_and_truncation (__main__.Study.test_warning_identity_and_truncation) ... ok
+test_wire_damage (__main__.Study.test_wire_damage) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.499s
+
+OK
+
+Generated protobuf bindings and SQLite
+PASS. 113 warning IDs and rows, 2,860 individual observations.
+Positions / NO_DATA only / target keys / switches / switches only NO_DATA: 63 50 70 7 5
+
+Java 9.0.1 validator, all three feeds
+fixture PASS [('missing_recommended_file', 2), ('stop_without_stop_time', 2)]
+eurostar PASS [('start_and_end_range_out_of_order', 4), ('stop_without_stop_time', 113)]
+mbta PASS [('stop_without_stop_time', 142)]

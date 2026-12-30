@@ -1,0 +1,8 @@
+trip_id,start_date,sequence,earlier,later,earlier_kind,later_kind,last_earlier_header_utc,first_later_header_utc
+9322-1229,20261229,6,paris_nord_8,paris_nord_9,N,D,2026-12-29T09:28:15.000Z,2026-12-29T09:33:15.000Z
+9339-1229,20261229,1,paris_nord_8,paris_nord_9,N,N,2026-12-29T09:28:15.000Z,2026-12-29T09:33:15.000Z
+9341-1229,20261229,1,paris_nord_9,paris_nord_10,N,N,2026-12-29T09:28:15.000Z,2026-12-29T09:33:15.000Z
+9422-1229,20261229,2,paris_nord_8,paris_nord_9,N,D,2026-12-29T09:28:15.000Z,2026-12-29T09:33:15.000Z
+9423-1229,20261229,1,paris_nord_10,paris_nord_7,N,N,2026-12-29T07:18:15.000Z,2026-12-29T07:23:15.000Z
+9426-1229,20261229,9,paris_nord_9,paris_nord_10,N,N,2026-12-29T09:28:15.000Z,2026-12-29T09:33:15.000Z
+9439-1229,20261229,1,paris_nord_8,paris_nord_9,N,N,2026-12-29T09:28:15.000Z,2026-12-29T09:33:15.000Z
