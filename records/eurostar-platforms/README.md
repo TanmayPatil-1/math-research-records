@@ -25,6 +25,8 @@ We examined platforms that the schedule validator flagged for having no stop tim
 
 Both proposed rules in [MobilityData #2262](https://github.com/MobilityData/gtfs-validator/issues/2262) would suppress the seven warnings above. Both would also suppress two rail warnings at Lynn, Massachusetts, solely because the station has a scheduled busway. A scheduled sibling can be a clue. It cannot establish that a live platform assignment exists.
 
+[Six synthetic schedules](controls/README.md) test a known error. Change one digit in a rail trip from track `T5` to `T4`. The validator's only warning flags the now unused `T5`. Both proposed rules would hide that warning because a bus bay at the station has no platform code. Giving the bus bay a code restores the warning under the narrower rule, even though the rail trip is unchanged.
+
 An [earlier MBTA audit](https://github.com/TanmayPatil-1/math-research-records/blob/5568879cd1b2475b9374eafb219104161c02e759/records/transit-platform-warnings/README.md) studied direct `stop_id` references. This study tests the separate, experimental `stop_time_properties.assigned_stop_id` field and follows assignments across successive bulletins.
 
 ## Replay locally

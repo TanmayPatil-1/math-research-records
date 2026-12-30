@@ -1,0 +1,14 @@
+[MEASURED] rail vs bus routes.txt route_id=L route_type '2' -> '3'
+[MEASURED] bus vs detached stops.txt stop_id=G parent_station 'S' -> ''
+[MEASURED] spare-coded vs spare-uncoded stops.txt stop_id=G platform_code 'A' -> ''
+[MEASURED] spare-correct vs spare-uncoded stop_times.txt trip_id=x5 stop_id 'T5' -> 'T4'
+Warnings remaining (dash means none)
+case            v9.0.1    broad*    narrow*
+rail            T1,T2     -         -
+bus             T1,T2     -         -
+detached        T1,T2     T1,T2     T1,T2
+spare-coded     T5        -         T5
+spare-uncoded   T5        -         -
+spare-correct   -         -         -
+* Both proposed policies are simulations. Neither is enabled in v9.0.1.
+PASS with official CLI

@@ -10,6 +10,7 @@
 | [MassDOT schedule index](evidence/mbta-index.json.xz) | Derived stop-level projection, reproducible from the linked archive |
 | [Validator groups](evidence/validator.json) | Complete target groups and errors for both schedules, and all notices for the [fixture](evidence/fixture_cross_mode_2262.zip) |
 | [Assignments](evidence/assignments.csv) and [changes](evidence/changes.csv) | Target-level presence and timing for all 47 slots, and timestamps on both sides of all seven switches |
+| [Six synthetic schedules](controls/README.md) | One-byte CSV edits, feed generator, checker and [expected validator output](controls/expected.txt) for the separate controls |
 | [Counters](evidence/expected.json) and [replay log](evidence/replay.txt) | Frozen totals, tests and secondary checks |
 
 The [note](NOTE.md) defines the scope. The [guide](VERIFICATION.md) explains how to recheck the evidence. Eurostar and the Massachusetts Department of Transportation (MassDOT) supplied the data under [their respective terms](NOTICE.md).
