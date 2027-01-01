@@ -1,0 +1,226 @@
+{
+  "gate-chair": {
+    "origin": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.52086,
+          "longitude": 13.699894
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": true,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "platform-chair": {
+    "origin": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320007:1:50"
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": true,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "gate-id-chair": {
+    "origin": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:000300817002"
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": true,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "ramp-chair": {
+    "origin": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.520736,
+          "longitude": 13.698988
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": true,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "north-chair": {
+    "origin": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.52092,
+          "longitude": 13.699894
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": true,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "reverse-chair": {
+    "origin": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:51"
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.52086,
+          "longitude": 13.699894
+        }
+      }
+    },
+    "chair": true,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "gate-walk": {
+    "origin": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.52086,
+          "longitude": 13.699894
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": false,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "platform-walk": {
+    "origin": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320007:1:50"
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": false,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "gate-id-walk": {
+    "origin": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:000300817002"
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": false,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "ramp-walk": {
+    "origin": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.520736,
+          "longitude": 13.698988
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": false,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "north-walk": {
+    "origin": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.52092,
+          "longitude": 13.699894
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:50"
+        }
+      }
+    },
+    "chair": false,
+    "departure": "2026-12-28T10:01:20+01:00"
+  },
+  "reverse-walk": {
+    "origin": {
+      "location": {
+        "stopLocation": {
+          "stopLocationId": "1:de:12064:900320006:1:51"
+        }
+      }
+    },
+    "destination": {
+      "location": {
+        "coordinate": {
+          "latitude": 52.52086,
+          "longitude": 13.699894
+        }
+      }
+    },
+    "chair": false,
+    "departure": "2026-12-28T10:01:20+01:00"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "base": "127720170ecc3486057053b4146a1c3be82bbdc0",
+  "comparison": "mode",
+  "http": {
+    "mode": {
+      "canonical_json_sha256": "51f18842141b88f8d45f93eb8dc92726bcd87de878cc7d4529dd5a2c27c4a815",
+      "queries": 1389
+    },
+    "mode-trace": {
+      "canonical_json_sha256": "3d07249a40cfb8ffc52b9e1c707a64e205577f396c6484dd51e929c70728ffb7",
+      "queries": 12
+    }
+  },
+  "source_sha256": {
+    "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "61f5762570d8f15033f560cc73fdd5778da5095ebcbd45352ed826b983e00640",
+    "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "e6c0fe726d7b51e22cd8bae3cfe4b6028ee356f1b2eeae94b03ba8bdbc894245"
+  },
+  "stations": {
+    "direct-fixture": {
+      "csv_sha256": "fc249079fa8fe04e0412f5f7f1e65dc25d3fdf593f1781a03233ec3a21a69534",
+      "queries": 112
+    },
+    "direct-s5": {
+      "csv_sha256": "b29d2328a5727ac5dddfd31b14a10f90aa3c7f40b710528b6050c9e3872b78f0",
+      "queries": 126
+    },
+    "mapped-fixture": {
+      "csv_sha256": "38db9819b8376bfd445508066e0bd29eab578cfdfca302fbea7e6a06bf4cb150",
+      "queries": 112
+    },
+    "mapped-s5": {
+      "csv_sha256": "b29d2328a5727ac5dddfd31b14a10f90aa3c7f40b710528b6050c9e3872b78f0",
+      "queries": 126
+    }
+  }
+}

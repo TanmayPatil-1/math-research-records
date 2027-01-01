@@ -1,0 +1,18 @@
+{
+  "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": {
+    "after": "61f5762570d8f15033f560cc73fdd5778da5095ebcbd45352ed826b983e00640",
+    "before": "8de23a604a5b9749e1905b0451128f50f7582c11ed7f8074b4a1df27ec997898"
+  },
+  "application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java": {
+    "after": "b691e018a5e3127718279fffe95be9ff7f1ff3d77bea02ca6e6e7abb2f0098ea",
+    "before": null
+  },
+  "pom.xml": {
+    "after": "ed358a5bfb2ab02807b32b651c65a02a45cd6748b5c0b24e386d2a29203b7d58",
+    "before": "e8c9ed60b4d10f2d026d411911fe2fc12cbce64bc14c3ab6051ff3bd8220a012"
+  },
+  "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": {
+    "after": "e6c0fe726d7b51e22cd8bae3cfe4b6028ee356f1b2eeae94b03ba8bdbc894245",
+    "before": "8ad062b221cd598123ef0ad279aa0d4181c13b68b068d97666f1c510f2b27846"
+  }
+}

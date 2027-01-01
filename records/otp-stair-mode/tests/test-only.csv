@@ -1,0 +1,4 @@
+module,suite,tests,failures,errors,skipped
+application,org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraphTest,3,0,0,0
+application,org.opentripplanner.graph_builder.module.StairPathwayTest,4,3,0,0
+street,org.opentripplanner.street.model.edge.PathwayEdgeTest,16,0,0,0

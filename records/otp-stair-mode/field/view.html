@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Which S5 does the planner show? · Neuenhagen station study</title>
+<style>
+:root{color-scheme:light;--page:#f2f3ee;--card:#fff;--ink:#122b36;--sea:#005d54;--orange:#973d1a;--line:#d5dcd6;--quiet:#465d62;--warm:#feeed8;--soft:#e3f4ed;--focus:#2839da}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,footer{max-width:75rem;margin:auto;padding:0 2rem}
+header{padding:2.2rem 0 1.5rem}
+.label{font-weight:750;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.badge{display:inline-block;background:var(--ink);color:white;letter-spacing:-.02em;font-weight:850;padding:.15rem .57rem;border-radius:.35rem;font-size:1.18rem}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.05em;line-height:1.09;margin:.6rem 0}
+h2{font-size:1.38rem;letter-spacing:-.032em;line-height:1.24}
+h3{font-size:1rem}
+p+p{margin-top:.6rem}
+p,.note{max-width:77ch}
+.small,small,footer{font-size:.9rem;color:var(--quiet)}
+.split{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(20rem,1fr);gap:1rem;align-items:start}
+section{padding:1.4rem 1.55rem;border:1px solid var(--line);background:var(--card);border-radius:1.1rem;min-width:0}
+section>p{margin-top:.6rem}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+time,.numeric{font-variant-numeric:tabular-nums}
+#start{font-size:1.48rem;letter-spacing:-.03em;font-weight:750}
+button,input,summary{font:inherit;cursor:pointer}
+button{min-height:2.65rem;border:1px solid #9caea9;background:white;border-radius:.5rem;padding:.35rem .65rem;color:var(--ink);font-weight:650}
+button:hover{background:#edf2ef}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--sea);text-underline-offset:3px}
+#seconds{width:100%;display:block;height:2rem;accent-color:var(--ink);margin:0}
+.bands{display:grid;grid-template-columns:614fr 131fr 455fr;border-radius:.25rem;height:.7rem;overflow:hidden;margin:.3rem .5rem 0}
+.bands span{background:#d0dcd9}
+.bands .effect{background:repeating-linear-gradient(120deg,#773608 0px,#773608 3px,#f3c785 3px,#f3c785 6px)}
+.ends,.tools{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.ends{font-size:.82rem;color:var(--quiet)}
+.tools{justify-content:flex-start;margin:.8rem 0;font-size:.91rem}
+#difference{font-size:1.15rem;font-weight:720;line-height:1.35}
+#window{background:#f4f6f2;border-left:4px solid #567674;padding:.8rem 1rem;border-radius:.2rem .55rem .55rem .2rem;margin:1rem 0}
+#window.diff{background:var(--warm);border-color:var(--orange)}
+.variants{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.path{padding:.95rem;border:1px solid var(--line);border-top:4px solid currentColor;border-radius:.6rem;min-width:0}
+.path.first{color:var(--orange)}
+.path.second{color:var(--sea)}
+.path p,.path dl{color:var(--ink);font-size:.92rem}
+.path h3{margin-bottom:.15rem}
+.departure{font-weight:820;font-size:clamp(1.45rem,3vw,2.05rem);letter-spacing:-.045em;line-height:1.12}
+dl{margin:.25rem 0 0}
+dl div{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+dd{margin:0;font-weight:680}
+.route{margin:.9rem 0 .8rem;display:flex;align-items:center}
+.edge{flex:1;min-width:0;position:relative;border-top:4px solid currentColor;text-align:center;font-size:.86rem;font-weight:650;line-height:1.3;padding-top:.4rem}
+.edge:before,.route:after{content:"";border:3px solid currentColor;border-radius:50%;height:.45rem;width:.45rem;background:white}
+.edge:before{position:absolute;left:0;top:-.55rem}
+.route:after{align-self:flex-start;position:relative;top:-.3rem;right:.3rem}
+.edge b{font-size:.82rem;display:block}
+.stair{border-top-style:dashed}
+.blurb{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.3rem}
+#map{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:min(100%,21rem);margin:.8rem auto 1rem}
+#map button{aspect-ratio:1;min-height:0;min-width:0;border:1px solid transparent;border-radius:.32rem;line-height:1;font-size:1rem;padding:0;font-weight:750}
+#map button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);border-color:white}
+#map button:focus-visible{outline-offset:0}
+#map button:hover{outline:2px solid var(--ink)}
+#map .x{background:#f1f2ee;color:#536165}
+#map .same{background:#dce9e6;color:#1e4541}
+#map .train{background:#fbc575;color:#612400}
+#map .duration{background:#b9d5f4;color:#183e6a}
+#map .cost{background:#e3cff1;color:#4f206f}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .78rem}
+.legend b{color:var(--ink)}
+#point{border-top:1px solid var(--line);margin-top:.95rem;padding-top:.7rem}
+#pointName{font-size:1.01rem}
+#pointStatus{margin-top:.25rem}
+table{font-size:.91rem;border-collapse:collapse;width:100%;margin:.4rem 0}
+td,th{text-align:right;padding:.25rem .1rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;font-weight:550}
+td{font-weight:650}
+caption{text-align:left}
+details{margin-top:.9rem}
+summary{font-weight:670;color:var(--sea)}
+details p{margin-top:.3rem}
+footer{padding-top:1.3rem;padding-bottom:2rem}
+footer p+p{margin-top:.35rem}
+noscript p{padding:.8rem;background:var(--warm)}
+@media(max-width:62rem){.variants{grid-template-columns:1fr}.split{grid-template-columns:minmax(0,1.2fr) minmax(18.8rem,1fr)}}
+@media(max-width:48rem){main,footer{padding-left:1rem;padding-right:1rem}.split{display:flex;flex-direction:column}.split>section{width:100%}.variants{grid-template-columns:1fr 1fr}header{padding:1.5rem 0 1rem}section{padding:1.1rem}.heading{gap:.3rem}.tools{gap:.33rem;font-size:.88rem}}
+@media(max-width:36rem){.variants{grid-template-columns:1fr}main,footer{padding-left:.75rem;padding-right:.75rem}section{padding:1rem}.tools{display:grid;grid-template-columns:1fr 1fr}#map{gap:3px}#reset{grid-column:span 2}}
+@media(max-width:22rem){section{padding:.75rem}#map{gap:2px}table{font-size:.81rem}}
+@media(forced-colors:active){#map button[aria-pressed=true]{outline:3px double Highlight}.bands .effect{border:2px solid CanvasText}}
+@media print{.tools,#seconds{display:none}body{background:white}section{break-inside:avoid}main,footer{padding:0}details>p{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="line"><span class="badge">S5</span><span class="label">Neuenhagen → Fredersdorf</span></div>
+<h1>Which S5 does the planner show?</h1>
+<p>One five-second stair link affects some wheelchair requests. This OpenTripPlanner test uses the Monday, 28 December 2026 schedule. Times are CET.</p>
+</header>
+<noscript><p>Enable JavaScript locally to explore the controls. The figures below show 10:01:20. The <a href="evidence/intervals.csv">time intervals</a> and <a href="evidence/locations.csv">origin records</a> are also available as CSV.</p></noscript>
+<div class="split">
+<section aria-labelledby="timeHeading">
+<div class="heading">
+<h2 id="timeHeading"><label for="seconds">Earliest departure</label></h2>
+<output id="start" for="seconds">10:01:20</output>
+</div>
+<p class="small">At the north entrance. Move one second at a time with the arrow keys.</p>
+<div class="bands" aria-hidden="true"><span></span><span class="effect"></span><span></span></div>
+<input type="range" min="0" max="1199" value="680" step="1" id="seconds" aria-describedby="testBand">
+<div class="ends"><time>09:50:00</time><time>10:09:59</time></div>
+<div class="tools">
+<button type="button" id="prev">−1 second</button>
+<button type="button" id="first">First change</button>
+<button type="button" id="last">Last change</button>
+<button type="button" id="next">+1 second</button>
+<button type="button" id="reset">Reset time</button>
+</div>
+<div id="window" class="diff">
+<p id="difference" role="status">The mode control shows a train 20 minutes later.</p>
+<p id="testBand" class="small">The striped interval covers 131 of 1,200 starts, from 10:00:14 through 10:02:24. Both endpoints count.</p>
+</div>
+<div class="variants">
+<article class="path first">
+<h3>Original search</h3>
+<small>First train</small>
+<div class="departure"><time id="firstTrain">10:02:54</time></div>
+<dl>
+<div><dt>Train arrives</dt><dd id="firstArrive">10:06:48</dd></div>
+<div><dt>Leave gate by</dt><dd id="firstGate">10:02:24</dd></div>
+</dl>
+<div class="route">
+<div class="edge stair">Stairs<b>5 s</b></div>
+<div class="edge">Walk<b>25 s</b></div>
+</div>
+<p><strong>30 s</strong> &middot; 42 m<br>Access cost 302</p>
+</article>
+<article class="path second">
+<h3>Stair mode control</h3>
+<small>First train</small>
+<div class="departure"><time id="secondTrain">10:22:54</time></div>
+<dl>
+<div><dt>Train arrives</dt><dd id="secondArrive">10:26:48</dd></div>
+<div><dt>Leave gate by</dt><dd id="secondGate">10:20:13</dd></div>
+</dl>
+<div class="route">
+<div class="edge">Walk<b>61 s</b></div>
+<div class="edge">Walk<b>29 s</b></div>
+<div class="edge">Walk<b>71 s</b></div>
+</div>
+<p><strong>161 s</strong> &middot; 224 m<br>Access cost 324</p>
+</article>
+</div>
+<p class="small">Segments show the order of links to the platform. “Walk” means a GTFS walkway. The lengths on screen are schematic. “Leave gate by” is the planner’s last start for that train.</p>
+<div class="blurb">
+<h3>Why the two routes differ</h3>
+<p>The schedule marks the link as stairs and leaves the step count blank. The original search charges for an inaccessible link. The control also applies the configured stair penalty. The 161-second approach then costs less than using the stairs.</p>
+<p>Costs rank routes. They differ from elapsed time. The control keeps stairs available. Neither result verifies that a route can be used safely.</p>
+</div>
+<details>
+<summary>Reverse trip and day checks</summary>
+<p>At 10:01:20 from Fredersdorf, both searches return the 10:07:54 S5. The original reaches the gate at 10:12:18 and the control at 10:14:29. The extra 131 seconds come after the train.</p>
+<p>At deliberately chosen starts one minute before 48 daytime departures each way, every outward result shifted by 20 minutes. Every return kept the same train and added 131 seconds on exit. These tests tell us nothing about how often riders start at these times.</p>
+</details>
+</section>
+<section aria-labelledby="origins">
+<h2 id="origins">A few metres can change the result</h2>
+<p>At this spacing, only the exact entrance coordinate changed the first train. Both searches found routes at 47 of 81 points.</p>
+<p class="small">This separate test always starts at <strong>10:01:20</strong>. Select a square, or use arrow keys inside the grid. North is up, east is right. Points are about two metres apart.</p>
+<div id="map" role="group" aria-label="Test origins in nine rows and nine columns. Arrow keys select adjacent points."></div>
+<div class="legend small" aria-label="Grid key">
+<span><b>Δ</b> train changed</span><span><b>T</b> time changed</span><span><b>C</b> cost only</span>
+<span><b>=</b> same values</span><span><b>×</b> no route</span>
+</div>
+<div id="point" aria-live="polite" aria-atomic="true">
+<h3 id="pointName">Exact entrance</h3>
+<p id="coordinate" class="small">52.520860, 13.699894</p>
+<p id="pointStatus">First train changed.</p>
+<table id="pointTable">
+<thead><tr><th scope="col">Result</th><th scope="col">Original</th><th scope="col">Control</th></tr></thead>
+<tbody>
+<tr><th scope="row">Train</th><td id="a0">10:02:54</td><td id="b0">10:22:54</td></tr>
+<tr><th scope="row">Access (s)</th><td id="a1">30</td><td id="b1">161</td></tr>
+<tr><th scope="row">Cost</th><td id="a2">302</td><td id="b2">324</td></tr>
+<tr><th scope="row">Trip ID</th><td id="a3">314853916</td><td id="b3">314853876</td></tr>
+<tr><th scope="row">Gate ID</th><td id="a4">000300817002</td><td id="b4">000300817002</td></tr>
+</tbody>
+</table>
+</div>
+<button type="button" id="center">Exact entrance</button>
+<p class="small">These are hypothetical points on a cropped map. Some lie off the street network. OpenStreetMap stairs can produce very large modeled access times because a separate street rule multiplies duration.</p>
+<details>
+<summary>What if the points are closer?</summary>
+<p>A separate test used a 21-by-21 grid at about ten-centimetre spacing. All 441 points returned a route. The first train changed at 14 points. Eleven nearby points showed the same shift as the exact gate. Two southwest points shifted a later departure.</p>
+<table>
+<thead><tr><th scope="col">Offset</th><th scope="col">Original</th><th scope="col">Control</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exact gate</th><td>10:02:54</td><td>10:22:54</td></tr>
+<tr><th scope="row">10 cm east</th><td>10:22:54</td><td>10:22:54</td></tr>
+<tr><th scope="row">11 cm north</th><td>10:02:54</td><td>10:22:54</td></tr>
+</tbody>
+</table>
+<p class="small">Offsets are approximate distances between input coordinates. Street linking and stair timing can differ even at this scale. The result does not define a radius. <a href="sensitivity/points.csv">All 441 points</a></p>
+</details>
+</section>
+</div>
+</main>
+<footer>
+<p><strong>Offline test, no travel advice.</strong> A single S5 schedule and a small street extract omit alternative services. The north entrance description mentions stairs. The station, gate, platforms and trains have affirmative access flags. No trip was observed.</p>
+<p><a href="README.md">Study</a> · <a href="METHOD.md">Method</a> · <a href="evidence/intervals.csv">Time intervals</a> · <a href="evidence/locations.csv">Origin data</a> · <a href="NOTICE.md">Sources and terms</a></p>
+<p>Powered by VBB: <a href="https://www.vbb.de/">www.vbb.de</a> · Schedule selection and derived results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Street data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+</footer>
+<script type="application/json" id="records">{"points":[[4,-4,"52.52094","13.699774",["10:22:54",188,377,"314853876","000300817003"],["10:22:54",188,377,"314853876","000300817003"]],[4,-3,"52.52094","13.699804",["10:22:54",188,378,"314853876","000300817005"],["10:22:54",188,378,"314853876","000300817005"]],[4,-2,"52.52094","13.699834",["10:22:54",186,374,"314853876","000300817005"],["10:22:54",186,374,"314853876","000300817005"]],[4,-1,"52.52094","13.699864",["10:22:54",181,363,"314853876","000300817005"],["10:22:54",181,363,"314853876","000300817005"]],[4,0,"52.52094","13.699894",["10:22:54",181,364,"314853876","000300817005"],["10:22:54",181,364,"314853876","000300817005"]],[4,1,"52.52094","13.699924",["10:22:54",186,374,"314853876","000300817005"],["10:22:54",186,374,"314853876","000300817005"]],[4,2,"52.52094","13.699954",["10:22:54",188,378,"314853876","000300817005"],["10:22:54",188,378,"314853876","000300817005"]],[4,3,"52.52094","13.699984",["10:22:54",190,382,"314853876","000300817005"],["10:22:54",190,382,"314853876","000300817005"]],[4,4,"52.52094","13.700014",["10:22:54",192,386,"314853876","000300817005"],["10:22:54",192,386,"314853876","000300817005"]],[3,-4,"52.52092","13.699774",["10:22:54",187,376,"314853876","000300817003"],["10:22:54",187,376,"314853876","000300817003"]],[3,-3,"52.52092","13.699804",["10:22:54",189,380,"314853876","000300817005"],["10:22:54",189,380,"314853876","000300817005"]],[3,-2,"52.52092","13.699834",["10:22:54",187,376,"314853876","000300817005"],["10:22:54",187,376,"314853876","000300817005"]],[3,-1,"52.52092","13.699864",["10:22:54",183,368,"314853876","000300817005"],["10:22:54",183,368,"314853876","000300817005"]],[3,0,"52.52092","13.699894",["10:22:54",183,368,"314853876","000300817005"],["10:22:54",183,368,"314853876","000300817005"]],[3,1,"52.52092","13.699924",["10:22:54",184,369,"314853876","000300817005"],["10:22:54",184,369,"314853876","000300817005"]],[3,2,"52.52092","13.699954",["10:22:54",184,370,"314853876","000300817005"],["10:22:54",184,370,"314853876","000300817005"]],[3,3,"52.52092","13.699984",["10:22:54",190,382,"314853876","000300817005"],["10:22:54",190,382,"314853876","000300817005"]],[3,4,"52.52092","13.700014",["10:22:54",192,386,"314853876","000300817005"],["10:22:54",192,386,"314853876","000300817005"]],[2,-4,"52.5209","13.699774",["10:22:54",187,374,"314853876","000300817003"],["10:22:54",187,374,"314853876","000300817003"]],[2,-3,"52.5209","13.699804",["10:22:54",189,378,"314853876","000300817003"],["10:22:54",189,378,"314853876","000300817003"]],[2,-2,"52.5209","13.699834",["10:22:54",185,372,"314853876","000300817005"],["10:22:54",185,372,"314853876","000300817005"]],[2,-1,"52.5209","13.699864",["10:22:54",185,372,"314853876","000300817005"],["10:22:54",185,372,"314853876","000300817005"]],[2,0,"52.5209","13.699894",["10:22:54",185,373,"314853876","000300817005"],["10:22:54",185,373,"314853876","000300817005"]],[2,1,"52.5209","13.699924",["10:22:54",186,373,"314853876","000300817005"],["10:22:54",186,373,"314853876","000300817005"]],[2,2,"52.5209","13.699954",["10:22:54",186,374,"314853876","000300817005"],["10:22:54",186,374,"314853876","000300817005"]],[2,3,"52.5209","13.699984",["10:22:54",186,375,"314853876","000300817005"],["10:22:54",186,375,"314853876","000300817005"]],[2,4,"52.5209","13.700014",["10:22:54",191,385,"314853876","000300817005"],["10:22:54",191,385,"314853876","000300817005"]],[1,-4,"52.52088","13.699774"],[1,-3,"52.52088","13.699804"],[1,-2,"52.52088","13.699834"],[1,-1,"52.52088","13.699864",["10:22:54",187,377,"314853876","000300817005"],["10:22:54",187,377,"314853876","000300817005"]],[1,0,"52.52088","13.699894",["10:22:54",188,377,"314853876","000300817005"],["10:22:54",188,377,"314853876","000300817005"]],[1,1,"52.52088","13.699924",["10:22:54",188,378,"314853876","000300817005"],["10:22:54",188,378,"314853876","000300817005"]],[1,2,"52.52088","13.699954",["10:22:54",188,378,"314853876","000300817005"],["10:22:54",188,378,"314853876","000300817005"]],[1,3,"52.52088","13.699984",["10:22:54",189,379,"314853876","000300817005"],["10:22:54",189,379,"314853876","000300817005"]],[1,4,"52.52088","13.700014",["10:22:54",189,380,"314853876","000300817005"],["10:22:54",189,380,"314853876","000300817005"]],[0,-4,"52.52086","13.699774"],[0,-3,"52.52086","13.699804"],[0,-2,"52.52086","13.699834"],[0,-1,"52.52086","13.699864",["10:42:54",2041,60632,"314853915","000300817002"],["10:42:54",2172,60654,"314853915","000300817002"]],[0,0,"52.52086","13.699894",["10:02:54",30,302,"314853916","000300817002"],["10:22:54",161,324,"314853876","000300817002"]],[0,1,"52.52086","13.699924",["10:22:54",190,383,"314853876","000300817005"],["10:22:54",190,383,"314853876","000300817005"]],[0,2,"52.52086","13.699954",["10:22:54",191,383,"314853876","000300817005"],["10:22:54",191,383,"314853876","000300817005"]],[0,3,"52.52086","13.699984",["10:22:54",191,384,"314853876","000300817005"],["10:22:54",191,384,"314853876","000300817005"]],[0,4,"52.52086","13.700014",["10:22:54",192,385,"314853876","000300817005"],["10:22:54",192,385,"314853876","000300817005"]],[-1,-4,"52.52084","13.699774"],[-1,-3,"52.52084","13.699804"],[-1,-2,"52.52084","13.699834"],[-1,-1,"52.52084","13.699864",["10:42:54",2338,69542,"314853915","000300817002"],["10:42:54",2469,69564,"314853915","000300817002"]],[-1,0,"52.52084","13.699894",["10:22:54",906,21805,"314853876","000300817005"],["10:22:54",906,21805,"314853876","000300817005"]],[-1,1,"52.52084","13.699924",["10:22:54",1190,30325,"314853876","000300817005"],["10:22:54",1190,30325,"314853876","000300817005"]],[-1,2,"52.52084","13.699954",["10:42:54",1474,38845,"314853915","000300817005"],["10:42:54",1474,38845,"314853915","000300817005"]],[-1,3,"52.52084","13.699984",["10:42:54",1758,47365,"314853915","000300817005"],["10:42:54",1758,47365,"314853915","000300817005"]],[-1,4,"52.52084","13.700014",["10:42:54",2042,55885,"314853915","000300817005"],["10:42:54",2042,55885,"314853915","000300817005"]],[-2,-4,"52.52082","13.699774"],[-2,-3,"52.52082","13.699804"],[-2,-2,"52.52082","13.699834"],[-2,-1,"52.52082","13.699864",["11:02:54",2710,79357,"314853914","000300817005"],["11:02:54",2710,104107,"314853914","000300817005"]],[-2,0,"52.52082","13.699894"],[-2,1,"52.52082","13.699924"],[-2,2,"52.52082","13.699954"],[-2,3,"52.52082","13.699984"],[-2,4,"52.52082","13.700014"],[-3,-4,"52.5208","13.699774"],[-3,-3,"52.5208","13.699804"],[-3,-2,"52.5208","13.699834"],[-3,-1,"52.5208","13.699864"],[-3,0,"52.5208","13.699894"],[-3,1,"52.5208","13.699924"],[-3,2,"52.5208","13.699954"],[-3,3,"52.5208","13.699984"],[-3,4,"52.5208","13.700014"],[-4,-4,"52.52078","13.699774",["10:22:54",195,390,"314853876","000300817003"],["10:22:54",195,390,"314853876","000300817003"]],[-4,-3,"52.52078","13.699804"],[-4,-2,"52.52078","13.699834"],[-4,-1,"52.52078","13.699864"],[-4,0,"52.52078","13.699894"],[-4,1,"52.52078","13.699924"],[-4,2,"52.52078","13.699954"],[-4,3,"52.52078","13.699984"],[-4,4,"52.52078","13.700014"]],"bands":[[614,"10:02:54","10:02:54","10:06:48","10:06:48"],[131,"10:02:54","10:22:54","10:06:48","10:26:48"],[455,"10:22:54","10:22:54","10:26:48","10:26:48"]]}</script>
+<script>
+"use strict"
+const byId = id => document.getElementById(id)
+const text = (id, value) => { byId(id).textContent = value }
+const {bands, points} = JSON.parse(byId("records").textContent)
+const slider = byId("seconds")
+const format = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+  .map(v => String(v).padStart(2,"0")).join(":")
+const unformat = t => t.split(":").reduce((s,v) => s * 60 + Number(v), 0)
+function renderTime(value) {
+  slider.value = value
+  const offset = Number(slider.value)
+  const start = format(unformat("09:50:00") + offset)
+  let remaining = offset
+  const [,a,b,c,d] = bands.find(([n]) => {
+    if (remaining < n) return true
+    remaining -= n
+    return false
+  })
+  slider.setAttribute("aria-valuetext", start + " CET")
+  text("start", start)
+  text("firstTrain", a)
+  text("secondTrain", b)
+  text("firstArrive", c)
+  text("secondArrive", d)
+  text("firstGate", format(unformat(a) - 30))
+  text("secondGate", format(unformat(b) - 161))
+  text("difference", a === b ? "Both searches show the " + a + " train." :
+      "The mode control shows a train 20 minutes later.")
+  byId("window").classList.toggle("diff", a !== b)
+}
+slider.addEventListener("input", () => renderTime(slider.value))
+byId("prev").onclick = () => renderTime(Number(slider.value) - 1)
+byId("next").onclick = () => renderTime(Number(slider.value) + 1)
+byId("first").onclick = () => renderTime(bands[0][0])
+byId("last").onclick = () => renderTime(bands[0][0] + bands[1][0] - 1)
+byId("reset").onclick = () => renderTime(680)
+renderTime(680)
+function typeOfPoint([,,,,a,b]) {
+  if (!a) return ["x", "×", "No route in range."]
+  if (a[0] !== b[0]) return ["train", "Δ", "First train changed."]
+  if (a[1] !== b[1]) return ["duration", "T", "Access time changed. Same train."]
+  if (a[2] !== b[2]) return ["cost", "C", "Only the access cost changed."]
+  return ["same", "=", "Same train, access time and cost."]
+}
+const map = byId("map")
+const buttons = []
+let current = 40
+function title(i) {
+  return i === 40 ? "Exact entrance" :
+      "Row " + (1 + Math.floor(i / 9)) + ", column " + (1 + i % 9)
+}
+function selectPoint(index, focus=false) {
+  const [,,lat,lon,a,b] = points[index]
+  current = index
+  buttons.forEach((node,i) => {
+    node.tabIndex = index === i ? 0 : -1
+    node.setAttribute("aria-pressed", String(index === i))
+  })
+  text("pointName", title(index))
+  text("coordinate", Number(lat).toFixed(6) + ", " + Number(lon).toFixed(6))
+  text("pointStatus", typeOfPoint(points[index])[2])
+  byId("pointTable").hidden = !a
+  for (let j=0; j<5; j++) {
+    text("a" + j, a ? a[j] : "")
+    text("b" + j, b ? b[j] : "")
+  }
+  if (focus) buttons[index].focus()
+}
+points.forEach((point,i) => {
+  const [state, label, description] = typeOfPoint(point)
+  const cell = document.createElement("button")
+  cell.type = "button"
+  cell.className = state
+  cell.textContent = label
+  cell.title = title(i) + ". " + description
+  cell.setAttribute("aria-label", cell.title)
+  cell.onclick = () => selectPoint(i, true)
+  cell.onkeydown = event => {
+    const next = {
+      ArrowUp: current >= 9 ? current-9 : current,
+      ArrowDown: current < 72 ? current+9 : current,
+      ArrowLeft: current % 9 ? current-1 : current,
+      ArrowRight: current % 9 !== 8 ? current+1 : current,
+      Home: current - current % 9,
+      End: current + 8 - current % 9
+    }[event.key]
+    if (typeof next === "number") {
+      event.preventDefault()
+      selectPoint(next, true)
+    }
+  }
+  map.append(cell)
+  buttons.push(cell)
+})
+byId("center").onclick = () => selectPoint(40, true)
+selectPoint(40)
+</script>
+</body>
+</html>

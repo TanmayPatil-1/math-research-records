@@ -1,0 +1,10 @@
+{
+  "mode": {
+    "canonical_json_sha256": "301cea7bde9c8c027dc19ee85648bd504e28d743967a894946f1d1ace1cae179",
+    "queries": 441
+  },
+  "mode-trace": {
+    "canonical_json_sha256": "d460cfe7bd4a00aab5579b969fcf2930c13e93762ec731f22cccc26de6f0affc",
+    "queries": 441
+  }
+}

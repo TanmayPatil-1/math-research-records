@@ -1,0 +1,43 @@
+query PathwayStairs(
+  $origin: PlanLabeledLocationInput!
+  $destination: PlanLabeledLocationInput!
+  $departure: OffsetDateTime!
+  $chair: Boolean!
+) {
+  planConnection(
+    origin: $origin
+    destination: $destination
+    dateTime: {earliestDeparture: $departure}
+    first: 3
+    searchWindow: "PT40M"
+    preferences: {accessibility: {wheelchair: {enabled: $chair}}}
+  ) {
+    pageInfo { searchWindowUsed }
+    routingErrors { code }
+    edges {
+      node {
+        generalizedCost
+        legs {
+          mode
+          duration
+          distance
+          generalizedCost
+          serviceDate
+          start { scheduledTime }
+          end { scheduledTime }
+          trip { gtfsId wheelchairAccessible }
+          from { stop { gtfsId wheelchairBoarding } }
+          to { stop { gtfsId wheelchairBoarding } }
+          steps {
+            streetName relativeDirection distance lat lon
+            feature {
+              __typename
+              ... on Entrance { entranceId wheelchairAccessible }
+              ... on StairsUse { verticalDirection }
+            }
+          }
+        }
+      }
+    }
+  }
+}

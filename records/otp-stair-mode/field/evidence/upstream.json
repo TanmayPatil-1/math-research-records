@@ -1,0 +1,170 @@
+{
+  "queries": [
+    {
+      "numbers": [
+        7914,
+        3822
+      ],
+      "observed": "2027-01-01T21:44:13.172096+00:00",
+      "records": 2,
+      "sha256": "f2d65527c855e7b3329f7f7003d9e82016db139a899d4e68fd167310dce959d3",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:issue%20stair_count&per_page=50"
+    },
+    {
+      "numbers": [
+        8027,
+        7965
+      ],
+      "observed": "2027-01-01T21:44:13.815720+00:00",
+      "records": 2,
+      "sha256": "4b31d922eca00f6bc0db73997c2a5eb0102147b0ae415acab6dfeca9f17b3260",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:pull-request%20stair_count&per_page=50"
+    },
+    {
+      "numbers": [
+        7913,
+        7914,
+        2268,
+        2264,
+        2773,
+        3822,
+        980,
+        2324
+      ],
+      "observed": "2027-01-01T21:44:14.498022+00:00",
+      "records": 8,
+      "sha256": "5867b50dfab38b9908274c0deede47f443595b704232b008f73fb89b822bde90",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:issue%20PathwayEdge&per_page=50"
+    },
+    {
+      "numbers": [
+        8322,
+        8027,
+        7965,
+        8214,
+        2589,
+        3358,
+        3288,
+        7049,
+        5242,
+        5177,
+        5221,
+        4841,
+        3910,
+        4327,
+        4213,
+        4163,
+        4221,
+        3540,
+        1441
+      ],
+      "observed": "2027-01-01T21:44:15.164492+00:00",
+      "records": 19,
+      "sha256": "c1d75d432fc4b2307f31bbb6121716eab76bec4585416f8b23f079e94d30b7f7",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:pull-request%20PathwayEdge&per_page=50"
+    },
+    {
+      "numbers": [
+        8259,
+        8061,
+        8248,
+        8153,
+        8141,
+        8177,
+        7914,
+        7998,
+        7502,
+        7679,
+        3324,
+        5029,
+        3552,
+        4009,
+        384,
+        3966,
+        1067,
+        856,
+        582,
+        1768,
+        136
+      ],
+      "observed": "2027-01-01T21:44:15.702091+00:00",
+      "records": 21,
+      "sha256": "4f5b69ff2dd81d8d25142e066430db0941306b6bc7fb19df40121891fc1b364f",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:issue%20wheelchair%20stairs&per_page=50"
+    },
+    {
+      "numbers": [
+        8258,
+        8146,
+        8322,
+        7715,
+        7789,
+        5046,
+        4614,
+        4163,
+        3750
+      ],
+      "observed": "2027-01-01T21:44:16.246904+00:00",
+      "records": 9,
+      "sha256": "136d45319233e992a0ef99625b8efc81401649f02bb6508b1eabce4ac854573a",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:pull-request%20wheelchair%20stairs&per_page=50"
+    },
+    {
+      "numbers": [
+        8061,
+        8153,
+        7914,
+        2422
+      ],
+      "observed": "2027-01-01T21:44:16.641428+00:00",
+      "records": 4,
+      "sha256": "eb2acbfc8353d8e6946fd804500755aa31dc81cd1c1d33273748443e7166b53e",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:issue%20pathways%20stairs&per_page=50"
+    },
+    {
+      "numbers": [
+        8322,
+        8027,
+        7965,
+        3358,
+        6897,
+        5177,
+        4163
+      ],
+      "observed": "2027-01-01T21:44:17.014656+00:00",
+      "records": 7,
+      "sha256": "4fd08edf1da28b87a0f182110a470962c987cf64cfd79c5194e682ea17eb383e",
+      "url": "https://api.github.com/search/issues?q=repo:opentripplanner/OpenTripPlanner%20is:pull-request%20pathways%20stairs&per_page=50"
+    }
+  ],
+  "threads": [
+    {
+      "closed_at": "2026-09-22T09:49:12Z",
+      "html_url": "https://github.com/opentripplanner/OpenTripPlanner/issues/7914",
+      "merged_at": null,
+      "observed": "2027-01-01T21:44:17.402722+00:00",
+      "sha256": "e6386a9b99e24deec27983ce4af74eed209d7d12d3030d3ddb2cc20ed6f2209f",
+      "state": "closed",
+      "url": "https://api.github.com/repos/opentripplanner/OpenTripPlanner/issues/7914"
+    },
+    {
+      "closed_at": "2026-09-22T09:41:54Z",
+      "html_url": "https://github.com/opentripplanner/OpenTripPlanner/pull/7965",
+      "merged_at": null,
+      "observed": "2027-01-01T21:42:12.849996+00:00",
+      "sha256": "fcfb36be5cd4bb178ca7dc214fca992a9f1d33424ffc2a0ac4d68f23df75237c",
+      "state": "closed",
+      "url": "https://api.github.com/repos/opentripplanner/OpenTripPlanner/pulls/7965"
+    },
+    {
+      "closed_at": "2026-09-22T09:49:11Z",
+      "html_url": "https://github.com/opentripplanner/OpenTripPlanner/pull/8027",
+      "merge_commit_sha": "0e15d56c4c5efb61331cfe7fa1b773c738728f5f",
+      "merged_at": "2026-09-22T09:49:11Z",
+      "observed": "2027-01-01T21:42:12.134198+00:00",
+      "sha256": "d52c6fa7b0c486733b389002366848bddd3f10b541a789561450a5d5100d34f4",
+      "state": "closed",
+      "url": "https://api.github.com/repos/opentripplanner/OpenTripPlanner/pulls/8027"
+    }
+  ]
+}

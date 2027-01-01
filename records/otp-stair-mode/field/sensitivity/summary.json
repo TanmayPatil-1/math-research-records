@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "access_duration_changed": 170,
+    "both_routed": 441,
+    "different_first_train": 14,
+    "gate_000300817002": 170,
+    "gate_000300817005": 271,
+    "starting_trip_314853876": 2,
+    "starting_trip_314853916": 12
+  },
+  "farthest_early_change_m": 0.4562,
+  "nearest_no_change_m": 0.1015,
+  "tests_per_graph": 441,
+  "total_http_requests": 1764
+}

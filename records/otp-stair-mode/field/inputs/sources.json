@@ -1,0 +1,144 @@
+{
+  "osm": {
+    "credit": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+    "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "pbf": {
+      "bytes": 10942,
+      "sha256": "f8f5bc7805f204b6d03a7e14cb081dac55204c3251ee4db74ddb30020664e39f"
+    },
+    "retrieval": "2027-01-01T21:45:03.640419+00:00",
+    "sha256": "fec7bed49fa2b6ad827917f14bf311abecfe1e2f4bfce8fc82bae28c23b5976d",
+    "size_bytes": 655222,
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=13.6976000,52.5192000,13.7020000,52.5219500"
+  },
+  "otp": {
+    "generated_control_sha256": {
+      "mode": {
+        "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "50c80a0207beab0c56c8ea29699cd16d2dea7b1c6b2ebac66959e9607d38c2fe",
+        "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "4dbf4097732e4c85429bf2026ad8b03be74b8208b4c6ec52e48da578759b0e98"
+      },
+      "positive": {
+        "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "56483a2b10dba1c56f7ea354e44aa794a5ab64b5c37afa94975ea4bb493b8e7d",
+        "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "38cca10601c617b4c169e8a8a250133041fd84c6ff932e29730944ae6c257163"
+      }
+    },
+    "repository": "https://github.com/opentripplanner/OpenTripPlanner",
+    "source_commit": "127720170ecc3486057053b4146a1c3be82bbdc0",
+    "source_sha256": "1d1b27b72588dbc97e2f1615f0ea3f946b7ebe0fceb75d4ca0b2b9dea991bb1a",
+    "source_url": "https://codeload.github.com/opentripplanner/OpenTripPlanner/tar.gz/127720170ecc3486057053b4146a1c3be82bbdc0",
+    "sources": {
+      "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "56483a2b10dba1c56f7ea354e44aa794a5ab64b5c37afa94975ea4bb493b8e7d",
+      "application/src/main/java/org/opentripplanner/routing/api/request/preference/WheelchairPreferences.java": "c677373efbb751d8d5d8ce98c278d8b4a4bc32dcc7f4b56908f81524657bd4fb",
+      "application/src/main/java/org/opentripplanner/streetadapter/StreetSearchRequestMapper.java": "616de1c36ae97f9f2de338e202aaaac8c1e5e6e2e4516851bce24e428ab63af8",
+      "application/src/main/java/org/opentripplanner/transit/model/site/Pathway.java": "114558889c9d684c7ef9c6b6f773b4ceefad73e0d1be79aeaba2cd5d9f488bea",
+      "street/src/main/java/org/opentripplanner/street/api/request/WalkRequest.java": "ddb1081bac50d6e139d006a75c21cdde6cdc818b0d1ea48c6c0c83b63da51246",
+      "street/src/main/java/org/opentripplanner/street/api/request/WheelchairRequest.java": "5c09dd9c66be168e66678fc2f0a0287c00ecd6e7d9b89487bd40c61418d5012d",
+      "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "8ad062b221cd598123ef0ad279aa0d4181c13b68b068d97666f1c510f2b27846",
+      "street/src/main/java/org/opentripplanner/street/model/edge/StreetEdge.java": "1ba7855184cd783fcf4432c3fd7e37d84249059f9c613b9606f52d2332d1871c",
+      "street/src/main/java/org/opentripplanner/street/model/edge/StreetEdgeReluctanceCalculator.java": "9866bacce69e28e3b74e89affb1b9e60a6af61ff668095b4ff8e9c2c980ad72f",
+      "street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java": "1499cd45bfab6c801b43bfc0888772a60e8957ed54385eda4b7d9ac3f333670c"
+    }
+  },
+  "tpbi": {
+    "bytes": 9688203,
+    "catalogue_id": "mdb-2098",
+    "feed_version": "6.41.1",
+    "licence_confirmed": false,
+    "main_table_sha256": {
+      "calendar.txt": {
+        "bytes": 295,
+        "sha256": "804f39c11ad5a775f936a80f8bc1fd91c67541fc9f87b8e3a2a20fdee54f8491"
+      },
+      "calendar_dates.txt": {
+        "bytes": 56,
+        "sha256": "08fef4b65185a4e09ef7684a06a24888648af9ad33fa7977c568734557ed5b69"
+      },
+      "levels.txt": {
+        "bytes": 132,
+        "sha256": "2a64b51ff65918d82dd2d81731c8cb2bd185aad00aa23be67a64443168ae28ee"
+      },
+      "pathways.txt": {
+        "bytes": 19361,
+        "sha256": "9bfb265191185f597f6ca6e11ace2a80d0df1c59e772c39af21696525633a225"
+      },
+      "routes.txt": {
+        "bytes": 10369,
+        "sha256": "a1b511f0ca9ed79e1c2b696fadf6cd6a8d8242c704416d02f30736f2bfb680b1"
+      },
+      "stop_times.txt": {
+        "bytes": 69628477,
+        "sha256": "c47ea300836c11362c1392c735a360fad908408f85eebf7392a4810e5b7076e3"
+      },
+      "stops.txt": {
+        "bytes": 311537,
+        "sha256": "b62386745e3befcbdb6325dafa43c7759f98a41da3d78edf4b2b1f356fd77bad"
+      },
+      "trips.txt": {
+        "bytes": 3361798,
+        "sha256": "e1c970d6c8221ffc5388a4906b7adb49c5386440d4b21297c942504f6e793a3f"
+      }
+    },
+    "operator": "METROREX SA",
+    "provider": "ADTPBI",
+    "publisher": "FlashWeb IT",
+    "publisher_link": "https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip",
+    "recorded": "2027-01-01T21:39:08.463400+00:00",
+    "sha256": "e4eb597d73605af4ad78ea7dec6e52d156de4250c23f01171f252118d7b40b01",
+    "url": "https://files.mobilitydatabase.org/mdb-2098/latest.zip?generation=1798591625197221"
+  },
+  "vbb": {
+    "archive_bytes": 77359235,
+    "bytes": 77359235,
+    "catalogue_id": "mdb-3233",
+    "credit": "Powered by VBB: http://www.vbb.de/",
+    "etag": "\"3c8a99a40810a372a3dc18c03062ff75\"",
+    "last_modified": "Fri, 25 Dec 2026 02:19:06 GMT",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "main_table_sha256": {
+      "calendar.txt": {
+        "bytes": 141958,
+        "sha256": "f754df6741ca999fe70eefdb947f43919e00646dd9628fcfc9162b5121ad4e06"
+      },
+      "calendar_dates.txt": {
+        "bytes": 2393333,
+        "sha256": "7919abb422c363e337190da4d3a4895b11c4a48e26eb6f28d9bc11d378165794"
+      },
+      "levels.txt": {
+        "bytes": 11669,
+        "sha256": "b4794110fae59e67e2b15d3a752b12ecad05c54e02d0b02f53a1792ddb589f04"
+      },
+      "pathways.txt": {
+        "bytes": 9866216,
+        "sha256": "c9bf822d51ff2ac3dea56ee165a0925d2dfa2b3b8d32934e7e180c52f513cdd4"
+      },
+      "routes.txt": {
+        "bytes": 51395,
+        "sha256": "2dd5d71125f48c1b9ebbc17e599a78e84226f626f04157fe8dc6362da6229752"
+      },
+      "stop_times.txt": {
+        "bytes": 388480440,
+        "sha256": "2206421d33d20f6bb77b01ab0478998294b4f91da137e123ecb325d710c7656f"
+      },
+      "stops.txt": {
+        "bytes": 7407281,
+        "sha256": "7905804151646a1b768ec29a8896ec6f2865550397eb72c70aaf94bf67e33089"
+      },
+      "trips.txt": {
+        "bytes": 17286273,
+        "sha256": "deb7709ec5176ddba3982bf71dd629439e684d9a1eb3f56b2fc52db4792315c1"
+      }
+    },
+    "projection": {
+      "bytes": 149336,
+      "sha256": "6af6e01e9d0fa49e4227061713382accae944a981f8091ecac92117c4ca123ea"
+    },
+    "publisher_link": "https://unternehmen.vbb.de/fileadmin/user_upload/VBB/Dokumente/API-Datensaetze/gtfs-mastscharf/GTFS.zip",
+    "sha256": "5bf0855623e20722ce5a87fa1c152a92591dff4c3488c8afcb6fb31d55a789cd",
+    "storage_generation": "1798165146152072",
+    "storage_hashes": [
+      "crc32c=UagsQw==",
+      "md5=PIqZpAgQo3Kj3BjAMGL/dQ=="
+    ],
+    "url": "https://files.mobilitydatabase.org/mdb-3233/latest.zip?generation=1798165146152072"
+  }
+}

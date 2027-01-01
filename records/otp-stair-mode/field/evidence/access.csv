@@ -1,0 +1,5 @@
+service_day,station,platform,directions,calls,affirmative_trip,unknown_trip,inaccessible_trip
+20261228,"Lübben, Bahnhof",de:12061:900261512:2:51,2,52,0,52,0
+20261228,"Lübben, Bahnhof",de:12061:900261512:2:52,2,0,0,0,0
+20261228,S Neuenhagen (b Berlin),de:12064:900320007:1:50,2,126,126,0,0
+20261228,"Lübbenau, Bahnhof",de:12066:900435602:1:50,6,28,0,28,0

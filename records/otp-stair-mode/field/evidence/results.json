@@ -1,0 +1,34 @@
+{
+  "grid": {
+    "first_approach_cost": 4,
+    "first_approach_time": 3,
+    "first_train": 1,
+    "points": 81,
+    "with_response": 47
+  },
+  "one_minute_before_daytime_departures": {
+    "access": 48,
+    "egress": 48
+  },
+  "probes_per_labelled_run": 12,
+  "probes_per_unlabelled_run": 1389,
+  "schedule": {
+    "Neuenhagen_calls": 126,
+    "Neuenhagen_pathways": 64,
+    "service_day": "20261228",
+    "stair_links_missing_count": 6,
+    "stop_time_rows": 6111,
+    "stops_and_station_elements": 110,
+    "trips": 266,
+    "trips_with_wheelchair_accessible_1": 266,
+    "usable_from_Fredersdorf": 62,
+    "usable_to_Fredersdorf": 64
+  },
+  "sweep": {
+    "different_train": 131,
+    "first": "10:00:14",
+    "last": "10:02:24",
+    "seconds": 1200
+  },
+  "total_http_requests": 4191
+}

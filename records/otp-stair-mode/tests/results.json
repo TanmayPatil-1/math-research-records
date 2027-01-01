@@ -1,0 +1,33 @@
+{
+  "reactor": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "passed": 10343,
+    "skipped": 20,
+    "suites": 1457,
+    "tests": 10363
+  },
+  "related": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "passed": 54,
+    "skipped": 0,
+    "suites": 7,
+    "tests": 54
+  },
+  "test-only": {
+    "errors": 0,
+    "failed_cases": [
+      "org.opentripplanner.graph_builder.module.StairPathwayTest.noTimeLengthOrCountDoesNotInventSteps",
+      "org.opentripplanner.graph_builder.module.StairPathwayTest.stairsWithoutCountUseTheConfiguredPenaltyWhenOnlyLengthIsKnown",
+      "org.opentripplanner.graph_builder.module.StairPathwayTest.stairsWithoutCountUseWheelchairStairsReluctanceInBothDirections"
+    ],
+    "failures": 3,
+    "passed": 20,
+    "skipped": 0,
+    "suites": 3,
+    "tests": 23
+  }
+}

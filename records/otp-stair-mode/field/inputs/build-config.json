@@ -1,0 +1,6 @@
+{
+  "transitServiceStart": "2026-12-27",
+  "transitServiceEnd": "2027-01-02",
+  "islandPruning": {"adaptivePruningFactor": 1},
+  "transfers": {"walk": {}, "wheelchair": {}}
+}

@@ -1,0 +1,113 @@
+{
+  "s5": {
+    "cli_jar_sha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "cli_version": "9.0.1",
+    "country": "DE",
+    "input_sha256": "6af6e01e9d0fa49e4227061713382accae944a981f8091ecac92117c4ca123ea",
+    "missing_recommended_on_pathways": {
+      "2 stair_count": 6
+    },
+    "notices": {
+      "big_gap_in_service": {
+        "count": 19,
+        "severity": "INFO"
+      },
+      "duplicate_route_name": {
+        "count": 2,
+        "severity": "WARNING"
+      },
+      "missing_recommended_field": {
+        "count": 6,
+        "severity": "WARNING"
+      },
+      "missing_recommended_file": {
+        "count": 1,
+        "severity": "WARNING"
+      },
+      "non_ascii_or_non_printable_char": {
+        "count": 8,
+        "severity": "WARNING"
+      },
+      "service_has_no_active_day_of_the_week": {
+        "count": 16,
+        "severity": "WARNING"
+      },
+      "unexpected_enum_value": {
+        "count": 3,
+        "severity": "WARNING"
+      }
+    },
+    "system_errors": 0,
+    "validation_date": "2027-01-01",
+    "validation_errors": 0
+  },
+  "tpbi": {
+    "cli_jar_sha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "cli_version": "9.0.1",
+    "country": "RO",
+    "input_sha256": "e4eb597d73605af4ad78ea7dec6e52d156de4250c23f01171f252118d7b40b01",
+    "missing_recommended_on_pathways": {
+      "1 length": 102,
+      "2 stair_count": 320,
+      "4 traversal_time": 195,
+      "5 traversal_time": 184
+    },
+    "notices": {
+      "fast_travel_between_consecutive_stops": {
+        "count": 430,
+        "severity": "WARNING"
+      },
+      "missing_feed_contact_email_and_url": {
+        "count": 1,
+        "severity": "WARNING"
+      },
+      "missing_recommended_field": {
+        "count": 803,
+        "severity": "WARNING"
+      },
+      "missing_timepoint_value": {
+        "count": 1430095,
+        "severity": "WARNING"
+      },
+      "mixed_case_recommended_field": {
+        "count": 4,
+        "severity": "WARNING"
+      },
+      "stop_too_far_from_shape": {
+        "count": 16,
+        "severity": "WARNING"
+      },
+      "stops_match_shape_out_of_order": {
+        "count": 2,
+        "severity": "WARNING"
+      },
+      "stops_too_close": {
+        "count": 193,
+        "severity": "WARNING"
+      },
+      "trip_coverage_not_active_for_next7_days": {
+        "count": 1,
+        "severity": "WARNING"
+      },
+      "trip_headsign_matches_intermediate_stop": {
+        "count": 4674,
+        "severity": "INFO"
+      },
+      "unknown_file": {
+        "count": 5,
+        "severity": "INFO"
+      },
+      "unused_shape": {
+        "count": 2,
+        "severity": "WARNING"
+      },
+      "unused_station": {
+        "count": 1,
+        "severity": "WARNING"
+      }
+    },
+    "system_errors": 0,
+    "validation_date": "2027-01-01",
+    "validation_errors": 0
+  }
+}

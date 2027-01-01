@@ -1,0 +1,282 @@
+{
+  "direct": {
+    "fixture": {
+      "aggregate": {
+        "affected_stations": 0,
+        "directions": 16,
+        "mode_prefer_stairs": 0,
+        "no_alternative": 14,
+        "queries_per_scenario": 112,
+        "reachable": 16,
+        "station_groups": 8,
+        "ties_with_and_without_stairs": 0,
+        "without_mode_2_or_4": 2
+      },
+      "observed": {
+        "changed_link_sequences": 0,
+        "mode_stairs": 14,
+        "native_stairs": 14
+      }
+    },
+    "regional": {
+      "aggregate": {
+        "affected": 244,
+        "affected_stations": 17,
+        "affected_with_tie": 4,
+        "affirmative_station_gate_platform": 12,
+        "directions": 39572,
+        "equal_cost_alternatives": 20,
+        "mode_matches_filtered_cost": 244,
+        "mode_prefer_stairs": 0,
+        "mode_strictly_lower_than_filtered": 0,
+        "no_alternative": 1856,
+        "queries_per_scenario": 79144,
+        "reachable": 39572,
+        "station_groups": 877,
+        "ties_with_and_without_stairs": 2,
+        "without_mode_2_or_4": 37716
+      },
+      "local_trace_pins": {
+        "mode": {
+          "bytes": 12255287,
+          "sha256": "49a3f3dc52d264e30cce17cf396dd6ffe50fb696744f32094290b9f9c8d5e219"
+        },
+        "original": {
+          "bytes": 12240643,
+          "sha256": "6348420187d8407faa26bac4d875831892e75ebdefadc70bf5e61db47d9884f6"
+        }
+      },
+      "observed": {
+        "changed_link_sequences": 598,
+        "mode_stairs": 1856,
+        "native_stairs": 2102
+      }
+    },
+    "s5": {
+      "aggregate": {
+        "affected": 2,
+        "affected_stations": 1,
+        "affected_with_tie": 0,
+        "affirmative_station_gate_platform": 2,
+        "directions": 18,
+        "equal_cost_alternatives": 0,
+        "mode_matches_filtered_cost": 2,
+        "mode_prefer_stairs": 0,
+        "mode_strictly_lower_than_filtered": 0,
+        "no_alternative": 0,
+        "queries_per_scenario": 126,
+        "reachable": 18,
+        "station_groups": 1,
+        "ties_with_and_without_stairs": 0,
+        "without_mode_2_or_4": 18
+      },
+      "observed": {
+        "changed_link_sequences": 2,
+        "mode_stairs": 0,
+        "native_stairs": 2
+      }
+    },
+    "tpbi": {
+      "aggregate": {
+        "affected": 44,
+        "affected_stations": 11,
+        "affected_with_tie": 0,
+        "affirmative_station_gate_platform": 0,
+        "directions": 960,
+        "equal_cost_alternatives": 0,
+        "mode_matches_filtered_cost": 44,
+        "mode_prefer_stairs": 0,
+        "mode_strictly_lower_than_filtered": 0,
+        "no_alternative": 394,
+        "queries_per_scenario": 1920,
+        "reachable": 934,
+        "station_groups": 59,
+        "ties_with_and_without_stairs": 0,
+        "without_mode_2_or_4": 540
+      },
+      "local_trace_pins": {
+        "mode": {
+          "bytes": 97957,
+          "sha256": "2759bc4009ca041732a040fef1828333502112b785de63d92d6fa42c8475a9f5"
+        },
+        "original": {
+          "bytes": 97081,
+          "sha256": "4344c3e9aaad57a3523ae9bde227dc58a356028e920d06a0b1a21f08ef752281"
+        },
+        "positive": {
+          "bytes": 97081,
+          "sha256": "4344c3e9aaad57a3523ae9bde227dc58a356028e920d06a0b1a21f08ef752281"
+        }
+      },
+      "observed": {
+        "changed_link_sequences": 58,
+        "mode_stairs": 394,
+        "native_stairs": 438
+      },
+      "schedule": {
+        "day": {
+          "20270101": {
+            "active_metro_trips": 1630,
+            "affected_directions_with_explicit_time": 8,
+            "affected_directions_with_ordinary_call": 44,
+            "affirmative_accessible_trips": 0
+          },
+          "20270104": {
+            "active_metro_trips": 1630,
+            "affected_directions_with_explicit_time": 8,
+            "affected_directions_with_ordinary_call": 44,
+            "affirmative_accessible_trips": 0
+          }
+        },
+        "pathways_by_mode": {
+          "1": 102,
+          "2": 320,
+          "4": 195,
+          "5": 184
+        },
+        "stop_rows_without_wheelchair_column": 4582,
+        "trips_with_blank_wheelchair_flag": 66640
+      }
+    }
+  },
+  "mapped": {
+    "fixture": {
+      "aggregate": {
+        "affected_stations": 0,
+        "directions": 16,
+        "mode_prefer_stairs": 0,
+        "no_alternative": 14,
+        "queries_per_scenario": 112,
+        "reachable": 16,
+        "station_groups": 8,
+        "ties_with_and_without_stairs": 0,
+        "without_mode_2_or_4": 2
+      },
+      "observed": {
+        "changed_link_sequences": 0,
+        "mode_stairs": 14,
+        "native_stairs": 14
+      }
+    },
+    "regional": {
+      "aggregate": {
+        "affected": 244,
+        "affected_stations": 17,
+        "affected_with_tie": 4,
+        "affirmative_station_gate_platform": 12,
+        "directions": 39572,
+        "equal_cost_alternatives": 20,
+        "mode_matches_filtered_cost": 244,
+        "mode_prefer_stairs": 0,
+        "mode_strictly_lower_than_filtered": 0,
+        "no_alternative": 1856,
+        "queries_per_scenario": 79144,
+        "reachable": 39572,
+        "station_groups": 877,
+        "ties_with_and_without_stairs": 2,
+        "without_mode_2_or_4": 37716
+      },
+      "local_trace_pins": {
+        "mode": {
+          "bytes": 12255287,
+          "sha256": "a6a751da6d535917d08d455cf2bc1684ee238f7ffbfe622c74a10851635a659c"
+        },
+        "original": {
+          "bytes": 12240643,
+          "sha256": "1d908d2383a58d7577db80bf0fac1471f7c9141f4f99a361d630759915b782a4"
+        }
+      },
+      "observed": {
+        "changed_link_sequences": 598,
+        "mode_stairs": 1856,
+        "native_stairs": 2102
+      }
+    },
+    "s5": {
+      "aggregate": {
+        "affected": 2,
+        "affected_stations": 1,
+        "affected_with_tie": 0,
+        "affirmative_station_gate_platform": 2,
+        "directions": 18,
+        "equal_cost_alternatives": 0,
+        "mode_matches_filtered_cost": 2,
+        "mode_prefer_stairs": 0,
+        "mode_strictly_lower_than_filtered": 0,
+        "no_alternative": 0,
+        "queries_per_scenario": 126,
+        "reachable": 18,
+        "station_groups": 1,
+        "ties_with_and_without_stairs": 0,
+        "without_mode_2_or_4": 18
+      },
+      "observed": {
+        "changed_link_sequences": 2,
+        "mode_stairs": 0,
+        "native_stairs": 2
+      }
+    },
+    "tpbi": {
+      "aggregate": {
+        "affected": 36,
+        "affected_stations": 9,
+        "affected_with_tie": 0,
+        "affirmative_station_gate_platform": 0,
+        "directions": 960,
+        "equal_cost_alternatives": 0,
+        "mode_matches_filtered_cost": 36,
+        "mode_prefer_stairs": 0,
+        "mode_strictly_lower_than_filtered": 0,
+        "no_alternative": 394,
+        "queries_per_scenario": 1920,
+        "reachable": 934,
+        "station_groups": 59,
+        "ties_with_and_without_stairs": 0,
+        "without_mode_2_or_4": 540
+      },
+      "local_trace_pins": {
+        "mode": {
+          "bytes": 98091,
+          "sha256": "40d5889a076f2652c451d6997fe7d5faae9344647b84c1d475fd95e3a09b34d9"
+        },
+        "original": {
+          "bytes": 97235,
+          "sha256": "56d34561d9317f09c13a0ce413bfc2c387167ade2b5d2caa43d23b52d7798aa1"
+        },
+        "positive": {
+          "bytes": 97235,
+          "sha256": "56d34561d9317f09c13a0ce413bfc2c387167ade2b5d2caa43d23b52d7798aa1"
+        }
+      },
+      "observed": {
+        "changed_link_sequences": 49,
+        "mode_stairs": 394,
+        "native_stairs": 430
+      },
+      "schedule": {
+        "day": {
+          "20270101": {
+            "active_metro_trips": 1630,
+            "affected_directions_with_explicit_time": 8,
+            "affected_directions_with_ordinary_call": 36,
+            "affirmative_accessible_trips": 0
+          },
+          "20270104": {
+            "active_metro_trips": 1630,
+            "affected_directions_with_explicit_time": 8,
+            "affected_directions_with_ordinary_call": 36,
+            "affirmative_accessible_trips": 0
+          }
+        },
+        "pathways_by_mode": {
+          "1": 102,
+          "2": 320,
+          "4": 195,
+          "5": 184
+        },
+        "stop_rows_without_wheelchair_column": 4582,
+        "trips_with_blank_wheelchair_flag": 66640
+      }
+    }
+  }
+}
