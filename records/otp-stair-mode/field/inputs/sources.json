@@ -14,11 +14,11 @@
   "otp": {
     "generated_control_sha256": {
       "mode": {
-        "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "50c80a0207beab0c56c8ea29699cd16d2dea7b1c6b2ebac66959e9607d38c2fe",
+        "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "4fe3ed5ecd3129adf4f468b5592b266a7643d41b012f068280e7c11b4f8b24df",
         "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "4dbf4097732e4c85429bf2026ad8b03be74b8208b4c6ec52e48da578759b0e98"
       },
       "positive": {
-        "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "56483a2b10dba1c56f7ea354e44aa794a5ab64b5c37afa94975ea4bb493b8e7d",
+        "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "8de23a604a5b9749e1905b0451128f50f7582c11ed7f8074b4a1df27ec997898",
         "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "38cca10601c617b4c169e8a8a250133041fd84c6ff932e29730944ae6c257163"
       }
     },
@@ -27,7 +27,7 @@
     "source_sha256": "1d1b27b72588dbc97e2f1615f0ea3f946b7ebe0fceb75d4ca0b2b9dea991bb1a",
     "source_url": "https://codeload.github.com/opentripplanner/OpenTripPlanner/tar.gz/127720170ecc3486057053b4146a1c3be82bbdc0",
     "sources": {
-      "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "56483a2b10dba1c56f7ea354e44aa794a5ab64b5c37afa94975ea4bb493b8e7d",
+      "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "8de23a604a5b9749e1905b0451128f50f7582c11ed7f8074b4a1df27ec997898",
       "application/src/main/java/org/opentripplanner/routing/api/request/preference/WheelchairPreferences.java": "c677373efbb751d8d5d8ce98c278d8b4a4bc32dcc7f4b56908f81524657bd4fb",
       "application/src/main/java/org/opentripplanner/streetadapter/StreetSearchRequestMapper.java": "616de1c36ae97f9f2de338e202aaaac8c1e5e6e2e4516851bce24e428ab63af8",
       "application/src/main/java/org/opentripplanner/transit/model/site/Pathway.java": "114558889c9d684c7ef9c6b6f773b4ceefad73e0d1be79aeaba2cd5d9f488bea",

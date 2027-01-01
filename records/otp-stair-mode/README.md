@@ -27,7 +27,7 @@ The [release check](release/README.md) reproduces the original approach on stock
 
 ## Inspect or reproduce
 
-Run `python3 -IB verify.py` after extracting the ZIP. The [verification guide](NOTE.md) separates the saved evidence, patch reconstruction, Java regression tests and fresh requests. See also the [one-station example](field/ISSUE.md), [regional method](field/METHOD.md) and [release procedure](release/VERIFICATION.md). This is a proposal for independent review. No upstream submission or deployment is claimed.
+If you downloaded the first edition, get the current ZIP for the [corrected field replay](NOTE.md#source-correction). Run `python3 -IB verify.py` after extracting the ZIP. The [verification guide](NOTE.md) separates the saved evidence, patch reconstruction, Java regression tests and fresh requests. See also the [one-station example](field/ISSUE.md), [regional method](field/METHOD.md) and [release procedure](release/VERIFICATION.md). This is a proposal for independent review. No upstream submission or deployment is claimed.
 
 Tanmay Patil directed the work. OpenAI Codex prepared the software, experiments and write-up. [Sources, licenses and changes](field/NOTICE.md) apply to the study.
 

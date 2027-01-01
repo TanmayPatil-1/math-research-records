@@ -9,12 +9,15 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 TESTS = ROOT / "tests"
 FIELD = ROOT / "field"
 sys.path.insert(0, str(TESTS))
+sys.path.insert(0, str(FIELD))
+import control  # noqa: E402
 import junit  # noqa: E402
 from reconstruct import check, digest, rebuild  # noqa: E402
 
@@ -32,6 +35,49 @@ def manifest():
             name,
         )
     print("Checked", len(items), "file digests.", flush=True)
+
+
+def field_controls():
+    """Require a single source revision for the patch and both optional controls."""
+    otp = json.loads((FIELD / "inputs/sources.json").read_bytes())["otp"]
+    lookup = json.loads((ROOT / "patches/sources.json").read_bytes())
+    inputs = {k: v["before"] for k, v in lookup.items() if "/src/main/java/" in k}
+    check(
+        otp["source_commit"]
+        == control.COMMIT
+        == "127720170ecc3486057053b4146a1c3be82bbdc0",
+        "base revision",
+    )
+    check(
+        len(inputs) == 2
+        and control.SHA == inputs
+        and all(otp["sources"][k] == h for k, h in inputs.items()),
+        "field controls must use the patch base",
+    )
+    with TemporaryDirectory() as temp, ZipFile(ROOT / "patches/base.zip") as archive:
+        root = Path(temp).resolve()
+        for key, h in inputs.items():
+            dst = (root / key).resolve()
+            check(dst.is_relative_to(root), key)
+            body = archive.read(key)
+            check(digest(body) == h, key)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(body)
+        for profile in ("original", "mode", "positive"):
+            transformed = control.sources(root, profile)
+            actual = {
+                name: digest(s.encode("utf-8")) for name, s in transformed.items()
+            }
+            expected = (
+                inputs
+                if profile == "original"
+                else otp["generated_control_sha256"][profile]
+            )
+            check(actual == expected, "field source transformation " + profile)
+    print(
+        "Both field controls regenerate from the unmodified sources in the patch archive.",
+        flush=True,
+    )
 
 
 def reports():
@@ -152,6 +198,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if (ROOT / "SHA256SUMS").exists():
         manifest()
+    field_controls()
     reports()
     compare(args.fresh)
     for folder, script, *extra in (

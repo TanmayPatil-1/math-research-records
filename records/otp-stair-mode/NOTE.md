@@ -10,6 +10,10 @@ The builder now conveys the stair mode to `PathwayEdge` in both directions. The 
 
 **Graph compatibility.** A stored boolean changes the edge representation. The patch advances the graph serialization ID from 302 to 303 for this revision. Reserve the next unused ID if rebasing, coordinate any concurrent serialization changes and rebuild graphs. Never reuse pre-patch graphs in this comparison.
 
+## Source correction
+
+The [first archive](https://github.com/TanmayPatil-1/math-research-records/commit/2dfa703309a078513ca9a5b6a18d241deae82397) pinned an elevator experiment’s copy of `AddTransitEntitiesToGraph.java` in the optional field replay. Its source check would reject the unmodified revision. This edition corrects the [field pins](field/inputs/sources.json) and [control script](field/control.py). The patch, its original sources and the passenger results are unchanged. The [outer verifier](verify.py) now regenerates both experimental controls from those original sources and checks the hashes even without a checkout. To verify all ten upstream source files against your copy, run `python3 -IB field/replay.py --source "$OTP"` from this folder.
+
 ## Offline replay
 
 From the extracted folder, run `python3 -IB verify.py` with Python 3.12 and the standard library. This reads bundled files only. It checks file hashes, [reconstructs the patch](tests/reconstruct.py) in memory, compares the two production classes with the [isolated control](tests/candidate.json), checks recorded suite counts and runs the following independent steps.

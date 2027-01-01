@@ -10,7 +10,7 @@ COMMIT = "127720170ecc3486057053b4146a1c3be82bbdc0"
 BUILDER = "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java"
 EDGE = "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java"
 SHA = {
-    BUILDER: "56483a2b10dba1c56f7ea354e44aa794a5ab64b5c37afa94975ea4bb493b8e7d",
+    BUILDER: "8de23a604a5b9749e1905b0451128f50f7582c11ed7f8074b4a1df27ec997898",
     EDGE: "8ad062b221cd598123ef0ad279aa0d4181c13b68b068d97666f1c510f2b27846",
 }
 
