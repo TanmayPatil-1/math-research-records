@@ -1,0 +1,13 @@
+46 vertices, 154 links, platform IDs and elevator charges matched.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Haymarket.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Haymarket.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Haymarket.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Haymarket.platformEssential' depends on axioms: [propext, Quot.sound]
+'Haymarket.exampleGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Haymarket.fourShortfalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh Lean kernel check passed for Atlas
+Fresh Lean kernel check passed for Snapshot
+Fresh Lean kernel check passed for Haymarket
+Fresh Lean kernel check passed for Outages
+All modules passed.

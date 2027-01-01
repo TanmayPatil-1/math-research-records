@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Haymarket transfer test · Macedon</title>
+<style>
+:root{--ink:#172037;--muted:#475568;--paper:#f5f6f9;--navy:#16253c;--line:#d9dfe8;--blue:#214eb2;--ok:#096044;--orange:#a5410e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 var(--sans);color:var(--ink)}header{border-bottom:1px solid var(--line);background:white}
+.wrap{width:min(1120px,100%);margin:auto;padding:0 30px}header .wrap, .spread{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header .wrap{min-height:64px}.brand{display:flex;align-items:center;gap:9px;font-weight:730;font-size:18px;letter-spacing:-.6px}
+header small{font-size:13px;color:var(--muted)}
+h1,h2,h3,p,fieldset{margin:0}h1{font-size:clamp(32px,4.6vw,53px);line-height:1.12;letter-spacing:-1.8px}
+h2{font-size:24px;letter-spacing:-.7px;line-height:1.22}h3{font-size:17px}
+label,summary,button,select{cursor:pointer}
+button,select{color:var(--ink);font:600 14px/1.4 var(--sans);min-height:43px;border:1px solid #a7b2c2;border-radius:9px;padding:9px 13px;background:white}
+:is(button,select,summary,a):focus-visible{outline:3px solid #3563d4;outline-offset:4px}button:hover,select:hover{border-color:var(--blue)}
+.intro{margin:32px 0 24px}.intro p{max-width:790px;margin-top:10px;color:var(--muted);font-size:17px}
+.eyebrow{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.4px;color:var(--blue);margin-bottom:9px}
+.grid{display:grid;grid-template-columns:335px minmax(0,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:15px;background:white;min-width:0;padding:23px}
+.select{font-weight:680;font-size:14px}select{width:100%;max-width:100%;margin:7px 0 6px;padding:10px;font-size:15px}
+.small{color:var(--muted);font-size:14px}.panel h2{font-size:21px;margin:24px 0 6px}
+#buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+#buttons button{padding:10px 4px;display:flex;align-items:center;flex-direction:column;gap:3px;font-size:17px;border-color:#b6c6c4;background:#f2f9f7;color:#165544}
+#buttons button span{font-size:12px;font-weight:600}#buttons button:hover{border-color:var(--ink)}
+#buttons button[aria-pressed=true]{background:#fff1e4;color:#893500;box-shadow:inset 0 0 0 1px #bb591d;border-color:#bb591d}
+.actions{display:flex;flex-wrap:wrap;gap:7px}.actions button{flex:1;padding-inline:9px;font-size:13px}
+.scenario{border-radius:15px;background:var(--navy);color:#fff;padding:26px 28px;font-variant-numeric:tabular-nums;min-width:0;position:relative;overflow:hidden}
+.scenario .eyebrow{color:#bcd0f3;margin:0}.flag{padding:4px 10px;border-radius:6px;background:#364b66;color:#f0f5ff;font-size:13px}
+#outcome{font-size:clamp(29px,4vw,41px);margin:14px 0 9px;letter-spacing:-1px}
+#explain{color:#e0e8f4;max-width:575px;font-size:16px}
+.bars{display:grid;gap:12px;margin:20px 0 14px}.caption{font-size:13px;display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;color:#e0e8f4}.caption b{font-weight:650;color:white}
+.track{border-radius:4px;background:#33445c;height:9px}.track i{display:block;height:100%;border-radius:4px;background:#a2bfff}
+#gapBar{background:white}#costBar{background:#ffbf78}#costBar.low{background:#61d9b1}
+#rule{border-top:1px solid #44546a;color:#c9d6ea;padding-top:13px;font-size:14px}
+.route{margin-top:18px}.route h2{font-size:22px}.route .eyebrow{margin-bottom:5px}
+#line{display:flex;justify-content:space-between;align-items:flex-start;gap:0;margin:23px 0 16px}
+.point{position:relative;text-align:center;flex:1;min-width:0;font-size:15px;font-weight:700}
+.point::before,.point::after{content:"";position:absolute;top:12px;width:50%;height:4px;background:#96a6bd;z-index:0}
+.point::before{left:0}.point::after{right:0}.point:first-child::before,.point:last-child::after{display:none}
+.point i{display:block;width:28px;height:28px;border-radius:50%;border:5px solid #254f9d;background:white;position:relative;z-index:1;margin:0 auto 11px}
+.point.end i{border-color:#17273b}.point.via i{border-color:#b94c0c;background:#ffecdc}
+.point small{display:block;color:var(--muted);font-size:13px;font-weight:450}
+#pathNote{color:var(--muted);font-size:15px}#steps{margin:10px 0 0}
+details{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}summary{font-weight:650;color:var(--blue);padding:4px 0}
+#walk{list-style:none;padding:0;margin:10px 0 0;font:13px/1.55 var(--mono)}
+#walk li{border-top:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}#walk b{display:inline-block;min-width:130px}
+.notes{margin-top:18px}.notes p{color:var(--muted);font-size:15px;margin:11px 0;max-width:870px}.notes button{background:var(--blue);color:white;border:1px solid var(--blue)}
+footer{font-size:13px;color:var(--muted);padding:23px 0 42px;line-height:1.65}footer strong{color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:880px){.wrap{padding:0 18px}.grid{grid-template-columns:282px minmax(0,1fr)}.card,.scenario{padding:18px}.point small{font-size:12px}.point{font-size:14px}}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:13px}.intro{margin:22px 0 18px}.intro p{font-size:15px}.wrap{padding:0 14px}header .wrap{gap:6px;padding-block:12px}.panel h2{margin-top:14px}.card,.scenario{padding:17px}.route,.notes{margin-top:13px}#buttons{grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0;gap:5px}#buttons button{font-size:14px;line-height:1.25;padding:8px 1px}#buttons button span{font-size:11px}.point::before,.point::after{top:8px;height:3px}.point i{width:19px;height:19px;border-width:4px}.point{font-size:12px}.point small{font-size:11px}h1{letter-spacing:-1px}#line{margin:18px 0}.panel .small{font-size:13px}}
+@media(max-width:440px){#buttons{grid-template-columns:repeat(3,1fr)}#buttons button{flex-direction:row;justify-content:center;gap:5px}#buttons button span{font-size:11px}.point small{font-size:10px}.point{font-size:11px}.via small{font-size:10px}header small{font-size:12px}.caption{font-size:12px}.brand{font-size:16px}select{font-size:14px}.flag{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#16253c"/><path d="M8 28h7q5 0 5-5v-6q0-5 5-5h7" stroke="#a7d8ff" stroke-width="3" fill="none"/><circle cx="9" cy="28" r="4" fill="#ffcb80"/><circle cx="31" cy="12" r="4" fill="#fff"/></svg>Macedon</div><small>Archived schedule · Data provided by MassDOT</small></div></header>
+<main class="wrap">
+<div class="intro"><div class="eyebrow">Boston · Transfer timing test</div>
+<h1>Changing trains at Haymarket</h1>
+<p>Two platforms can stay connected after an elevator closes, yet the detour can take longer than the timetable allows. Try a closure to see which routes still fit.</p>
+</div>
+<noscript>This offline comparison requires JavaScript.</noscript>
+<div class="grid">
+<section class="panel card" aria-label="Choose a transfer and closures">
+<label class="select" for="pair">Platform transfer</label><select id="pair"></select><p id="direction" class="small"></p>
+<h2>Elevator closures</h2><p class="small">Select any elevator to close or reopen it in the model.</p>
+<div id="buttons" role="group" aria-label="Elevators to close"></div>
+<div class="actions"><button id="reset">All open</button><button id="example">Close only 905</button></div>
+</section>
+<section class="scenario" aria-live="polite" aria-atomic="true" aria-label="Timing comparison">
+<div class="spread"><div class="eyebrow" id="context">Timing comparison</div><span class="flag" id="flag"></span></div>
+<h2 id="outcome"></h2><p id="explain"></p>
+<div class="bars">
+<div><div class="caption"><span>Listed wheelchair time</span><b id="base"></b></div><div class="track"><i id="baseBar"></i></div></div>
+<div id="gapRow"><div class="caption"><span>Scheduled gap · 06:53 to 06:56</span><b>180 s</b></div><div class="track"><i id="gapBar" style="width:75%"></i></div></div>
+<div><div class="caption"><span>Minimum elevator time</span><b id="cost"></b></div><div class="track"><i id="costBar"></i></div></div>
+</div>
+<p id="rule"></p>
+</section></div>
+<section class="card route" aria-labelledby="pathTitle">
+<div class="eyebrow" id="pathTag"></div><h2 id="pathTitle"></h2>
+<div id="line" role="list" aria-label="Platforms and elevator rides in order"></div>
+<p id="pathNote"></p>
+<details id="steps"><summary>Inspect every directed link</summary><ul id="walk"></ul></details></section>
+<section class="notes card"><div class="spread"><h2>Test another route planner</h2><button id="save">Download 256 cases · CSV</button></div>
+<p>Six elevators give 64 possible closure sets. For each of the four transfers, 16 sets keep a 110-second route, two require 230 seconds, and 46 leave no path in this graph. The CSV gives the expected result for each case.</p>
+<details><summary>What the comparison measures</summary>
+<p>Each arrow follows a directed walkway, fare gate or elevator. The test charges only the published elevator time. It allows intermediate platforms and assigns zero to walking, gates and waiting. The result is a lower bound under this model. Outdoor alternatives and extra time buffers are outside the model.</p>
+<p>The 21 December 2026 schedule lists two estimated times on Monday 28 December. Green-E trip 80072030 arrives at 70203 at 06:53. Orange trip 79951565 leaves 70024 at 06:56. Their scheduled gap is 180 seconds. All other directions compare only the listed allowance with the elevator minimum.</p>
+<p>Elevator states are hypothetical. These records cannot show an actual missed connection or establish what equipment was operating. The companion archive includes the directed graph, reproducible tests and Lean proofs.</p>
+</details></section>
+<footer><strong>Data provided by MassDOT.</strong> Independent historical study with no agency endorsement or warranty. Use current agency guidance for travel. The 21 December 2026 data remain subject to the MassDOT Developers License Agreement.<br>Tanmay Patil directed this work. OpenAI Codex produced the code, tests, analysis, proofs and writing.</footer>
+</main>
+<script type="application/json" id="data">@@INPUT@@</script>
+<script>
+"use strict";
+const {arcs,cases,csv,devices}=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const put=(id,text)=>{$(id).textContent=text};
+const closed=new Set(["905"]);
+const labels={"70024":"Orange","70203":"Green","70204":"Green"};
+const names={"70024":"Forest Hills","70203":"North Station & North","70204":"Copley & West"};
+const buttons=new Map();
+for(const [i,[u,v]] of cases.entries())$("pair").add(new Option(labels[u]+" "+u+" → "+labels[v]+" "+v,String(i)));
+$("pair").value="2";
+for(const id of devices){
+ const b=document.createElement("button");b.id="lift"+id;b.append(id,document.createElement("span"));
+ b.setAttribute("aria-label","Close elevator "+id);b.onclick=()=>{if(closed.has(id))closed.delete(id);else closed.add(id);update()};
+ buttons.set(id,b);$("buttons").append(b);
+}
+function route(u,v){
+ const dist=new Map([[u,0]]),arrival=new Map();
+ for(let i=1;i<46;i++){
+  let changed=false;
+  for(const e of arcs){
+   if(closed.has(e[2])||!dist.has(e[0]))continue;
+   const t=dist.get(e[0])+e[3];
+   if(t<(dist.get(e[1])??Infinity)){dist.set(e[1],t);arrival.set(e[1],e);changed=true}
+  }
+  if(!changed)break;
+ }
+ if(!dist.has(v))return null;
+ const path=[];
+ for(let stop=v;stop!==u;){const e=arrival.get(stop);path.unshift(e);stop=e[0];if(path.length>46)throw Error("Inconsistent path")}
+ return {t:dist.get(v),path};
+}
+function point(a,b,type){
+ const el=document.createElement("div");el.className="point "+type;el.setAttribute("role","listitem");
+ const name=document.createElement("div"),sub=document.createElement("small");
+ name.textContent=a;sub.textContent=b;el.append(document.createElement("i"),name,sub);
+ $("line").append(el);
+}
+function update(){
+ const [u,v,base,record]=cases[Number($("pair").value)],scheduled=record===1611,limit=scheduled?180:base;
+ const result=route(u,v),t=result?.t;
+ for(const [id,btn] of buttons){const out=closed.has(id);btn.setAttribute("aria-pressed",String(out));btn.querySelector("span").textContent=out?"Closed":"Open"}
+ put("direction",names[u]+" → "+names[v]);
+ put("context",scheduled?"28 Dec 2026 · 3-minute gap":"Transfer record "+record);
+ put("flag",closed.size?closed.size+" of 6 closed":"All six open");
+ put("base",base+" s");$("baseBar").style.width=100*base/240+"%";$("gapRow").hidden=!scheduled;
+ put("cost",result?t+" s":"No path");$("costBar").style.width=(result?100*t/240:0)+"%";$("costBar").classList.toggle("low",!!result&&t<=limit);
+ const line=$("line");line.replaceChildren();line.hidden=!result;$("steps").hidden=!result;$("walk").replaceChildren();
+ put("pathTag","Transfer "+record+" · "+u+" → "+v);
+ if(!result){
+  put("outcome","No modeled path");
+  put("explain","No route through the retained station links reaches the other platform with these closures. An outdoor detour might still exist.");
+  put("rule","An unreachable destination has no finite elevator time. The CSV records NO_PATH.");
+  put("pathTitle",closed.has("906")?"Both routes require elevator 906":"Neither route is available");
+  put("pathNote",closed.has("906")?"Reopen 906 first. The short route also needs 905. The detour needs 903, 904 and 907.":"Reopen 905 for the short route, or restore all three detour elevators, 903, 904 and 907. Elevator 908 cannot replace them.");
+  return;
+ }
+ const left=limit-t;
+ put("outcome",left<0?(-left)+" seconds short":left+" seconds left");
+ if(scheduled){
+  put("explain","A Green‑E train is scheduled to arrive at 06:53. An Orange train leaves at 06:56. "+(left<0?"Elevator rides alone exceed that gap.":"The remaining time must cover everything else, including walking and waiting."));
+ }else{
+  put("explain","This record lists "+base+" seconds for a wheelchair transfer. "+(left<0?"Elevator rides alone exceed that allowance.":"The remaining time must cover walking, gates and waits."));
+ }
+ put("rule",(t>base?"The elevator minimum exceeds the listed time by "+(t-base)+" seconds.":"Fitting the elevator rides does not guarantee the transfer.")+(scheduled?" Both stop times are estimates.":""));
+ put("pathTitle",t===230?"A detour through the Oak Grove platform":"Two elevator rides");
+ point(labels[u],u,"end");
+ for(const [a,b,id,s,key,n] of result.path){
+  if(id)point(id,s+" s","lift");
+  if(b==="70025")point("70025","Via","via");
+  const li=document.createElement("li"),bold=document.createElement("b");
+  bold.textContent=key;li.append(bold," "+a+" → "+b+" · "+(id?"Elevator "+id+" · "+s+" s":"0 s charged")+" · row "+n);
+  $("walk").append(li);
+ }
+ point(labels[v],v,"end");
+ put("pathNote",t===230?"The route must pass through platform 70025. A planner that removes intermediate platforms would incorrectly report no path. Only elevator rides contribute to this minimum.":"Both directions use elevators 905 and 906. The displayed time includes 60 and 50 seconds for the rides. Walking, waiting and gate time are excluded.");
+}
+$("reset").onclick=()=>{closed.clear();update()};$("example").onclick=()=>{closed.clear();closed.add("905");update()};$("pair").onchange=update;
+$("save").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download="haymarket-256.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+update();
+</script>
+</body></html>
