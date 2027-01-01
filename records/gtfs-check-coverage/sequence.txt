@@ -1,0 +1,16 @@
+restore-processor-tests
+test-and-docs
+diagnostics
+multipolygon
+report-affected-checks
+per-load-records
+optional-child
+optional-child-tests
+known-empty-inputs
+known-empty-inputs-tests
+csv-row-coverage
+csv-row-tests
+csv-partial-tests
+license-names
+license-tests
+scope-tests

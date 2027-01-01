@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GTFS check coverage · Macedon</title>
+<style>
+:root{--ink:#142f34;--body:#375359;--paper:#f6f7f3;--line:#d2dcd8;--teal:#016753;--bg:#e0f2ea;--clay:#923707;--sand:#faeee0;--blue:#244c91;--sky:#e7efff;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1152px;margin:auto;padding-inline:32px}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit;max-width:100%}
+button,select,input[type=search]{min-height:44px;padding:9px 14px;border:1px solid #a8b9b5;background:white;border-radius:8px;font-weight:600;font-size:14px}
+button,select,summary{cursor:pointer}
+button:disabled{opacity:.66;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3364dc;outline-offset:3px}
+button.primary{background:var(--ink);color:white;border-color:transparent;display:flex;gap:8px;align-items:center}
+button.primary:hover:not(:disabled){background:var(--teal)}
+a{color:var(--teal)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:750;letter-spacing:-.5px}
+.mark{width:36px;height:36px}
+.kicker{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.2px}
+.local{color:var(--teal);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650}
+.dot{background:var(--teal);box-shadow:0 0 0 4px var(--bg);width:7px;height:7px;border-radius:50%;margin:4px}
+.intro{margin:31px 0 26px;align-items:flex-end}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-1.7px;font-weight:730}
+.sub{color:var(--body);font-size:16px;margin-top:9px;max-width:640px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#file{display:none}
+#alert{padding:12px 16px;background:var(--sand);color:#792b00;border:1px solid #e0ad89;border-radius:10px;margin-bottom:20px}
+.demo,.panel{border:1px solid var(--line);border-radius:14px;background:white}
+.demo{overflow:hidden}
+.bar{padding:14px 22px;border-bottom:1px solid var(--line)}
+.bar label,.scope{color:var(--body)}
+#case{flex:1;min-width:0;max-width:340px;}
+.chooser{flex:1;gap:12px;justify-content:flex-start}
+.pill{padding:4px;background:#e9efed;border-radius:10px;display:inline-flex;gap:3px}
+.pill button{min-height:36px;padding:5px 15px;background:transparent;border-color:transparent;font-size:14px}
+.pill button[aria-pressed=true]{box-shadow:0 1px 4px #10392c1c;color:var(--ink);background:white;border-color:#b9c9c4}
+.story{display:grid;grid-template-columns:1.14fr 1fr;align-items:stretch}
+.scene{padding:25px 24px 26px;align-self:center}
+#source{font:12px/1.6 var(--mono);color:var(--teal);overflow-wrap:anywhere;display:block;margin-bottom:8px}
+h2{font-size:25px;line-height:1.18;letter-spacing:-.6px}
+.scene p{margin:10px 0 0;color:var(--body);max-width:530px;line-height:1.5}
+.track{margin:18px 20px 18px 0;background:#10373a;color:#fff;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#loc{color:#b5e9d8;font-size:13px;font-family:var(--mono);overflow-wrap:anywhere}
+#field{font-size:14px;margin:6px 0 14px;color:#fff}
+.rail{display:grid;align-items:flex-start;grid-template-columns:1fr 1fr;gap:0}
+.station{position:relative;min-width:0;padding-right:8px}
+.station:before{content:"";position:absolute;top:6px;left:7px;right:-7px;height:3px;background:#74b5ac}
+.station:last-child:before{display:none}
+.station:after{position:absolute;top:0;left:0;content:"";width:11px;height:11px;background:#10373a;border:2px solid #a3cebf;border-radius:50%}
+.station.active:after{background:#ffcb80;border-color:#ffcb80;box-shadow:0 0 0 4px #f6b95330}
+.station code{display:block;font:600 17px/1.3 var(--mono);padding-top:25px;overflow-wrap:anywhere;color:#d9ebe7}
+.station.active code{color:#ffdb9f}
+.station small{font-size:12px;color:#c5dfdc}
+.imported .story{grid-template-columns:1fr}
+.imported .scene p{max-width:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:19px 0 12px}
+.stat{border-radius:10px;background:white;padding:19px 21px;border:1px solid var(--line);position:relative;overflow:hidden}
+.stat:before{content:"";display:block;position:absolute;inset:0 auto 0 0;width:4px;background:var(--tone)}
+.stat strong{font-size:33px;line-height:1.1;font-weight:740;font-variant-numeric:tabular-nums;letter-spacing:-.8px;display:block}
+.stat h3{font-size:15px;margin:7px 0 2px;color:var(--tone)}
+.stat p,.hint{font-size:14px;line-height:1.5;color:var(--body)}
+.real{--tone:var(--teal);--tint:var(--bg)}
+.partial{--tone:var(--blue);--tint:var(--sky)}
+.blocked{--tone:var(--clay);--tint:var(--sand)}
+.hint{margin:8px 0 21px;max-width:920px}
+.panel{padding:22px 23px 5px}
+.panel h2{font-size:22px}
+.toolbar{margin-top:17px;display:grid;gap:10px;grid-template-columns:1fr minmax(155px,235px)}
+input[type=search]{width:100%;font-weight:400}
+.count{font-size:13px;color:var(--body)}
+.row{display:grid;grid-template-columns:155px minmax(0,1.1fr) minmax(0,1fr);gap:13px;border-top:1px solid #e0e7e4;padding:14px 0;align-items:start}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.head{border-top:0;padding-top:21px;color:var(--body);font-size:11px;letter-spacing:1px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;color:var(--tone);background:var(--tint);border-radius:6px;width:fit-content}
+.row code,pre{font:13px/1.6 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.row code{display:block}
+.row p{font-size:14px;color:var(--body)}
+.row summary{font-size:13px;color:var(--teal);margin-top:4px}
+pre{border-radius:8px;background:var(--paper);padding:12px;margin:6px 0;max-height:240px;overflow:auto}
+#empty{padding:23px 0;border-top:1px solid var(--line)}
+#more{margin:8px 0 18px}
+.about{margin:21px 0 42px}
+.about summary{font-weight:650;color:var(--ink);padding:8px 0}
+.about p{margin:10px 0;font-size:15px;color:var(--body);max-width:850px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:19px 0 29px;font-size:13px;color:var(--body)}
+.sr{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:810px){
+.wrap{padding-inline:20px}.story{grid-template-columns:1fr}.track{margin:0 20px 20px}.bar{align-items:flex-start;flex-direction:column}.chooser{width:100%}#case{max-width:none}
+.stat{padding:16px 13px}.stats{gap:8px}.row{grid-template-columns:112px minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:590px){
+.wrap{padding-inline:14px}header .wrap{min-height:58px;gap:6px}.brand{font-size:16px}.local{font-size:12px}.intro{margin:22px 0}.sub{font-size:15px}
+h2{font-size:22px}.bar,.scene{padding:16px}.chooser{flex-direction:column;align-items:stretch;gap:7px}.pill{width:100%}.pill button{flex:1;padding-inline:7px}
+.track{margin:0 15px 16px;padding:16px}.station code{font-size:14px}.stat p{display:none}.stat h3{font-size:12px;line-height:1.3;margin:6px 0 0}.stat strong{font-size:24px}.stat{padding:13px 10px 13px 12px}.stats{gap:6px;margin:14px 0}.hint{font-size:13px}.stat:before{width:3px}
+.panel{padding:17px 15px}.toolbar{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:7px}.row:first-child{margin-top:15px}.head{display:none}.row code{font-size:13px}.row summary{padding:5px 0}.panel h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex"><div class="brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#10373a"/><path d="M8 28h7q5 0 5-5v-6q0-5 5-5h7" stroke="#a7ebd1" stroke-width="3" fill="none"/><circle cx="9" cy="28" r="4" fill="#ffcb80"/><circle cx="31" cy="12" r="4" fill="#fff"/></svg>Macedon</div><span class="local"><i class="dot"></i>Works offline</span></div></header>
+<main class="wrap">
+<section class="intro flex" aria-labelledby="title"><div><h1 id="title">GTFS check coverage</h1>
+<p class="sub">See which checks ran on only some rows and which ones were blocked.</p></div>
+<div class="actions"><input id="file" type="file" accept=".json,.txt,.err,.log,.out"><button class="primary" id="open"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V4h5l2 2h7v3M2 9h16l-2 7H4z"/></svg>Open report</button><button id="save">Export CSV</button></div></section>
+<noscript>Enable JavaScript to explore local reports. The data stays in your browser.</noscript>
+<div id="alert" role="alert" hidden></div>
+<section class="demo" id="demo" aria-label="Compare validation results">
+<div class="bar flex"><div class="flex chooser"><label class="kicker" for="case">Synthetic example</label><select id="case"></select></div><div class="pill" role="group" aria-label="Compare results" id="toggle"><button id="before" aria-pressed="true">Before fix</button><button id="after" aria-pressed="false">After fix</button></div></div>
+<div class="story"><div class="scene"><span id="source"></span><h2 id="headline"></h2><p id="copy"></p></div>
+<div class="track" id="track"><div id="loc"></div><div id="field"></div><div class="rail"><div id="station0" class="station"><code></code><small></small></div><div id="station1" class="station"><code></code><small></small></div></div></div></div>
+</section>
+<section class="stats" aria-label="Report totals">
+<div class="stat real"><strong id="reported">—</strong><h3>Notices reported</h3><p>Individual findings, including repeats</p></div>
+<div class="stat partial"><strong id="partial">—</strong><h3>Partial checks</h3><p>Ran on readable rows only</p></div>
+<div class="stat blocked"><strong id="blocked">—</strong><h3>Blocked checks</h3><p>Recorded as skipped after input errors</p></div></section>
+<p id="hint" class="hint"></p>
+<section class="panel" aria-labelledby="review"><div class="flex"><h2 id="review">Report details</h2><span role="status" id="count" class="count"></span></div>
+<div class="toolbar"><label for="search" class="sr">Search by validator, notice code or sample value</label><input id="search" type="search" placeholder="Search validators, codes or samples"><label for="kind" class="sr">Filter by record type</label><select id="kind"><option value="">All records</option><option value="real">Reported notices</option><option value="partial">Partial checks</option><option value="blocked">Blocked checks</option></select></div>
+<div class="row head kicker" aria-hidden="true"><span>Record type</span><span>Notice code or validator</span><span>Finding or possible codes</span></div>
+<div id="rows" role="list"></div><p id="empty" hidden>No matching records.</p><button id="more" hidden>Show more records</button></section>
+<details class="about"><summary>Which files work, and what does a dash mean?</summary>
+<p>Open a GTFS Validator <code>report.json</code>, a JSON report from <code>--stdout</code>, or a text log of the file-mode validator’s standard error. Select one file up to 20 MiB. Files stay in this tab. The reader does not validate raw schedule ZIPs.</p>
+<p>This experimental build reports possible codes for two groups of affected validators. A check may have emitted a notice on one row even if another row was unreadable. More than one validator can emit the same code. Repair input errors and validate again to see which issues remain.</p>
+<p>A dash means the file does not establish that count. Some builds omit both coverage fields or record only skipped checks. In the bundled patched runs, we checked omitted fields directly against the loader. Zero means the loader recorded no checks in that group. Some optional rules or early failures may still be absent.</p>
+<p>Text logs use the built-in catalogue for MobilityData commit 037da04. Other builds may differ. The CSV includes all matching records, one per notice code or check, with no sample values. The eight synthetic examples use recorded runs with a validation date of 31 December 2026.</p></details>
+</main>
+<footer><div class="wrap">Independent review tool · Local prototype · Tanmay Patil directed this work. OpenAI Codex produced the code, tests, analysis, proofs and writing.</div></footer>
+<script type="application/json" id="data">{"catalogue":{"AgencyConsistencyValidator":["inconsistent_agency_lang","inconsistent_agency_timezone","missing_recommended_field","missing_required_agency_id"],"AttributionWithoutRoleValidator":["attribution_without_role"],"BidirectionalExitGateValidator":["bidirectional_exit_gate"],"BikesAllowanceValidator":["missing_bike_allowance"],"BlockTripsWithOverlappingStopTimesValidator":["block_trips_with_overlapping_stop_times"],"BookingRulesEntityValidator":["forbidden_prior_day_booking_field_value","forbidden_prior_notice_start_day","forbidden_prior_notice_start_time","forbidden_real_time_booking_field_value","forbidden_same_day_booking_field_value","invalid_prior_notice_duration_min","missing_prior_notice_duration_min","missing_prior_notice_last_day","missing_prior_notice_last_time","missing_prior_notice_start_time","prior_notice_last_day_after_start_day"],"ContinuousPickupDropOffValidator":["forbidden_continuous_pickup_drop_off"],"DateTripsValidator":["trip_coverage_not_active_for_next7_days"],"DuplicateFareMediaValidator":["duplicate_fare_media"],"DuplicateRouteNameValidator":["duplicate_route_name"],"DuplicateTripsValidator":["duplicate_trips"],"ExpiredCalendarValidator":["expired_calendar"],"FareAttributeAgencyIdValidator":["missing_recommended_field","missing_required_agency_id"],"FareLegJoinRuleValidator":["foreign_key_violation","missing_required_field"],"FareMediaNameValidator":["missing_recommended_field"],"FareProductDefaultRiderCategoriesValidator":["fare_product_with_multiple_default_rider_categories"],"FareTransferRuleDurationLimitTypeValidator":["fare_transfer_rule_duration_limit_type_without_duration_limit","fare_transfer_rule_duration_limit_without_type"],"FareTransferRuleTransferCountValidator":["fare_transfer_rule_invalid_transfer_count","fare_transfer_rule_with_forbidden_transfer_count","fare_transfer_rule_without_transfer_count"],"FeedContactValidator":["missing_feed_contact_email_and_url"],"FeedExpirationDateValidator":["feed_expiration_date30_days","feed_expiration_date7_days"],"FeedServiceDateValidator":["missing_feed_info_date"],"FeedServiceWindowValidator":["feed_valid_beyond_total_service_window","future_calendar","service_window_outside_feed_period"],"FeedValidTodayValidator":["future_feed"],"GtfsAgencyMixedCaseValidator":["mixed_case_recommended_field"],"GtfsAttributionAgencyIdForeignKeyValidator":["foreign_key_violation"],"GtfsAttributionRouteIdForeignKeyValidator":["foreign_key_violation"],"GtfsAttributionTripIdForeignKeyValidator":["foreign_key_violation"],"GtfsBookingRulesMixedCaseValidator":["mixed_case_recommended_field"],"GtfsCalendarEndRangeValidator":["start_and_end_range_out_of_order"],"GtfsFareAttributeAgencyIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegJoinRuleFromStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegJoinRuleToStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegRuleFareProductIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegRuleFromAreaIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegRuleNetworkIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegRuleToAreaIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareProductCurrencyAmountValidator":["invalid_currency_amount"],"GtfsFareProductFareMediaIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareProductRiderCategoryIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareRuleContainsIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareRuleDestinationIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareRuleFareIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareRuleOriginIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareRuleRouteIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareTransferRuleFareProductIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator":["foreign_key_violation"],"GtfsFareTransferRuleToLegGroupIdForeignKeyValidator":["foreign_key_violation"],"GtfsFeedInfoEndRangeValidator":["start_and_end_range_out_of_order"],"GtfsFrequencyEndRangeValidator":["start_and_end_range_equal","start_and_end_range_out_of_order"],"GtfsFrequencyTripIdForeignKeyValidator":["foreign_key_violation"],"GtfsLevelMixedCaseValidator":["mixed_case_recommended_field"],"GtfsLocationGroupsMixedCaseValidator":["mixed_case_recommended_field"],"GtfsNetworkMixedCaseValidator":["mixed_case_recommended_field"],"GtfsPathwayFromStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsPathwayMixedCaseValidator":["mixed_case_recommended_field"],"GtfsPathwayToStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsRouteAgencyIdForeignKeyValidator":["foreign_key_violation"],"GtfsRouteMixedCaseValidator":["mixed_case_recommended_field"],"GtfsRouteNetworkNetworkIdForeignKeyValidator":["foreign_key_violation"],"GtfsRouteNetworkRouteIdForeignKeyValidator":["foreign_key_violation"],"GtfsShapeLatLonValidator":["point_near_origin","point_near_pole"],"GtfsStopAreaAreaIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopAreaStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopLatLonValidator":["point_near_origin","point_near_pole"],"GtfsStopLevelIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopMixedCaseValidator":["mixed_case_recommended_field"],"GtfsStopParentStationForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeEndRangeValidator":["start_and_end_range_out_of_order"],"GtfsStopTimeLocationGroupIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimePickupBookingRuleIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeTripIdForeignKeyValidator":["foreign_key_violation"],"GtfsTimeframeEndRangeValidator":["start_and_end_range_equal","start_and_end_range_out_of_order"],"GtfsTransferFromRouteIdForeignKeyValidator":["foreign_key_violation"],"GtfsTransferFromStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsTransferFromTripIdForeignKeyValidator":["foreign_key_violation"],"GtfsTransferToRouteIdForeignKeyValidator":["foreign_key_violation"],"GtfsTransferToStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsTransferToTripIdForeignKeyValidator":["foreign_key_violation"],"GtfsTripMixedCaseValidator":["mixed_case_recommended_field"],"GtfsTripRouteIdForeignKeyValidator":["foreign_key_violation"],"GtfsTripServiceIdForeignKeyValidator":["foreign_key_violation"],"GtfsTripShapeIdForeignKeyValidator":["foreign_key_violation"],"InconsistentRouteTypeForBlockIdValidator":["inconsistent_route_type_for_block_id"],"InconsistentRouteTypeForInSeatTransferValidator":["inconsistent_route_type_for_in_seat_transfer"],"LicenseValidator":["deprecated_license_spdx_id","duplicate_key","forbidden_license_spdx_id_or_custom_license_url","invalid_license_spdx_id","licenses_unknown_table_name","missing_license_spdx_id_or_custom_license_url"],"LocationHasStopTimesValidator":["location_with_unexpected_stop_time","stop_without_stop_time"],"LocationIdForeignKeyValidator":["foreign_key_violation"],"LocationTypeSingleEntityValidator":["location_without_parent_station","platform_without_parent_station","station_with_parent_station"],"MatchingFeedAndAgencyLangValidator":["feed_info_lang_and_agency_lang_mismatch"],"MissingCalendarAndCalendarDateValidator":["missing_calendar_and_calendar_date_files"],"MissingFeedInfoValidator":["missing_recommended_file","missing_required_file"],"MissingLevelIdValidator":["missing_level_id"],"MissingShapesFileValidator":["missing_recommended_file"],"MissingStopsFileValidator":["missing_required_file"],"MissingTripEdgeValidator":["missing_trip_edge"],"NetworkIdConsistencyValidator":["route_networks_specified_in_more_than_one_file"],"OverlappingFrequencyValidator":["overlapping_frequency"],"OverlappingPickupDropOffZoneValidator":["overlapping_zone_and_pickup_drop_off_window"],"ParentStationDistanceValidator":["child_stop_far_from_parent_station","child_stop_too_far_from_parent_station"],"ParentStationValidator":["parent_station_missing_timezone","unused_station","wrong_parent_location_type"],"PathwayDanglingGenericNodeValidator":["pathway_dangling_generic_node"],"PathwayEndpointTypeValidator":["pathway_to_platform_with_boarding_areas","pathway_to_wrong_location_type"],"PathwayLoopValidator":["pathway_loop"],"PathwayModeFieldsValidator":["irrelevant_max_slope_set_for_pathway_mode","missing_recommended_field"],"PathwayReachableLocationValidator":["pathway_unreachable_location"],"PathwayStopAccessValidator":["pathway_to_stop_with_access_outside_of_station_pathways"],"PickupBookingRuleIdValidator":["missing_pickup_drop_off_booking_rule_id"],"PickupDropOffTypeValidator":["forbidden_drop_off_type","forbidden_pickup_type"],"PickupDropOffWindowValidator":["forbidden_arrival_or_departure_time","invalid_pickup_drop_off_window","missing_pickup_or_drop_off_window"],"RouteAgencyIdValidator":["missing_recommended_field","missing_required_agency_id"],"RouteColorContrastValidator":["route_color_contrast"],"RouteNameValidator":["route_both_short_and_long_name_missing","route_long_name_contains_short_name","route_short_name_too_long","same_name_and_description_for_route"],"ServiceHasNoActiveDayOfTheWeekValidator":["service_has_no_active_day_of_the_week"],"ServiceSpreadValidator":["big_gap_in_service","service_extends_far_in_the_future"],"ShapeIncreasingDistanceValidator":["decreasing_shape_distance","equal_shape_distance_diff_coordinates","equal_shape_distance_diff_coordinates_distance_below_threshold","equal_shape_distance_same_coordinates"],"ShapeToStopMatchingValidator":["stop_has_too_many_matches_for_shape","stop_too_far_from_shape","stop_too_far_from_shape_using_user_distance","stops_match_shape_out_of_order"],"ShapeUsageValidator":["unused_shape"],"SingleShapePointValidator":["single_shape_point"],"StopAccessValidator":["stop_access_specified_for_incorrect_location","stop_access_specified_for_stop_with_no_parent_station"],"StopNameValidator":["missing_stop_name","same_name_and_description_for_stop"],"StopRequiredLocationValidator":["stop_without_location"],"StopStationDistanceValidator":["stations_too_close","stop_too_close_to_non_parent_station","stops_too_close"],"StopTimeArrivalAndDepartureTimeValidator":["stop_time_with_arrival_before_previous_departure_time","stop_time_with_only_arrival_or_departure_time"],"StopTimeIncreasingDistanceValidator":["decreasing_or_equal_stop_time_distance"],"StopTimeTravelSpeedValidator":["fast_travel_between_consecutive_stops","fast_travel_between_far_stops"],"StopTimesGeographyIdPresenceValidator":["forbidden_geography_id","missing_required_field"],"StopTimesRecordValidator":["missing_stop_times_record"],"StopTimesShapeDistTraveledPresenceValidator":["forbidden_shape_dist_traveled"],"StopTimesTripBlockOrderValidator":["unsorted_stop_times"],"StopZoneIdValidator":["stop_without_zone_id"],"TimeframeOverlapValidator":["timeframe_overlap"],"TimeframeServiceIdForeignKeyValidator":["foreign_key_violation"],"TimeframeStartAndEndTimeValidator":["timeframe_only_start_or_end_time_specified","timeframe_start_or_end_time_greater_than_twenty_four_hours"],"TimepointTimeValidator":["missing_timepoint_value","stop_time_timepoint_without_times"],"TooManyConsecutiveStopTimesWithSameTimeValidator":["too_many_consecutive_stop_times_with_same_time"],"TransferDistanceValidator":["transfer_distance_above_2_km","transfer_distance_too_large"],"TransferMinTransferTimeConditionalValidator":["min_transfer_time_too_long","missing_required_field"],"TransferStopIdsConditionalValidator":["missing_required_field"],"TransferWalkingSpeedValidator":["transfer_walking_speed_too_fast"],"TransfersInSeatTransferTypeValidator":["missing_required_field","transfer_with_invalid_stop_location_type","transfer_with_suspicious_mid_trip_in_seat"],"TransfersStopTypeValidator":["transfer_with_invalid_stop_location_type"],"TransfersTripReferenceValidator":["transfer_with_invalid_trip_and_route","transfer_with_invalid_trip_and_stop"],"TranslationFieldAndReferenceValidator":["missing_required_field","translation_foreign_key_violation","translation_unexpected_value","translation_unknown_field_name","translation_unknown_field_value","translation_unknown_table_name"],"TripAndShapeDistanceValidator":["trip_distance_exceeds_shape_distance","trip_distance_exceeds_shape_distance_below_threshold"],"TripHeadsignValidator":["trip_headsign_matches_intermediate_stop"],"TripShapeIdConditionalValidator":["missing_required_field"],"TripUsabilityValidator":["unusable_trip"],"TripUsageValidator":["unused_trip"],"TripWithShapeDistTraveledButNoShapeDistancesValidator":["trip_with_shape_dist_traveled_but_no_shape_distances"],"UniqueGeographyIdValidator":["duplicate_geography_id"],"UnusableStopInTripValidator":["unusable_stop_in_trip"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]},"examples":[{"key":"visible_bad","field":"route_color","location":"routes.txt \u00b7 row 3","values":["ZZZZZZ","222222"],"runs":[{"name":"visible_bad.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"invalid_color","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"routes.txt","csvRowNumber":3,"fieldName":"route_color","fieldValue":"ZZZZZZ"}]},{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"trips.txt","csvRowNumber":2,"fieldName":"trip_headsign"}]},{"code":"missing_recommended_file","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"feed_info.txt"}]},{"code":"route_color_contrast","severity":"WARNING","totalNotices":1,"sampleNotices":[{"routeId":"R","csvRowNumber":2,"routeColor":"#222222","routeTextColor":"#222222"}]}],"skippedNoticeCodesByValidator":{"BikesAllowanceValidator":["missing_bike_allowance"],"ContinuousPickupDropOffValidator":["forbidden_continuous_pickup_drop_off"],"DuplicateRouteNameValidator":["duplicate_route_name"],"GtfsRouteAgencyIdForeignKeyValidator":["foreign_key_violation"],"GtfsTripRouteIdForeignKeyValidator":["foreign_key_violation"],"InconsistentRouteTypeForBlockIdValidator":["inconsistent_route_type_for_block_id"],"MissingShapesFileValidator":["missing_recommended_file"],"NetworkIdConsistencyValidator":["route_networks_specified_in_more_than_one_file"],"RouteAgencyIdValidator":["missing_recommended_field","missing_required_agency_id"],"StopTimeTravelSpeedValidator":["fast_travel_between_consecutive_stops","fast_travel_between_far_stops"],"TripShapeIdConditionalValidator":["missing_required_field"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]},"partiallyCheckedNoticeCodesByValidator":{"GtfsRouteMixedCaseValidator":["mixed_case_recommended_field"],"RouteColorContrastValidator":["route_color_contrast"],"RouteNameValidator":["route_both_short_and_long_name_missing","route_long_name_contains_short_name","route_short_name_too_long","same_name_and_description_for_route"]}},"coverage":true},{"name":"visible_fixed.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"duplicate_route_name","severity":"WARNING","totalNotices":1,"sampleNotices":[{"csvRowNumber1":2,"routeId1":"R","csvRowNumber2":3,"routeId2":"Q","routeShortName":"7","routeLongName":"","routeTypeValue":3,"agencyId":"A"}]},{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"trips.txt","csvRowNumber":2,"fieldName":"trip_headsign"}]},{"code":"missing_recommended_file","severity":"WARNING","totalNotices":2,"sampleNotices":[{"filename":"feed_info.txt"},{"filename":"shapes.txt"}]},{"code":"route_color_contrast","severity":"WARNING","totalNotices":2,"sampleNotices":[{"routeId":"R","csvRowNumber":2,"routeColor":"#222222","routeTextColor":"#222222"},{"routeId":"Q","csvRowNumber":3,"routeColor":"#222222","routeTextColor":"#222222"}]}]},"coverage":true}]},{"key":"url_bad","field":"route_url","location":"routes.txt \u00b7 row 2","values":["example.org","https://routes.example.org/"],"runs":[{"name":"url_bad.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"invalid_url","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"routes.txt","csvRowNumber":2,"fieldName":"route_url","fieldValue":"example.org"}]},{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"trips.txt","csvRowNumber":2,"fieldName":"trip_headsign"}]},{"code":"missing_recommended_file","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"feed_info.txt"}]}],"skippedNoticeCodesByValidator":{"BikesAllowanceValidator":["missing_bike_allowance"],"ContinuousPickupDropOffValidator":["forbidden_continuous_pickup_drop_off"],"DuplicateRouteNameValidator":["duplicate_route_name"],"GtfsRouteAgencyIdForeignKeyValidator":["foreign_key_violation"],"GtfsRouteMixedCaseValidator":["mixed_case_recommended_field"],"GtfsTripRouteIdForeignKeyValidator":["foreign_key_violation"],"InconsistentRouteTypeForBlockIdValidator":["inconsistent_route_type_for_block_id"],"MissingShapesFileValidator":["missing_recommended_file"],"NetworkIdConsistencyValidator":["route_networks_specified_in_more_than_one_file"],"RouteAgencyIdValidator":["missing_recommended_field","missing_required_agency_id"],"RouteColorContrastValidator":["route_color_contrast"],"RouteNameValidator":["route_both_short_and_long_name_missing","route_long_name_contains_short_name","route_short_name_too_long","same_name_and_description_for_route"],"StopTimeTravelSpeedValidator":["fast_travel_between_consecutive_stops","fast_travel_between_far_stops"],"TripShapeIdConditionalValidator":["missing_required_field"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]}},"coverage":true},{"name":"url_fixed.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"trips.txt","csvRowNumber":2,"fieldName":"trip_headsign"}]},{"code":"missing_recommended_file","severity":"WARNING","totalNotices":2,"sampleNotices":[{"filename":"feed_info.txt"},{"filename":"shapes.txt"}]},{"code":"route_both_short_and_long_name_missing","severity":"ERROR","totalNotices":1,"sampleNotices":[{"routeId":"R","csvRowNumber":2}]},{"code":"route_color_contrast","severity":"WARNING","totalNotices":1,"sampleNotices":[{"routeId":"R","csvRowNumber":2,"routeColor":"#222222","routeTextColor":"#222222"}]}]},"coverage":true}]},{"key":"probe_endpoint_stops_error","field":"stop_lat","location":"stops.txt \u00b7 row 3","values":["oops","42.351"],"runs":[{"name":"probe_endpoint_stops_error.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"invalid_float","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"stops.txt","csvRowNumber":3,"fieldName":"stop_lat","fieldValue":"oops"}]},{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"pathways.txt","csvRowNumber":2,"fieldName":"length"}]}],"skippedNoticeCodesByValidator":{"GtfsPathwayFromStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsPathwayToStopIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopLevelIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopParentStationForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeStopIdForeignKeyValidator":["foreign_key_violation"],"LocationHasStopTimesValidator":["location_with_unexpected_stop_time","stop_without_stop_time"],"MissingLevelIdValidator":["missing_level_id"],"MissingShapesFileValidator":["missing_recommended_file"],"MissingStopsFileValidator":["missing_required_file"],"ParentStationDistanceValidator":["child_stop_far_from_parent_station","child_stop_too_far_from_parent_station"],"ParentStationValidator":["parent_station_missing_timezone","unused_station","wrong_parent_location_type"],"PathwayDanglingGenericNodeValidator":["pathway_dangling_generic_node"],"PathwayEndpointTypeValidator":["pathway_to_platform_with_boarding_areas","pathway_to_wrong_location_type"],"PathwayReachableLocationValidator":["pathway_unreachable_location"],"PathwayStopAccessValidator":["pathway_to_stop_with_access_outside_of_station_pathways"],"ShapeToStopMatchingValidator":["stop_has_too_many_matches_for_shape","stop_too_far_from_shape","stop_too_far_from_shape_using_user_distance","stops_match_shape_out_of_order"],"StopStationDistanceValidator":["stations_too_close","stop_too_close_to_non_parent_station","stops_too_close"],"StopTimeTravelSpeedValidator":["fast_travel_between_consecutive_stops","fast_travel_between_far_stops"],"TripAndShapeDistanceValidator":["trip_distance_exceeds_shape_distance","trip_distance_exceeds_shape_distance_below_threshold"],"TripHeadsignValidator":["trip_headsign_matches_intermediate_stop"],"UniqueGeographyIdValidator":["duplicate_geography_id"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]},"partiallyCheckedNoticeCodesByValidator":{"GtfsStopLatLonValidator":["point_near_origin","point_near_pole"],"GtfsStopMixedCaseValidator":["mixed_case_recommended_field"],"LocationTypeSingleEntityValidator":["location_without_parent_station","platform_without_parent_station","station_with_parent_station"],"StopNameValidator":["missing_stop_name","same_name_and_description_for_stop"],"StopRequiredLocationValidator":["stop_without_location"]}},"coverage":true},{"name":"probe_endpoint.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"pathways.txt","csvRowNumber":2,"fieldName":"length"}]},{"code":"pathway_to_wrong_location_type","severity":"ERROR","totalNotices":1,"sampleNotices":[{"csvRowNumber":2,"pathwayId":"P","fieldName":"from_stop_id","stopId":"S1"}]},{"code":"pathway_unreachable_location","severity":"ERROR","totalNotices":1,"sampleNotices":[{"csvRowNumber":2,"stopId":"B","stopName":"Park Avenue","locationType":0,"parentStation":"S1","hasEntrance":false,"hasExit":false}]}]},"coverage":true}]},{"key":"parse_error","field":"agency_url","location":"agency.txt \u00b7 row 2","values":["example.org","https://example.org/"],"runs":[{"name":"parse_error.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"foreign_key_violation","severity":"ERROR","totalNotices":1,"sampleNotices":[{"childFilename":"trips.txt","childFieldName":"route_id","parentFilename":"routes.txt","parentFieldName":"route_id","fieldValue":"missingRoute","csvRowNumber":2}]},{"code":"invalid_url","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"agency.txt","csvRowNumber":2,"fieldName":"agency_url","fieldValue":"example.org"}]},{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"trips.txt","csvRowNumber":2,"fieldName":"trip_headsign"}]},{"code":"missing_recommended_file","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"feed_info.txt"}]}],"skippedNoticeCodesByValidator":{"AgencyConsistencyValidator":["inconsistent_agency_lang","inconsistent_agency_timezone","missing_recommended_field","missing_required_agency_id"],"GtfsAgencyMixedCaseValidator":["mixed_case_recommended_field"],"GtfsRouteAgencyIdForeignKeyValidator":["foreign_key_violation"],"MissingShapesFileValidator":["missing_recommended_file"],"RouteAgencyIdValidator":["missing_recommended_field","missing_required_agency_id"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]}},"coverage":true},{"name":"baseline.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"foreign_key_violation","severity":"ERROR","totalNotices":2,"sampleNotices":[{"childFilename":"routes.txt","childFieldName":"agency_id","parentFilename":"agency.txt","parentFieldName":"agency_id","fieldValue":"missingAgency","csvRowNumber":2},{"childFilename":"trips.txt","childFieldName":"route_id","parentFilename":"routes.txt","parentFieldName":"route_id","fieldValue":"missingRoute","csvRowNumber":2}]},{"code":"missing_recommended_field","severity":"WARNING","totalNotices":1,"sampleNotices":[{"filename":"trips.txt","csvRowNumber":2,"fieldName":"trip_headsign"}]},{"code":"missing_recommended_file","severity":"WARNING","totalNotices":2,"sampleNotices":[{"filename":"feed_info.txt"},{"filename":"shapes.txt"}]}]},"coverage":true}]},{"key":"broken_ring","location":"broken_ring.zip","field":"Validator build","values":["Original","Patched"],"runs":[{"name":"broken_ring.zip","report":{"summary":{"validatorVersion":"9.0.1-integration-SNAPSHOT"},"notices":[]},"coverage":false},{"name":"broken_ring.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"invalid_geometry","severity":"ERROR","totalNotices":1,"sampleNotices":[{"featureId":"Z","featureIndex":0,"geometryType":"MultiPolygon","message":"Points of LinearRing do not form a closed linestring"}]}],"skippedNoticeCodesByValidator":{"LocationIdForeignKeyValidator":["foreign_key_violation"],"MissingShapesFileValidator":["missing_recommended_file"],"MissingStopsFileValidator":["missing_required_file"],"OverlappingPickupDropOffZoneValidator":["overlapping_zone_and_pickup_drop_off_window"],"UniqueGeographyIdValidator":["duplicate_geography_id"]}},"coverage":true}]},{"key":"typo_wrapped","location":"typo_wrapped.zip","field":"Validator build","values":["Original","Patched"],"runs":[{"name":"typo_wrapped.zip","report":{"summary":{"validatorVersion":"9.0.1-integration-SNAPSHOT"},"notices":[]},"coverage":false},{"name":"typo_wrapped.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"foreign_key_violation","severity":"ERROR","totalNotices":1,"sampleNotices":[{"childFilename":"stop_times.txt","childFieldName":"location_id","parentFilename":"locations.geojson","parentFieldName":"id","fieldValue":"typo","csvRowNumber":2}]}]},"coverage":true}]},{"key":"mixed_bad_stop","location":"mixed_bad_stop.zip","field":"Validator build","values":["Original","Patched"],"runs":[{"name":"mixed_bad_stop.zip","report":{"summary":{"validatorVersion":"9.0.1-integration-SNAPSHOT"},"notices":[{"code":"invalid_float","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"stops.txt","csvRowNumber":2,"fieldName":"stop_lat","fieldValue":"oops"}]}]},"coverage":false},{"name":"mixed_bad_stop.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"deprecated_license_spdx_id","severity":"WARNING","totalNotices":1,"sampleNotices":[{"csvRowNumber":3,"fieldName":"license_spdx_id","fieldValue":"GPL-3.0","filename":"licenses.txt"}]},{"code":"duplicate_key","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"licenses.txt","oldCsvRowNumber":7,"newCsvRowNumber":8,"fieldName1":"licensed_table_name","fieldValue1":"STOPS"}]},{"code":"forbidden_license_spdx_id_or_custom_license_url","severity":"ERROR","totalNotices":1,"sampleNotices":[{"csvRowNumber":6,"filename":"licenses.txt"}]},{"code":"invalid_float","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"stops.txt","csvRowNumber":2,"fieldName":"stop_lat","fieldValue":"oops"}]},{"code":"invalid_license_spdx_id","severity":"ERROR","totalNotices":1,"sampleNotices":[{"csvRowNumber":2,"fieldName":"license_spdx_id","fieldValue":"Not-A-License","filename":"licenses.txt"}]},{"code":"licenses_unknown_table_name","severity":"WARNING","totalNotices":1,"sampleNotices":[{"csvRowNumber":4,"fieldName":"licensed_table_name","fieldValue":"ticketing_identifiers","filename":"licenses.txt"}]},{"code":"missing_license_spdx_id_or_custom_license_url","severity":"ERROR","totalNotices":1,"sampleNotices":[{"csvRowNumber":5,"filename":"licenses.txt"}]}],"skippedNoticeCodesByValidator":{"GtfsStopLevelIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopParentStationForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeStopIdForeignKeyValidator":["foreign_key_violation"],"LocationHasStopTimesValidator":["location_with_unexpected_stop_time","stop_without_stop_time"],"MissingShapesFileValidator":["missing_recommended_file"],"MissingStopsFileValidator":["missing_required_file"],"ParentStationDistanceValidator":["child_stop_far_from_parent_station","child_stop_too_far_from_parent_station"],"ParentStationValidator":["parent_station_missing_timezone","unused_station","wrong_parent_location_type"],"ShapeToStopMatchingValidator":["stop_has_too_many_matches_for_shape","stop_too_far_from_shape","stop_too_far_from_shape_using_user_distance","stops_match_shape_out_of_order"],"StopStationDistanceValidator":["stations_too_close","stop_too_close_to_non_parent_station","stops_too_close"],"StopTimeTravelSpeedValidator":["fast_travel_between_consecutive_stops","fast_travel_between_far_stops"],"TripAndShapeDistanceValidator":["trip_distance_exceeds_shape_distance","trip_distance_exceeds_shape_distance_below_threshold"],"TripHeadsignValidator":["trip_headsign_matches_intermediate_stop"],"UniqueGeographyIdValidator":["duplicate_geography_id"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]},"partiallyCheckedNoticeCodesByValidator":{"GtfsStopLatLonValidator":["point_near_origin","point_near_pole"],"GtfsStopMixedCaseValidator":["mixed_case_recommended_field"],"LocationTypeSingleEntityValidator":["location_without_parent_station","platform_without_parent_station","station_with_parent_station"],"StopNameValidator":["missing_stop_name","same_name_and_description_for_stop"],"StopRequiredLocationValidator":["stop_without_location"]}},"coverage":true}]},{"key":"spdx_bad_stop","location":"spdx_bad_stop.zip","field":"Validator build","values":["Original","Patched"],"runs":[{"name":"spdx_bad_stop.zip","report":{"summary":{"validatorVersion":"9.0.1-integration-SNAPSHOT"},"notices":[{"code":"invalid_float","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"stops.txt","csvRowNumber":2,"fieldName":"stop_lat","fieldValue":"oops"}]}]},"coverage":false},{"name":"spdx_bad_stop.zip","report":{"summary":{"validatorVersion":"9.0.1-coverage-SNAPSHOT"},"notices":[{"code":"invalid_float","severity":"ERROR","totalNotices":1,"sampleNotices":[{"filename":"stops.txt","csvRowNumber":2,"fieldName":"stop_lat","fieldValue":"oops"}]},{"code":"invalid_license_spdx_id","severity":"ERROR","totalNotices":1,"sampleNotices":[{"csvRowNumber":2,"fieldName":"license_spdx_id","fieldValue":"Not-A-License","filename":"licenses.txt"}]}],"skippedNoticeCodesByValidator":{"GtfsStopLevelIdForeignKeyValidator":["foreign_key_violation"],"GtfsStopParentStationForeignKeyValidator":["foreign_key_violation"],"GtfsStopTimeStopIdForeignKeyValidator":["foreign_key_violation"],"LocationHasStopTimesValidator":["location_with_unexpected_stop_time","stop_without_stop_time"],"MissingShapesFileValidator":["missing_recommended_file"],"MissingStopsFileValidator":["missing_required_file"],"ParentStationDistanceValidator":["child_stop_far_from_parent_station","child_stop_too_far_from_parent_station"],"ParentStationValidator":["parent_station_missing_timezone","unused_station","wrong_parent_location_type"],"ShapeToStopMatchingValidator":["stop_has_too_many_matches_for_shape","stop_too_far_from_shape","stop_too_far_from_shape_using_user_distance","stops_match_shape_out_of_order"],"StopStationDistanceValidator":["stations_too_close","stop_too_close_to_non_parent_station","stops_too_close"],"StopTimeTravelSpeedValidator":["fast_travel_between_consecutive_stops","fast_travel_between_far_stops"],"TripAndShapeDistanceValidator":["trip_distance_exceeds_shape_distance","trip_distance_exceeds_shape_distance_below_threshold"],"TripHeadsignValidator":["trip_headsign_matches_intermediate_stop"],"UniqueGeographyIdValidator":["duplicate_geography_id"],"UrlConsistencyValidator":["same_route_and_agency_url","same_stop_and_agency_url","same_stop_and_route_url"]},"partiallyCheckedNoticeCodesByValidator":{"GtfsStopLatLonValidator":["point_near_origin","point_near_pole"],"GtfsStopMixedCaseValidator":["mixed_case_recommended_field"],"LocationTypeSingleEntityValidator":["location_without_parent_station","platform_without_parent_station","station_with_parent_station"],"StopNameValidator":["missing_stop_name","same_name_and_description_for_stop"],"StopRequiredLocationValidator":["stop_without_location"]}},"coverage":true}]}]}</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const {catalogue,examples}=JSON.parse($("data").textContent);
+const stories=[
+ ["Route color · one bad row","One unreadable color hides a second warning","The validator flags poor contrast on route R. It can’t read the color on route Q, so the same check runs on only one row. The duplicate-name check is blocked.","Both routes now show poor contrast","The correction makes route Q readable. Both routes use the same text and background colors, and the validator now flags their shared route name, 7."],
+ ["Route URL · no readable rows","A broken URL blocks the entire row","The only route has an invalid URL. With no readable route, even the checks for the route name and color cannot run.","A valid URL reveals two more problems","The route has neither a short name nor a long name. Its text and background also use the same color."],
+ ["Pathways · stop coordinates","A missing coordinate hides pathway errors","The latitude on the Library stop is unreadable. The resulting file error blocks checks that need the stops table, including the pathway endpoint rule.","Two pathway errors now appear","One pathway starts at a station when it needs another type of stop. The validator also flags an unreachable location at Park Avenue."],
+ ["References · repeated code","One code can come from different checks","A trip points to an unknown route. A bad agency URL also blocks a check that could report the same code for a different missing reference.","Two separate references are broken","Fixing the agency URL exposes a route pointing to an unknown agency. The trip still points to an unknown route. Expand the two samples to see both."],
+ ["Geometry · open boundary","An open boundary passes without a notice","The input contains a MultiPolygon whose ring does not close. The original build emits zero notices for this schedule.","The open boundary is reported","The patched build checks the ring and reports an invalid geometry on feature Z. Both runs read the same schedule."],
+ ["Locations · unknown ID","A broken reference passes without a notice","A stop time points to an unknown location in a schedule with a MultiPolygon zone. The original build emits no notices.","The missing location is reported","The patched reader can load the zone. The reference check flags the value “typo” on row 2 of stop_times.txt."],
+ ["Licenses · mixed errors","One stop error hides six license findings","An unreadable stop latitude prevents the original build from checking independent fields in licenses.txt.","All six license findings now appear","The bad latitude remains. The patched validator also flags a duplicate key, an unknown table, and four license field problems."],
+ ["Licenses · invalid identifier","A bad latitude blocks a license check","A stop coordinate cannot be read. This should have no bearing on whether a license identifier is valid.","The license check now runs","The patched validator reports the identifier “Not-A-License” and still reports the bad stop latitude."]
+];
+const labels={real:"Reported",partial:"Partial",blocked:"Blocked"};
+const keys={partial:"partiallyCheckedNoticeCodesByValidator",blocked:"skippedNoticeCodesByValidator"};
+const dash="—", fmt=n=>n===null?dash:n.toLocaleString("en-US");
+function element(tag,text,cl){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cl)el.className=cl;return el}
+function valid(ok,msg){if(!ok)throw new Error(msg||"This file has an unrecognized report format. Select a GTFS Validator report or file-mode log.")}
+const object=x=>x!==null && typeof x==="object"&&!Array.isArray(x);
+const codeOK=x=>typeof x==="string"&&/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,249}$/.test(x);
+const classOK=x=>typeof x==="string"&&/^[A-Za-z_][A-Za-z0-9_$]{0,249}$/.test(x);
+function parseJSON(r,known=false,fromLog=false){
+ valid(object(r)&&object(r.summary)&&Array.isArray(r.notices)&&r.notices.length<=10000);
+ valid(typeof r.summary.validatorVersion==="string"||typeof r.summary.dateForValidation==="string"||Object.values(keys).some(k=>Object.hasOwn(r,k)));
+ let rows=[],total=fromLog?null:0,seen=new Set(),classes=new Set(),counts={};
+ for(const n of r.notices){
+  valid(object(n)&&codeOK(n.code)&&!seen.has(n.code)&&codeOK(n.severity)&&Number.isSafeInteger(n.totalNotices)&&n.totalNotices>=0,"A notice is incomplete, duplicated or has an invalid count.");
+  seen.add(n.code);
+  const samples=n.sampleNotices??[];
+  valid(Array.isArray(samples)&&samples.every(object)&&samples.length<=n.totalNotices);
+  total+=n.totalNotices;valid(Number.isSafeInteger(total));
+  rows.push({kind:"real",name:n.code,severity:n.severity,count:n.totalNotices,samples});
+ }
+ for(const [kind,k] of Object.entries(keys)){
+  const has=Object.hasOwn(r,k),group=has?r[k]:{};
+  valid(object(group)&&Object.keys(group).length<=10000);
+  counts[kind]=has||known?Object.keys(group).length:null;
+  for(const [v,codes] of Object.entries(group)){
+   valid(classOK(v)&&!classes.has(v),"An affected check is duplicated or has an invalid name.");
+   valid(Array.isArray(codes)&&codes.every(codeOK)&&new Set(codes).size===codes.length,"A validator has an invalid list of possible codes.");
+   classes.add(v);rows.push({kind,name:v,codes});
+  }
+ }
+ return {total,...counts,rows,version:typeof r.summary.validatorVersion==="string"?r.summary.validatorVersion.slice(0,80):"",fromLog};
+}
+function parseLog(s){
+ const skip="Some validators were skipped because the GTFS files they rely on could not be parsed";
+ const some="Validators that ran on some rows:";
+ const absent="Validators that were skipped because the data used by the validator is absent.";
+ const body=s.replace(/\r/g,"");
+ valid(body.split(skip).length<=2&&body.split(some).length<=2&&(body.match(/INFO: Validation took /g)||[]).length<=1,"Select a log from just one validation run.");
+ valid(body.includes(skip)||body.includes(some)||(/INFO: Validation took /.test(body)&&/org\.mobilitydata\.gtfsvalidator\./.test(body)),"Choose a GTFS Validator report.json or a file-mode log with its validation summary.");
+ let [blocked,part]=body.split(absent)[0].split(some);
+ const version=body.match(/currentVersion=Optional\[([^\]]+)\]/)?.[1]||"Text log";
+ const report={summary:{validatorVersion:version},notices:[]};
+ for(const [key,value] of [[keys.blocked,blocked.split(skip)[1]],[keys.partial,part]]){
+  if(value===undefined)continue;
+  const names=Array.from(value.matchAll(/^   ([a-zA-Z_][\w$]*Validator)(?=$|Single-|Multi-)/gm),m=>m[1]);
+  valid(names.length>0&&new Set(names).size===names.length,"The log’s check list is missing, duplicated or incomplete.");
+  report[key]=Object.fromEntries(names.sort().map(v=>[v,Object.hasOwn(catalogue,v)?catalogue[v]:[]]));
+ }
+ return parseJSON(report,false,true);
+}
+let current,shown=[],limit=75,demoIndex=0,side=0,ticket=0;
+const caveat="Possible codes describe what each check can report. Only the reported rows are findings.";
+function display(data,reset=true){
+ current=data;limit=75;
+ if(reset){$("kind").value="";$("search").value=""}
+ for(const k of ["partial","blocked"])$(k).textContent=fmt(data[k]);
+ $("reported").textContent=fmt(data.total);
+ $("hint").textContent=(data.fromLog?"Log names mapped using the 037da04 catalogue. ": "")+([data.partial,data.blocked,data.total].includes(null)?"A dash means this file leaves that count unknown. ":"")+caveat;
+ $("alert").hidden=true;filter();
+}
+function item(r){
+ const row=element("div",undefined,"row "+r.kind);
+ row.setAttribute("role","listitem");
+ const detail=element("div");
+ row.append(element("span",labels[r.kind],"tag"),element("code",r.name),detail);
+ if(r.kind==="real"){
+  detail.append(element("p",fmt(r.count)+" × "+r.severity.toLowerCase().replaceAll("_"," ")));
+  if(r.samples.length){
+   const d=element("details"),summary=element("summary","View "+fmt(r.samples.length)+(r.samples.length===1?" sample":" samples"));
+   d.append(summary);
+   d.ontoggle=()=>{if(d.open&&d.childElementCount===1){
+    const pre=element("pre",JSON.stringify(r.samples.slice(0,50),null,2));pre.tabIndex=0;d.append(pre);
+    if(r.samples.length>50)d.append(element("p","Showing the first 50 samples."))
+   }};detail.append(d);
+  }
+ }else if(!r.codes.length)detail.append(element("p","Mapping unavailable"));
+ else for(const c of r.codes)detail.append(element("code",c));
+ return row;
+}
+function filter(){
+ const q=$("search").value.trim().toLowerCase(),kind=$("kind").value;
+ shown=current.rows.filter(r=>(!kind||r.kind===kind)&&(!q||JSON.stringify([r.name,r.codes,r.severity,r.samples]).toLowerCase().includes(q)));
+ $("count").textContent=fmt(shown.length)+" of "+fmt(current.rows.length)+" records";
+ $("empty").hidden=shown.length!==0;
+ $("empty").textContent=current.rows.length?"No matching records. Clear the filters to review all records.":"No records to display. Check the coverage counts above.";
+ $("rows").replaceChildren(...shown.slice(0,limit).map(item));
+ $("more").hidden=shown.length<=limit;$("save").disabled=!shown.length;
+}
+function showExample(i,j){
+ ticket++;demoIndex=i;side=j;
+ const e=examples[i],v=e.runs[j],s=stories[i],switches=i<4?["Before fix","After fix"]:["Original build","Patched build"];
+ const reset=$("demo").classList.contains("imported")||$("case").value!==String(i)||$("source").dataset.case!==String(i);
+ $("case").value=String(i);$("source").dataset.case=String(i);
+ $("demo").classList.remove("imported");$("track").hidden=$("toggle").hidden=false;
+ $("source").textContent=v.name+" · "+(v.coverage?"Patched build":"Original build");
+ $("headline").textContent=s[1+2*j];$("copy").textContent=s[2+2*j];
+ $("loc").textContent=e.location;$("field").textContent=e.field;
+ switches.forEach((name,k)=>{
+  const btn=$(k?"after":"before"),node=$("station"+k);
+  btn.textContent=name;btn.setAttribute("aria-pressed",String(k===j));
+  node.classList.toggle("active",j===k);node.querySelector("code").textContent=e.values[k];
+  node.querySelector("small").textContent=i<4?name:(k?"With changes":"Reference");
+ });
+ display(parseJSON(v.report,v.coverage),reset);
+}
+function local(data,name){
+ $("demo").classList.add("imported");$("toggle").hidden=$("track").hidden=true;
+ $("case").value="local";$("source").textContent=(data.version||"Version unknown")+" · Local file";
+ $("headline").textContent=name;
+ $("copy").textContent=data.fromLog?"The log lists affected checks. Open the JSON report separately for actual notices. Codes are inferred from a pinned reference build.":data.partial===null&&data.blocked===null?"No coverage fields in this report. This can happen with older builds or when an experimental build omits empty groups. Check the validator’s file-mode log.":"Review actual findings and the recorded coverage below. Correct unreadable input, then validate the schedule again.";
+ display(data);
+}
+for(const [i,s] of stories.entries())$("case").add(new Option(s[0],String(i)));
+const custom=new Option("Local file · choose an example","local");custom.disabled=true;$("case").add(custom);
+$("case").onchange=()=>showExample(Number($("case").value),0);
+$("before").onclick=()=>showExample(demoIndex,0);$("after").onclick=()=>showExample(demoIndex,1);
+$("search").oninput=$("kind").onchange=()=>{limit=75;filter()};
+$("more").onclick=()=>{limit+=75;filter()};
+$("open").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+ const f=$("file").files[0];$("file").value="";if(!f)return;
+ const id=++ticket;
+ try{
+  valid(f.size<=20*1024*1024,"This file exceeds 20 MiB. Choose a smaller report or text log.");
+  const content=(await f.text()).trim();
+  if(id!==ticket)return;
+  valid(content.length>0,"The selected file is empty.");
+  const data=content.startsWith("{")?parseJSON(JSON.parse(content)):parseLog(content);
+  local(data,f.name);
+ }catch(e){
+  if(id!==ticket)return;
+  $("alert").textContent=(e instanceof SyntaxError?"Invalid JSON. Choose a complete report.":e.message)+" The previous result is still displayed.";$("alert").hidden=false;
+ }
+};
+$("save").onclick=()=>{
+ const values=[["record_type","validator","reported_code","severity","notice_count","possible_codes"]];
+ for(const r of shown)values.push(r.kind==="real"?["reported","",r.name,r.severity,r.count,""]:[r.kind,r.name,"","","",(r.codes||[]).join(" ")]);
+ const csv=values.map(line=>line.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.href=url;a.download="gtfs-check-coverage.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+showExample(0,0);
+</script>
+</body>
+</html>
+

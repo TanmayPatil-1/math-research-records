@@ -1,0 +1,32 @@
+diff --git a/.github/workflows/test_pack_doc.yml b/.github/workflows/test_pack_doc.yml
+--- a/.github/workflows/test_pack_doc.yml
++++ b/.github/workflows/test_pack_doc.yml
+@@ -37,7 +37,7 @@
+         uses: actions/upload-artifact@v7.0.2
+         with:
+           name: Test report - Java ${{ matrix.java_version }} on ${{ matrix.os }}
+-          path: build/reports/tests/unit-test/aggregated-results/
++          path: build/reports/tests/test/aggregated-results/
+ 
+   package:
+     needs: [test]
+diff --git a/.github/workflows/docker.yml b/.github/workflows/docker.yml
+--- a/.github/workflows/docker.yml
++++ b/.github/workflows/docker.yml
+@@ -27,14 +27,14 @@
+         uses: ./.github/actions/maven-central-mirror
+ 
+       - name: Generate aggregate test report
+-        run: ./gradlew testAggregateTestReport
++        run: ./gradlew testAggregateTestReport --continue
+ 
+       - name: Persist aggregated test reports on failure
+         if: ${{ failure() }}
+         uses: actions/upload-artifact@v7.0.2
+         with:
+           name: Test report - Java
+-          path: build/reports/tests/unit-test/aggregated-results/
++          path: build/reports/tests/test/aggregated-results/
+ 
+   build_test:
+     needs: test

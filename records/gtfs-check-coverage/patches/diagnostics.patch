@@ -1,0 +1,78 @@
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java
+index b5b52db..ddf3395 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java
+@@ -101,7 +101,18 @@ public class GeoJsonFileLoader extends TableLoader {
+                     + ". Use 'FeatureCollection' instead."));
+         throw new UnparsableGeoJsonFeatureException("Unsupported GeoJSON type");
+       }
+-      JsonArray featuresArray = jsonObject.getAsJsonArray("features");
++      JsonElement featuresElement =
++          jsonObject.get(GtfsGeoJsonFeature.FEATURE_COLLECTION_FIELD_NAME);
++      if (featuresElement == null) {
++        noticeContainer.addValidationNotice(
++            new MissingRequiredElementNotice(
++                null, GtfsGeoJsonFeature.FEATURE_COLLECTION_FIELD_NAME, null));
++        throw new UnparsableGeoJsonFeatureException("Missing required field 'features'");
++      }
++      if (!featuresElement.isJsonArray()) {
++        throw new JsonParseException("Expected 'features' to be an array");
++      }
++      JsonArray featuresArray = featuresElement.getAsJsonArray();
+       for (int i = 0; i < featuresArray.size(); i++) {
+         JsonElement feature = featuresArray.get(i);
+         GtfsGeoJsonFeature gtfsGeoJsonFeature = extractFeature(feature, noticeContainer, i);
+@@ -267,6 +278,10 @@ public class GeoJsonFileLoader extends TableLoader {
+           return gtfsGeoJsonFeature;
+         }
+       }
++    } else {
++      noticeContainer.addValidationNotice(
++          new MalformedJsonNotice(
++              GtfsGeoJsonFeature.FILENAME, "Expected an object at features[" + featureIndex + "]"));
+     }
+     addMissingRequiredFieldsNotices(
+         missingRequiredFields, noticeContainer, featureId, featureIndex);
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java
+index e8e57d8..a9e51dc 100644
+--- a/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java
+@@ -228,6 +228,38 @@ public class GeoJsonFileLoaderTest {
+     assertThat(notices.size()).isGreaterThan(0);
+   }
+ 
++  @Test
++  public void missingFeaturesReportsRequiredElement() {
++    var container = createLoader("{\"type\":\"FeatureCollection\"}");
++
++    assertThat(container.getTableStatus()).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(noticeContainer.getValidationNotices())
++        .containsExactly(new MissingRequiredElementNotice(null, "features", null));
++  }
++
++  @Test
++  public void featuresMustBeAnArray() {
++    var container = createLoader("{\"type\":\"FeatureCollection\",\"features\":{}}");
++
++    assertThat(container.getTableStatus()).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(noticeContainer.getValidationNotices())
++        .containsExactly(
++            new MalformedJsonNotice(
++                GtfsGeoJsonFeature.FILENAME, "Expected 'features' to be an array"));
++  }
++
++  @Test
++  public void nonObjectFeatureReportsIndexAndKeepsLaterNotices() {
++    var container = createLoader("{\"type\":\"FeatureCollection\",\"features\":[[],{}]}");
++
++    assertThat(container.getTableStatus()).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(noticeContainer.getValidationNotices())
++        .containsAtLeast(
++            new MalformedJsonNotice(
++                GtfsGeoJsonFeature.FILENAME, "Expected an object at features[0]"),
++            new MissingRequiredElementNotice(null, "features.id", 1));
++  }
++
+   @Test
+   public void testDuplicateGeoJsonKeyNotice() {
+     // Testing for duplicate GeoJson key

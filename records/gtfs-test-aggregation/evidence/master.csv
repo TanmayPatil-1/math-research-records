@@ -1,0 +1,8 @@
+file,github_blob,matched_pinned_source,observed_utc
+settings.gradle,c392a55f1295fdefa7f9ce41aae05d4cfdf3f1a5,true,2026-12-31T07:52:38Z
+build.gradle,b859961ea78933794a92a3009dea3b4ff9da911e,true,2026-12-31T07:52:38Z
+processor/tests/build.gradle,dcafbb7811b8f6ba1a7f02c52adf9d6ee900ff19,true,2026-12-31T07:52:38Z
+processor/notices/tests/build.gradle,93d3f72c2fd5b0a5ddb98880347f80bf83f7bdfa,true,2026-12-31T07:52:38Z
+.github/workflows/test_pack_doc.yml,8957bbd22a28e84525f3e4795e0de92439b722ce,true,2026-12-31T07:52:38Z
+.github/workflows/docker.yml,32afaeb3f6a55433a48b5011526bd6d81e7d9027,true,2026-12-31T07:52:38Z
+gradle/wrapper/gradle-wrapper.properties,d4081da476bb3ee087bb538a0bb6718958af29a4,true,2026-12-31T07:52:38Z

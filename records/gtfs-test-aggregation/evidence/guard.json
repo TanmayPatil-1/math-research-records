@@ -1,0 +1,27 @@
+{
+  "no-aggregation-plugin": {
+    "exit": 1,
+    "message": "No resolvable root aggregateTestReportResults configuration.",
+    "requests": 0
+  },
+  "no-direct-requests": {
+    "exit": 1,
+    "message": "No direct project requests in the root aggregate. No comparison made.",
+    "requests": 0
+  },
+  "sample-after": {
+    "exit": 0,
+    "message": "Every direct project request selected its own project.",
+    "requests": 5
+  },
+  "sample-before": {
+    "exit": 1,
+    "message": "AGGREGATION MISMATCH : | :processor:tests selected : | :tests",
+    "requests": 6
+  },
+  "sample-distinct-group": {
+    "exit": 0,
+    "message": "Every direct project request selected its own project.",
+    "requests": 6
+  }
+}

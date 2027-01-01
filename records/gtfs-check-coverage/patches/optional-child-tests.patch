@@ -1,0 +1,119 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/GeneratedForeignKeySkipTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/GeneratedForeignKeySkipTest.java
+new file mode 100644
+index 0000000..6736f59
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/GeneratedForeignKeySkipTest.java
+@@ -0,0 +1,113 @@
++package org.mobilitydata.gtfsvalidator.validator;
++
++import static org.junit.Assert.assertEquals;
++import static org.junit.Assert.assertTrue;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.MULTI_FILE_VALIDATORS_WITH_ERROR;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.VALIDATORS_NO_NEED_TO_RUN;
++import static org.mobilitydata.gtfsvalidator.table.TableStatus.INVALID_HEADERS;
++import static org.mobilitydata.gtfsvalidator.table.TableStatus.MISSING_FILE;
++import static org.mobilitydata.gtfsvalidator.table.TableStatus.UNPARSABLE_ROWS;
++
++import com.google.common.collect.ArrayListMultimap;
++import com.google.common.collect.ImmutableList;
++import java.util.List;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.input.CountryCode;
++import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsAgencyTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsEntityContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFareAttributeTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsFareRuleTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason;
++import org.mobilitydata.gtfsvalidator.table.GtfsRouteTableDescriptor;
++import org.mobilitydata.gtfsvalidator.testing.LoadingHelper;
++
++public class GeneratedForeignKeySkipTest {
++  private static final Class<?> AGENCY_KEY = GtfsFareAttributeAgencyIdForeignKeyValidator.class;
++  private final ArrayListMultimap<SkippedValidatorReason, Class<?>> skips =
++      ArrayListMultimap.create();
++
++  private List<FileValidator> select(
++      Class<?> key, GtfsEntityContainer<?> child, GtfsEntityContainer<?> parent) throws Exception {
++    var context =
++        ValidationContext.builder().setCountryCode(CountryCode.forStringOrUnknown("US")).build();
++    var registry = ValidatorLoader.createForClasses(ImmutableList.of(key));
++    var feed = new GtfsFeedContainer(ImmutableList.of(child, parent));
++    return new DefaultValidatorProvider(context, registry).createMultiFileValidators(feed, skips);
++  }
++
++  private void expectSkip(Class<?> key, GtfsEntityContainer<?> child, SkippedValidatorReason reason)
++      throws Exception {
++    var agency = new GtfsAgencyTableDescriptor().createContainerForInvalidStatus(UNPARSABLE_ROWS);
++    assertTrue(select(key, child, agency).isEmpty());
++    assertEquals(1, skips.size());
++    assertTrue(skips.containsEntry(reason, key));
++  }
++
++  @Test
++  public void absentOptionalChildDoesNotNeedValidation() throws Exception {
++    var child =
++        new GtfsFareAttributeTableDescriptor().createContainerForInvalidStatus(MISSING_FILE);
++    expectSkip(AGENCY_KEY, child, VALIDATORS_NO_NEED_TO_RUN);
++  }
++
++  @Test
++  public void absentColumnInParsedChildDoesNotNeedValidation() throws Exception {
++    var child =
++        new LoadingHelper()
++            .load(
++                new GtfsFareAttributeTableDescriptor(),
++                "fare_id,price,currency_type,payment_method,transfers",
++                "F,2.50,USD,0,0");
++    assertTrue(child.isParsedSuccessfully());
++    expectSkip(AGENCY_KEY, child, VALIDATORS_NO_NEED_TO_RUN);
++  }
++
++  @Test
++  public void validChildWithKeyAndFailedParentIsBlocked() throws Exception {
++    var child =
++        new LoadingHelper()
++            .load(
++                new GtfsFareAttributeTableDescriptor(),
++                "fare_id,price,currency_type,payment_method,transfers,agency_id",
++                "F,2.50,USD,0,0,A");
++    assertTrue(child.isParsedSuccessfully());
++    expectSkip(AGENCY_KEY, child, MULTI_FILE_VALIDATORS_WITH_ERROR);
++  }
++
++  @Test
++  public void failedChildHeaderIsUnknown() throws Exception {
++    var child =
++        new GtfsFareAttributeTableDescriptor().createContainerForInvalidStatus(INVALID_HEADERS);
++    expectSkip(AGENCY_KEY, child, MULTI_FILE_VALIDATORS_WITH_ERROR);
++  }
++
++  @Test
++  public void failedChildRowsAreUnknown() throws Exception {
++    var child =
++        new GtfsFareAttributeTableDescriptor().createContainerForInvalidStatus(UNPARSABLE_ROWS);
++    expectSkip(AGENCY_KEY, child, MULTI_FILE_VALIDATORS_WITH_ERROR);
++  }
++
++  @Test
++  public void missingRequiredChildIsUnknown() throws Exception {
++    var child = new GtfsRouteTableDescriptor().createContainerForInvalidStatus(MISSING_FILE);
++    expectSkip(GtfsRouteAgencyIdForeignKeyValidator.class, child, MULTI_FILE_VALIDATORS_WITH_ERROR);
++  }
++
++  @Test
++  public void missingOptionalParentCanProduceRealViolation() throws Exception {
++    var child = new LoadingHelper().load(new GtfsFareRuleTableDescriptor(), "fare_id", "F");
++    var parent =
++        new GtfsFareAttributeTableDescriptor().createContainerForInvalidStatus(MISSING_FILE);
++    assertTrue(child.isParsedSuccessfully());
++    var selected = select(GtfsFareRuleFareIdForeignKeyValidator.class, child, parent);
++    assertTrue(skips.isEmpty());
++    assertEquals(1, selected.size());
++    var notices = new NoticeContainer();
++    selected.get(0).validate(notices);
++    assertEquals(1, notices.getValidationNotices().size());
++    assertEquals("foreign_key_violation", notices.getValidationNotices().get(0).getCode());
++  }
++}

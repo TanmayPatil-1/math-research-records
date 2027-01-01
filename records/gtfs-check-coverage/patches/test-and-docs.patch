@@ -1,0 +1,52 @@
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidator.java
+index 282faa2..a1ba0f5 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidator.java
+@@ -95,10 +95,11 @@ public class LocationHasStopTimesValidator extends FileValidator {
+   }
+ 
+   /**
+-   * A stop in `stops.txt` is not referenced by any `stop_times.stop_id`.
++   * A stop in `stops.txt` has no direct or location group reference in `stop_times.txt`.
+    *
+-   * <p>Such stops are not used by any trip and normally do not provide user value. This notice may
+-   * indicate a typo in `stop_times.txt`.
++   * <p>A stop counts as referenced when its `stop_id` occurs in `stop_times.txt` or when
++   * `location_group_stops.txt` links it to a `location_group_id` used in `stop_times.txt`. Check
++   * for missing stop times or typos in these references.
+    */
+   @GtfsValidationNotice(
+       severity = WARNING,
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidatorTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidatorTest.java
+index 1b16db1..5c9fd24 100644
+--- a/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidatorTest.java
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LocationHasStopTimesValidatorTest.java
+@@ -91,6 +91,28 @@ public final class LocationHasStopTimesValidatorTest {
+         .containsExactly(new StopWithoutStopTimeNotice(location));
+   }
+ 
++  @Test
++  public void onlyStopInUnreferencedLocationGroup_yieldsNotice() {
++    GtfsLocationGroupStops used = createLocationGroupStops();
++    GtfsLocationGroupStops unused =
++        new GtfsLocationGroupStops.Builder()
++            .setCsvRowNumber(3)
++            .setLocationGroupId("otherGroup")
++            .setStopId("otherStop")
++            .build();
++    GtfsStop coveredStop = createLocation(STOP, used.stopId());
++    GtfsStop uncoveredStop = createLocation(STOP, unused.stopId());
++    GtfsStopTime stopTime =
++        new GtfsStopTime.Builder().setLocationGroupId(used.locationGroupId()).build();
++
++    assertThat(
++            generateNotices(
++                ImmutableList.of(coveredStop, uncoveredStop),
++                ImmutableList.of(stopTime),
++                ImmutableList.of(used, unused)))
++        .containsExactly(new StopWithoutStopTimeNotice(uncoveredStop));
++  }
++
+   @Test
+   public void stationWithStopTime_yieldsNotice() {
+     GtfsStop location = createLocation(STATION);

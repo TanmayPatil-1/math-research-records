@@ -1,0 +1,14 @@
+// Read the same component choices that Gradle's test-report-aggregation plugin resolves.
+gradle.projectsEvaluated {
+    def r = gradle.rootProject
+    r.tasks.register('showAggregateChoices') {
+        doLast {
+            def graph = r.configurations.aggregateTestReportResults.incoming.resolutionResult
+            graph.allDependencies.each { dep ->
+                if (dep instanceof ResolvedDependencyResult && dep.requested.displayName.endsWith(':tests')) {
+                    println('SELECTION ' + dep.requested.displayName + ' => ' + dep.selected.id.displayName)
+                }
+            }
+        }
+    }
+}

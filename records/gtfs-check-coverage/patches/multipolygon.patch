@@ -1,0 +1,140 @@
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java
+index b5b52db..7731bb3 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoader.java
+@@ -223,25 +223,25 @@ public class GeoJsonFileLoader extends TableLoader {
+ 
+           String type = geometry.get(GtfsGeoJsonFeature.GEOMETRY_TYPE_FIELD_NAME).getAsString();
+ 
+-          validateCoordinates(noticeContainer, featureIndex, geometry, gtfsGeoJsonFeature);
+-
++          JsonArray coordinates =
++              geometry.getAsJsonArray(GtfsGeoJsonFeature.GEOMETRY_COORDINATES_FIELD_NAME);
+           if (type.equals(GeometryType.POLYGON.getType())) {
+             gtfsGeoJsonFeature.setGeometryType(GeometryType.POLYGON);
++            validatePolygonCoordinates(
++                noticeContainer, featureIndex, coordinates, gtfsGeoJsonFeature);
+             Polygon polygon =
+-                geometryValidator.createPolygon(
+-                    geometry.getAsJsonArray(GtfsGeoJsonFeature.GEOMETRY_COORDINATES_FIELD_NAME),
+-                    gtfsGeoJsonFeature,
+-                    featureIndex);
++                geometryValidator.createPolygon(coordinates, gtfsGeoJsonFeature, featureIndex);
+             if (polygon == null) return null;
+             gtfsGeoJsonFeature.setGeometryDefinition(polygon);
+ 
+           } else if (type.equals(GeometryType.MULTI_POLYGON.getType())) {
+             gtfsGeoJsonFeature.setGeometryType(GeometryType.MULTI_POLYGON);
++            for (JsonElement polygon : coordinates) {
++              validatePolygonCoordinates(
++                  noticeContainer, featureIndex, polygon.getAsJsonArray(), gtfsGeoJsonFeature);
++            }
+             MultiPolygon multiPolygon =
+-                geometryValidator.createMultiPolygon(
+-                    geometry.getAsJsonArray(GtfsGeoJsonFeature.GEOMETRY_COORDINATES_FIELD_NAME),
+-                    gtfsGeoJsonFeature,
+-                    featureIndex);
++                geometryValidator.createMultiPolygon(coordinates, gtfsGeoJsonFeature, featureIndex);
+             if (multiPolygon == null) return null;
+             gtfsGeoJsonFeature.setGeometryDefinition(multiPolygon);
+ 
+@@ -273,17 +273,15 @@ public class GeoJsonFileLoader extends TableLoader {
+     return null;
+   }
+ 
+-  private static void validateCoordinates(
++  private static void validatePolygonCoordinates(
+       NoticeContainer noticeContainer,
+       int featureIndex,
+-      JsonObject geometry,
++      JsonArray rings,
+       GtfsGeoJsonFeature gtfsGeoJsonFeature) {
+-    // Validate that the coordinates are not near the origin or the poles
+-    JsonArray coordinates =
+-        geometry.getAsJsonArray(GtfsGeoJsonFeature.GEOMETRY_COORDINATES_FIELD_NAME);
+-    for (int i = 0; i < coordinates.size(); i++) {
+-      for (int j = 0; j < coordinates.get(i).getAsJsonArray().size(); j++) {
+-        JsonArray point = coordinates.get(i).getAsJsonArray().get(j).getAsJsonArray();
++    // Check all exterior and interior rings of one polygon.
++    for (JsonElement ring : rings) {
++      for (JsonElement position : ring.getAsJsonArray()) {
++        JsonArray point = position.getAsJsonArray();
+         double lon = point.get(0).getAsDouble();
+         double lat = point.get(1).getAsDouble();
+         if (S2Earth.isNearOrigin(lat, lon)) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidator.java
+index 23df063..52bbccf 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidator.java
+@@ -55,7 +55,7 @@ public class GeoJsonGeometryValidator {
+       JsonArray polygons, GtfsGeoJsonFeature feature, int featureIndex) {
+     Polygon[] multiPolygonArray = new Polygon[polygons.size()];
+     for (int p = 0; p < polygons.size(); p++) {
+-      Polygon polygon = createPolygon(polygons.get(p).getAsJsonArray(), feature, p);
++      Polygon polygon = createPolygon(polygons.get(p).getAsJsonArray(), feature, featureIndex);
+       if (polygon == null) {
+         return null;
+       }
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java
+index e8e57d8..4e4c126 100644
+--- a/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/GeoJsonFileLoaderTest.java
+@@ -204,6 +204,33 @@ public class GeoJsonFileLoaderTest {
+     assertThat(geoJsonContainer.getEntities().get(1).featureId()).isEqualTo("id2");
+   }
+ 
++  @Test
++  public void multiPolygonChecksEveryComponentAndInteriorRing() {
++    var container =
++        (GtfsGeoJsonFeaturesContainer)
++            createLoader(
++                """
++                {"type":"FeatureCollection","features":[{
++                  "type":"Feature","id":"zone","properties":{},
++                  "geometry":{"type":"MultiPolygon","coordinates":[
++                    [[[25,87],[27,87],[26,89.5],[25,87]]],
++                    [[[-3,-3],[3,-3],[3,3],[-3,3],[-3,-3]],
++                     [[-2,-2],[-2,0],[0,0],[0,-2],[-2,-2]]]
++                  ]}
++                }]}
++                """);
++
++    assertThat(container.getTableStatus()).isEqualTo(TableStatus.PARSABLE_HEADERS_AND_ROWS);
++    assertThat(container.entityCount()).isEqualTo(1);
++    var geometry = container.getEntities().get(0).geometryDefinition();
++    assertThat(geometry.getNumGeometries()).isEqualTo(2);
++    assertThat(geometry.getNumPoints()).isEqualTo(14);
++    assertThat(noticeContainer.getValidationNotices())
++        .containsExactly(
++            new PointNearPoleNotice(GtfsGeoJsonFeature.FILENAME, "zone", 89.5, 26, 0),
++            new PointNearOriginNotice(GtfsGeoJsonFeature.FILENAME, "zone", 0, 0, 0));
++  }
++
+   @Test
+   public void testBrokenJson() {
+     var container = createLoader("This is a broken json");
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidatorTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidatorTest.java
+index 0969ef8..56fe11b 100644
+--- a/main/src/test/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidatorTest.java
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/util/geojson/GeoJsonGeometryValidatorTest.java
+@@ -87,6 +87,20 @@ public class GeoJsonGeometryValidatorTest {
+     assertThat(notices.size()).isEqualTo(1);
+   }
+ 
++  @Test
++  public void invalidComponentUsesFeatureIndex() {
++    JsonArray components = createValidMultiPolygonJsonArray();
++    components.set(1, createInvalidPolygonJsonArray());
++    feature.setGeometryType(GeometryType.MULTI_POLYGON);
++
++    assertThat(validator.createMultiPolygon(components, feature, 7)).isNull();
++    var notices = noticeContainer.getValidationNotices();
++    assertThat(notices).hasSize(1);
++    assertThat(notices.get(0)).isInstanceOf(InvalidGeometryNotice.class);
++    assertThat(notices.get(0).toJsonTree().getAsJsonObject().get("featureIndex").getAsInt())
++        .isEqualTo(7);
++  }
++
+   // Helper methods to create test data
+   private JsonArray createValidPolygonJsonArray() {
+     return createValidPolygonJsonArray(Optional.empty());

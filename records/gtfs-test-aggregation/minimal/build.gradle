@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'test-report-aggregation'
+}
+
+allprojects {
+    group = 'sample'
+    version = '1'
+    tasks.withType(Test) {
+        rootProject.dependencies.add('testReportAggregation', project)
+        systemProperty 'failProbe', providers.gradleProperty('failProbe').isPresent()
+        testLogging { events 'passed', 'failed', 'skipped' }
+    }
+}
+subprojects { apply plugin: 'java' }
+
+// A second real module also named tests has a distinct group.
+project(':processor:notices:tests') { group = 'control' }
+if (providers.gradleProperty('separateGroup').isPresent()) {
+    project(':processor:tests') { group = 'distinct' }
+}
+
+// Gradle 8.14.3 ships these jars. This demonstration resolves no external dependencies.
+[project(':processor:tests'), project(':processor:notices:tests')].each { p ->
+    p.dependencies.add('testImplementation', files(
+        new File(gradle.gradleHomeDir, 'lib/junit-4.13.2.jar'),
+        new File(gradle.gradleHomeDir, 'lib/hamcrest-core-1.3.jar')))
+}
+
+reporting {
+    reports {
+        testAggregateTestReport(AggregateTestReport) { testSuiteName = 'test' }
+    }
+}
+
+tasks.register('showSelection') {
+    doLast {
+        configurations.aggregateTestReportResults.incoming.resolutionResult.allDependencies.each { dep ->
+            if (dep instanceof ResolvedDependencyResult && dep.requested.displayName.endsWith(':tests')) {
+                println("SELECTION " + dep.requested.displayName + ' => ' + dep.selected.id.displayName)
+            }
+        }
+    }
+}

@@ -1,0 +1,437 @@
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java
+index 8806998..f127e65 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java
+@@ -47,6 +47,28 @@ public class HtmlReportGenerator {
+       String date,
+       boolean is_different_date)
+       throws IOException {
++    generateReport(
++        feedMetadata,
++        noticeContainer,
++        config,
++        versionInfo,
++        reportPath,
++        date,
++        is_different_date,
++        Map.of());
++  }
++
++  /** Includes the possible notice codes of validators blocked by input parsing. */
++  public void generateReport(
++      FeedMetadata feedMetadata,
++      NoticeContainer noticeContainer,
++      ValidationRunnerConfig config,
++      VersionInfo versionInfo,
++      Path reportPath,
++      String date,
++      boolean is_different_date,
++      Map<String, List<String>> skippedNoticeCodesByValidator)
++      throws IOException {
+     TemplateEngine templateEngine = new TemplateEngine();
+     ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
+     templateResolver.setTemplateMode(TemplateMode.HTML);
+@@ -58,6 +80,7 @@ public class HtmlReportGenerator {
+     // TODO: handle null metadata
+     context.setVariable("metadata", feedMetadata);
+     context.setVariable("summary", summary);
++    context.setVariable("skippedNoticeCodesByValidator", skippedNoticeCodesByValidator);
+     context.setVariable("config", config);
+     context.setVariable("date", date);
+     context.setVariable("is_different_date", is_different_date);
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java
+index e874a59..60e74ce 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java
+@@ -1,6 +1,9 @@
+ package org.mobilitydata.gtfsvalidator.reportsummary;
+ 
++import java.util.List;
++import java.util.Map;
+ import java.util.Set;
++import org.jspecify.annotations.Nullable;
+ import org.mobilitydata.gtfsvalidator.model.NoticeReport;
+ 
+ /**
+@@ -14,8 +17,21 @@ public class JsonReport {
+ 
+   private final Set<NoticeReport> notices;
+ 
++  /** Omitted when no check was blocked by parsing. Each code is a possible gap, not a finding. */
++  private final @Nullable Map<String, List<String>> skippedNoticeCodesByValidator;
++
+   public JsonReport(JsonReportSummaryGenerator generator, Set<NoticeReport> notices) {
+-    this.summary = generator.summary;
++    this(generator.summary, notices, Map.of());
++  }
++
++  private JsonReport(
++      JsonReportSummary summary, Set<NoticeReport> notices, Map<String, List<String>> skipped) {
++    this.summary = summary;
+     this.notices = notices;
++    this.skippedNoticeCodesByValidator = skipped.isEmpty() ? null : skipped;
++  }
++
++  public JsonReport withSkippedNoticeCodes(Map<String, List<String>> skipped) {
++    return new JsonReport(summary, notices, skipped);
+   }
+ }
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java
+new file mode 100644
+index 0000000..0bdf535
+--- /dev/null
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java
+@@ -0,0 +1,83 @@
++package org.mobilitydata.gtfsvalidator.reportsummary;
++
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.*;
++
++import com.google.common.collect.Multimap;
++import com.google.common.flogger.FluentLogger;
++import io.github.classgraph.ClassGraph;
++import io.github.classgraph.ClassInfo;
++import io.github.classgraph.ScanResult;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.TreeMap;
++import org.mobilitydata.gtfsvalidator.annotation.GtfsValidationNotice;
++import org.mobilitydata.gtfsvalidator.annotation.GtfsValidator;
++import org.mobilitydata.gtfsvalidator.notice.Notice;
++import org.mobilitydata.gtfsvalidator.notice.ValidationNotice;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason;
++import org.mobilitydata.gtfsvalidator.validator.ClassGraphDiscovery;
++
++/** Possible notice codes associated with checks blocked by table parsing. */
++public final class SkippedNoticeCodes {
++  private static final FluentLogger logger = FluentLogger.forEnclosingClass();
++
++  private SkippedNoticeCodes() {}
++
++  /**
++   * A code shared by multiple checks may still appear in the notices that were emitted. Preserve
++   * the association with the individual skipped check, even if no mapping was available for it.
++   */
++  public static Map<String, List<String>> forParsingErrors(
++      Multimap<SkippedValidatorReason, Class<?>> skipped) {
++    Map<String, List<String>> result = new TreeMap<>();
++    for (SkippedValidatorReason reason :
++        List.of(
++            SINGLE_ENTITY_VALIDATORS_WITH_ERROR,
++            SINGLE_FILE_VALIDATORS_WITH_ERROR,
++            MULTI_FILE_VALIDATORS_WITH_ERROR)) {
++      for (Class<?> validator : skipped.get(reason)) {
++        String key =
++            validator.getPackageName().equals(ClassGraphDiscovery.DEFAULT_VALIDATOR_PACKAGE)
++                ? validator.getSimpleName()
++                : validator.getName();
++        result.put(key, Index.codes.getOrDefault(validator.getName(), List.of()));
++      }
++    }
++    return Collections.unmodifiableMap(result);
++  }
++
++  /** Build the index only on the first parse-related skip. Keep no live classpath scan or feed. */
++  private static final class Index {
++    static final Map<String, List<String>> codes = readCodes();
++
++    private static Map<String, List<String>> readCodes() {
++      Map<String, List<String>> result = new HashMap<>();
++      // Use direct compiled references, including generated classes and constructor references.
++      // A notice may be top-level or nested in a different validator. Containment is insufficient.
++      try (ScanResult scan =
++          new ClassGraph()
++              .acceptPackages(ClassGraphDiscovery.DEFAULT_NOTICE_PACKAGES.toArray(new String[0]))
++              .ignoreClassVisibility()
++              .enableInterClassDependencies()
++              .scan(2)) {
++        for (ClassInfo validator : scan.getClassesWithAnnotation(GtfsValidator.class.getName())) {
++          List<String> names =
++              validator.getClassDependencies().stream()
++                  .filter(c -> c.hasAnnotation(GtfsValidationNotice.class.getName()))
++                  .filter(c -> c.extendsSuperclass(ValidationNotice.class.getName()))
++                  .map(c -> Notice.getCode(c.loadClass()))
++                  .distinct()
++                  .sorted()
++                  .toList();
++          result.put(validator.getName(), names);
++        }
++      } catch (RuntimeException | LinkageError e) {
++        // Diagnostics must not prevent the ordinary validation report from being written.
++        logger.atWarning().withCause(e).log("Could not index notice codes for skipped checks");
++      }
++      return Map.copyOf(result);
++    }
++  }
++}
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java
+index 2aadf1c..8a87028 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java
+@@ -35,6 +35,8 @@ import java.nio.file.Paths;
+ import java.time.Duration;
+ import java.time.ZonedDateTime;
+ import java.time.format.DateTimeFormatter;
++import java.util.List;
++import java.util.Map;
+ import java.util.stream.Collectors;
+ import org.jspecify.annotations.NonNull;
+ import org.mobilitydata.gtfsvalidator.input.DateForValidation;
+@@ -48,6 +50,7 @@ import org.mobilitydata.gtfsvalidator.performance.ValidationPerformanceTracker;
+ import org.mobilitydata.gtfsvalidator.reportsummary.HtmlReportGenerator;
+ import org.mobilitydata.gtfsvalidator.reportsummary.JsonReport;
+ import org.mobilitydata.gtfsvalidator.reportsummary.JsonReportGenerator;
++import org.mobilitydata.gtfsvalidator.reportsummary.SkippedNoticeCodes;
+ import org.mobilitydata.gtfsvalidator.reportsummary.model.FeedMetadata;
+ import org.mobilitydata.gtfsvalidator.table.FeedLoadingException;
+ import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
+@@ -198,7 +201,12 @@ public class ValidationRunner {
+     feedContainer = null;
+ 
+     // Output
+-    exportReport(feedMetadata, noticeContainer, config, versionInfo);
++    exportReport(
++        feedMetadata,
++        noticeContainer,
++        config,
++        versionInfo,
++        SkippedNoticeCodes.forParsingErrors(feedLoader.getSkippedValidators()));
+     printSummary(feedMetadata, tableTotals, feedLoader, config);
+     return Status.SUCCESS;
+   }
+@@ -380,7 +388,15 @@ public class ValidationRunner {
+       NoticeContainer noticeContainer,
+       ValidationRunnerConfig config,
+       VersionInfo versionInfo) {
++    exportReport(feedMetadata, noticeContainer, config, versionInfo, Map.of());
++  }
+ 
++  private static void exportReport(
++      FeedMetadata feedMetadata,
++      NoticeContainer noticeContainer,
++      ValidationRunnerConfig config,
++      VersionInfo versionInfo,
++      Map<String, List<String>> skippedNoticeCodesByValidator) {
+     ZonedDateTime now = ZonedDateTime.now();
+     String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX"));
+     Gson gson = createGson(config.prettyJson());
+@@ -390,7 +406,9 @@ public class ValidationRunner {
+     JsonReport jsonReport = null;
+     try {
+       jsonReport =
+-          jsonGenerator.generateReport(feedMetadata, noticeContainer, config, versionInfo, date);
++          jsonGenerator
++              .generateReport(feedMetadata, noticeContainer, config, versionInfo, date)
++              .withSkippedNoticeCodes(skippedNoticeCodesByValidator);
+     } catch (Exception ex) {
+       logger.atSevere().withCause(ex).log("Error creating JSON report");
+       return;
+@@ -459,7 +477,8 @@ public class ValidationRunner {
+           versionInfo,
+           outputDir.resolve(config.htmlReportFileName()),
+           date,
+-          is_different_date);
++          is_different_date,
++          skippedNoticeCodesByValidator);
+       try (Writer writer =
+           Files.newBufferedWriter(
+               outputDir.resolve(config.systemErrorsReportFileName()), StandardCharsets.UTF_8)) {
+diff --git a/main/src/main/resources/report.html b/main/src/main/resources/report.html
+index 4cd331b..de4b271 100644
+--- a/main/src/main/resources/report.html
++++ b/main/src/main/resources/report.html
+@@ -61,6 +61,27 @@
+         padding: 0.5em;
+     }
+ 
++    .skipped-checks {
++        margin: 1em 0;
++        padding: 0.9em;
++        border-left: 4px solid #965100;
++        background: #fff7e5;
++        overflow-wrap: anywhere;
++    }
++
++    .skipped-checks summary {
++        cursor: pointer;
++        font-weight: bold;
++    }
++
++    .skipped-checks table {
++        table-layout: fixed;
++    }
++
++    .skipped-checks th {
++        white-space: normal;
++    }
++
+     .desc-content {
+         padding: 0.5em;
+         border-bottom: 5px solid #000;
+@@ -319,6 +340,23 @@
+ 
+     <h2>Specification Compliance report</h2>
+ 
++    <details class="skipped-checks" th:if="${skippedNoticeCodesByValidator != null and !skippedNoticeCodesByValidator.isEmpty()}">
++        <summary>Checks affected by input errors (<span th:text="${skippedNoticeCodesByValidator.size()}">0</span>)</summary>
++        <p>These checks were recorded as blocked. Some may be optional for this feed, and the list may be incomplete.
++            Other checks can still report the same codes. Fix the input errors and run validation again.</p>
++        <table>
++            <thead>
++                <tr><th scope="col">Skipped validator</th><th scope="col">Possible notice codes</th></tr>
++            </thead>
++            <tbody>
++                <tr th:each="entry : ${skippedNoticeCodesByValidator}">
++                    <td th:text="${entry.key}"></td>
++                    <td><code th:text="${entry.value.isEmpty() ? 'Mapping unavailable' : #strings.listJoin(entry.value, ', ')}"></code></td>
++                </tr>
++            </tbody>
++        </table>
++    </details>
++
+     <h3><span th:text="${summary.noticeCount}">X</span> notices reported
+         (<span th:text="${summary.errorCount}">0</span> errors,
+         <span th:text="${summary.warningCount}">0</span> warnings,
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodesTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodesTest.java
+new file mode 100644
+index 0000000..b4578de
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodesTest.java
+@@ -0,0 +1,61 @@
++package org.mobilitydata.gtfsvalidator.reportsummary;
++
++import static com.google.common.truth.Truth.assertThat;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.*;
++
++import com.google.common.collect.ArrayListMultimap;
++import com.google.common.collect.Multimap;
++import java.util.List;
++import java.util.Map;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason;
++import org.mobilitydata.gtfsvalidator.validator.BookingRulesEntityValidator;
++import org.mobilitydata.gtfsvalidator.validator.DuplicateFareMediaValidator;
++import org.mobilitydata.gtfsvalidator.validator.GtfsRouteAgencyIdForeignKeyValidator;
++import org.mobilitydata.gtfsvalidator.validator.LocationIdForeignKeyValidator;
++import org.mobilitydata.gtfsvalidator.validator.RouteAgencyIdValidator;
++
++public class SkippedNoticeCodesTest {
++  private final Multimap<SkippedValidatorReason, Class<?>> skipped = ArrayListMultimap.create();
++
++  @Test
++  public void absentOptionalDataHasNoParsingSkips() {
++    skipped.put(VALIDATORS_NO_NEED_TO_RUN, DuplicateFareMediaValidator.class);
++    assertThat(SkippedNoticeCodes.forParsingErrors(skipped)).isEmpty();
++  }
++
++  @Test
++  public void preservesAssociationWhenHandwrittenAndGeneratedChecksShareACode() {
++    skipped.put(MULTI_FILE_VALIDATORS_WITH_ERROR, LocationIdForeignKeyValidator.class);
++    skipped.put(MULTI_FILE_VALIDATORS_WITH_ERROR, GtfsRouteAgencyIdForeignKeyValidator.class);
++    skipped.put(MULTI_FILE_VALIDATORS_WITH_ERROR, LocationIdForeignKeyValidator.class);
++    Map<String, List<String>> result = SkippedNoticeCodes.forParsingErrors(skipped);
++    assertThat(result)
++        .containsExactly(
++            "GtfsRouteAgencyIdForeignKeyValidator", List.of("foreign_key_violation"),
++            "LocationIdForeignKeyValidator", List.of("foreign_key_violation"))
++        .inOrder();
++  }
++
++  @Test
++  public void includesConstructorReferencesAndMultipleCodesInStableOrder() {
++    skipped.put(SINGLE_ENTITY_VALIDATORS_WITH_ERROR, BookingRulesEntityValidator.class);
++    skipped.put(MULTI_FILE_VALIDATORS_WITH_ERROR, RouteAgencyIdValidator.class);
++    Map<String, List<String>> result = SkippedNoticeCodes.forParsingErrors(skipped);
++    assertThat(result.get("BookingRulesEntityValidator"))
++        .contains("forbidden_prior_day_booking_field_value");
++    assertThat(result.get("BookingRulesEntityValidator")).isInStrictOrder();
++    assertThat(result.get("RouteAgencyIdValidator"))
++        .containsExactly("missing_recommended_field", "missing_required_agency_id")
++        .inOrder();
++  }
++
++  @Test
++  public void unmappedCheckRemainsVisibleAndDoesNotLeakAcrossCalls() {
++    skipped.put(SINGLE_FILE_VALIDATORS_WITH_ERROR, SkippedNoticeCodesTest.class);
++    Map<String, List<String>> first = SkippedNoticeCodes.forParsingErrors(skipped);
++    skipped.clear();
++    assertThat(SkippedNoticeCodes.forParsingErrors(skipped)).isEmpty();
++    assertThat(first).containsExactly(SkippedNoticeCodesTest.class.getName(), List.of());
++  }
++}
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java
+index 7643ffa..31d9a18 100644
+--- a/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java
+@@ -169,7 +169,10 @@ public class ValidationRunnerTest {
+     String validationReport =
+         Files.readString(
+             outputDirectory.resolve(config.validationReportFileName()), StandardCharsets.UTF_8);
+-    assertThat(JsonParser.parseString(validationReport).isJsonObject()).isTrue();
++    JsonObject report = JsonParser.parseString(validationReport).getAsJsonObject();
++    assertThat(report.has("skippedNoticeCodesByValidator")).isFalse();
++    assertThat(Files.readString(outputDirectory.resolve(config.htmlReportFileName())))
++        .doesNotContain("Checks affected by input errors");
+     assertThat(validationReport).contains(filename);
+     assertThat(
+             Files.readString(
+@@ -226,6 +229,58 @@ public class ValidationRunnerTest {
+     assertThat(output).contains(filename);
+   }
+ 
++  @Test
++  public void reportListsPossibleNoticeCodesForBlockedValidators() throws IOException {
++    Path source = temporaryFolder.newFolder("input").toPath();
++    Files.writeString(
++        source.resolve("agency.txt"),
++        "agency_id,agency_name,agency_url,agency_timezone\nA,Test,example.org,America/New_York\n");
++    Files.writeString(
++        source.resolve("routes.txt"), "route_id,agency_id,route_short_name,route_type\nR,A,7,3\n");
++    Files.writeString(
++        source.resolve("calendar_dates.txt"), "service_id,date,exception_type\nS,20300101,1\n");
++    Files.writeString(
++        source.resolve("stops.txt"),
++        "stop_id,stop_name,stop_lat,stop_lon\nA,Elm,42.33,-71.1\nB,Oak,42.34,-71.1\n");
++    Files.writeString(source.resolve("trips.txt"), "route_id,service_id,trip_id\nR,S,T\n");
++    Files.writeString(
++        source.resolve("stop_times.txt"),
++        "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
++            + "T,08:00:00,08:00:00,A,1\nT,08:10:00,08:10:00,B,2\n");
++    Path output = temporaryFolder.newFolder("output").toPath();
++    ValidationRunnerConfig config =
++        ValidationRunnerConfig.builder()
++            .setGtfsSource(source.toUri())
++            .setOutputDirectory(output)
++            .setNumThreads(1)
++            .setCountryCode(CountryCode.forStringOrUnknown(""))
++            .setSkipValidatorUpdate(true)
++            .build();
++
++    new ValidationRunner(new VersionResolver(ApplicationType.CLI)).run(config);
++
++    JsonObject report =
++        JsonParser.parseString(Files.readString(output.resolve(config.validationReportFileName())))
++            .getAsJsonObject();
++    JsonObject gaps = report.getAsJsonObject("skippedNoticeCodesByValidator");
++    assertThat(gaps).isNotNull();
++    assertThat(gaps.keySet()).isInStrictOrder();
++    assertThat(
++            new Gson().fromJson(gaps.get("GtfsRouteAgencyIdForeignKeyValidator"), String[].class))
++        .asList()
++        .containsExactly("foreign_key_violation");
++    assertThat(new Gson().fromJson(gaps.get("RouteAgencyIdValidator"), String[].class))
++        .asList()
++        .containsExactly("missing_recommended_field", "missing_required_agency_id")
++        .inOrder();
++    assertThat(gaps.has("StopTimeIncreasingDistanceValidator")).isFalse();
++    String html = Files.readString(output.resolve(config.htmlReportFileName()));
++    assertThat(html).contains("Checks affected by input errors");
++    assertThat(html).contains("GtfsRouteAgencyIdForeignKeyValidator");
++    assertThat(html).contains("foreign_key_violation");
++    assertThat(html).doesNotContain("duplicate_fare_media");
++  }
++
+   @Test
+   public void builderShouldDefaultStdoutOutputToFalse() {
+     ValidationRunnerConfig config =

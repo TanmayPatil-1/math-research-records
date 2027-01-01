@@ -1,0 +1,6 @@
+rootProject.name = 'aggregate-sample'
+include 'processor:tests'
+include 'processor:notices:tests'
+if (!providers.gradleProperty('removeEmpty').isPresent()) {
+    include 'tests'
+}

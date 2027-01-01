@@ -1,0 +1,177 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/table/CsvRowCoverageTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/CsvRowCoverageTest.java
+new file mode 100644
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/CsvRowCoverageTest.java
+@@ -0,0 +1,172 @@
++package org.mobilitydata.gtfsvalidator.table;
++
++import static com.google.common.truth.Truth.assertThat;
++
++import com.google.common.collect.ArrayListMultimap;
++import com.google.common.collect.ImmutableList;
++import com.google.common.collect.Multimap;
++import java.util.List;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.input.CountryCode;
++import org.mobilitydata.gtfsvalidator.input.GtfsInput;
++import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
++import org.mobilitydata.gtfsvalidator.testing.MockGtfs;
++import org.mobilitydata.gtfsvalidator.validator.DefaultValidatorProvider;
++import org.mobilitydata.gtfsvalidator.validator.DuplicateRouteNameValidator;
++import org.mobilitydata.gtfsvalidator.validator.GtfsRouteMixedCaseValidator;
++import org.mobilitydata.gtfsvalidator.validator.RouteColorContrastValidator;
++import org.mobilitydata.gtfsvalidator.validator.RouteNameValidator;
++import org.mobilitydata.gtfsvalidator.validator.StopTimeIncreasingDistanceValidator;
++import org.mobilitydata.gtfsvalidator.validator.StopTimesRecordValidator;
++import org.mobilitydata.gtfsvalidator.validator.ValidationContext;
++import org.mobilitydata.gtfsvalidator.validator.ValidatorLoader;
++
++/** Exercises the real loader, generated descriptors and built-in validators. */
++public class CsvRowCoverageTest {
++  private static final String HEADER =
++      "route_id,route_short_name,route_type,route_color,route_text_color";
++  private static final String LOW = "R,7,3,222222,222222";
++  private static final String BAD = "Q,7,3,ZZZZZZ,222222";
++  private static final String NO_ROWS = "SINGLE_ENTITY_VALIDATORS_WITH_ERROR";
++  private static final String WHOLE_FILE = "SINGLE_FILE_VALIDATORS_WITH_ERROR";
++  private static final String ABSENT = "VALIDATORS_NO_NEED_TO_RUN";
++
++  private record Result(
++      TableStatus status, List<String> codes, Multimap<String, Class<?>> skipped) {}
++
++  private Result load(boolean routes, String... lines) throws Exception {
++    String filename = routes ? GtfsRoute.FILENAME : GtfsStopTime.FILENAME;
++    var input = MockGtfs.create();
++    input.putFileFromLines(filename, lines);
++    var notices = new NoticeContainer();
++    var loader =
++        new GtfsFeedLoader(
++            ImmutableList.of(
++                routes ? GtfsRouteTableDescriptor.class : GtfsStopTimeTableDescriptor.class));
++    var provider =
++        new DefaultValidatorProvider(
++            ValidationContext.builder()
++                .setCountryCode(CountryCode.forStringOrUnknown("US"))
++                .build(),
++            ValidatorLoader.createForClasses(
++                ImmutableList.of(
++                    GtfsRouteMixedCaseValidator.class, RouteColorContrastValidator.class,
++                    RouteNameValidator.class, DuplicateRouteNameValidator.class,
++                    StopTimeIncreasingDistanceValidator.class, StopTimesRecordValidator.class)));
++    try (var gtfs = GtfsInput.createFromPath(input.getPath(), notices)) {
++      var feed = loader.loadAndValidate(gtfs, provider, notices);
++      assertThat(notices.getSystemErrors()).isEmpty();
++      Multimap<String, Class<?>> reasons = ArrayListMultimap.create();
++      loader.getSkippedValidators().forEach((reason, type) -> reasons.put(reason.name(), type));
++      return new Result(
++          feed.getTableForFilename(filename).orElseThrow().getTableStatus(),
++          notices.getValidationNotices().stream().map(n -> n.getCode()).toList(),
++          reasons);
++    }
++  }
++
++  @Test
++  public void onlyUnreadableRows_preventEntityAndWholeFileChecks() throws Exception {
++    Result result = load(true, HEADER, BAD, BAD);
++    assertThat(result.status).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(result.codes).containsExactly("invalid_color", "invalid_color");
++    assertThat(result.skipped.get(NO_ROWS))
++        .containsExactly(
++            RouteNameValidator.class,
++            RouteColorContrastValidator.class,
++            GtfsRouteMixedCaseValidator.class);
++    assertThat(result.skipped.get(WHOLE_FILE)).containsExactly(DuplicateRouteNameValidator.class);
++  }
++
++  @Test
++  public void mixedRows_keepExistingNoticeAndRecordFileSkipExactlyOnce() throws Exception {
++    Result result = load(true, HEADER, BAD, LOW, BAD);
++    assertThat(result.status).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(result.codes)
++        .containsExactly("invalid_color", "invalid_color", "route_color_contrast");
++    assertThat(result.skipped.get(NO_ROWS)).isEmpty();
++    assertThat(result.skipped.get(WHOLE_FILE)).containsExactly(DuplicateRouteNameValidator.class);
++  }
++
++  @Test
++  public void repairingOneColor_recoversBothChecks() throws Exception {
++    Result result = load(true, HEADER, LOW, BAD.replace("ZZZZZZ", "222222"));
++    assertThat(result.status).isEqualTo(TableStatus.PARSABLE_HEADERS_AND_ROWS);
++    assertThat(result.codes)
++        .containsExactly("route_color_contrast", "route_color_contrast", "duplicate_route_name");
++    assertThat(result.skipped).isEmpty();
++  }
++
++  @Test
++  public void malformedUrl_hidesANameErrorAndAnIndependentContrastWarning() throws Exception {
++    String header = HEADER + ",route_url";
++    String row = "R,,3,222222,222222,example.org";
++    Result before = load(true, header, row);
++    Result after = load(true, header, row.replace("example.org", "https://routes.example.org/"));
++    assertThat(before.codes).containsExactly("invalid_url");
++    assertThat(after.codes)
++        .containsExactly("route_both_short_and_long_name_missing", "route_color_contrast");
++    assertThat(before.skipped.get(NO_ROWS))
++        .containsAtLeast(RouteNameValidator.class, RouteColorContrastValidator.class);
++    assertThat(after.skipped).isEmpty();
++  }
++
++  @Test
++  public void oneColorColumn_contrastCheckIsInapplicable() throws Exception {
++    Result result = load(true, "route_id,route_short_name,route_type,route_color", "R,7,3,ZZZZZZ");
++    assertThat(result.skipped.get(ABSENT)).containsExactly(RouteColorContrastValidator.class);
++    assertThat(result.skipped.get(NO_ROWS)).doesNotContain(RouteColorContrastValidator.class);
++  }
++
++  @Test
++  public void incompleteRow_doesNotDiscardEarlierEntityChecks() throws Exception {
++    Result result = load(true, HEADER, LOW, "Q,8");
++    assertThat(result.codes).containsExactly("route_color_contrast", "invalid_row_length");
++    assertThat(result.skipped.get(NO_ROWS)).isEmpty();
++    assertThat(result.skipped.get(WHOLE_FILE)).containsExactly(DuplicateRouteNameValidator.class);
++  }
++
++  @Test
++  public void tokenizerFailureAfterAcceptedRows_keepsPartialCoverage() throws Exception {
++    Result result = load(true, HEADER, LOW, "A,8,3,FFFFFF,000000", "Q,\"bad\"tail,3,222222,222222");
++    assertThat(result.status).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(result.codes).containsAtLeast("route_color_contrast", "csv_parsing_failed");
++    assertThat(result.skipped.get(NO_ROWS)).isEmpty();
++    assertThat(result.skipped.get(WHOLE_FILE)).containsExactly(DuplicateRouteNameValidator.class);
++  }
++
++  @Test
++  public void headerOnly_doesNotClaimParseBlockedChecks() throws Exception {
++    Result result = load(true, HEADER);
++    assertThat(result.status).isEqualTo(TableStatus.PARSABLE_HEADERS_AND_ROWS);
++    assertThat(result.skipped).isEmpty();
++  }
++
++  @Test
++  public void invalidHeader_doesNotGuessWhichRowValidatorsWouldApply() throws Exception {
++    Result result = load(true, "route_id,route_short_name", "R,7");
++    assertThat(result.status).isEqualTo(TableStatus.INVALID_HEADERS);
++    assertThat(result.skipped).isEmpty();
++  }
++
++  @Test
++  public void invalidStopTime_preservesColumnGatesOnWholeFileValidators() throws Exception {
++    String header = "trip_id,stop_id,stop_sequence,arrival_time,departure_time";
++    String row = "T,A,1,badtime,08:00:00";
++    Result absent = load(false, header, row);
++    Result present =
++        load(
++            false,
++            header
++                + ",start_pickup_drop_off_window,end_pickup_drop_off_window,pickup_type,drop_off_type,shape_dist_traveled",
++            row + ",,,,,");
++    assertThat(absent.status).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(present.status).isEqualTo(TableStatus.UNPARSABLE_ROWS);
++    assertThat(absent.skipped.get(WHOLE_FILE)).isEmpty();
++    assertThat(absent.skipped.get(ABSENT))
++        .containsExactly(StopTimeIncreasingDistanceValidator.class, StopTimesRecordValidator.class);
++    assertThat(present.skipped.get(WHOLE_FILE))
++        .containsExactly(StopTimeIncreasingDistanceValidator.class, StopTimesRecordValidator.class);
++    assertThat(present.skipped.get(ABSENT)).isEmpty();
++  }
++}

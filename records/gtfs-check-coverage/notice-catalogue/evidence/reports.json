@@ -1,0 +1,2232 @@
+{
+  "absent": {
+    "input_sha256": "363cd35f7ef8f7afd73c439d98c7dd47789ac9730d4a9e7a892412a611a62b37",
+    "instrumented": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "FareAttributeAgencyIdValidator",
+        "FareProductDefaultRiderCategoriesValidator",
+        "GtfsAttributionAgencyIdForeignKeyValidator",
+        "GtfsAttributionRouteIdForeignKeyValidator",
+        "GtfsAttributionTripIdForeignKeyValidator",
+        "GtfsFareAttributeAgencyIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleFromStopIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleToStopIdForeignKeyValidator",
+        "GtfsFareLegRuleFareProductIdForeignKeyValidator",
+        "GtfsFareLegRuleFromAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareLegRuleToAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareProductFareMediaIdForeignKeyValidator",
+        "GtfsFareProductRiderCategoryIdForeignKeyValidator",
+        "GtfsFareRuleContainsIdForeignKeyValidator",
+        "GtfsFareRuleDestinationIdForeignKeyValidator",
+        "GtfsFareRuleFareIdForeignKeyValidator",
+        "GtfsFareRuleOriginIdForeignKeyValidator",
+        "GtfsFareRuleRouteIdForeignKeyValidator",
+        "GtfsFareTransferRuleFareProductIdForeignKeyValidator",
+        "GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator",
+        "GtfsFareTransferRuleToLegGroupIdForeignKeyValidator",
+        "GtfsFrequencyTripIdForeignKeyValidator",
+        "GtfsPathwayFromStopIdForeignKeyValidator",
+        "GtfsPathwayToStopIdForeignKeyValidator",
+        "GtfsRouteAgencyIdForeignKeyValidator",
+        "GtfsRouteNetworkNetworkIdForeignKeyValidator",
+        "GtfsRouteNetworkRouteIdForeignKeyValidator",
+        "GtfsStopAreaAreaIdForeignKeyValidator",
+        "GtfsStopAreaStopIdForeignKeyValidator",
+        "GtfsStopLevelIdForeignKeyValidator",
+        "GtfsStopParentStationForeignKeyValidator",
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimeLocationGroupIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "GtfsTransferFromRouteIdForeignKeyValidator",
+        "GtfsTransferFromStopIdForeignKeyValidator",
+        "GtfsTransferFromTripIdForeignKeyValidator",
+        "GtfsTransferToRouteIdForeignKeyValidator",
+        "GtfsTransferToStopIdForeignKeyValidator",
+        "GtfsTransferToTripIdForeignKeyValidator",
+        "GtfsTripMixedCaseValidator",
+        "GtfsTripShapeIdForeignKeyValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "InconsistentRouteTypeForInSeatTransferValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "PickupBookingRuleIdValidator",
+        "PickupDropOffTypeValidator",
+        "PickupDropOffWindowValidator",
+        "StopAccessValidator",
+        "StopTimeIncreasingDistanceValidator",
+        "StopTimesRecordValidator",
+        "StopTimesShapeDistTraveledPresenceValidator",
+        "TransferDistanceValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator",
+        "TripWithShapeDistTraveledButNoShapeDistancesValidator",
+        "UnusableStopInTripValidator"
+      ],
+      "notices": [
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingRoute",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "agency_id",
+              "filename": "routes.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        },
+        {
+          "code": "missing_recommended_file",
+          "sampleNotices": [
+            {
+              "filename": "feed_info.txt"
+            },
+            {
+              "filename": "shapes.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        }
+      ],
+      "parse_blocked": []
+    },
+    "plain": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "FareAttributeAgencyIdValidator",
+        "FareProductDefaultRiderCategoriesValidator",
+        "GtfsAttributionAgencyIdForeignKeyValidator",
+        "GtfsAttributionRouteIdForeignKeyValidator",
+        "GtfsAttributionTripIdForeignKeyValidator",
+        "GtfsFareAttributeAgencyIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleFromStopIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleToStopIdForeignKeyValidator",
+        "GtfsFareLegRuleFareProductIdForeignKeyValidator",
+        "GtfsFareLegRuleFromAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareLegRuleToAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareProductFareMediaIdForeignKeyValidator",
+        "GtfsFareProductRiderCategoryIdForeignKeyValidator",
+        "GtfsFareRuleContainsIdForeignKeyValidator",
+        "GtfsFareRuleDestinationIdForeignKeyValidator",
+        "GtfsFareRuleFareIdForeignKeyValidator",
+        "GtfsFareRuleOriginIdForeignKeyValidator",
+        "GtfsFareRuleRouteIdForeignKeyValidator",
+        "GtfsFareTransferRuleFareProductIdForeignKeyValidator",
+        "GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator",
+        "GtfsFareTransferRuleToLegGroupIdForeignKeyValidator",
+        "GtfsFrequencyTripIdForeignKeyValidator",
+        "GtfsPathwayFromStopIdForeignKeyValidator",
+        "GtfsPathwayToStopIdForeignKeyValidator",
+        "GtfsRouteAgencyIdForeignKeyValidator",
+        "GtfsRouteNetworkNetworkIdForeignKeyValidator",
+        "GtfsRouteNetworkRouteIdForeignKeyValidator",
+        "GtfsStopAreaAreaIdForeignKeyValidator",
+        "GtfsStopAreaStopIdForeignKeyValidator",
+        "GtfsStopLevelIdForeignKeyValidator",
+        "GtfsStopParentStationForeignKeyValidator",
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimeLocationGroupIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "GtfsTransferFromRouteIdForeignKeyValidator",
+        "GtfsTransferFromStopIdForeignKeyValidator",
+        "GtfsTransferFromTripIdForeignKeyValidator",
+        "GtfsTransferToRouteIdForeignKeyValidator",
+        "GtfsTransferToStopIdForeignKeyValidator",
+        "GtfsTransferToTripIdForeignKeyValidator",
+        "GtfsTripMixedCaseValidator",
+        "GtfsTripShapeIdForeignKeyValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "InconsistentRouteTypeForInSeatTransferValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "PickupBookingRuleIdValidator",
+        "PickupDropOffTypeValidator",
+        "PickupDropOffWindowValidator",
+        "StopAccessValidator",
+        "StopTimeIncreasingDistanceValidator",
+        "StopTimesRecordValidator",
+        "StopTimesShapeDistTraveledPresenceValidator",
+        "TransferDistanceValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator",
+        "TripWithShapeDistTraveledButNoShapeDistancesValidator",
+        "UnusableStopInTripValidator"
+      ],
+      "notices": [
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingRoute",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "agency_id",
+              "filename": "routes.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        },
+        {
+          "code": "missing_recommended_file",
+          "sampleNotices": [
+            {
+              "filename": "feed_info.txt"
+            },
+            {
+              "filename": "shapes.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        }
+      ],
+      "parse_blocked": []
+    }
+  },
+  "all": {
+    "input_sha256": "62829c7715744b3601d538eaa96dd12277f65ec496bb5a8b3d859680d847ba5d",
+    "instrumented": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "StopAccessValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator"
+      ],
+      "notices": [
+        {
+          "code": "equal_shape_distance_diff_coordinates_distance_below_threshold",
+          "sampleNotices": [
+            {
+              "actualDistanceBetweenShapePoints": 0.11119510161714974,
+              "csvRowNumber": 6,
+              "prevCsvRowNumber": 5,
+              "prevShapeDistTraveled": 0.0,
+              "prevShapePtSequence": 1,
+              "shapeDistTraveled": 0.0,
+              "shapeId": "C",
+              "shapePtSequence": 2
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "fare_transfer_rule_without_transfer_count",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "feed_expiration_date7_days",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "currentDate": "20260115",
+              "feedEndDate": "20260101",
+              "suggestedExpirationDate": "20260122"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "attributions.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "fare_attributes.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "routes.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "area_id",
+              "childFilename": "stop_areas.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "area_id",
+              "parentFilename": "areas.txt"
+            },
+            {
+              "childFieldName": "contains_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "zone_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "destination_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "zone_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "drop_off_booking_rule_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "booking_rule_id",
+              "parentFilename": "booking_rules.txt"
+            },
+            {
+              "childFieldName": "fare_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_id",
+              "parentFilename": "fare_attributes.txt"
+            },
+            {
+              "childFieldName": "fare_media_id",
+              "childFilename": "fare_products.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_media_id",
+              "parentFilename": "fare_media.txt"
+            },
+            {
+              "childFieldName": "fare_product_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_product_id",
+              "parentFilename": "fare_products.txt"
+            },
+            {
+              "childFieldName": "fare_product_id",
+              "childFilename": "fare_transfer_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_product_id",
+              "parentFilename": "fare_products.txt"
+            },
+            {
+              "childFieldName": "from_area_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "area_id",
+              "parentFilename": "areas.txt"
+            },
+            {
+              "childFieldName": "from_leg_group_id",
+              "childFilename": "fare_transfer_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "leg_group_id",
+              "parentFilename": "fare_leg_rules.txt"
+            },
+            {
+              "childFieldName": "from_route_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "from_stop_id",
+              "childFilename": "fare_leg_join_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "from_stop_id",
+              "childFilename": "pathways.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "from_stop_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "from_timeframe_group_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "timeframe_group_id",
+              "parentFilename": "timeframes.txt"
+            },
+            {
+              "childFieldName": "from_trip_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "level_id",
+              "childFilename": "stops.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "level_id",
+              "parentFilename": "levels.txt"
+            },
+            {
+              "childFieldName": "location_group_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 5,
+              "fieldValue": "unknown",
+              "parentFieldName": "location_group_id",
+              "parentFilename": "location_groups.txt"
+            },
+            {
+              "childFieldName": "network_id",
+              "childFilename": "route_networks.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "network_id",
+              "parentFilename": "networks.txt"
+            },
+            {
+              "childFieldName": "origin_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "zone_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "parent_station",
+              "childFilename": "stops.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "pickup_booking_rule_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "booking_rule_id",
+              "parentFilename": "booking_rules.txt"
+            },
+            {
+              "childFieldName": "rider_category_id",
+              "childFilename": "fare_products.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "rider_category_id",
+              "parentFilename": "rider_categories.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "attributions.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "route_networks.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "shape_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "shape_id",
+              "parentFilename": "shapes.txt"
+            },
+            {
+              "childFieldName": "stop_id",
+              "childFilename": "stop_areas.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "stop_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_area_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "area_id",
+              "parentFilename": "areas.txt"
+            },
+            {
+              "childFieldName": "to_leg_group_id",
+              "childFilename": "fare_transfer_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "leg_group_id",
+              "parentFilename": "fare_leg_rules.txt"
+            },
+            {
+              "childFieldName": "to_route_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "to_stop_id",
+              "childFilename": "fare_leg_join_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_stop_id",
+              "childFilename": "pathways.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_stop_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_timeframe_group_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "timeframe_group_id",
+              "parentFilename": "timeframes.txt"
+            },
+            {
+              "childFieldName": "to_trip_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "attributions.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "frequencies.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "frequencies.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 6,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 45
+        },
+        {
+          "code": "future_feed",
+          "sampleNotices": [
+            {
+              "currentDate": "20260115",
+              "feedStartDate": "20260201"
+            }
+          ],
+          "severity": "INFO",
+          "totalNotices": 1
+        },
+        {
+          "code": "invalid_currency_amount",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "currencyCode": "USD",
+              "fieldName": "amount",
+              "fieldValue": "1.234",
+              "filename": "fare_products.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_pickup_drop_off_booking_rule_id",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 5,
+              "dropOffType": "NOT_AVAILABLE",
+              "pickupType": "MUST_PHONE"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "length",
+              "filename": "pathways.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_required_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 3,
+              "fieldName": "from_trip_id",
+              "filename": "transfers.txt"
+            },
+            {
+              "csvRowNumber": 3,
+              "fieldName": "to_trip_id",
+              "filename": "transfers.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "mixed_case_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "agency_name",
+              "fieldValue": "transit",
+              "filename": "agency.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "level_name",
+              "fieldValue": "ground",
+              "filename": "levels.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "location_group_name",
+              "fieldValue": "city",
+              "filename": "location_groups.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "message",
+              "fieldValue": "call",
+              "filename": "booking_rules.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "network_name",
+              "fieldValue": "network",
+              "filename": "networks.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "route_long_name",
+              "fieldValue": "local",
+              "filename": "routes.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "signposted_as",
+              "fieldValue": "outside",
+              "filename": "pathways.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "stop_name",
+              "fieldValue": "first",
+              "filename": "stops.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "fieldValue": "downtown",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 9
+        },
+        {
+          "code": "pathway_loop",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "pathwayId": "P",
+              "stopId": "unknown"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "point_near_origin",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 4,
+              "entityId": "C",
+              "filename": "stops.txt",
+              "latFieldName": "stop_lat",
+              "latFieldValue": 0.0,
+              "lonFieldName": "stop_lon",
+              "lonFieldValue": 0.0
+            },
+            {
+              "csvRowNumber": 7,
+              "filename": "shapes.txt",
+              "latFieldName": "shape_pt_lat",
+              "latFieldValue": 0.0,
+              "lonFieldName": "shape_pt_lon",
+              "lonFieldValue": 0.0
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "point_near_pole",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 5,
+              "entityId": "D",
+              "filename": "stops.txt",
+              "latFieldName": "stop_lat",
+              "latFieldValue": 89.999,
+              "lonFieldName": "stop_lon",
+              "lonFieldValue": 0.0
+            },
+            {
+              "csvRowNumber": 8,
+              "filename": "shapes.txt",
+              "latFieldName": "shape_pt_lat",
+              "latFieldValue": 89.999,
+              "lonFieldName": "shape_pt_lon",
+              "lonFieldValue": 0.0
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "service_window_outside_feed_period",
+          "sampleNotices": [
+            {
+              "daysAfterFeedEnd": 484,
+              "daysBeforeFeedStart": 31,
+              "serviceId": "S",
+              "serviceWindowEndDate": "2027-04-30",
+              "serviceWindowStartDate": "2026-01-01"
+            }
+          ],
+          "severity": "INFO",
+          "totalNotices": 1
+        },
+        {
+          "code": "start_and_end_range_equal",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 3,
+              "endFieldName": "end_time",
+              "filename": "frequencies.txt",
+              "startFieldName": "start_time",
+              "value": "11:00:00"
+            },
+            {
+              "csvRowNumber": 3,
+              "endFieldName": "end_time",
+              "filename": "timeframes.txt",
+              "startFieldName": "start_time",
+              "value": "10:00:00"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "start_and_end_range_out_of_order",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "endFieldName": "end_time",
+              "endValue": "09:00:00",
+              "filename": "frequencies.txt",
+              "startFieldName": "start_time",
+              "startValue": "10:00:00"
+            },
+            {
+              "csvRowNumber": 2,
+              "endFieldName": "end_time",
+              "endValue": "09:00:00",
+              "filename": "timeframes.txt",
+              "startFieldName": "start_time",
+              "startValue": "10:00:00"
+            },
+            {
+              "csvRowNumber": 2,
+              "endFieldName": "feed_end_date",
+              "endValue": "20260101",
+              "filename": "feed_info.txt",
+              "startFieldName": "feed_start_date",
+              "startValue": "20260201"
+            },
+            {
+              "csvRowNumber": 3,
+              "endFieldName": "end_date",
+              "endValue": "20260404",
+              "entityId": "X",
+              "filename": "calendar.txt",
+              "startFieldName": "start_date",
+              "startValue": "20260405"
+            },
+            {
+              "csvRowNumber": 4,
+              "endFieldName": "departure_time",
+              "endValue": "09:00:00",
+              "filename": "stop_times.txt",
+              "startFieldName": "arrival_time",
+              "startValue": "09:11:00"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 5
+        },
+        {
+          "code": "stop_too_far_from_shape_using_user_distance",
+          "sampleNotices": [
+            {
+              "geoDistanceToShape": 1111.9510117740997,
+              "match": [
+                42.32,
+                -71.1
+              ],
+              "shapeId": "L",
+              "stopId": "B",
+              "stopName": "Second",
+              "stopTimeCsvRowNumber": 3,
+              "tripCsvRowNumber": 2,
+              "tripId": "T"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "stop_without_stop_time",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 4,
+              "stopId": "C",
+              "stopName": "Third"
+            },
+            {
+              "csvRowNumber": 5,
+              "stopId": "D",
+              "stopName": "Last"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        },
+        {
+          "code": "transfer_distance_above_2_km",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 3,
+              "distanceKm": 2.2239020235489755,
+              "fromStopId": "A",
+              "toStopId": "B"
+            }
+          ],
+          "severity": "INFO",
+          "totalNotices": 1
+        },
+        {
+          "code": "unused_shape",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 5,
+              "shapeId": "C"
+            },
+            {
+              "csvRowNumber": 7,
+              "shapeId": "D"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        }
+      ],
+      "parse_blocked": []
+    },
+    "plain": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "StopAccessValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator"
+      ],
+      "notices": [
+        {
+          "code": "equal_shape_distance_diff_coordinates_distance_below_threshold",
+          "sampleNotices": [
+            {
+              "actualDistanceBetweenShapePoints": 0.11119510161714974,
+              "csvRowNumber": 6,
+              "prevCsvRowNumber": 5,
+              "prevShapeDistTraveled": 0.0,
+              "prevShapePtSequence": 1,
+              "shapeDistTraveled": 0.0,
+              "shapeId": "C",
+              "shapePtSequence": 2
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "fare_transfer_rule_without_transfer_count",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "feed_expiration_date7_days",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "currentDate": "20260115",
+              "feedEndDate": "20260101",
+              "suggestedExpirationDate": "20260122"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "attributions.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "fare_attributes.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "routes.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "area_id",
+              "childFilename": "stop_areas.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "area_id",
+              "parentFilename": "areas.txt"
+            },
+            {
+              "childFieldName": "contains_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "zone_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "destination_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "zone_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "drop_off_booking_rule_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "booking_rule_id",
+              "parentFilename": "booking_rules.txt"
+            },
+            {
+              "childFieldName": "fare_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_id",
+              "parentFilename": "fare_attributes.txt"
+            },
+            {
+              "childFieldName": "fare_media_id",
+              "childFilename": "fare_products.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_media_id",
+              "parentFilename": "fare_media.txt"
+            },
+            {
+              "childFieldName": "fare_product_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_product_id",
+              "parentFilename": "fare_products.txt"
+            },
+            {
+              "childFieldName": "fare_product_id",
+              "childFilename": "fare_transfer_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "fare_product_id",
+              "parentFilename": "fare_products.txt"
+            },
+            {
+              "childFieldName": "from_area_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "area_id",
+              "parentFilename": "areas.txt"
+            },
+            {
+              "childFieldName": "from_leg_group_id",
+              "childFilename": "fare_transfer_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "leg_group_id",
+              "parentFilename": "fare_leg_rules.txt"
+            },
+            {
+              "childFieldName": "from_route_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "from_stop_id",
+              "childFilename": "fare_leg_join_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "from_stop_id",
+              "childFilename": "pathways.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "from_stop_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "from_timeframe_group_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "timeframe_group_id",
+              "parentFilename": "timeframes.txt"
+            },
+            {
+              "childFieldName": "from_trip_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "level_id",
+              "childFilename": "stops.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "level_id",
+              "parentFilename": "levels.txt"
+            },
+            {
+              "childFieldName": "location_group_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 5,
+              "fieldValue": "unknown",
+              "parentFieldName": "location_group_id",
+              "parentFilename": "location_groups.txt"
+            },
+            {
+              "childFieldName": "network_id",
+              "childFilename": "route_networks.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "network_id",
+              "parentFilename": "networks.txt"
+            },
+            {
+              "childFieldName": "origin_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "zone_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "parent_station",
+              "childFilename": "stops.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "pickup_booking_rule_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "booking_rule_id",
+              "parentFilename": "booking_rules.txt"
+            },
+            {
+              "childFieldName": "rider_category_id",
+              "childFilename": "fare_products.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "rider_category_id",
+              "parentFilename": "rider_categories.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "attributions.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "fare_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "route_networks.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "shape_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "shape_id",
+              "parentFilename": "shapes.txt"
+            },
+            {
+              "childFieldName": "stop_id",
+              "childFilename": "stop_areas.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "stop_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 4,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_area_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "area_id",
+              "parentFilename": "areas.txt"
+            },
+            {
+              "childFieldName": "to_leg_group_id",
+              "childFilename": "fare_transfer_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "leg_group_id",
+              "parentFilename": "fare_leg_rules.txt"
+            },
+            {
+              "childFieldName": "to_route_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            },
+            {
+              "childFieldName": "to_stop_id",
+              "childFilename": "fare_leg_join_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_stop_id",
+              "childFilename": "pathways.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_stop_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "stop_id",
+              "parentFilename": "stops.txt"
+            },
+            {
+              "childFieldName": "to_timeframe_group_id",
+              "childFilename": "fare_leg_rules.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "timeframe_group_id",
+              "parentFilename": "timeframes.txt"
+            },
+            {
+              "childFieldName": "to_trip_id",
+              "childFilename": "transfers.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "attributions.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "frequencies.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "frequencies.txt",
+              "csvRowNumber": 3,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            },
+            {
+              "childFieldName": "trip_id",
+              "childFilename": "stop_times.txt",
+              "csvRowNumber": 6,
+              "fieldValue": "unknown",
+              "parentFieldName": "trip_id",
+              "parentFilename": "trips.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 45
+        },
+        {
+          "code": "future_feed",
+          "sampleNotices": [
+            {
+              "currentDate": "20260115",
+              "feedStartDate": "20260201"
+            }
+          ],
+          "severity": "INFO",
+          "totalNotices": 1
+        },
+        {
+          "code": "invalid_currency_amount",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "currencyCode": "USD",
+              "fieldName": "amount",
+              "fieldValue": "1.234",
+              "filename": "fare_products.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_pickup_drop_off_booking_rule_id",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 5,
+              "dropOffType": "NOT_AVAILABLE",
+              "pickupType": "MUST_PHONE"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "length",
+              "filename": "pathways.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_required_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 3,
+              "fieldName": "from_trip_id",
+              "filename": "transfers.txt"
+            },
+            {
+              "csvRowNumber": 3,
+              "fieldName": "to_trip_id",
+              "filename": "transfers.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "mixed_case_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "agency_name",
+              "fieldValue": "transit",
+              "filename": "agency.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "level_name",
+              "fieldValue": "ground",
+              "filename": "levels.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "location_group_name",
+              "fieldValue": "city",
+              "filename": "location_groups.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "message",
+              "fieldValue": "call",
+              "filename": "booking_rules.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "network_name",
+              "fieldValue": "network",
+              "filename": "networks.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "route_long_name",
+              "fieldValue": "local",
+              "filename": "routes.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "signposted_as",
+              "fieldValue": "outside",
+              "filename": "pathways.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "stop_name",
+              "fieldValue": "first",
+              "filename": "stops.txt"
+            },
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "fieldValue": "downtown",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 9
+        },
+        {
+          "code": "pathway_loop",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "pathwayId": "P",
+              "stopId": "unknown"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "point_near_origin",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 4,
+              "entityId": "C",
+              "filename": "stops.txt",
+              "latFieldName": "stop_lat",
+              "latFieldValue": 0.0,
+              "lonFieldName": "stop_lon",
+              "lonFieldValue": 0.0
+            },
+            {
+              "csvRowNumber": 7,
+              "filename": "shapes.txt",
+              "latFieldName": "shape_pt_lat",
+              "latFieldValue": 0.0,
+              "lonFieldName": "shape_pt_lon",
+              "lonFieldValue": 0.0
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "point_near_pole",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 5,
+              "entityId": "D",
+              "filename": "stops.txt",
+              "latFieldName": "stop_lat",
+              "latFieldValue": 89.999,
+              "lonFieldName": "stop_lon",
+              "lonFieldValue": 0.0
+            },
+            {
+              "csvRowNumber": 8,
+              "filename": "shapes.txt",
+              "latFieldName": "shape_pt_lat",
+              "latFieldValue": 89.999,
+              "lonFieldName": "shape_pt_lon",
+              "lonFieldValue": 0.0
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "service_window_outside_feed_period",
+          "sampleNotices": [
+            {
+              "daysAfterFeedEnd": 484,
+              "daysBeforeFeedStart": 31,
+              "serviceId": "S",
+              "serviceWindowEndDate": "2027-04-30",
+              "serviceWindowStartDate": "2026-01-01"
+            }
+          ],
+          "severity": "INFO",
+          "totalNotices": 1
+        },
+        {
+          "code": "start_and_end_range_equal",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 3,
+              "endFieldName": "end_time",
+              "filename": "frequencies.txt",
+              "startFieldName": "start_time",
+              "value": "11:00:00"
+            },
+            {
+              "csvRowNumber": 3,
+              "endFieldName": "end_time",
+              "filename": "timeframes.txt",
+              "startFieldName": "start_time",
+              "value": "10:00:00"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "start_and_end_range_out_of_order",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "endFieldName": "end_time",
+              "endValue": "09:00:00",
+              "filename": "frequencies.txt",
+              "startFieldName": "start_time",
+              "startValue": "10:00:00"
+            },
+            {
+              "csvRowNumber": 2,
+              "endFieldName": "end_time",
+              "endValue": "09:00:00",
+              "filename": "timeframes.txt",
+              "startFieldName": "start_time",
+              "startValue": "10:00:00"
+            },
+            {
+              "csvRowNumber": 2,
+              "endFieldName": "feed_end_date",
+              "endValue": "20260101",
+              "filename": "feed_info.txt",
+              "startFieldName": "feed_start_date",
+              "startValue": "20260201"
+            },
+            {
+              "csvRowNumber": 3,
+              "endFieldName": "end_date",
+              "endValue": "20260404",
+              "entityId": "X",
+              "filename": "calendar.txt",
+              "startFieldName": "start_date",
+              "startValue": "20260405"
+            },
+            {
+              "csvRowNumber": 4,
+              "endFieldName": "departure_time",
+              "endValue": "09:00:00",
+              "filename": "stop_times.txt",
+              "startFieldName": "arrival_time",
+              "startValue": "09:11:00"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 5
+        },
+        {
+          "code": "stop_too_far_from_shape_using_user_distance",
+          "sampleNotices": [
+            {
+              "geoDistanceToShape": 1111.9510117740997,
+              "match": [
+                42.32,
+                -71.1
+              ],
+              "shapeId": "L",
+              "stopId": "B",
+              "stopName": "Second",
+              "stopTimeCsvRowNumber": 3,
+              "tripCsvRowNumber": 2,
+              "tripId": "T"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "stop_without_stop_time",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 4,
+              "stopId": "C",
+              "stopName": "Third"
+            },
+            {
+              "csvRowNumber": 5,
+              "stopId": "D",
+              "stopName": "Last"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        },
+        {
+          "code": "transfer_distance_above_2_km",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 3,
+              "distanceKm": 2.2239020235489755,
+              "fromStopId": "A",
+              "toStopId": "B"
+            }
+          ],
+          "severity": "INFO",
+          "totalNotices": 1
+        },
+        {
+          "code": "unused_shape",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 5,
+              "shapeId": "C"
+            },
+            {
+              "csvRowNumber": 7,
+              "shapeId": "D"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        }
+      ],
+      "parse_blocked": []
+    }
+  },
+  "baseline": {
+    "input_sha256": "4a1bb864bdafa86d59fb32514d423e09a9c0af70529d578bdd030a2fc9f927ac",
+    "instrumented": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "FareAttributeAgencyIdValidator",
+        "FareProductDefaultRiderCategoriesValidator",
+        "GtfsAttributionAgencyIdForeignKeyValidator",
+        "GtfsAttributionRouteIdForeignKeyValidator",
+        "GtfsAttributionTripIdForeignKeyValidator",
+        "GtfsFareAttributeAgencyIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleFromStopIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleToStopIdForeignKeyValidator",
+        "GtfsFareLegRuleFareProductIdForeignKeyValidator",
+        "GtfsFareLegRuleFromAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareLegRuleToAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareProductFareMediaIdForeignKeyValidator",
+        "GtfsFareProductRiderCategoryIdForeignKeyValidator",
+        "GtfsFareRuleContainsIdForeignKeyValidator",
+        "GtfsFareRuleDestinationIdForeignKeyValidator",
+        "GtfsFareRuleFareIdForeignKeyValidator",
+        "GtfsFareRuleOriginIdForeignKeyValidator",
+        "GtfsFareRuleRouteIdForeignKeyValidator",
+        "GtfsFareTransferRuleFareProductIdForeignKeyValidator",
+        "GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator",
+        "GtfsFareTransferRuleToLegGroupIdForeignKeyValidator",
+        "GtfsFrequencyTripIdForeignKeyValidator",
+        "GtfsPathwayFromStopIdForeignKeyValidator",
+        "GtfsPathwayToStopIdForeignKeyValidator",
+        "GtfsRouteNetworkNetworkIdForeignKeyValidator",
+        "GtfsRouteNetworkRouteIdForeignKeyValidator",
+        "GtfsStopAreaAreaIdForeignKeyValidator",
+        "GtfsStopAreaStopIdForeignKeyValidator",
+        "GtfsStopLevelIdForeignKeyValidator",
+        "GtfsStopParentStationForeignKeyValidator",
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimeLocationGroupIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "GtfsTransferFromRouteIdForeignKeyValidator",
+        "GtfsTransferFromStopIdForeignKeyValidator",
+        "GtfsTransferFromTripIdForeignKeyValidator",
+        "GtfsTransferToRouteIdForeignKeyValidator",
+        "GtfsTransferToStopIdForeignKeyValidator",
+        "GtfsTransferToTripIdForeignKeyValidator",
+        "GtfsTripMixedCaseValidator",
+        "GtfsTripShapeIdForeignKeyValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "InconsistentRouteTypeForInSeatTransferValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "PickupBookingRuleIdValidator",
+        "PickupDropOffTypeValidator",
+        "PickupDropOffWindowValidator",
+        "StopAccessValidator",
+        "StopTimeIncreasingDistanceValidator",
+        "StopTimesRecordValidator",
+        "StopTimesShapeDistTraveledPresenceValidator",
+        "TransferDistanceValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator",
+        "TripWithShapeDistTraveledButNoShapeDistancesValidator",
+        "UnusableStopInTripValidator"
+      ],
+      "notices": [
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "routes.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingAgency",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingRoute",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_file",
+          "sampleNotices": [
+            {
+              "filename": "feed_info.txt"
+            },
+            {
+              "filename": "shapes.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        }
+      ],
+      "parse_blocked": []
+    },
+    "plain": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "FareAttributeAgencyIdValidator",
+        "FareProductDefaultRiderCategoriesValidator",
+        "GtfsAttributionAgencyIdForeignKeyValidator",
+        "GtfsAttributionRouteIdForeignKeyValidator",
+        "GtfsAttributionTripIdForeignKeyValidator",
+        "GtfsFareAttributeAgencyIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleFromStopIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleToStopIdForeignKeyValidator",
+        "GtfsFareLegRuleFareProductIdForeignKeyValidator",
+        "GtfsFareLegRuleFromAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareLegRuleToAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareProductFareMediaIdForeignKeyValidator",
+        "GtfsFareProductRiderCategoryIdForeignKeyValidator",
+        "GtfsFareRuleContainsIdForeignKeyValidator",
+        "GtfsFareRuleDestinationIdForeignKeyValidator",
+        "GtfsFareRuleFareIdForeignKeyValidator",
+        "GtfsFareRuleOriginIdForeignKeyValidator",
+        "GtfsFareRuleRouteIdForeignKeyValidator",
+        "GtfsFareTransferRuleFareProductIdForeignKeyValidator",
+        "GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator",
+        "GtfsFareTransferRuleToLegGroupIdForeignKeyValidator",
+        "GtfsFrequencyTripIdForeignKeyValidator",
+        "GtfsPathwayFromStopIdForeignKeyValidator",
+        "GtfsPathwayToStopIdForeignKeyValidator",
+        "GtfsRouteNetworkNetworkIdForeignKeyValidator",
+        "GtfsRouteNetworkRouteIdForeignKeyValidator",
+        "GtfsStopAreaAreaIdForeignKeyValidator",
+        "GtfsStopAreaStopIdForeignKeyValidator",
+        "GtfsStopLevelIdForeignKeyValidator",
+        "GtfsStopParentStationForeignKeyValidator",
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimeLocationGroupIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "GtfsTransferFromRouteIdForeignKeyValidator",
+        "GtfsTransferFromStopIdForeignKeyValidator",
+        "GtfsTransferFromTripIdForeignKeyValidator",
+        "GtfsTransferToRouteIdForeignKeyValidator",
+        "GtfsTransferToStopIdForeignKeyValidator",
+        "GtfsTransferToTripIdForeignKeyValidator",
+        "GtfsTripMixedCaseValidator",
+        "GtfsTripShapeIdForeignKeyValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "InconsistentRouteTypeForInSeatTransferValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "PickupBookingRuleIdValidator",
+        "PickupDropOffTypeValidator",
+        "PickupDropOffWindowValidator",
+        "StopAccessValidator",
+        "StopTimeIncreasingDistanceValidator",
+        "StopTimesRecordValidator",
+        "StopTimesShapeDistTraveledPresenceValidator",
+        "TransferDistanceValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator",
+        "TripWithShapeDistTraveledButNoShapeDistancesValidator",
+        "UnusableStopInTripValidator"
+      ],
+      "notices": [
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "agency_id",
+              "childFilename": "routes.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingAgency",
+              "parentFieldName": "agency_id",
+              "parentFilename": "agency.txt"
+            },
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingRoute",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 2
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_file",
+          "sampleNotices": [
+            {
+              "filename": "feed_info.txt"
+            },
+            {
+              "filename": "shapes.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 2
+        }
+      ],
+      "parse_blocked": []
+    }
+  },
+  "parse_error": {
+    "input_sha256": "ec3e8538d68bac2234181970e30c386477c0cf43d3738ac199c1407d8560071e",
+    "instrumented": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "FareProductDefaultRiderCategoriesValidator",
+        "GtfsAttributionRouteIdForeignKeyValidator",
+        "GtfsAttributionTripIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleFromStopIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleToStopIdForeignKeyValidator",
+        "GtfsFareLegRuleFareProductIdForeignKeyValidator",
+        "GtfsFareLegRuleFromAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareLegRuleToAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareProductFareMediaIdForeignKeyValidator",
+        "GtfsFareProductRiderCategoryIdForeignKeyValidator",
+        "GtfsFareRuleContainsIdForeignKeyValidator",
+        "GtfsFareRuleDestinationIdForeignKeyValidator",
+        "GtfsFareRuleFareIdForeignKeyValidator",
+        "GtfsFareRuleOriginIdForeignKeyValidator",
+        "GtfsFareRuleRouteIdForeignKeyValidator",
+        "GtfsFareTransferRuleFareProductIdForeignKeyValidator",
+        "GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator",
+        "GtfsFareTransferRuleToLegGroupIdForeignKeyValidator",
+        "GtfsFrequencyTripIdForeignKeyValidator",
+        "GtfsPathwayFromStopIdForeignKeyValidator",
+        "GtfsPathwayToStopIdForeignKeyValidator",
+        "GtfsRouteNetworkNetworkIdForeignKeyValidator",
+        "GtfsRouteNetworkRouteIdForeignKeyValidator",
+        "GtfsStopAreaAreaIdForeignKeyValidator",
+        "GtfsStopAreaStopIdForeignKeyValidator",
+        "GtfsStopLevelIdForeignKeyValidator",
+        "GtfsStopParentStationForeignKeyValidator",
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimeLocationGroupIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "GtfsTransferFromRouteIdForeignKeyValidator",
+        "GtfsTransferFromStopIdForeignKeyValidator",
+        "GtfsTransferFromTripIdForeignKeyValidator",
+        "GtfsTransferToRouteIdForeignKeyValidator",
+        "GtfsTransferToStopIdForeignKeyValidator",
+        "GtfsTransferToTripIdForeignKeyValidator",
+        "GtfsTripMixedCaseValidator",
+        "GtfsTripShapeIdForeignKeyValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "InconsistentRouteTypeForInSeatTransferValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "PickupBookingRuleIdValidator",
+        "PickupDropOffTypeValidator",
+        "PickupDropOffWindowValidator",
+        "StopAccessValidator",
+        "StopTimeIncreasingDistanceValidator",
+        "StopTimesRecordValidator",
+        "StopTimesShapeDistTraveledPresenceValidator",
+        "TransferDistanceValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator",
+        "TripWithShapeDistTraveledButNoShapeDistancesValidator",
+        "UnusableStopInTripValidator"
+      ],
+      "notices": [
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingRoute",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "invalid_url",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "agency_url",
+              "fieldValue": "example.org",
+              "filename": "agency.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_file",
+          "sampleNotices": [
+            {
+              "filename": "feed_info.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        }
+      ],
+      "parse_blocked": [
+        "FareAttributeAgencyIdValidator",
+        "GtfsAttributionAgencyIdForeignKeyValidator",
+        "GtfsFareAttributeAgencyIdForeignKeyValidator",
+        "GtfsRouteAgencyIdForeignKeyValidator",
+        "LicenseValidator",
+        "MatchingFeedAndAgencyLangValidator",
+        "MissingShapesFileValidator",
+        "RouteAgencyIdValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UrlConsistencyValidator"
+      ]
+    },
+    "plain": {
+      "absent": [
+        "ContinuousPickupDropOffValidator",
+        "FareProductDefaultRiderCategoriesValidator",
+        "GtfsAttributionRouteIdForeignKeyValidator",
+        "GtfsAttributionTripIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleFromStopIdForeignKeyValidator",
+        "GtfsFareLegJoinRuleToStopIdForeignKeyValidator",
+        "GtfsFareLegRuleFareProductIdForeignKeyValidator",
+        "GtfsFareLegRuleFromAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleFromTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareLegRuleToAreaIdForeignKeyValidator",
+        "GtfsFareLegRuleToTimeframeGroupIdForeignKeyValidator",
+        "GtfsFareProductFareMediaIdForeignKeyValidator",
+        "GtfsFareProductRiderCategoryIdForeignKeyValidator",
+        "GtfsFareRuleContainsIdForeignKeyValidator",
+        "GtfsFareRuleDestinationIdForeignKeyValidator",
+        "GtfsFareRuleFareIdForeignKeyValidator",
+        "GtfsFareRuleOriginIdForeignKeyValidator",
+        "GtfsFareRuleRouteIdForeignKeyValidator",
+        "GtfsFareTransferRuleFareProductIdForeignKeyValidator",
+        "GtfsFareTransferRuleFromLegGroupIdForeignKeyValidator",
+        "GtfsFareTransferRuleToLegGroupIdForeignKeyValidator",
+        "GtfsFrequencyTripIdForeignKeyValidator",
+        "GtfsPathwayFromStopIdForeignKeyValidator",
+        "GtfsPathwayToStopIdForeignKeyValidator",
+        "GtfsRouteNetworkNetworkIdForeignKeyValidator",
+        "GtfsRouteNetworkRouteIdForeignKeyValidator",
+        "GtfsStopAreaAreaIdForeignKeyValidator",
+        "GtfsStopAreaStopIdForeignKeyValidator",
+        "GtfsStopLevelIdForeignKeyValidator",
+        "GtfsStopParentStationForeignKeyValidator",
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimeLocationGroupIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "GtfsTransferFromRouteIdForeignKeyValidator",
+        "GtfsTransferFromStopIdForeignKeyValidator",
+        "GtfsTransferFromTripIdForeignKeyValidator",
+        "GtfsTransferToRouteIdForeignKeyValidator",
+        "GtfsTransferToStopIdForeignKeyValidator",
+        "GtfsTransferToTripIdForeignKeyValidator",
+        "GtfsTripMixedCaseValidator",
+        "GtfsTripShapeIdForeignKeyValidator",
+        "InconsistentRouteTypeForBlockIdValidator",
+        "InconsistentRouteTypeForInSeatTransferValidator",
+        "LocationIdForeignKeyValidator",
+        "PathwayStopAccessValidator",
+        "PickupBookingRuleIdValidator",
+        "PickupDropOffTypeValidator",
+        "PickupDropOffWindowValidator",
+        "StopAccessValidator",
+        "StopTimeIncreasingDistanceValidator",
+        "StopTimesRecordValidator",
+        "StopTimesShapeDistTraveledPresenceValidator",
+        "TransferDistanceValidator",
+        "TransferWalkingSpeedValidator",
+        "TripShapeIdConditionalValidator",
+        "TripWithShapeDistTraveledButNoShapeDistancesValidator",
+        "UnusableStopInTripValidator"
+      ],
+      "notices": [
+        {
+          "code": "foreign_key_violation",
+          "sampleNotices": [
+            {
+              "childFieldName": "route_id",
+              "childFilename": "trips.txt",
+              "csvRowNumber": 2,
+              "fieldValue": "missingRoute",
+              "parentFieldName": "route_id",
+              "parentFilename": "routes.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "invalid_url",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "agency_url",
+              "fieldValue": "example.org",
+              "filename": "agency.txt"
+            }
+          ],
+          "severity": "ERROR",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_field",
+          "sampleNotices": [
+            {
+              "csvRowNumber": 2,
+              "fieldName": "trip_headsign",
+              "filename": "trips.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        },
+        {
+          "code": "missing_recommended_file",
+          "sampleNotices": [
+            {
+              "filename": "feed_info.txt"
+            }
+          ],
+          "severity": "WARNING",
+          "totalNotices": 1
+        }
+      ],
+      "parse_blocked": [
+        "FareAttributeAgencyIdValidator",
+        "GtfsAttributionAgencyIdForeignKeyValidator",
+        "GtfsFareAttributeAgencyIdForeignKeyValidator",
+        "GtfsRouteAgencyIdForeignKeyValidator",
+        "LicenseValidator",
+        "MatchingFeedAndAgencyLangValidator",
+        "MissingShapesFileValidator",
+        "RouteAgencyIdValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UrlConsistencyValidator"
+      ]
+    }
+  }
+}

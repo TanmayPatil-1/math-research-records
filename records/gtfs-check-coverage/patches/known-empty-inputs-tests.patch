@@ -1,0 +1,135 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/OptionalInputSkipTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/OptionalInputSkipTest.java
+new file mode 100644
+index 0000000..5e0a339
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/OptionalInputSkipTest.java
+@@ -0,0 +1,129 @@
++package org.mobilitydata.gtfsvalidator.validator;
++
++import static com.google.common.truth.Truth.assertThat;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.MULTI_FILE_VALIDATORS_WITH_ERROR;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.VALIDATORS_NO_NEED_TO_RUN;
++import static org.mobilitydata.gtfsvalidator.table.TableStatus.INVALID_HEADERS;
++import static org.mobilitydata.gtfsvalidator.table.TableStatus.MISSING_FILE;
++import static org.mobilitydata.gtfsvalidator.table.TableStatus.UNPARSABLE_ROWS;
++
++import com.google.common.collect.ArrayListMultimap;
++import com.google.common.collect.ImmutableList;
++import java.util.List;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.input.CountryCode;
++import org.mobilitydata.gtfsvalidator.table.GtfsAgencyTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsEntityContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFareAttributeTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason;
++import org.mobilitydata.gtfsvalidator.table.GtfsPathwayTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsStopTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsTransferTableDescriptor;
++import org.mobilitydata.gtfsvalidator.testing.LoadingHelper;
++
++public class OptionalInputSkipTest {
++  private static final List<Class<?>> PATHWAY_CHECKS =
++      ImmutableList.of(
++          PathwayEndpointTypeValidator.class,
++          PathwayDanglingGenericNodeValidator.class,
++          PathwayReachableLocationValidator.class,
++          PathwayStopAccessValidator.class,
++          MissingLevelIdValidator.class);
++
++  private void expect(
++      List<Class<?>> classes, SkippedValidatorReason reason, GtfsEntityContainer<?>... tables)
++      throws Exception {
++    var skips = ArrayListMultimap.<SkippedValidatorReason, Class<?>>create();
++    var context =
++        ValidationContext.builder().setCountryCode(CountryCode.forStringOrUnknown("US")).build();
++    var registry = ValidatorLoader.createForClasses(ImmutableList.copyOf(classes));
++    var feed = new GtfsFeedContainer(ImmutableList.copyOf(tables));
++    var selected =
++        new DefaultValidatorProvider(context, registry).createMultiFileValidators(feed, skips);
++    assertThat(selected).isEmpty();
++    assertThat(skips).hasSize(classes.size());
++    assertThat(skips.get(reason)).containsExactlyElementsIn(classes);
++  }
++
++  private GtfsEntityContainer<?> badStops() {
++    return new GtfsStopTableDescriptor().createContainerForInvalidStatus(UNPARSABLE_ROWS);
++  }
++
++  @Test
++  public void missingPathwaysCannotProduceAnEndpointNotice() throws Exception {
++    var pathways = new GtfsPathwayTableDescriptor().createContainerForInvalidStatus(MISSING_FILE);
++    expect(PATHWAY_CHECKS, VALIDATORS_NO_NEED_TO_RUN, pathways, badStops());
++  }
++
++  @Test
++  public void invalidPathwayRowsDoNotEstablishAbsence() throws Exception {
++    var pathways =
++        new GtfsPathwayTableDescriptor().createContainerForInvalidStatus(UNPARSABLE_ROWS);
++    expect(PATHWAY_CHECKS, MULTI_FILE_VALIDATORS_WITH_ERROR, pathways, badStops());
++  }
++
++  @Test
++  public void badPathwayHeaderDoesNotEstablishAbsence() throws Exception {
++    var pathways =
++        new GtfsPathwayTableDescriptor().createContainerForInvalidStatus(INVALID_HEADERS);
++    expect(PATHWAY_CHECKS, MULTI_FILE_VALIDATORS_WITH_ERROR, pathways, badStops());
++  }
++
++  @Test
++  public void existingPathwayWithBadStopsStillNeedsChecking() throws Exception {
++    var pathways =
++        new LoadingHelper()
++            .load(
++                new GtfsPathwayTableDescriptor(),
++                "pathway_id,from_stop_id,to_stop_id,pathway_mode,is_bidirectional",
++                "P,A,B,1,1");
++    assertThat(pathways.isParsedSuccessfully()).isTrue();
++    expect(PATHWAY_CHECKS, MULTI_FILE_VALIDATORS_WITH_ERROR, pathways, badStops());
++  }
++
++  @Test
++  public void missingFareDataDoesNotDependOnBadAgencyRows() throws Exception {
++    var agency = new GtfsAgencyTableDescriptor().createContainerForInvalidStatus(UNPARSABLE_ROWS);
++    var fares =
++        new GtfsFareAttributeTableDescriptor().createContainerForInvalidStatus(MISSING_FILE);
++    expect(List.of(FareAttributeAgencyIdValidator.class), VALIDATORS_NO_NEED_TO_RUN, fares, agency);
++  }
++
++  @Test
++  public void missingTransferTimeColumnRulesOutWalkingSpeedOnly() throws Exception {
++    var transfers =
++        new LoadingHelper()
++            .load(
++                new GtfsTransferTableDescriptor(),
++                "from_stop_id,to_stop_id,transfer_type",
++                "X,Y,0");
++    assertThat(transfers.isParsedSuccessfully()).isTrue();
++    expect(
++        List.of(TransferWalkingSpeedValidator.class),
++        VALIDATORS_NO_NEED_TO_RUN,
++        transfers,
++        badStops());
++    expect(
++        List.of(TransferDistanceValidator.class),
++        MULTI_FILE_VALIDATORS_WITH_ERROR,
++        transfers,
++        badStops());
++  }
++
++  @Test
++  public void timedTransferWithBadStopsStillNeedsChecking() throws Exception {
++    var transfers =
++        new LoadingHelper()
++            .load(
++                new GtfsTransferTableDescriptor(),
++                "from_stop_id,to_stop_id,transfer_type,min_transfer_time",
++                "X,Y,2,30");
++    assertThat(transfers.isParsedSuccessfully()).isTrue();
++    expect(
++        List.of(TransferWalkingSpeedValidator.class, TransferDistanceValidator.class),
++        MULTI_FILE_VALIDATORS_WITH_ERROR,
++        transfers,
++        badStops());
++  }
++}

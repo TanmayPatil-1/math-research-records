@@ -1,0 +1,32 @@
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/CsvFileLoader.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/CsvFileLoader.java
+@@ -30,7 +30,7 @@
+ /** This class loads csv files specifically. */
+ public final class CsvFileLoader extends TableLoader {
+ 
+-  private CsvFileLoader() {}
++  CsvFileLoader() {}
+ 
+   // Create the singleton and add a method to obtain it
+   private static final CsvFileLoader INSTANCE = new CsvFileLoader();
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFileDescriptor.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFileDescriptor.java
+@@ -38,6 +38,7 @@
+    */
+   @NonNull
+   public TableLoader getTableLoader() {
+-    return CsvFileLoader.getInstance();
++    // The skip recorder is mutable and belongs to this load only.
++    return new CsvFileLoader();
+   }
+ }
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFeedLoader.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFeedLoader.java
+@@ -170,6 +170,7 @@
+     tableContainers.ensureCapacity(tableDescriptors.size());
+     for (GtfsFileDescriptor<?> tableDescriptor : remainingDescriptors.values()) {
+       TableLoader tableLoader = tableDescriptor.getTableLoader();
++      tableLoader.setSkippedValidators(skippedValidators);
+       tableContainers.add(
+           tableLoader.loadMissingFile(tableDescriptor, validatorProvider, noticeContainer));
+     }

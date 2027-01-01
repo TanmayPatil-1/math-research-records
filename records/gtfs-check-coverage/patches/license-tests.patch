@@ -1,0 +1,208 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LicenseDependencyTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LicenseDependencyTest.java
+new file mode 100644
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/LicenseDependencyTest.java
+@@ -0,0 +1,203 @@
++package org.mobilitydata.gtfsvalidator.validator;
++
++import static com.google.common.truth.Truth.assertThat;
++import static java.nio.charset.StandardCharsets.UTF_8;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.MULTI_FILE_VALIDATORS_WITH_ERROR;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.VALIDATORS_NO_NEED_TO_RUN;
++
++import com.google.common.collect.ArrayListMultimap;
++import com.google.common.collect.ImmutableList;
++import com.google.common.collect.ImmutableMap;
++import com.google.common.collect.ImmutableSet;
++import java.io.ByteArrayInputStream;
++import java.io.InputStream;
++import java.util.List;
++import java.util.Optional;
++import javax.inject.Inject;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.input.CountryCode;
++import org.mobilitydata.gtfsvalidator.input.GtfsInput;
++import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
++import org.mobilitydata.gtfsvalidator.notice.ValidationNotice;
++import org.mobilitydata.gtfsvalidator.table.GtfsEntityContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason;
++import org.mobilitydata.gtfsvalidator.table.GtfsLicenseTableContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsLicenseTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsPathwayTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsRouteTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsStopTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.TableStatus;
++import org.mobilitydata.gtfsvalidator.testing.LoadingHelper;
++
++public class LicenseDependencyTest {
++  private static final String COLUMNS = "licensed_table_name,license_spdx_id,custom_license_url\n";
++  private static final String INVALID = "routes,Not-A-License,\n";
++  private final GtfsFeedLoader loader =
++      new GtfsFeedLoader(
++          ImmutableList.of(
++              GtfsLicenseTableDescriptor.class,
++              GtfsStopTableDescriptor.class,
++              GtfsRouteTableDescriptor.class,
++              GtfsPathwayTableDescriptor.class));
++
++  private static class WholeFeedCheck extends FileValidator {
++    @Inject
++    WholeFeedCheck(GtfsFeedContainer feed) {}
++
++    @Override
++    public void validate(NoticeContainer notices) {}
++  }
++
++  private static DefaultValidatorProvider provider(Class<?>... classes) throws Exception {
++    var registry = ValidatorLoader.createForClasses(ImmutableList.copyOf(classes));
++    assertThat(registry.getMultiFileValidators()).contains(LicenseValidator.class);
++    var context =
++        ValidationContext.builder().setCountryCode(CountryCode.forStringOrUnknown("US")).build();
++    return new DefaultValidatorProvider(context, registry);
++  }
++
++  private NoticeContainer run(String rows, String latitude) throws Exception {
++    var files =
++        ImmutableMap.<String, String>builder()
++            .put("routes.txt", "route_id,route_short_name,route_type\nR,7,3\n")
++            .put(
++                "stops.txt",
++                "stop_id,stop_name,stop_lat,stop_lon\nB,Park," + latitude + ",-71.1\n");
++    if (rows != null) {
++      files.put("licenses.txt", COLUMNS + rows);
++    }
++    var contents = files.buildOrThrow();
++    var input =
++        new GtfsInput() {
++          @Override
++          public ImmutableSet<String> getFilenames() {
++            return contents.keySet();
++          }
++
++          @Override
++          public InputStream getFile(String name) {
++            return new ByteArrayInputStream(contents.get(name).getBytes(UTF_8));
++          }
++
++          @Override
++          public void close() {}
++        };
++    var notices = new NoticeContainer();
++    loader.setNumThreads(1);
++    try (input) {
++      loader.loadAndValidate(
++          input, provider(LicenseValidator.class, WholeFeedCheck.class), notices);
++    }
++    assertThat(notices.getSystemErrors()).isEmpty();
++    return notices;
++  }
++
++  private static List<String> codes(NoticeContainer notices) {
++    return notices.getValidationNotices().stream().map(ValidationNotice::getCode).toList();
++  }
++
++  @Test
++  public void unrelatedStopFailureStillReportsInvalidSpdx() throws Exception {
++    var notices = run(INVALID, "oops");
++    assertThat(codes(notices)).containsExactly("invalid_float", "invalid_license_spdx_id");
++    assertThat(loader.getSkippedValidators().get(MULTI_FILE_VALIDATORS_WITH_ERROR))
++        .containsExactly(WholeFeedCheck.class);
++  }
++
++  @Test
++  public void aFailedReferencedTableStillHasAKnownName() throws Exception {
++    assertThat(codes(run("STOPS,Not-A-License,\n", "oops")))
++        .containsExactly("invalid_float", "invalid_license_spdx_id");
++  }
++
++  @Test
++  public void absentSupportedTableAndGeoJsonAliasStayKnown() throws Exception {
++    assertThat(codes(run("pathways,MIT,\nLOCATIONS.GEOJSON,MIT,\n", "oops")))
++        .containsExactly("invalid_float");
++    assertThat(loader.getSkippedValidators().get(MULTI_FILE_VALIDATORS_WITH_ERROR))
++        .containsExactly(WholeFeedCheck.class);
++  }
++
++  @Test
++  public void unsupportedTableStillWarnsOnPartialFeed() throws Exception {
++    assertThat(codes(run("vendor_extension,MIT,\n", "oops")))
++        .containsExactly("invalid_float", "licenses_unknown_table_name");
++  }
++
++  @Test
++  public void badLicenseRowStillBlocksAllLicenseChecks() throws Exception {
++    assertThat(codes(run(INVALID + "trips,,not-a-url\n", "42.3"))).containsExactly("invalid_url");
++    assertThat(loader.getSkippedValidators().get(MULTI_FILE_VALIDATORS_WITH_ERROR))
++        .containsExactly(WholeFeedCheck.class, LicenseValidator.class);
++  }
++
++  @Test
++  public void bothTablesCanFailAtOnce() throws Exception {
++    assertThat(codes(run(INVALID + "trips,,not-a-url\n", "oops")))
++        .containsExactly("invalid_float", "invalid_url");
++    assertThat(loader.getSkippedValidators().get(MULTI_FILE_VALIDATORS_WITH_ERROR))
++        .containsExactly(WholeFeedCheck.class, LicenseValidator.class);
++  }
++
++  @Test
++  public void cleanFeedRemainsClean() throws Exception {
++    assertThat(codes(run("routes,MIT,\n", "42.3"))).isEmpty();
++    assertThat(loader.getSkippedValidators().get(MULTI_FILE_VALIDATORS_WITH_ERROR)).isEmpty();
++  }
++
++  @Test
++  public void missingOptionalFileHasNoLicenseError() throws Exception {
++    assertThat(codes(run(null, "42.3"))).isEmpty();
++    assertThat(loader.getSkippedValidators().get(MULTI_FILE_VALIDATORS_WITH_ERROR)).isEmpty();
++  }
++
++  @Test
++  public void lookupPreservesTheCustomFeedsOwnNames() throws Exception {
++    GtfsLicenseTableContainer licenses =
++        new LoadingHelper()
++            .load(
++                new GtfsLicenseTableDescriptor(),
++                "licensed_table_name,license_spdx_id",
++                "custom_table,MIT",
++                "routes,MIT");
++    var badStops =
++        new GtfsStopTableDescriptor().createContainerForInvalidStatus(TableStatus.UNPARSABLE_ROWS);
++    var customFeed =
++        new GtfsFeedContainer(ImmutableList.of(licenses, badStops)) {
++          @Override
++          public <T extends GtfsEntityContainer<?>> Optional<T> getTableForFilename(
++              String filename) {
++            return super.getTableForFilename(
++                filename.equals("custom_table.txt") ? "stops.txt" : filename);
++          }
++        };
++    var skipped = ArrayListMultimap.<SkippedValidatorReason, Class<?>>create();
++    var checks = provider(LicenseValidator.class).createMultiFileValidators(customFeed, skipped);
++    assertThat(checks).hasSize(1);
++    var notices = new NoticeContainer();
++    checks.get(0).validate(notices);
++    assertThat(codes(notices)).containsExactly("licenses_unknown_table_name");
++    var fields = notices.getValidationNotices().get(0).toJsonTree().getAsJsonObject();
++    assertThat(fields.get("fieldValue").getAsString()).isEqualTo("routes");
++  }
++
++  @Test
++  public void unregisteredLicenseDescriptorDoesNotSelectANullTable() throws Exception {
++    var customFeed = new GtfsFeedContainer(ImmutableList.of());
++    var skipped = ArrayListMultimap.<SkippedValidatorReason, Class<?>>create();
++    assertThat(provider(LicenseValidator.class).createMultiFileValidators(customFeed, skipped))
++        .isEmpty();
++    assertThat(skipped.get(VALIDATORS_NO_NEED_TO_RUN)).containsExactly(LicenseValidator.class);
++  }
++
++  @Test
++  public void packageConstructorIsUnambiguousForNull() throws Exception {
++    GtfsLicenseTableContainer licenses =
++        new LoadingHelper().load(new GtfsLicenseTableDescriptor(), "license_spdx_id", "MIT");
++    var notices = new NoticeContainer();
++    new LicenseValidator(licenses, null).validate(notices);
++    assertThat(codes(notices)).isEmpty();
++  }
++}

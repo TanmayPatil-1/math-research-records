@@ -1,0 +1,7517 @@
+{
+  "jbda-mizuhotown-DemandResponsiveTransport": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          14
+        ],
+        [
+          "unexpected_enum_value",
+          "WARNING",
+          1
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "2055cd8cda921f70a715b318c87a5d28a02b6c0369141a7a0e582327a14357db",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          14
+        ],
+        [
+          "unexpected_enum_value",
+          "WARNING",
+          1
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "2055cd8cda921f70a715b318c87a5d28a02b6c0369141a7a0e582327a14357db",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-1087": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "4"
+      ],
+      "notices_sha256": "336be2cafa8d5042b986a73b2c4278e21bdef53009d143771cbf9799c1315863",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "4"
+      ],
+      "notices_sha256": "336be2cafa8d5042b986a73b2c4278e21bdef53009d143771cbf9799c1315863",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-1141": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "9f69b531393fa4ec32c81ebd6e2254151e5288df51f335be03001c14d40c1639",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "9f69b531393fa4ec32c81ebd6e2254151e5288df51f335be03001c14d40c1639",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-1195": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "49a9ada41b4142c1d54350df5c4f30c7eecd3f323a631a66eafa482e286a2c25",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "49a9ada41b4142c1d54350df5c4f30c7eecd3f323a631a66eafa482e286a2c25",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-1232": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          19
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "route_color_contrast",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          17
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          52
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "484c8d665b12da747dc9e8ad62cbb7fc813f58371500eedc4614e5a5e2d4897e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          19
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "route_color_contrast",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          17
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          52
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "484c8d665b12da747dc9e8ad62cbb7fc813f58371500eedc4614e5a5e2d4897e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2037": {
+    "baseline": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          17
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "19"
+      ],
+      "notices_sha256": "fa084c31e16d040315c57de06e0b2ba31119e6faf2f0fe265ad2fff388459c95",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          17
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "19"
+      ],
+      "notices_sha256": "fa084c31e16d040315c57de06e0b2ba31119e6faf2f0fe265ad2fff388459c95",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2038": {
+    "baseline": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          6
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          6
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "6"
+      ],
+      "notices_sha256": "48858e58534586751c6383145c921dd394f750d8d1d6d78798889671f04fa243",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          6
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          6
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "6"
+      ],
+      "notices_sha256": "48858e58534586751c6383145c921dd394f750d8d1d6d78798889671f04fa243",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2039": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          60
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          5
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          64
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "6"
+      ],
+      "notices_sha256": "8e4e12972254e48cfbc46467ab6bb173b79836c70c09ed45dbd5be5b47c326d4",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          60
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          5
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          64
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "6"
+      ],
+      "notices_sha256": "8e4e12972254e48cfbc46467ab6bb173b79836c70c09ed45dbd5be5b47c326d4",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2041": {
+    "baseline": {
+      "counts": [
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          82
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "18"
+      ],
+      "notices_sha256": "897e9a38869320a3dd4be8c87665adb732bc7a4142289007c58a08fff1db4c8d",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          82
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "18"
+      ],
+      "notices_sha256": "897e9a38869320a3dd4be8c87665adb732bc7a4142289007c58a08fff1db4c8d",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2042": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          71
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          8
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          5
+        ],
+        [
+          "trip_coverage_not_active_for_next7_days",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "28d3ee6ce85ca36e73eebb91df3ef2f959ea9c20cf4de722d1ada195f883ea67",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          71
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          8
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          5
+        ],
+        [
+          "trip_coverage_not_active_for_next7_days",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "28d3ee6ce85ca36e73eebb91df3ef2f959ea9c20cf4de722d1ada195f883ea67",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2043": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "f78816b423235c7197c46e9976a8171c6a4d673cc28a89ba9bbe77ce335f1ca9",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "f78816b423235c7197c46e9976a8171c6a4d673cc28a89ba9bbe77ce335f1ca9",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2044": {
+    "baseline": {
+      "counts": [
+        [
+          "feed_valid_beyond_total_service_window",
+          "INFO",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          12
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          12
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "22"
+      ],
+      "notices_sha256": "85d103c8e5eac93b309637ae0218fe40b6d977ed914b834ed475bdc659d0bfdd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "feed_valid_beyond_total_service_window",
+          "INFO",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          12
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          12
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "22"
+      ],
+      "notices_sha256": "85d103c8e5eac93b309637ae0218fe40b6d977ed914b834ed475bdc659d0bfdd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2045": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          100
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "0e4623c91cb358034757ac6e83fbdaed6edef4c12f941ff83e2e2a96423ff6d3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          100
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "0e4623c91cb358034757ac6e83fbdaed6edef4c12f941ff83e2e2a96423ff6d3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2046": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "ea33d179014ee69ade41fcc1cc16e867d6a819f85b4f186e7bbcd59ee5954e77",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "ea33d179014ee69ade41fcc1cc16e867d6a819f85b4f186e7bbcd59ee5954e77",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2047": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          5
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          288
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          14
+        ],
+        [
+          "trip_coverage_not_active_for_next7_days",
+          "WARNING",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          48
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "40"
+      ],
+      "notices_sha256": "728b6bf41aa5acca3e8157e69c836d5ab9d91062a9bdacda8c93f8451c6ddaa1",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          5
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          288
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          14
+        ],
+        [
+          "trip_coverage_not_active_for_next7_days",
+          "WARNING",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          48
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "40"
+      ],
+      "notices_sha256": "728b6bf41aa5acca3e8157e69c836d5ab9d91062a9bdacda8c93f8451c6ddaa1",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2048": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "fbe87ee9510e5f9bd4a8cd509b0709e6c1a077ef3973ac5bdddb6436cd6390d9",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "fbe87ee9510e5f9bd4a8cd509b0709e6c1a077ef3973ac5bdddb6436cd6390d9",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2049": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "ae501a879c6d39f4d213acf082bc219859fb42157cbae6bd73a26ff8e58299b4",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "ae501a879c6d39f4d213acf082bc219859fb42157cbae6bd73a26ff8e58299b4",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2050": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          11
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          180
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          12
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          14
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "9"
+      ],
+      "notices_sha256": "fc621c6ea4dae495ec14ebb077a0fc997e811bd6033a6029bc3fb9bf96eaeab1",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          11
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          180
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          12
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          14
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "9"
+      ],
+      "notices_sha256": "fc621c6ea4dae495ec14ebb077a0fc997e811bd6033a6029bc3fb9bf96eaeab1",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2051": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          161
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          3
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          15
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          138
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "3e1b15b6680895da0e4aa8cdfb63c3af56c57d7217a06f7a888891f07627c11b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          161
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          3
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          15
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          138
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "3e1b15b6680895da0e4aa8cdfb63c3af56c57d7217a06f7a888891f07627c11b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2052": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          9
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "4"
+      ],
+      "notices_sha256": "eb54df49360170a621b3bdf81befdd4c04badba6ab8f83d3cfeb6deff92dfe4b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          9
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "4"
+      ],
+      "notices_sha256": "eb54df49360170a621b3bdf81befdd4c04badba6ab8f83d3cfeb6deff92dfe4b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2053": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          3
+        ],
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          6
+        ],
+        [
+          "route_short_name_too_long",
+          "WARNING",
+          9
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          64
+        ],
+        [
+          "unexpected_enum_value",
+          "WARNING",
+          12
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          1
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "4bf3303c6fd34b03cf772a291c15001abbf77bfe4319a9ebf1ceebe248ad212e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          3
+        ],
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          6
+        ],
+        [
+          "route_short_name_too_long",
+          "WARNING",
+          9
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          64
+        ],
+        [
+          "unexpected_enum_value",
+          "WARNING",
+          12
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          1
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "4bf3303c6fd34b03cf772a291c15001abbf77bfe4319a9ebf1ceebe248ad212e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2156": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "d398876bf6caf73caec1168273f590f97896407c84d2d6480cfce897b20a3979",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "d398876bf6caf73caec1168273f590f97896407c84d2d6480cfce897b20a3979",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2157": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          21
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "5b2cfadf73413744075e3c161fcca9c8c4de7e3434d25aca7ee24feac6fbe8cd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          21
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "5b2cfadf73413744075e3c161fcca9c8c4de7e3434d25aca7ee24feac6fbe8cd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2161": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "f4cf87ed88240611ae5b85fafe28fe91fc648cebfb29423c05598ce45fa81ae0",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "f4cf87ed88240611ae5b85fafe28fe91fc648cebfb29423c05598ce45fa81ae0",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2169": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          8
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "9"
+      ],
+      "notices_sha256": "d31b95e61683c5fb497e1ade11f994b5c87fdbbb2d12d235c20d7cf72b0efe75",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          8
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "9"
+      ],
+      "notices_sha256": "d31b95e61683c5fb497e1ade11f994b5c87fdbbb2d12d235c20d7cf72b0efe75",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2170": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "1a464f9b704ce16192c90d46ad8727d728e9d30c6fc5ff85139846327c43189b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "1a464f9b704ce16192c90d46ad8727d728e9d30c6fc5ff85139846327c43189b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2171": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "2e9e2cdcb391b9ff17206d360399c629f3421ef7dcd7c2db86909cc36a2030b5",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "2e9e2cdcb391b9ff17206d360399c629f3421ef7dcd7c2db86909cc36a2030b5",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2172": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          100
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "56cbfa5e5ee46feb9d69ff31a70354a88c2a5f136ccaa38509f7738aff68c52b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          100
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "56cbfa5e5ee46feb9d69ff31a70354a88c2a5f136ccaa38509f7738aff68c52b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2173": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "c68e5a661eb49abfdf2c51f2f3a8bef4680c480f5c16e1faf9da6ca48a595814",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "c68e5a661eb49abfdf2c51f2f3a8bef4680c480f5c16e1faf9da6ca48a595814",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2174": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "0dadff5f3a9b2a2cf2d9a26237bfbc2c47e4b4eb2c4c562f5b20b1f064b7cf6b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "0dadff5f3a9b2a2cf2d9a26237bfbc2c47e4b4eb2c4c562f5b20b1f064b7cf6b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2175": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "069980cfc2bcbdb1896b2dff791a224e190a082a6b5dc844c0e3bc8d8b8a977e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "069980cfc2bcbdb1896b2dff791a224e190a082a6b5dc844c0e3bc8d8b8a977e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2178": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          8
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          5
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "d1de1a80ea9d6abd725bec6607debf7d7c69d861e60d65eb981876d3a7f0c303",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          8
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          5
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "d1de1a80ea9d6abd725bec6607debf7d7c69d861e60d65eb981876d3a7f0c303",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2179": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          7
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          218
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "97b20dc46495437e8727d7bcb9bb9712d0dbb032d1172fed460c629889ebd8c3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          7
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          218
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "97b20dc46495437e8727d7bcb9bb9712d0dbb032d1172fed460c629889ebd8c3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2180": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "569c29d2d2ac9360422dca6028390c36e51bb5a4511267eeb043101bbbc27b9b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "569c29d2d2ac9360422dca6028390c36e51bb5a4511267eeb043101bbbc27b9b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2181": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          122
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          24
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "ca63edabaa3be5bddb91dd148058cad622449f9268579b6c6c1417ada3801c61",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          122
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          24
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "ca63edabaa3be5bddb91dd148058cad622449f9268579b6c6c1417ada3801c61",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2182": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "9558c4bd1a732f57321ebaadebaf7fb5999b5db839c0263b8278dc1263b809fa",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "9558c4bd1a732f57321ebaadebaf7fb5999b5db839c0263b8278dc1263b809fa",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2184": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "8a7fe496b25bd1f192a01afbeb90a0db1c658c76fa3adbbda96caffe6bbba205",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "8a7fe496b25bd1f192a01afbeb90a0db1c658c76fa3adbbda96caffe6bbba205",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2185": {
+    "baseline": {
+      "counts": [
+        [
+          "invalid_geometry",
+          "ERROR",
+          2
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          31
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "2128e6e3042dc4a2b1cc1717237e2fec370986d8ebe8fb8150e8d8ad1fcccc9a",
+      "partial_in_log": [],
+      "skipped_in_log": [
+        "LicenseValidator",
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "invalid_geometry",
+          "ERROR",
+          2
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          31
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "2128e6e3042dc4a2b1cc1717237e2fec370986d8ebe8fb8150e8d8ad1fcccc9a",
+      "partial_in_log": [],
+      "skippedNoticeCodesByValidator": {
+        "LocationIdForeignKeyValidator": [
+          "foreign_key_violation"
+        ],
+        "MissingShapesFileValidator": [
+          "missing_recommended_file"
+        ],
+        "MissingStopsFileValidator": [
+          "missing_required_file"
+        ],
+        "OverlappingPickupDropOffZoneValidator": [
+          "overlapping_zone_and_pickup_drop_off_window"
+        ],
+        "UniqueGeographyIdValidator": [
+          "duplicate_geography_id"
+        ]
+      },
+      "skipped_in_log": [
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2187": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          14
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "8e9db140360b2b6ef3bb07e365cdd0b789e95ea7e91b11f6493c342f5c7c5e7b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          14
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "8e9db140360b2b6ef3bb07e365cdd0b789e95ea7e91b11f6493c342f5c7c5e7b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2188": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          4
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          6
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "18e3052f0befd8159e7a47aaefe38167abf1a77375b61ca86af0e465d0a7c89c",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          4
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          6
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "7"
+      ],
+      "notices_sha256": "18e3052f0befd8159e7a47aaefe38167abf1a77375b61ca86af0e465d0a7c89c",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2288": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "45f382013e8041f29da883667c08d3fa897cd88601f4294cc3df17017de247ee",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "45f382013e8041f29da883667c08d3fa897cd88601f4294cc3df17017de247ee",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2290": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "502de38bf69f2fad28674a624a24a2c648194b2a4b07aa9e02a41d1530f1cbbc",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "502de38bf69f2fad28674a624a24a2c648194b2a4b07aa9e02a41d1530f1cbbc",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2291": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "50af66306d36bc49155e130c88415921f7c22dad0f8a75c1d42701cd62daeab4",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "50af66306d36bc49155e130c88415921f7c22dad0f8a75c1d42701cd62daeab4",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2292": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "9d4f5f2e0732019ef86e06bfd261113c530c2aef54c8013c80be94b838effa90",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "9d4f5f2e0732019ef86e06bfd261113c530c2aef54c8013c80be94b838effa90",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2293": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "bfcdeab7a5efd42e3da1b74a2df5417b8c737320a0e92cef698bd52c25a7a40f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "bfcdeab7a5efd42e3da1b74a2df5417b8c737320a0e92cef698bd52c25a7a40f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2294": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "f347a4f2e7a24d8e2de302d89f794fec81fcceda25e5e8482956c93b4d449ace",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "f347a4f2e7a24d8e2de302d89f794fec81fcceda25e5e8482956c93b4d449ace",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2306": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          14
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          7
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "12"
+      ],
+      "notices_sha256": "494f82422c9a9971b9d63c0545a95cc5c34efaa242ed108af421a8712cf25bcd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          14
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          7
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "12"
+      ],
+      "notices_sha256": "494f82422c9a9971b9d63c0545a95cc5c34efaa242ed108af421a8712cf25bcd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2411": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "d30edd4c0b9c9a70630719540a03e23c46a2adf0c3aaf79b25ad2730eed4f648",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "d30edd4c0b9c9a70630719540a03e23c46a2adf0c3aaf79b25ad2730eed4f648",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2434": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          5
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "0abfb6c3dbd536b02c25584ba357fb04e5c87fde58636d32954ea06a5b57eb11",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          5
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "0abfb6c3dbd536b02c25584ba357fb04e5c87fde58636d32954ea06a5b57eb11",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2435": {
+    "baseline": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "07683a46c835aabd2e4fcb54743cc221297c5ac59c1b4da528f631c41ec3dc85",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "07683a46c835aabd2e4fcb54743cc221297c5ac59c1b4da528f631c41ec3dc85",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2436": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "b1f04d41327c36cac139fba52e8f383d3a4020228ea7fddac52608727af8a91e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "b1f04d41327c36cac139fba52e8f383d3a4020228ea7fddac52608727af8a91e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2437": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "8c154a4efe9281a1eebfb14de74d45c4741396dfc772dd805b98b920afc9dc00",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "8c154a4efe9281a1eebfb14de74d45c4741396dfc772dd805b98b920afc9dc00",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2438": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          326
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "e7508e3dd718d4f7c8df3bfcafe93a1431ba0fb91ba7c726855f53fe74668fd3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          326
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "e7508e3dd718d4f7c8df3bfcafe93a1431ba0fb91ba7c726855f53fe74668fd3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2439": {
+    "baseline": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          125
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "36"
+      ],
+      "notices_sha256": "a8f6e6d8669eb9ce010fc87a982c6d04bc6461372bed41f0e85da69b31551314",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          3
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          125
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "36"
+      ],
+      "notices_sha256": "a8f6e6d8669eb9ce010fc87a982c6d04bc6461372bed41f0e85da69b31551314",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2440": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          22
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          5
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "7e89600683a1d168c4ba2580c9fbf48cd63778d025b22783a2166cf78cfd1ca5",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          22
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          3
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          5
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "7e89600683a1d168c4ba2580c9fbf48cd63778d025b22783a2166cf78cfd1ca5",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2441": {
+    "baseline": {
+      "counts": [
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          94
+        ],
+        [
+          "fast_travel_between_far_stops",
+          "WARNING",
+          1
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          104
+        ],
+        [
+          "route_color_contrast",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          289
+        ],
+        [
+          "too_many_consecutive_stop_times_with_same_time",
+          "INFO",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          15
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          6
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "295064eb852c4bc775edb1623494b29eac68a8728b28f19684568ddaa2d9622b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          94
+        ],
+        [
+          "fast_travel_between_far_stops",
+          "WARNING",
+          1
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          104
+        ],
+        [
+          "route_color_contrast",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          289
+        ],
+        [
+          "too_many_consecutive_stop_times_with_same_time",
+          "INFO",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          15
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          6
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "295064eb852c4bc775edb1623494b29eac68a8728b28f19684568ddaa2d9622b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2442": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          62
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          11
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "16"
+      ],
+      "notices_sha256": "6d851e46a16e9403977daf71c7fa53b527f0496178ce7f2332b9678a2836664e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          62
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          11
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "16"
+      ],
+      "notices_sha256": "6d851e46a16e9403977daf71c7fa53b527f0496178ce7f2332b9678a2836664e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2443": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          6
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          6
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          10
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "0c6364c2647d9b9e5aad8669e925ee073caca9847a0e988ce9a72f7c1131811a",
+      "partial_in_log": [],
+      "skipped_in_log": [
+        "LicenseValidator",
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          6
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          6
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          10
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "129"
+      ],
+      "notices_sha256": "0c6364c2647d9b9e5aad8669e925ee073caca9847a0e988ce9a72f7c1131811a",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2444": {
+    "baseline": {
+      "counts": [
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          5
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          8
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          66
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          21
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          11
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "266"
+      ],
+      "notices_sha256": "6dd4b6730e64ef7d658e1d59cf8e757df5517deffdbdd25d32bfcfa36946fa26",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          5
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          8
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          66
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          21
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          11
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "266"
+      ],
+      "notices_sha256": "6dd4b6730e64ef7d658e1d59cf8e757df5517deffdbdd25d32bfcfa36946fa26",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2445": {
+    "baseline": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          4
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          4
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          64
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          10
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          30
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          19
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "206"
+      ],
+      "notices_sha256": "52047d09e743831087e85418f73bdc82426b87d881063a6be1998c82760e0ed6",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          4
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          4
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          64
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          10
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          30
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          19
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "206"
+      ],
+      "notices_sha256": "52047d09e743831087e85418f73bdc82426b87d881063a6be1998c82760e0ed6",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2446": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "duplicate_trips",
+          "WARNING",
+          1
+        ],
+        [
+          "feed_expiration_date30_days",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          20
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          7
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          92
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          2
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          31
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          35
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "74"
+      ],
+      "notices_sha256": "00606c7d08b3b12c27b7a5ac0eb1e42731d852aaba16682874dc0f7b5ffcadd6",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "duplicate_trips",
+          "WARNING",
+          1
+        ],
+        [
+          "feed_expiration_date30_days",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          20
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          7
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          92
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          2
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          31
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          35
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "74"
+      ],
+      "notices_sha256": "00606c7d08b3b12c27b7a5ac0eb1e42731d852aaba16682874dc0f7b5ffcadd6",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2447": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          27
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          16
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          6
+        ],
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          592
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          209
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          9
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          37
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "80"
+      ],
+      "notices_sha256": "9b38560b14d468b55b9365c91e05df009c2766bd18fec6f7edf3327b53e20627",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          27
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          16
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          6
+        ],
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          592
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          209
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          9
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          37
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "80"
+      ],
+      "notices_sha256": "9b38560b14d468b55b9365c91e05df009c2766bd18fec6f7edf3327b53e20627",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2448": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          13
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          87
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          6
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          10
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "142"
+      ],
+      "notices_sha256": "365bfbb100d960734845772f995d56f0ac799f38a1b796e5f200d16832ea6d9f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          13
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          87
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          6
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          10
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "142"
+      ],
+      "notices_sha256": "365bfbb100d960734845772f995d56f0ac799f38a1b796e5f200d16832ea6d9f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2741": {
+    "baseline": {
+      "counts": [
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          8
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          38
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          17
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "42"
+      ],
+      "notices_sha256": "fd3b8afad34ba001b9bfb92e299d5cf37d6afe70886699c837ec041f4a947fb2",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          8
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          38
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          17
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "42"
+      ],
+      "notices_sha256": "fd3b8afad34ba001b9bfb92e299d5cf37d6afe70886699c837ec041f4a947fb2",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2831": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          56
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          146
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          6
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          41
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          22
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "107"
+      ],
+      "notices_sha256": "d6ab3022dcde0fff468ecd8c0456ba3623684936ae75e4ed3a1d78d27f7a6eb7",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          2
+        ],
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          56
+        ],
+        [
+          "invalid_pickup_drop_off_window",
+          "ERROR",
+          4
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          146
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          6
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          41
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          22
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "107"
+      ],
+      "notices_sha256": "d6ab3022dcde0fff468ecd8c0456ba3623684936ae75e4ed3a1d78d27f7a6eb7",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2859": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          86
+        ],
+        [
+          "route_color_contrast",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          26
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "109"
+      ],
+      "notices_sha256": "d82481ecc3c963e9a45b3b9ccd4ad7114dd012e7cbdffc38e6ee0fd2ebafee28",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          86
+        ],
+        [
+          "route_color_contrast",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          26
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "109"
+      ],
+      "notices_sha256": "d82481ecc3c963e9a45b3b9ccd4ad7114dd012e7cbdffc38e6ee0fd2ebafee28",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2882": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          6
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          919
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          8
+        ],
+        [
+          "stop_too_far_from_shape",
+          "WARNING",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          112
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          4
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "60"
+      ],
+      "notices_sha256": "7d6ad04bcfe7690ac82ea509546a0a2c00f47cc9676ac770a35028dd847774fb",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          6
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          919
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          8
+        ],
+        [
+          "stop_too_far_from_shape",
+          "WARNING",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          112
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          4
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "60"
+      ],
+      "notices_sha256": "7d6ad04bcfe7690ac82ea509546a0a2c00f47cc9676ac770a35028dd847774fb",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2884": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          7
+        ],
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          4354
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          89
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          12
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          111
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          8
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          64
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "128"
+      ],
+      "notices_sha256": "17027e5595262c195aa6d2dcf72f734e23c328cc7c17bb8294c7a8747e85005b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          7
+        ],
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          4354
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          89
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          1
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          12
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          111
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance",
+          "ERROR",
+          8
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          64
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "128"
+      ],
+      "notices_sha256": "17027e5595262c195aa6d2dcf72f734e23c328cc7c17bb8294c7a8747e85005b",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-2936": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "bdbbf87f06a25b7d232f87aa8da21593fec48ef18a7ec391e0ca61c98cce6237",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          2
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "bdbbf87f06a25b7d232f87aa8da21593fec48ef18a7ec391e0ca61c98cce6237",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3037": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          13
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          61
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "4"
+      ],
+      "notices_sha256": "e49c372490b3c04fbf110a053319fa4b5ab0d9879236e650921a454257ccec4f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          13
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          61
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "4"
+      ],
+      "notices_sha256": "e49c372490b3c04fbf110a053319fa4b5ab0d9879236e650921a454257ccec4f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3081": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          8
+        ],
+        [
+          "service_extends_far_in_the_future",
+          "INFO",
+          1
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          8
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          6
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "4f52573b82e4a7991ca06c09248335601187e95b575079656f903eaa2decefd7",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          8
+        ],
+        [
+          "service_extends_far_in_the_future",
+          "INFO",
+          1
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          8
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          6
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "4f52573b82e4a7991ca06c09248335601187e95b575079656f903eaa2decefd7",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3109": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          7
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          7
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          23
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "b04fa1472f110cc34acd45c1bb1b892e94abbb83f4eb3275d2877d8f1449d3b3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          7
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          7
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          23
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          2
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "3"
+      ],
+      "notices_sha256": "b04fa1472f110cc34acd45c1bb1b892e94abbb83f4eb3275d2877d8f1449d3b3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3473": {
+    "baseline": {
+      "counts": [
+        [
+          "block_trips_with_overlapping_stop_times",
+          "ERROR",
+          6
+        ],
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          1
+        ],
+        [
+          "invalid_url",
+          "ERROR",
+          1
+        ],
+        [
+          "missing_feed_info_date",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "trip_coverage_not_active_for_next7_days",
+          "WARNING",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          33
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          1
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          1
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "915743326533581f97dc2980fa4645b1c23f5e157c68aa31f41b119b1ba2efc8",
+      "partial_in_log": [],
+      "skipped_in_log": [
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "LicenseValidator",
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "PickupBookingRuleIdValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "block_trips_with_overlapping_stop_times",
+          "ERROR",
+          6
+        ],
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          1
+        ],
+        [
+          "invalid_url",
+          "ERROR",
+          1
+        ],
+        [
+          "missing_feed_info_date",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "trip_coverage_not_active_for_next7_days",
+          "WARNING",
+          1
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          33
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          1
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          1
+        ]
+      ],
+      "locations": [
+        "2"
+      ],
+      "notices_sha256": "915743326533581f97dc2980fa4645b1c23f5e157c68aa31f41b119b1ba2efc8",
+      "partial_in_log": [
+        "BookingRulesEntityValidator",
+        "GtfsBookingRulesMixedCaseValidator"
+      ],
+      "partiallyCheckedNoticeCodesByValidator": {
+        "BookingRulesEntityValidator": [
+          "forbidden_prior_day_booking_field_value",
+          "forbidden_prior_notice_start_day",
+          "forbidden_prior_notice_start_time",
+          "forbidden_real_time_booking_field_value",
+          "forbidden_same_day_booking_field_value",
+          "invalid_prior_notice_duration_min",
+          "missing_prior_notice_duration_min",
+          "missing_prior_notice_last_day",
+          "missing_prior_notice_last_time",
+          "missing_prior_notice_start_time",
+          "prior_notice_last_day_after_start_day"
+        ],
+        "GtfsBookingRulesMixedCaseValidator": [
+          "mixed_case_recommended_field"
+        ]
+      },
+      "skippedNoticeCodesByValidator": {
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator": [
+          "foreign_key_violation"
+        ],
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator": [
+          "foreign_key_violation"
+        ],
+        "MissingShapesFileValidator": [
+          "missing_recommended_file"
+        ],
+        "PickupBookingRuleIdValidator": [
+          "missing_pickup_drop_off_booking_rule_id"
+        ],
+        "TranslationFieldAndReferenceValidator": [
+          "missing_required_field",
+          "translation_foreign_key_violation",
+          "translation_unexpected_value",
+          "translation_unknown_field_name",
+          "translation_unknown_field_value",
+          "translation_unknown_table_name"
+        ]
+      },
+      "skipped_in_log": [
+        "GtfsStopTimeDropOffBookingRuleIdForeignKeyValidator",
+        "GtfsStopTimePickupBookingRuleIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "PickupBookingRuleIdValidator",
+        "TranslationFieldAndReferenceValidator"
+      ],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3529": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          412
+        ],
+        [
+          "same_name_and_description_for_stop",
+          "WARNING",
+          94
+        ],
+        [
+          "service_extends_far_in_the_future",
+          "INFO",
+          8
+        ],
+        [
+          "service_has_no_active_day_of_the_week",
+          "WARNING",
+          3
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          6
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "06ccac1126913f0311fb23e011bb4272fa08ed1418ef853f71dc6b07786c052e",
+      "partial_in_log": [],
+      "skipped_in_log": [
+        "LicenseValidator",
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          412
+        ],
+        [
+          "same_name_and_description_for_stop",
+          "WARNING",
+          94
+        ],
+        [
+          "service_extends_far_in_the_future",
+          "INFO",
+          8
+        ],
+        [
+          "service_has_no_active_day_of_the_week",
+          "WARNING",
+          3
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          6
+        ]
+      ],
+      "locations": [
+        "9"
+      ],
+      "notices_sha256": "06ccac1126913f0311fb23e011bb4272fa08ed1418ef853f71dc6b07786c052e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3652": {
+    "baseline": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          14
+        ],
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          160
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          127
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          7
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          61
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          8
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "38"
+      ],
+      "notices_sha256": "04effe59fe50764abde67326d530ee7a5c3b466943485475847aee77488c60cc",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "expired_calendar",
+          "WARNING",
+          14
+        ],
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          160
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          127
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          7
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          61
+        ],
+        [
+          "trip_distance_exceeds_shape_distance_below_threshold",
+          "WARNING",
+          8
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "38"
+      ],
+      "notices_sha256": "04effe59fe50764abde67326d530ee7a5c3b466943485475847aee77488c60cc",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3697": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          5
+        ],
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          224
+        ],
+        [
+          "fast_travel_between_far_stops",
+          "WARNING",
+          16
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          14
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          18
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "72"
+      ],
+      "notices_sha256": "22204afd8cf39cdd9f284207828598c479197019f12044e62606526af2c3feb2",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          1
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          5
+        ],
+        [
+          "fast_travel_between_consecutive_stops",
+          "WARNING",
+          224
+        ],
+        [
+          "fast_travel_between_far_stops",
+          "WARNING",
+          16
+        ],
+        [
+          "leading_or_trailing_whitespaces",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          14
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          4
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          18
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          21
+        ],
+        [
+          "unknown_file",
+          "INFO",
+          8
+        ]
+      ],
+      "locations": [
+        "72"
+      ],
+      "notices_sha256": "22204afd8cf39cdd9f284207828598c479197019f12044e62606526af2c3feb2",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "mdb-3698": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "f0297cb67a23402814bd1ce6a075639944d2405c0eca579dafcb790b2ea199c8",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          2
+        ]
+      ],
+      "locations": [
+        "1"
+      ],
+      "notices_sha256": "f0297cb67a23402814bd1ce6a075639944d2405c0eca579dafcb790b2ea199c8",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81394": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          3
+        ],
+        [
+          "duplicate_trips",
+          "WARNING",
+          324
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          5
+        ],
+        [
+          "feed_expiration_date30_days",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          48697
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          7741
+        ],
+        [
+          "stop_time_timepoint_without_times",
+          "ERROR",
+          46160
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          107
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          134
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          1
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "4cb2e6dddcc3e80cc8f841adb28a6a20b864e9fb585b26da860f9a9e5ba1f044",
+      "partial_in_log": [],
+      "skipped_in_log": [
+        "LicenseValidator",
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          3
+        ],
+        [
+          "duplicate_trips",
+          "WARNING",
+          324
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          5
+        ],
+        [
+          "feed_expiration_date30_days",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          48697
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          7741
+        ],
+        [
+          "stop_time_timepoint_without_times",
+          "ERROR",
+          46160
+        ],
+        [
+          "stop_without_stop_time",
+          "WARNING",
+          107
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          134
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          1
+        ]
+      ],
+      "locations": [
+        "75"
+      ],
+      "notices_sha256": "4cb2e6dddcc3e80cc8f841adb28a6a20b864e9fb585b26da860f9a9e5ba1f044",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81645": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          8
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          20
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          12
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "bc909e982cf8d6d7140f5cce88a0e148105b641b2abb25f92901232465bbab77",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          8
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          20
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          12
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "bc909e982cf8d6d7140f5cce88a0e148105b641b2abb25f92901232465bbab77",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81648": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          49
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          69
+        ]
+      ],
+      "locations": [
+        "UNPARSABLE_ROWS"
+      ],
+      "notices_sha256": "9c5bae1dfbde5265ba179ba3cc1c75e3590f579b30bb1362731ed098efb98acd",
+      "partial_in_log": [],
+      "skipped_in_log": [
+        "LicenseValidator",
+        "LocationIdForeignKeyValidator",
+        "MissingShapesFileValidator",
+        "MissingStopsFileValidator",
+        "OverlappingPickupDropOffZoneValidator",
+        "TranslationFieldAndReferenceValidator",
+        "UniqueGeographyIdValidator"
+      ],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          49
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          69
+        ]
+      ],
+      "locations": [
+        "14"
+      ],
+      "notices_sha256": "9c5bae1dfbde5265ba179ba3cc1c75e3590f579b30bb1362731ed098efb98acd",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81649": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          222
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          37
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          1
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "2dcb2dd9d2b73eb2f701eecf585658a635416c2f1f29bd8e58ebdfbdfcd9f4d3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          222
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          37
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          1
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "2dcb2dd9d2b73eb2f701eecf585658a635416c2f1f29bd8e58ebdfbdfcd9f4d3",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81650": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          43
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          58
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          51
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          14
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "a22b9e2a1d6d1519872b962a1fcd7f559705fc9603b865364a948dc5dfe2b36c",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_pickup_drop_off_booking_rule_id",
+          "WARNING",
+          43
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          58
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          51
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          14
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "a22b9e2a1d6d1519872b962a1fcd7f559705fc9603b865364a948dc5dfe2b36c",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81651": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          46
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          22
+        ],
+        [
+          "overlapping_zone_and_pickup_drop_off_window",
+          "ERROR",
+          57
+        ],
+        [
+          "route_short_name_too_long",
+          "WARNING",
+          8
+        ]
+      ],
+      "locations": [
+        "18"
+      ],
+      "notices_sha256": "78551f592d81db5e0c001bc931146354c83df778e6e3d309e7b5aa2afb1c87d5",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          46
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          22
+        ],
+        [
+          "overlapping_zone_and_pickup_drop_off_window",
+          "ERROR",
+          57
+        ],
+        [
+          "route_short_name_too_long",
+          "WARNING",
+          8
+        ]
+      ],
+      "locations": [
+        "18"
+      ],
+      "notices_sha256": "78551f592d81db5e0c001bc931146354c83df778e6e3d309e7b5aa2afb1c87d5",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-81652": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          2
+        ],
+        [
+          "route_short_name_too_long",
+          "WARNING",
+          2
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "0873348068c250463092427d8a7fa9ae8cdf875517b2d0c7f135e1db0b5f853e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          4
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          2
+        ],
+        [
+          "route_short_name_too_long",
+          "WARNING",
+          2
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "0873348068c250463092427d8a7fa9ae8cdf875517b2d0c7f135e1db0b5f853e",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-83178": {
+    "baseline": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          2
+        ],
+        [
+          "duplicate_trips",
+          "WARNING",
+          43
+        ],
+        [
+          "equal_shape_distance_diff_coordinates_distance_below_threshold",
+          "WARNING",
+          665
+        ],
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          8311
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          31
+        ],
+        [
+          "fast_travel_between_far_stops",
+          "WARNING",
+          2
+        ],
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          6073
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          2911
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          214
+        ],
+        [
+          "stop_too_close_to_non_parent_station",
+          "WARNING",
+          321
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          217
+        ],
+        [
+          "too_many_consecutive_stop_times_with_same_time",
+          "INFO",
+          24
+        ],
+        [
+          "trip_headsign_matches_intermediate_stop",
+          "INFO",
+          117
+        ],
+        [
+          "unexpected_enum_value",
+          "WARNING",
+          9
+        ],
+        [
+          "unsorted_stop_times",
+          "INFO",
+          32801
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "56a672788ebdc00a569960b9b45af79a02ef5a20be4499ef80309912db1ddc3f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "big_gap_in_service",
+          "INFO",
+          2
+        ],
+        [
+          "duplicate_trips",
+          "WARNING",
+          43
+        ],
+        [
+          "equal_shape_distance_diff_coordinates_distance_below_threshold",
+          "WARNING",
+          665
+        ],
+        [
+          "equal_shape_distance_same_coordinates",
+          "WARNING",
+          8311
+        ],
+        [
+          "expired_calendar",
+          "WARNING",
+          31
+        ],
+        [
+          "fast_travel_between_far_stops",
+          "WARNING",
+          2
+        ],
+        [
+          "missing_feed_contact_email_and_url",
+          "WARNING",
+          1
+        ],
+        [
+          "missing_recommended_field",
+          "WARNING",
+          6073
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          2911
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          214
+        ],
+        [
+          "stop_too_close_to_non_parent_station",
+          "WARNING",
+          321
+        ],
+        [
+          "stops_too_close",
+          "WARNING",
+          217
+        ],
+        [
+          "too_many_consecutive_stop_times_with_same_time",
+          "INFO",
+          24
+        ],
+        [
+          "trip_headsign_matches_intermediate_stop",
+          "INFO",
+          117
+        ],
+        [
+          "unexpected_enum_value",
+          "WARNING",
+          9
+        ],
+        [
+          "unsorted_stop_times",
+          "INFO",
+          32801
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "56a672788ebdc00a569960b9b45af79a02ef5a20be4499ef80309912db1ddc3f",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-83921": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          12
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          4
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          2
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "55cda176d402b934e69c2e05c0533a3f18a7892a96a1c1af5c586b3304a9da71",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          12
+        ],
+        [
+          "missing_recommended_file",
+          "WARNING",
+          1
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          4
+        ],
+        [
+          "route_long_name_contains_short_name",
+          "WARNING",
+          2
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "55cda176d402b934e69c2e05c0533a3f18a7892a96a1c1af5c586b3304a9da71",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  },
+  "tdg-84233": {
+    "baseline": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          135
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          3
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "e78eab0d5bb4e35284960aaf7c614b5add0338976e1ad17d362f8ee015c30625",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-integration-SNAPSHOT"
+    },
+    "candidate": {
+      "counts": [
+        [
+          "missing_recommended_field",
+          "WARNING",
+          135
+        ],
+        [
+          "mixed_case_recommended_field",
+          "WARNING",
+          2
+        ],
+        [
+          "service_window_outside_feed_period",
+          "INFO",
+          1
+        ],
+        [
+          "unknown_column",
+          "INFO",
+          3
+        ]
+      ],
+      "locations": [],
+      "notices_sha256": "e78eab0d5bb4e35284960aaf7c614b5add0338976e1ad17d362f8ee015c30625",
+      "partial_in_log": [],
+      "skipped_in_log": [],
+      "version": "9.0.1-coverage-SNAPSHOT"
+    }
+  }
+}

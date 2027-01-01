@@ -1,0 +1,400 @@
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
+index 58d2b44..ec7acbe 100644
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
+@@ -17,6 +17,7 @@
+ package org.mobilitydata.gtfsvalidator.validator;
+ 
+ import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsEntityContainer;
+ 
+ /** Interface for validators that handle one as a whole or several files. */
+ public abstract class FileValidator {
+@@ -41,4 +42,11 @@ public abstract class FileValidator {
+   public boolean isKnownInapplicable() {
+     return false;
+   }
++
++  /**
++   * Only a successfully read table or an absent optional table can establish that it has no rows.
++   */
++  protected static boolean isKnownEmpty(GtfsEntityContainer<?> table) {
++    return table != null && table.isParsedSuccessfully() && table.entityCount() == 0;
++  }
+ }
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareAttributeAgencyIdValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareAttributeAgencyIdValidator.java
+index d853120..42ca773 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareAttributeAgencyIdValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareAttributeAgencyIdValidator.java
+@@ -41,6 +41,11 @@ public class FareAttributeAgencyIdValidator extends FileValidator {
+     this.attributeTable = attributeTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(attributeTable);
++  }
++
+   @Override
+   public boolean shouldCallValidate() {
+     if (agencyTable == null || agencyTable.entityCount() == 0) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareLegJoinRuleValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareLegJoinRuleValidator.java
+index 162e240..1fc0a3a 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareLegJoinRuleValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/FareLegJoinRuleValidator.java
+@@ -48,6 +48,11 @@ public class FareLegJoinRuleValidator extends FileValidator {
+     this.fareLegJoinRuleTable = fareLegJoinRuleTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(fareLegJoinRuleTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsFareLegJoinRule entity : fareLegJoinRuleTable.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/GtfsFareLegRuleNetworkIdForeignKeyValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/GtfsFareLegRuleNetworkIdForeignKeyValidator.java
+index 0f05a1d..4687f7f 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/GtfsFareLegRuleNetworkIdForeignKeyValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/GtfsFareLegRuleNetworkIdForeignKeyValidator.java
+@@ -50,6 +50,11 @@ public class GtfsFareLegRuleNetworkIdForeignKeyValidator extends FileValidator {
+     this.networkParentContainer = networkParentContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(fareLegRuleChildContainer);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsFareLegRule fareLegRule : fareLegRuleChildContainer.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/InconsistentRouteTypeForInSeatTransferValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/InconsistentRouteTypeForInSeatTransferValidator.java
+index ae7b900..633fca2 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/InconsistentRouteTypeForInSeatTransferValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/InconsistentRouteTypeForInSeatTransferValidator.java
+@@ -20,6 +20,11 @@ public class InconsistentRouteTypeForInSeatTransferValidator extends FileValidat
+     this.routeTable = routeTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(transferTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     transferTable
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java
+index e8b1400..f0817d3 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java
+@@ -66,6 +66,11 @@ public class LicenseValidator extends FileValidator {
+     this.feedContainer = feedContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(licenseTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     // The primary key check only catches identical non-empty values. This catches the rest:
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MatchingFeedAndAgencyLangValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MatchingFeedAndAgencyLangValidator.java
+index 4ab418a..a214468 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MatchingFeedAndAgencyLangValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MatchingFeedAndAgencyLangValidator.java
+@@ -65,6 +65,11 @@ public class MatchingFeedAndAgencyLangValidator extends FileValidator {
+     this.agencyTable = agencyTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(feedInfoTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     // If there are no feed info entries or if no feed lang has been specified, we don't do any
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MissingLevelIdValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MissingLevelIdValidator.java
+index d3d95fa..5ec9749 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MissingLevelIdValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/MissingLevelIdValidator.java
+@@ -54,6 +54,11 @@ public class MissingLevelIdValidator extends FileValidator {
+     this.pathways = pathways;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(pathways);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     Set<String> elevatorEndpoints = new HashSet<>();
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayDanglingGenericNodeValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayDanglingGenericNodeValidator.java
+index a41359d..186d7ca 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayDanglingGenericNodeValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayDanglingGenericNodeValidator.java
+@@ -55,6 +55,11 @@ public class PathwayDanglingGenericNodeValidator extends FileValidator {
+     this.stopTable = stopTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(pathwayTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsStop location : stopTable.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayEndpointTypeValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayEndpointTypeValidator.java
+index 2df83df..613fc61 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayEndpointTypeValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayEndpointTypeValidator.java
+@@ -53,6 +53,11 @@ public class PathwayEndpointTypeValidator extends FileValidator {
+     this.stopTable = stopTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(pathwayTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsPathway pathway : pathwayTable.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayReachableLocationValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayReachableLocationValidator.java
+index 462adce..e824223 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayReachableLocationValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayReachableLocationValidator.java
+@@ -68,6 +68,11 @@ public class PathwayReachableLocationValidator extends FileValidator {
+     this.stopTable = stopTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(pathwayTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     final Set<String> pathwayEndpoints = new HashSet<>(pathwayTable.byFromStopIdMap().keySet());
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayStopAccessValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayStopAccessValidator.java
+index fc458d4..60e8a21 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayStopAccessValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/PathwayStopAccessValidator.java
+@@ -33,6 +33,11 @@ public class PathwayStopAccessValidator extends FileValidator {
+     this.stopTable = stopTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(pathwayTable);
++  }
++
+   @Override
+   public boolean shouldCallValidate() {
+     return stopTable != null && stopTable.hasColumn(STOP_ACCESS_FIELD_NAME);
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeToStopMatchingValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeToStopMatchingValidator.java
+index 999aa26..67e9761 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeToStopMatchingValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeToStopMatchingValidator.java
+@@ -117,6 +117,11 @@ public class ShapeToStopMatchingValidator extends FileValidator {
+     return hasher.hash().asLong();
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(shapeTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     if (stopTable.getEntities().isEmpty()
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeUsageValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeUsageValidator.java
+index 452b76e..eb067d3 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeUsageValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/ShapeUsageValidator.java
+@@ -49,6 +49,11 @@ public class ShapeUsageValidator extends FileValidator {
+     this.shapeTable = shapeTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(shapeTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     // Do not report the same shape_id multiple times.
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopZoneIdValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopZoneIdValidator.java
+index 1d93078..ffa2d00 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopZoneIdValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopZoneIdValidator.java
+@@ -77,6 +77,11 @@ public class StopZoneIdValidator extends FileValidator {
+     return false;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(fareRuleTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     if (fareRuleTable.getEntities().isEmpty()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TimeframeServiceIdForeignKeyValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TimeframeServiceIdForeignKeyValidator.java
+index 0afcce3..edb21aa 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TimeframeServiceIdForeignKeyValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TimeframeServiceIdForeignKeyValidator.java
+@@ -47,6 +47,11 @@ public class TimeframeServiceIdForeignKeyValidator extends FileValidator {
+     this.calendarDateContainer = calendarDateContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(timeframeContainer);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsTimeframe timeframe : timeframeContainer.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferDistanceValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferDistanceValidator.java
+index 2672cd2..e1fe0aa 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferDistanceValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferDistanceValidator.java
+@@ -48,6 +48,11 @@ public class TransferDistanceValidator extends FileValidator {
+     this.stopTableContainer = stopTableContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(transferTableContainer);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsTransfer transfer : transferTableContainer.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferWalkingSpeedValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferWalkingSpeedValidator.java
+index fdfef70..2b1f6aa 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferWalkingSpeedValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransferWalkingSpeedValidator.java
+@@ -49,6 +49,16 @@ public class TransferWalkingSpeedValidator extends FileValidator {
+     this.stops = stops;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(transfers)
++        || (transfers != null
++            && transfers.isParsedSuccessfully()
++            && (!transfers.hasColumn(GtfsTransfer.FROM_STOP_ID_FIELD_NAME)
++                || !transfers.hasColumn(GtfsTransfer.TO_STOP_ID_FIELD_NAME)
++                || !transfers.hasColumn(GtfsTransfer.MIN_TRANSFER_TIME_FIELD_NAME)));
++  }
++
+   @Override
+   public boolean shouldCallValidate() {
+     return transfers != null
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersInSeatTransferTypeValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersInSeatTransferTypeValidator.java
+index 9339ba3..97e9b58 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersInSeatTransferTypeValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersInSeatTransferTypeValidator.java
+@@ -39,6 +39,11 @@ public class TransfersInSeatTransferTypeValidator extends FileValidator {
+     this.stopTimes = stopTimes;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(transfers);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsTransfer transfer : transfers.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersStopTypeValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersStopTypeValidator.java
+index 9a070b6..c268196 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersStopTypeValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersStopTypeValidator.java
+@@ -33,6 +33,11 @@ public class TransfersStopTypeValidator extends FileValidator {
+     this.stopsContainer = stopsContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(transfersContainer);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsTransfer entity : transfersContainer.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersTripReferenceValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersTripReferenceValidator.java
+index 248697e..e4c8752 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersTripReferenceValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TransfersTripReferenceValidator.java
+@@ -50,6 +50,11 @@ public class TransfersTripReferenceValidator extends FileValidator {
+     this.stopsContainer = stopsContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(transfersContainer);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsTransfer transfer : transfersContainer.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TranslationFieldAndReferenceValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TranslationFieldAndReferenceValidator.java
+index 3adce5f..e2af0bb 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TranslationFieldAndReferenceValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TranslationFieldAndReferenceValidator.java
+@@ -61,6 +61,11 @@ public class TranslationFieldAndReferenceValidator extends FileValidator {
+     this.feedContainer = feedContainer;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(translationTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     for (GtfsTranslation translation : translationTable.getEntities()) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripAndShapeDistanceValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripAndShapeDistanceValidator.java
+index ad8ec1f..e8750fc 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripAndShapeDistanceValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripAndShapeDistanceValidator.java
+@@ -56,6 +56,11 @@ public class TripAndShapeDistanceValidator extends FileValidator {
+     this.stopTable = stopTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(shapeTable);
++  }
++
+   @Override
+   public void validate(NoticeContainer noticeContainer) {
+     // Trips share shapes, so the farthest point of each shape is searched only once.
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripWithShapeDistTraveledButNoShapeDistancesValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripWithShapeDistTraveledButNoShapeDistancesValidator.java
+index 72dd249..a8b27fa 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripWithShapeDistTraveledButNoShapeDistancesValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/TripWithShapeDistTraveledButNoShapeDistancesValidator.java
+@@ -63,6 +63,14 @@ public class TripWithShapeDistTraveledButNoShapeDistancesValidator extends FileV
+     this.shapeTable = shapeTable;
+   }
+ 
++  @Override
++  public boolean isKnownInapplicable() {
++    return isKnownEmpty(shapeTable)
++        || (stopTimeTable != null
++            && stopTimeTable.isParsedSuccessfully()
++            && !stopTimeTable.hasColumn(GtfsStopTime.SHAPE_DIST_TRAVELED_FIELD_NAME));
++  }
++
+   /**
+    * Skip validation entirely when any required table is absent or when stop_times.txt does not
+    * contain the shape_dist_traveled column at all (avoids iterating every trip needlessly).

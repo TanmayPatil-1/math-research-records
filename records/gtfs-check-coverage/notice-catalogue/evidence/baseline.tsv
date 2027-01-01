@@ -1,0 +1,6 @@
+validator	code	binary_notice	severity	input	attempts
+GtfsRouteAgencyIdForeignKeyValidator	foreign_key_violation	org.mobilitydata.gtfsvalidator.notice.ForeignKeyViolationNotice	ERROR	baseline.zip	1
+GtfsTripRouteIdForeignKeyValidator	foreign_key_violation	org.mobilitydata.gtfsvalidator.notice.ForeignKeyViolationNotice	ERROR	baseline.zip	1
+MissingFeedInfoValidator	missing_recommended_file	org.mobilitydata.gtfsvalidator.notice.MissingRecommendedFileNotice	WARNING	baseline.zip	1
+MissingShapesFileValidator	missing_recommended_file	org.mobilitydata.gtfsvalidator.notice.MissingRecommendedFileNotice	WARNING	baseline.zip	1
+OUTSIDE	missing_recommended_field	org.mobilitydata.gtfsvalidator.notice.MissingRecommendedFieldNotice	WARNING	baseline.zip	1

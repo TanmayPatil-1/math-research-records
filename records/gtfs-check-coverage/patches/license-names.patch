@@ -1,0 +1,107 @@
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsTableNames.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsTableNames.java
+new file mode 100644
+--- /dev/null
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsTableNames.java
+@@ -0,0 +1,15 @@
++package org.mobilitydata.gtfsvalidator.table;
++
++/** A feed's supported file names, without access to its rows or parsed values. */
++@FunctionalInterface
++public interface GtfsTableNames {
++  /**
++   * Follows the feed's own filename lookup. An absent or malformed file can still be a known table.
++   * This method does not establish that any rows were supplied or parsed successfully.
++   */
++  boolean containsFilename(String filename);
++
++  static GtfsTableNames forFeed(GtfsFeedContainer feed) {
++    return filename -> feed.getTableForFilename(filename).isPresent();
++  }
++}
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorLoader.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorLoader.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorLoader.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorLoader.java
+@@ -32,6 +32,7 @@
+ import org.mobilitydata.gtfsvalidator.table.GtfsEntity;
+ import org.mobilitydata.gtfsvalidator.table.GtfsEntityContainer;
+ import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsTableNames;
+ 
+ /**
+  * A {@code ValidatorLoader} object locates all validators registered with {@code @GtfsValidator}
+@@ -111,13 +112,14 @@
+       throws ValidatorLoaderException {
+     Constructor<T> constructor = chooseConstructor(validatorClass);
+ 
+-    // Indicates that the full GtfsFeedContainer needs to be injected.
+-    boolean injectFeedContainer = false;
++    // A whole feed or its table-name lookup is available only during multi-file validation.
++    boolean needsFeed = false;
+     // Find out which GTFS tables need to be injected.
+     List<Class<? extends GtfsEntityContainer<?>>> injectedTables = new ArrayList<>();
+     for (Class<?> parameterType : constructor.getParameterTypes()) {
+-      if (GtfsFeedContainer.class.isAssignableFrom(parameterType)) {
+-        injectFeedContainer = true;
++      if (GtfsFeedContainer.class.isAssignableFrom(parameterType)
++          || parameterType == GtfsTableNames.class) {
++        needsFeed = true;
+         continue;
+       }
+       if (GtfsEntityContainer.class.isAssignableFrom(parameterType)) {
+@@ -125,7 +127,7 @@
+       }
+     }
+ 
+-    if (!injectFeedContainer && injectedTables.size() == 1) {
++    if (!needsFeed && injectedTables.size() == 1) {
+       singleFileValidators.put(injectedTables.get(0), validatorClass);
+     } else {
+       multiFileValidators.add(validatorClass);
+@@ -246,6 +248,10 @@
+      * @return
+      */
+     public Object resolveDependency(Class<?> parameterClass) {
++      if (feedContainer != null && parameterClass == GtfsTableNames.class) {
++        // A name lookup reads no rows. Keep the parse gate for every table and full-feed request.
++        return GtfsTableNames.forFeed(feedContainer);
++      }
+       if (feedContainer != null && parameterClass.isAssignableFrom(GtfsFeedContainer.class)) {
+         if (!feedContainer.isParsedSuccessfully()) {
+           dependenciesHaveErrors = true;
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/LicenseValidator.java
+@@ -36,2 +36,3 @@
+ import org.mobilitydata.gtfsvalidator.table.GtfsLicenseTableContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsTableNames;
+ import org.mobilitydata.gtfsvalidator.util.SpdxLicenseList;
+@@ -60,8 +61,12 @@
+   private final GtfsLicenseTableContainer licenseTable;
+-  private final GtfsFeedContainer feedContainer;
++  private final GtfsTableNames tableNames;
++
++  LicenseValidator(GtfsLicenseTableContainer licenseTable, GtfsFeedContainer feedContainer) {
++    this(licenseTable, GtfsTableNames.forFeed(feedContainer));
++  }
+ 
+   @Inject
+-  LicenseValidator(GtfsLicenseTableContainer licenseTable, GtfsFeedContainer feedContainer) {
++  private LicenseValidator(GtfsLicenseTableContainer licenseTable, GtfsTableNames tableNames) {
+     this.licenseTable = licenseTable;
+-    this.feedContainer = feedContainer;
++    this.tableNames = tableNames;
+   }
+@@ -96,2 +101,8 @@
+ 
++  @Override
++  public boolean shouldCallValidate() {
++    // A custom registry may omit the descriptor. A normal missing file has an empty container.
++    return licenseTable != null;
++  }
++
+   private static void addDuplicateKeyNotice(
+@@ -137,3 +148,3 @@
+     return normalizeTableName(tableName).equals(GEOJSON_TABLE_NAME)
+-        || feedContainer.getTableForFilename(tableName + ".txt").isPresent();
++        || tableNames.containsFilename(tableName + ".txt");
+   }

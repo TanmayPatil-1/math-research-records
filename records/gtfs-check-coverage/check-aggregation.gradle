@@ -1,0 +1,51 @@
+// Standalone check for Gradle 8.14.3. Run with --init-script check-aggregation.gradle :checkTestAggregation.
+// Compares direct project requests in the root aggregate with selected components.
+// A deliberate dependency substitution should be reviewed before adopting this as a gate.
+import org.gradle.api.GradleException
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentSelector
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
+
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    root.tasks.register('checkTestAggregation') {
+        group = 'verification'
+        description = 'Check that each directly requested test project resolves to itself.'
+        doLast {
+            def configuration = root.configurations.findByName('aggregateTestReportResults')
+            if (configuration == null || !configuration.canBeResolved) {
+                throw new GradleException('No resolvable root aggregateTestReportResults configuration.')
+            }
+            def graph = configuration.incoming.resolutionResult
+            def seen = new TreeSet<String>()
+            def problems = new TreeSet<String>()
+            graph.rootComponent.get().dependencies.each { edge ->
+                if (edge.requested instanceof ProjectComponentSelector && !edge.constraint) {
+                    def request = edge.requested
+                    def wanted = request.buildPath + ' | ' + request.projectPath
+                    seen.add(wanted)
+                    if (!(edge instanceof ResolvedDependencyResult)) {
+                        problems.add(wanted + ' unresolved')
+                    } else {
+                        def id = edge.selected.id
+                        if (!(id instanceof ProjectComponentIdentifier)) {
+                            problems.add(wanted + ' selected ' + id.displayName)
+                        } else if (id.projectPath != request.projectPath ||
+                                   id.build.buildPath != request.buildPath) {
+                            problems.add(wanted + ' selected ' + id.build.buildPath + ' | ' + id.projectPath)
+                        }
+                    }
+                }
+            }
+            if (seen.isEmpty()) {
+                throw new GradleException('No direct project requests in the root aggregate. No comparison made.')
+            }
+            println('Direct project requests checked: ' + seen.size())
+            if (!problems.isEmpty()) {
+                problems.each { println('AGGREGATION MISMATCH ' + it) }
+                throw new GradleException('Review the component selections listed above.')
+            }
+            println('Every direct project request selected its own project.')
+        }
+    }
+}

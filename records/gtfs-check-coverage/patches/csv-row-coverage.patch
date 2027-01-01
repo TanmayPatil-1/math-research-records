@@ -1,0 +1,295 @@
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/TableLoader.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/TableLoader.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/TableLoader.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/TableLoader.java
+@@ -6,6 +6,7 @@
+ import com.google.common.collect.Multimap;
+ import java.io.InputStream;
+ import java.util.List;
++import java.util.function.Consumer;
+ import org.mobilitydata.gtfsvalidator.notice.MissingRecommendedFileNotice;
+ import org.mobilitydata.gtfsvalidator.notice.MissingRequiredFileNotice;
+ import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
+@@ -35,6 +36,19 @@
+       ValidatorProvider validatorProvider,
+       InputStream csvInputStream,
+       NoticeContainer noticeContainer);
++
++  /**
++   * Receives the current feed's callback for partially checked validator classes. Keep it local to
++   * this invocation, since table loaders may be shared between feeds.
++   */
++  GtfsEntityContainer<?> load(
++      GtfsFileDescriptor fileDescriptor,
++      ValidatorProvider validatorProvider,
++      InputStream input,
++      NoticeContainer notices,
++      Consumer<Class<?>> onPartial) {
++    return load(fileDescriptor, validatorProvider, input, notices);
++  }
+ 
+   public void setSkippedValidators(Multimap<SkippedValidatorReason, Class<?>> skippedValidators) {
+     this.skippedValidators = skippedValidators;
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFeedLoader.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFeedLoader.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFeedLoader.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/GtfsFeedLoader.java
+@@ -29,7 +29,9 @@
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
+ import java.util.concurrent.Callable;
++import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.ExecutionException;
+ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.Executors;
+@@ -83,6 +85,16 @@
+     return skippedValidators;
+   }
+ 
++  private final Set<Class<?>> partiallyRunValidators = ConcurrentHashMap.newKeySet();
++
++  /**
++   * Returns a snapshot of entity validators invoked on accepted rows of a CSV file that also had
++   * row parsing errors. These checks were not skipped entirely. Read after loadAndValidate returns.
++   */
++  public Set<Class<?>> getPartiallyRunValidators() {
++    return Set.copyOf(partiallyRunValidators);
++  }
++
+   public GtfsFeedLoader(
+       ImmutableList<Class<? extends GtfsFileDescriptor<?>>> tableDescriptorClasses) {
+     for (Class<? extends GtfsFileDescriptor<?>> clazz : tableDescriptorClasses) {
+@@ -125,6 +137,7 @@
+     ExecutorService exec = Executors.newFixedThreadPool(numThreads);
+     ValidationPerformanceTracker performanceTracker = ValidationPerformanceTracker.getInstance();
+     skippedValidators.clear();
++    partiallyRunValidators.clear();
+     List<Callable<TableAndNoticeContainers>> loaderCallables = new ArrayList<>();
+     // Name of the file loaded by each callable, in the same order as loaderCallables.
+     List<String> loaderFilenames = new ArrayList<>();
+@@ -147,7 +160,11 @@
+                 try {
+                   tableContainer =
+                       tableLoader.load(
+-                          tableDescriptor, validatorProvider, inputStream, loaderNotices);
++                          tableDescriptor,
++                          validatorProvider,
++                          inputStream,
++                          loaderNotices,
++                          partiallyRunValidators::add);
+                 } catch (RuntimeException e) {
+                   // This handler should prevent ExecutionException for
+                   // this thread. We catch an exception here for storing
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/CsvFileLoader.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/CsvFileLoader.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/table/CsvFileLoader.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/table/CsvFileLoader.java
+@@ -1,4 +1,6 @@
+ package org.mobilitydata.gtfsvalidator.table;
++
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.SINGLE_ENTITY_VALIDATORS_WITH_ERROR;
+ 
+ import com.google.common.collect.ImmutableList;
+ import com.google.common.collect.ImmutableMap;
+@@ -10,6 +12,7 @@
+ import java.io.InputStream;
+ import java.util.List;
+ import java.util.Optional;
++import java.util.function.Consumer;
+ import java.util.stream.Collectors;
+ import org.jspecify.annotations.NonNull;
+ import org.jspecify.annotations.Nullable;
+@@ -48,6 +51,16 @@
+       ValidatorProvider validatorProvider,
+       InputStream csvInputStream,
+       NoticeContainer noticeContainer) {
++    return load(fileDescriptor, validatorProvider, csvInputStream, noticeContainer, ignored -> {});
++  }
++
++  @Override
++  GtfsEntityContainer<?> load(
++      GtfsFileDescriptor fileDescriptor,
++      ValidatorProvider validatorProvider,
++      InputStream csvInputStream,
++      NoticeContainer noticeContainer,
++      Consumer<Class<?>> onPartial) {
+     GtfsTableDescriptor tableDescriptor = (GtfsTableDescriptor) fileDescriptor;
+     final String gtfsFilename = tableDescriptor.gtfsFilename();
+ 
+@@ -138,13 +151,25 @@
+         }
+       } catch (TextParsingException e) {
+         noticeContainer.addValidationNotice(new CsvParsingFailedNotice(gtfsFilename, e));
+-        return tableDescriptor.createContainerForInvalidStatus(TableStatus.UNPARSABLE_ROWS);
++        hasUnparsableRows = true;
+       } finally {
+         logFieldCacheStats(gtfsFilename, fieldCaches, columnDescriptors);
+       }
+       if (hasUnparsableRows) {
+         logger.atSevere().log("Failed to parse some rows in %s", gtfsFilename);
+-        return tableDescriptor.createContainerForInvalidStatus(TableStatus.UNPARSABLE_ROWS);
++        // The selected entity validators ran once per accepted row. Never mark those
++        // calls as wholly skipped when a different row failed.
++        for (var validator : singleEntityValidators) {
++          if (entities.isEmpty()) {
++            skippedValidators.put(SINGLE_ENTITY_VALIDATORS_WITH_ERROR, validator.getClass());
++          } else {
++            onPartial.accept(validator.getClass());
++          }
++        }
++        GtfsEntityContainer<?> invalid =
++            tableDescriptor.createContainerForInvalidStatus(TableStatus.UNPARSABLE_ROWS);
++        validatorProvider.recordUnparsableFileValidators(invalid, header, skippedValidators);
++        return invalid;
+       }
+       if (entities.isEmpty() && tableDescriptor.isRequired()) {
+         noticeContainer.addValidationNotice(new EmptyRequiredFileNotice(gtfsFilename));
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorProvider.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorProvider.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorProvider.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/ValidatorProvider.java
+@@ -67,6 +67,16 @@
+           Multimap<SkippedValidatorReason, Class<?>> skippedValidators);
+ 
+   /**
++   * Records whole-file checks prevented by row parse errors after a successful header read. The
++   * invalid container has no rows or header. Use the original header to exclude optional checks,
++   * and never run a validator on the invalid container.
++   */
++  default void recordUnparsableFileValidators(
++      GtfsEntityContainer<?> table,
++      ColumnInspector header,
++      Multimap<SkippedValidatorReason, Class<?>> skippedValidators) {}
++
++  /**
+    * Creates a list of cross-table validators. Any validator that has a dependency with parse errors
+    * will not be returned by this method, but instead noted with a call to the `skippedValidators`
+    * callback.
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
+@@ -23,6 +23,14 @@
+   public abstract void validate(NoticeContainer noticeContainer);
+ 
+   /**
++   * Is this single-file check applicable given just the columns in the original CSV header? This
++   * method can be called when no entities are available because parsing failed.
++   */
++  public boolean hasRequiredColumns(ColumnInspector header) {
++    return true;
++  }
++
++  /**
+    * Check if the validate method should be called. For example if the child field is a ForeignKey,
+    * there's no point to validate if the child field column does not exist.
+    *
+diff --git a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/DefaultValidatorProvider.java b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/DefaultValidatorProvider.java
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/DefaultValidatorProvider.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/DefaultValidatorProvider.java
+@@ -23,6 +23,7 @@
+ import com.google.common.flogger.FluentLogger;
+ import java.util.ArrayList;
+ import java.util.List;
++import org.jspecify.annotations.Nullable;
+ import org.mobilitydata.gtfsvalidator.table.GtfsEntity;
+ import org.mobilitydata.gtfsvalidator.table.GtfsEntityContainer;
+ import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
+@@ -113,18 +114,36 @@
+   }
+ 
+   @Override
+-  @SuppressWarnings("unchecked")
+   public <T extends GtfsEntity, D extends GtfsTableDescriptor>
+       List<FileValidator> createSingleFileValidators(
+           GtfsEntityContainer<T> table,
+           Multimap<GtfsFeedLoader.SkippedValidatorReason, Class<?>> skippedValidators) {
++    return selectSingleFileValidators(table, null, skippedValidators);
++  }
++
++  @Override
++  public void recordUnparsableFileValidators(
++      GtfsEntityContainer<?> table,
++      ColumnInspector header,
++      Multimap<GtfsFeedLoader.SkippedValidatorReason, Class<?>> skippedValidators) {
++    selectSingleFileValidators(table, header, skippedValidators);
++  }
++
++  @SuppressWarnings("unchecked")
++  private List<FileValidator> selectSingleFileValidators(
++      GtfsEntityContainer<?> table,
++      @Nullable ColumnInspector originalHeader,
++      Multimap<GtfsFeedLoader.SkippedValidatorReason, Class<?>> skippedValidators) {
+     List<FileValidator> validators = new ArrayList<>();
+     for (Class<? extends FileValidator> validatorClass :
+         singleFileValidators.get((Class<? extends GtfsTableContainer<?, ?>>) table.getClass())) {
+       try {
+         ValidatorWithDependencyStatus<? extends FileValidator> validatorWithStatus =
+             ValidatorLoader.createSingleFileValidator(validatorClass, table, validationContext);
+-        if (validatorWithStatus.dependenciesHaveErrors()) {
++        if (originalHeader != null
++            && !validatorWithStatus.validator().hasRequiredColumns(originalHeader)) {
++          skippedValidators.put(VALIDATORS_NO_NEED_TO_RUN, validatorClass);
++        } else if (validatorWithStatus.dependenciesHaveErrors()) {
+           skippedValidators.put(SINGLE_FILE_VALIDATORS_WITH_ERROR, validatorClass);
+         } else if (validatorWithStatus.validator().shouldCallValidate()) {
+           validators.add(validatorWithStatus.validator());
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/RouteColorContrastValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/RouteColorContrastValidator.java
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/RouteColorContrastValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/RouteColorContrastValidator.java
+@@ -41,6 +41,12 @@
+    * names, so we allow a tighter threshold.
+    */
+   private static final int MAX_ROUTE_COLOR_LUMA_DIFFERENCE = 72;
++
++  @Override
++  public boolean shouldCallValidate(ColumnInspector header) {
++    return header.hasColumn(GtfsRoute.ROUTE_COLOR_FIELD_NAME)
++        && header.hasColumn(GtfsRoute.ROUTE_TEXT_COLOR_FIELD_NAME);
++  }
+ 
+   @Override
+   public void validate(GtfsRoute entity, NoticeContainer noticeContainer) {
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimeIncreasingDistanceValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimeIncreasingDistanceValidator.java
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimeIncreasingDistanceValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimeIncreasingDistanceValidator.java
+@@ -45,8 +45,13 @@
+ 
+   @Override
+   public boolean shouldCallValidate() {
+-    return stopTimeTable.hasColumn(GtfsStopTime.STOP_ID_FIELD_NAME)
+-        && stopTimeTable.hasColumn(GtfsStopTime.SHAPE_DIST_TRAVELED_FIELD_NAME);
++    return hasRequiredColumns(stopTimeTable::hasColumn);
++  }
++
++  @Override
++  public boolean hasRequiredColumns(ColumnInspector header) {
++    return header.hasColumn(GtfsStopTime.STOP_ID_FIELD_NAME)
++        && header.hasColumn(GtfsStopTime.SHAPE_DIST_TRAVELED_FIELD_NAME);
+   }
+ 
+   @Override
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimesRecordValidator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimesRecordValidator.java
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimesRecordValidator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/validator/StopTimesRecordValidator.java
+@@ -53,14 +53,15 @@
+ 
+   @Override
+   public boolean shouldCallValidate() {
+-    if (stopTimeTable != null) {
+-      return stopTimeTable.hasColumn(GtfsStopTime.START_PICKUP_DROP_OFF_WINDOW_FIELD_NAME)
+-          && stopTimeTable.hasColumn(GtfsStopTime.END_PICKUP_DROP_OFF_WINDOW_FIELD_NAME)
+-          && stopTimeTable.hasColumn(GtfsStopTime.PICKUP_TYPE_FIELD_NAME)
+-          && stopTimeTable.hasColumn(GtfsStopTime.DROP_OFF_TYPE_FIELD_NAME);
+-    } else {
+-      return false;
+-    }
++    return stopTimeTable != null && hasRequiredColumns(stopTimeTable::hasColumn);
++  }
++
++  @Override
++  public boolean hasRequiredColumns(ColumnInspector header) {
++    return header.hasColumn(GtfsStopTime.START_PICKUP_DROP_OFF_WINDOW_FIELD_NAME)
++        && header.hasColumn(GtfsStopTime.END_PICKUP_DROP_OFF_WINDOW_FIELD_NAME)
++        && header.hasColumn(GtfsStopTime.PICKUP_TYPE_FIELD_NAME)
++        && header.hasColumn(GtfsStopTime.DROP_OFF_TYPE_FIELD_NAME);
+   }
+ 
+   /**

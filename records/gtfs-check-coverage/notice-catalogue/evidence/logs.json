@@ -1,0 +1,18 @@
+{
+  "absent": [
+    "Calls 5 outside validator roots 1"
+  ],
+  "all": [
+    "Calls 82 outside validator roots 0"
+  ],
+  "baseline": [
+    "Calls 5 outside validator roots 1"
+  ],
+  "junit": [
+    "JUnit classes 98 tests 624 ignored 0 assumptions skipped 0 failures 0",
+    "Calls 418 outside validator roots 5"
+  ],
+  "parse_error": [
+    "Calls 4 outside validator roots 2"
+  ]
+}

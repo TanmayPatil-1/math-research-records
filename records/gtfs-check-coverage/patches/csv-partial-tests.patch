@@ -1,0 +1,135 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/table/CsvPartialRowsTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/CsvPartialRowsTest.java
+new file mode 100644
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/table/CsvPartialRowsTest.java
+@@ -0,0 +1,130 @@
++package org.mobilitydata.gtfsvalidator.table;
++
++import static com.google.common.truth.Truth.assertThat;
++import static org.junit.Assert.assertThrows;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.SINGLE_ENTITY_VALIDATORS_WITH_ERROR;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.SINGLE_FILE_VALIDATORS_WITH_ERROR;
++import static org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason.VALIDATORS_NO_NEED_TO_RUN;
++
++import com.google.common.collect.ImmutableList;
++import java.util.Set;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.input.CountryCode;
++import org.mobilitydata.gtfsvalidator.input.GtfsInput;
++import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
++import org.mobilitydata.gtfsvalidator.testing.MockGtfs;
++import org.mobilitydata.gtfsvalidator.validator.DefaultValidatorProvider;
++import org.mobilitydata.gtfsvalidator.validator.DuplicateRouteNameValidator;
++import org.mobilitydata.gtfsvalidator.validator.GtfsRouteMixedCaseValidator;
++import org.mobilitydata.gtfsvalidator.validator.GtfsStopTimeEndRangeValidator;
++import org.mobilitydata.gtfsvalidator.validator.RouteColorContrastValidator;
++import org.mobilitydata.gtfsvalidator.validator.RouteNameValidator;
++import org.mobilitydata.gtfsvalidator.validator.ValidationContext;
++import org.mobilitydata.gtfsvalidator.validator.ValidatorLoader;
++
++public class CsvPartialRowsTest {
++  private static final String ROUTES =
++      "route_id,route_short_name,route_type,route_color,route_text_color\n";
++  private static final String GOOD = "R,7,3,222222,222222\n";
++  private static final String BAD = "Q,8,3,ZZZZZZ,222222\n";
++  private static final String TIMES =
++      "trip_id,stop_id,stop_sequence,arrival_time,departure_time\nT,A,1,08:00:00,08:00:00\n";
++  private static final String INVALID_TIME = "T,B,2,badtime,08:30:00\n";
++
++  private final GtfsFeedLoader loader =
++      new GtfsFeedLoader(
++          ImmutableList.of(GtfsRouteTableDescriptor.class, GtfsStopTimeTableDescriptor.class));
++
++  private Set<Class<?>> load(String routes, String times) throws Exception {
++    MockGtfs files = MockGtfs.create();
++    files.putFileFromString(GtfsRoute.FILENAME, routes);
++    files.putFileFromString(GtfsStopTime.FILENAME, times);
++    var notices = new NoticeContainer();
++    loader.setNumThreads(2);
++    var provider =
++        new DefaultValidatorProvider(
++            ValidationContext.builder()
++                .setCountryCode(CountryCode.forStringOrUnknown("US"))
++                .build(),
++            ValidatorLoader.createForClasses(
++                ImmutableList.of(
++                    GtfsRouteMixedCaseValidator.class,
++                    RouteColorContrastValidator.class,
++                    RouteNameValidator.class,
++                    DuplicateRouteNameValidator.class,
++                    GtfsStopTimeEndRangeValidator.class)));
++    try (var input = GtfsInput.createFromPath(files.getPath(), notices)) {
++      loader.loadAndValidate(input, provider, notices);
++    }
++    assertThat(notices.getSystemErrors()).isEmpty();
++    var partial = loader.getPartiallyRunValidators();
++    assertThat(partial).containsNoneIn(loader.getSkippedValidators().values());
++    return partial;
++  }
++
++  @Test
++  public void reuse_keepsOldSnapshotsAndResetsNewResults() throws Exception {
++    assertThat(loader.getPartiallyRunValidators()).isEmpty();
++    Set<Class<?>> routes = load(ROUTES + BAD + GOOD + BAD, TIMES);
++    assertThat(routes)
++        .containsExactly(
++            GtfsRouteMixedCaseValidator.class,
++            RouteColorContrastValidator.class,
++            RouteNameValidator.class);
++    assertThat(loader.getSkippedValidators().get(SINGLE_FILE_VALIDATORS_WITH_ERROR))
++        .containsExactly(DuplicateRouteNameValidator.class);
++    assertThrows(UnsupportedOperationException.class, routes::clear);
++
++    Set<Class<?>> times = load(ROUTES + GOOD, TIMES + INVALID_TIME);
++    assertThat(times).containsExactly(GtfsStopTimeEndRangeValidator.class);
++    assertThat(load(ROUTES + GOOD, TIMES)).isEmpty();
++    assertThat(loader.getSkippedValidators().isEmpty()).isTrue();
++    assertThat(times).containsExactly(GtfsStopTimeEndRangeValidator.class);
++    assertThat(routes)
++        .containsExactly(
++            GtfsRouteMixedCaseValidator.class,
++            RouteColorContrastValidator.class,
++            RouteNameValidator.class);
++  }
++
++  @Test
++  public void twoPartialFiles_recordAllSelectedEntityValidators() throws Exception {
++    assertThat(load(ROUTES + GOOD + BAD, TIMES + INVALID_TIME))
++        .containsExactly(
++            GtfsRouteMixedCaseValidator.class,
++            RouteColorContrastValidator.class,
++            RouteNameValidator.class,
++            GtfsStopTimeEndRangeValidator.class);
++  }
++
++  @Test
++  public void neverInvokedAndPartialChecks_areSeparate() throws Exception {
++    assertThat(load(ROUTES + BAD, TIMES + INVALID_TIME))
++        .containsExactly(GtfsStopTimeEndRangeValidator.class);
++    assertThat(loader.getSkippedValidators().get(SINGLE_ENTITY_VALIDATORS_WITH_ERROR))
++        .containsExactly(
++            GtfsRouteMixedCaseValidator.class,
++            RouteColorContrastValidator.class,
++            RouteNameValidator.class);
++  }
++
++  @Test
++  public void missingColorColumn_doesNotCreatePartialContrastCoverage() throws Exception {
++    String routes =
++        "route_id,route_short_name,route_type,route_color\nR,7,3,222222\nQ,8,3,ZZZZZZ\n";
++    assertThat(load(routes, TIMES))
++        .containsExactly(GtfsRouteMixedCaseValidator.class, RouteNameValidator.class);
++    assertThat(loader.getSkippedValidators().get(VALIDATORS_NO_NEED_TO_RUN))
++        .containsExactly(RouteColorContrastValidator.class);
++  }
++
++  @Test
++  public void tokenizerFailureAfterAcceptedRows_recordsPartialChecks() throws Exception {
++    String routes = ROUTES + GOOD + "A,8,3,FFFFFF,000000\nQ,\"bad\"tail,3,222222,222222\n";
++    assertThat(load(routes, TIMES))
++        .containsExactly(
++            GtfsRouteMixedCaseValidator.class,
++            RouteColorContrastValidator.class,
++            RouteNameValidator.class);
++  }
++}

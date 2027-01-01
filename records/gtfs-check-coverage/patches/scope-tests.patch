@@ -1,0 +1,108 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/TableNameScopeTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/TableNameScopeTest.java
+new file mode 100644
+--- /dev/null
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/validator/TableNameScopeTest.java
+@@ -0,0 +1,103 @@
++package org.mobilitydata.gtfsvalidator.validator;
++
++import static com.google.common.truth.Truth.assertThat;
++
++import com.google.common.collect.ImmutableList;
++import javax.inject.Inject;
++import org.junit.Test;
++import org.mobilitydata.gtfsvalidator.notice.NoticeContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsStopTableContainer;
++import org.mobilitydata.gtfsvalidator.table.GtfsStopTableDescriptor;
++import org.mobilitydata.gtfsvalidator.table.GtfsTableNames;
++import org.mobilitydata.gtfsvalidator.table.TableStatus;
++
++public class TableNameScopeTest {
++  private final GtfsFeedContainer failed =
++      new GtfsFeedContainer(
++          ImmutableList.of(
++              new GtfsStopTableDescriptor()
++                  .createContainerForInvalidStatus(TableStatus.INVALID_HEADERS)));
++  private final ValidationContext context =
++      ValidationContext.builder().set(GtfsTableNames.class, name -> false).build();
++
++  private abstract static class Probe extends FileValidator {
++    @Override
++    public void validate(NoticeContainer notices) {
++      throw new AssertionError("Only dependency injection should be tested");
++    }
++  }
++
++  private static final class NamesOnly extends Probe {
++    private final GtfsTableNames names;
++
++    @Inject
++    NamesOnly(GtfsTableNames names) {
++      this.names = names;
++    }
++  }
++
++  private static final class NamesThenRows extends Probe {
++    @Inject
++    NamesThenRows(GtfsTableNames names, GtfsStopTableContainer stops) {}
++  }
++
++  private static final class RowsThenNames extends Probe {
++    @Inject
++    RowsThenNames(GtfsStopTableContainer stops, GtfsTableNames names) {}
++  }
++
++  private static final class NamesThenFeed extends Probe {
++    @Inject
++    NamesThenFeed(GtfsTableNames names, GtfsFeedContainer feed) {}
++  }
++
++  private static final class FeedThenNames extends Probe {
++    @Inject
++    FeedThenNames(GtfsFeedContainer feed, GtfsTableNames names) {}
++  }
++
++  @Test
++  public void onlyNameLookupUsesTheSuppliedFeedEvenIfTheContextHasADifferentLookup()
++      throws Exception {
++    var result = ValidatorLoader.createMultiFileValidator(NamesOnly.class, failed, context);
++    assertThat(result.dependenciesHaveErrors()).isFalse();
++    var names = result.validator().names;
++    assertThat(names.containsFilename("STOPS.TXT")).isTrue();
++    assertThat(names.containsFilename("routes.txt")).isFalse();
++  }
++
++  @Test
++  public void ordinaryRowDependenciesStayBlockedInEitherOrder() throws Exception {
++    assertThat(
++            ValidatorLoader.createMultiFileValidator(NamesThenRows.class, failed, context)
++                .dependenciesHaveErrors())
++        .isTrue();
++    assertThat(
++            ValidatorLoader.createMultiFileValidator(RowsThenNames.class, failed, context)
++                .dependenciesHaveErrors())
++        .isTrue();
++  }
++
++  @Test
++  public void fullFeedDependenciesStayBlockedInEitherOrder() throws Exception {
++    assertThat(
++            ValidatorLoader.createMultiFileValidator(NamesThenFeed.class, failed, context)
++                .dependenciesHaveErrors())
++        .isTrue();
++    assertThat(
++            ValidatorLoader.createMultiFileValidator(FeedThenNames.class, failed, context)
++                .dependenciesHaveErrors())
++        .isTrue();
++  }
++
++  @Test
++  public void aTablePlusANameLookupIsAlwaysMultiFile() throws Exception {
++    var registry =
++        ValidatorLoader.createForClasses(
++            ImmutableList.of(NamesThenRows.class, RowsThenNames.class));
++    assertThat(registry.getSingleFileValidators().isEmpty()).isTrue();
++    assertThat(registry.getMultiFileValidators())
++        .containsExactly(NamesThenRows.class, RowsThenNames.class);
++  }
++}

@@ -1,0 +1,44 @@
+{
+  "clean": {
+    "choices": {
+      ":processor:notices:tests": ":processor:notices:tests",
+      ":processor:tests": ":processor:tests"
+    },
+    "exit": 0,
+    "failed": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "fixed": {
+    "choices": {
+      ":processor:notices:tests": ":processor:notices:tests",
+      ":processor:tests": ":processor:tests"
+    },
+    "exit": 1,
+    "failed": 1,
+    "skipped": 0,
+    "tests": 2
+  },
+  "original": {
+    "choices": {
+      ":processor:notices:tests": ":processor:notices:tests",
+      ":processor:tests": ":tests",
+      ":tests": ":tests"
+    },
+    "exit": 0,
+    "failed": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "separate-group": {
+    "choices": {
+      ":processor:notices:tests": ":processor:notices:tests",
+      ":processor:tests": ":processor:tests",
+      ":tests": ":tests"
+    },
+    "exit": 1,
+    "failed": 1,
+    "skipped": 0,
+    "tests": 2
+  }
+}

@@ -1,0 +1,52 @@
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/FileValidator.java
+@@ -31,4 +31,14 @@
+   public boolean shouldCallValidate() {
+     return true;
+   }
++
++  /**
++   * Can reliable input alone establish that this check has no applicable data?
++   *
++   * <p>Called only for a multi-file check already blocked by dependency errors. Never infer absence
++   * from a failed table's empty rows or missing header. Return false when applicability is unknown.
++   */
++  public boolean isKnownInapplicable() {
++    return false;
++  }
+ }
+--- a/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/DefaultValidatorProvider.java
++++ b/core/src/main/java/org/mobilitydata/gtfsvalidator/validator/DefaultValidatorProvider.java
+@@ -150,7 +150,11 @@
+         ValidatorWithDependencyStatus<? extends FileValidator> validatorWithStatus =
+             ValidatorLoader.createMultiFileValidator(validatorClass, feed, validationContext);
+         if (validatorWithStatus.dependenciesHaveErrors()) {
+-          skippedValidators.put(MULTI_FILE_VALIDATORS_WITH_ERROR, validatorClass);
++          skippedValidators.put(
++              validatorWithStatus.validator().isKnownInapplicable()
++                  ? VALIDATORS_NO_NEED_TO_RUN
++                  : MULTI_FILE_VALIDATORS_WITH_ERROR,
++              validatorClass);
+         } else {
+           if (validatorWithStatus.validator().shouldCallValidate()) {
+             validators.add(validatorWithStatus.validator());
+--- a/processor/src/main/java/org/mobilitydata/gtfsvalidator/processor/ForeignKeyValidatorGenerator.java
++++ b/processor/src/main/java/org/mobilitydata/gtfsvalidator/processor/ForeignKeyValidatorGenerator.java
+@@ -174,6 +174,17 @@
+ 
+     typeSpec.addMethod(shouldCallValidateMethod.build());
+ 
++    // The source column can be known absent even when the referenced table failed.
++    typeSpec.addMethod(
++        MethodSpec.methodBuilder("isKnownInapplicable")
++            .addModifiers(Modifier.PUBLIC)
++            .addAnnotation(Override.class)
++            .returns(boolean.class)
++            .addStatement(
++                "return childContainer != null && childContainer.isParsedSuccessfully()"
++                    + " && !shouldCallValidate()")
++            .build());
++
+     return typeSpec.build();
+   }
+ 

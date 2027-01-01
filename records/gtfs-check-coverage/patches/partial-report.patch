@@ -1,0 +1,264 @@
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java
+index f127e65..a620590 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/HtmlReportGenerator.java
+@@ -55,7 +55,7 @@ public class HtmlReportGenerator {
+         reportPath,
+         date,
+         is_different_date,
+-        Map.of());
++        SkippedNoticeCodes.Coverage.empty());
+   }
+ 
+   /** Includes the possible notice codes of validators blocked by input parsing. */
+@@ -67,7 +67,7 @@ public class HtmlReportGenerator {
+       Path reportPath,
+       String date,
+       boolean is_different_date,
+-      Map<String, List<String>> skippedNoticeCodesByValidator)
++      SkippedNoticeCodes.Coverage coverage)
+       throws IOException {
+     TemplateEngine templateEngine = new TemplateEngine();
+     ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
+@@ -80,7 +80,8 @@ public class HtmlReportGenerator {
+     // TODO: handle null metadata
+     context.setVariable("metadata", feedMetadata);
+     context.setVariable("summary", summary);
+-    context.setVariable("skippedNoticeCodesByValidator", skippedNoticeCodesByValidator);
++    context.setVariable("skippedNoticeCodesByValidator", coverage.blocked());
++    context.setVariable("partiallyCheckedNoticeCodesByValidator", coverage.partial());
+     context.setVariable("config", config);
+     context.setVariable("date", date);
+     context.setVariable("is_different_date", is_different_date);
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java
+index 60e74ce..087b0be 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/JsonReport.java
+@@ -20,18 +20,23 @@ public class JsonReport {
+   /** Omitted when no check was blocked by parsing. Each code is a possible gap, not a finding. */
+   private final @Nullable Map<String, List<String>> skippedNoticeCodesByValidator;
+ 
++  /** Validators that ran on accepted rows but missed at least one unreadable row. */
++  private final @Nullable Map<String, List<String>> partiallyCheckedNoticeCodesByValidator;
++
+   public JsonReport(JsonReportSummaryGenerator generator, Set<NoticeReport> notices) {
+-    this(generator.summary, notices, Map.of());
++    this(generator.summary, notices, SkippedNoticeCodes.Coverage.empty());
+   }
+ 
+   private JsonReport(
+-      JsonReportSummary summary, Set<NoticeReport> notices, Map<String, List<String>> skipped) {
++      JsonReportSummary summary, Set<NoticeReport> notices, SkippedNoticeCodes.Coverage coverage) {
+     this.summary = summary;
+     this.notices = notices;
+-    this.skippedNoticeCodesByValidator = skipped.isEmpty() ? null : skipped;
++    this.skippedNoticeCodesByValidator = coverage.blocked().isEmpty() ? null : coverage.blocked();
++    this.partiallyCheckedNoticeCodesByValidator =
++        coverage.partial().isEmpty() ? null : coverage.partial();
+   }
+ 
+-  public JsonReport withSkippedNoticeCodes(Map<String, List<String>> skipped) {
+-    return new JsonReport(summary, notices, skipped);
++  public JsonReport withCoverage(SkippedNoticeCodes.Coverage coverage) {
++    return new JsonReport(summary, notices, coverage);
+   }
+ }
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java
+index 0bdf535..79c081d 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/reportsummary/SkippedNoticeCodes.java
+@@ -7,6 +7,7 @@ import com.google.common.flogger.FluentLogger;
+ import io.github.classgraph.ClassGraph;
+ import io.github.classgraph.ClassInfo;
+ import io.github.classgraph.ScanResult;
++import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+@@ -16,6 +17,7 @@ import org.mobilitydata.gtfsvalidator.annotation.GtfsValidationNotice;
+ import org.mobilitydata.gtfsvalidator.annotation.GtfsValidator;
+ import org.mobilitydata.gtfsvalidator.notice.Notice;
+ import org.mobilitydata.gtfsvalidator.notice.ValidationNotice;
++import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader;
+ import org.mobilitydata.gtfsvalidator.table.GtfsFeedLoader.SkippedValidatorReason;
+ import org.mobilitydata.gtfsvalidator.validator.ClassGraphDiscovery;
+ 
+@@ -25,25 +27,44 @@ public final class SkippedNoticeCodes {
+ 
+   private SkippedNoticeCodes() {}
+ 
++  /** A validator that ran on readable rows must not be described as entirely skipped. */
++  public record Coverage(Map<String, List<String>> blocked, Map<String, List<String>> partial) {
++    public static Coverage empty() {
++      return new Coverage(Map.of(), Map.of());
++    }
++
++    public static Coverage from(GtfsFeedLoader loader) {
++      return new Coverage(
++          forParsingErrors(loader.getSkippedValidators()),
++          forChecks(loader.getPartiallyRunValidators()));
++    }
++  }
++
+   /**
+    * A code shared by multiple checks may still appear in the notices that were emitted. Preserve
+    * the association with the individual skipped check, even if no mapping was available for it.
+    */
+   public static Map<String, List<String>> forParsingErrors(
+       Multimap<SkippedValidatorReason, Class<?>> skipped) {
+-    Map<String, List<String>> result = new TreeMap<>();
++    List<Class<?>> blocked = new ArrayList<>();
+     for (SkippedValidatorReason reason :
+         List.of(
+             SINGLE_ENTITY_VALIDATORS_WITH_ERROR,
+             SINGLE_FILE_VALIDATORS_WITH_ERROR,
+             MULTI_FILE_VALIDATORS_WITH_ERROR)) {
+-      for (Class<?> validator : skipped.get(reason)) {
+-        String key =
+-            validator.getPackageName().equals(ClassGraphDiscovery.DEFAULT_VALIDATOR_PACKAGE)
+-                ? validator.getSimpleName()
+-                : validator.getName();
+-        result.put(key, Index.codes.getOrDefault(validator.getName(), List.of()));
+-      }
++      blocked.addAll(skipped.get(reason));
++    }
++    return forChecks(blocked);
++  }
++
++  private static Map<String, List<String>> forChecks(Iterable<Class<?>> validators) {
++    Map<String, List<String>> result = new TreeMap<>();
++    for (Class<?> validator : validators) {
++      String key =
++          validator.getPackageName().equals(ClassGraphDiscovery.DEFAULT_VALIDATOR_PACKAGE)
++              ? validator.getSimpleName()
++              : validator.getName();
++      result.put(key, Index.codes.getOrDefault(validator.getName(), List.of()));
+     }
+     return Collections.unmodifiableMap(result);
+   }
+diff --git a/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java b/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java
+index 8a87028..1f25572 100644
+--- a/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java
++++ b/main/src/main/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunner.java
+@@ -35,8 +35,6 @@ import java.nio.file.Paths;
+ import java.time.Duration;
+ import java.time.ZonedDateTime;
+ import java.time.format.DateTimeFormatter;
+-import java.util.List;
+-import java.util.Map;
+ import java.util.stream.Collectors;
+ import org.jspecify.annotations.NonNull;
+ import org.mobilitydata.gtfsvalidator.input.DateForValidation;
+@@ -206,7 +204,7 @@ public class ValidationRunner {
+         noticeContainer,
+         config,
+         versionInfo,
+-        SkippedNoticeCodes.forParsingErrors(feedLoader.getSkippedValidators()));
++        SkippedNoticeCodes.Coverage.from(feedLoader));
+     printSummary(feedMetadata, tableTotals, feedLoader, config);
+     return Status.SUCCESS;
+   }
+@@ -257,8 +255,7 @@ public class ValidationRunner {
+         skippedValidators.get(MULTI_FILE_VALIDATORS_WITH_ERROR);
+     var singleFileValidatorsWithParsingErrors =
+         skippedValidators.get(SINGLE_FILE_VALIDATORS_WITH_ERROR);
+-    // In theory single entity validators do not depend on files so there should not be any of these
+-    // with parsing errors
++    // Entity checks cannot run at all if every input row is unreadable.
+     var singleEntityValidatorsWithParsingErrors =
+         skippedValidators.get(SINGLE_ENTITY_VALIDATORS_WITH_ERROR);
+ 
+@@ -284,6 +281,7 @@ public class ValidationRunner {
+       }
+ 
+       if (!singleFileValidatorsWithParsingErrors.isEmpty()) {
++        if (b.length() > 0 && b.charAt(b.length() - 1) != '\n') b.append('\n');
+         b.append("Single-file validators:\n   ");
+         b.append(
+             singleFileValidatorsWithParsingErrors.stream()
+@@ -291,6 +289,7 @@ public class ValidationRunner {
+                 .collect(Collectors.joining("\n   ")));
+       }
+       if (!singleEntityValidatorsWithParsingErrors.isEmpty()) {
++        if (b.length() > 0 && b.charAt(b.length() - 1) != '\n') b.append('\n');
+         b.append("Single-entity validators:\n   ");
+         b.append(
+             singleEntityValidatorsWithParsingErrors.stream()
+@@ -299,6 +298,13 @@ public class ValidationRunner {
+       }
+     }
+ 
++    var partial = loader.getPartiallyRunValidators();
++    if (!partial.isEmpty()) {
++      b.append("\nValidators that ran on some rows:\n   ");
++      b.append(
++          partial.stream().map(Class::getSimpleName).sorted().collect(Collectors.joining("\n   ")));
++    }
++
+     var skippedNoNeedToValidate = skippedValidators.get(VALIDATORS_NO_NEED_TO_RUN);
+ 
+     if (!skippedNoNeedToValidate.isEmpty()) {
+@@ -388,7 +394,8 @@ public class ValidationRunner {
+       NoticeContainer noticeContainer,
+       ValidationRunnerConfig config,
+       VersionInfo versionInfo) {
+-    exportReport(feedMetadata, noticeContainer, config, versionInfo, Map.of());
++    exportReport(
++        feedMetadata, noticeContainer, config, versionInfo, SkippedNoticeCodes.Coverage.empty());
+   }
+ 
+   private static void exportReport(
+@@ -396,7 +403,7 @@ public class ValidationRunner {
+       NoticeContainer noticeContainer,
+       ValidationRunnerConfig config,
+       VersionInfo versionInfo,
+-      Map<String, List<String>> skippedNoticeCodesByValidator) {
++      SkippedNoticeCodes.Coverage coverage) {
+     ZonedDateTime now = ZonedDateTime.now();
+     String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX"));
+     Gson gson = createGson(config.prettyJson());
+@@ -408,7 +415,7 @@ public class ValidationRunner {
+       jsonReport =
+           jsonGenerator
+               .generateReport(feedMetadata, noticeContainer, config, versionInfo, date)
+-              .withSkippedNoticeCodes(skippedNoticeCodesByValidator);
++              .withCoverage(coverage);
+     } catch (Exception ex) {
+       logger.atSevere().withCause(ex).log("Error creating JSON report");
+       return;
+@@ -478,7 +485,7 @@ public class ValidationRunner {
+           outputDir.resolve(config.htmlReportFileName()),
+           date,
+           is_different_date,
+-          skippedNoticeCodesByValidator);
++          coverage);
+       try (Writer writer =
+           Files.newBufferedWriter(
+               outputDir.resolve(config.systemErrorsReportFileName()), StandardCharsets.UTF_8)) {
+diff --git a/main/src/main/resources/report.html b/main/src/main/resources/report.html
+index de4b271..aa8390f 100644
+--- a/main/src/main/resources/report.html
++++ b/main/src/main/resources/report.html
+@@ -357,6 +357,22 @@
+         </table>
+     </details>
+ 
++    <details class="skipped-checks" th:if="${partiallyCheckedNoticeCodesByValidator != null and !partiallyCheckedNoticeCodesByValidator.isEmpty()}">
++        <summary>Checks that ran on some rows (<span th:text="${partiallyCheckedNoticeCodesByValidator.size()}">0</span>)</summary>
++        <p>These checks ran on readable rows. They may have reported notices already, and unreadable rows may hide more. Repair those rows and run validation again.</p>
++        <table>
++            <thead>
++                <tr><th scope="col">Partially run validator</th><th scope="col">Possible notice codes</th></tr>
++            </thead>
++            <tbody>
++                <tr th:each="entry : ${partiallyCheckedNoticeCodesByValidator}">
++                    <td th:text="${entry.key}"></td>
++                    <td><code th:text="${entry.value.isEmpty() ? 'Mapping unavailable' : #strings.listJoin(entry.value, ', ')}"></code></td>
++                </tr>
++            </tbody>
++        </table>
++    </details>
++
+     <h3><span th:text="${summary.noticeCount}">X</span> notices reported
+         (<span th:text="${summary.errorCount}">0</span> errors,
+         <span th:text="${summary.warningCount}">0</span> warnings,

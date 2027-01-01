@@ -1,0 +1,86 @@
+diff --git a/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java b/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java
+index 31d9a18..1bd0743 100644
+--- a/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java
++++ b/main/src/test/java/org/mobilitydata/gtfsvalidator/runner/ValidationRunnerTest.java
+@@ -171,6 +171,7 @@ public class ValidationRunnerTest {
+             outputDirectory.resolve(config.validationReportFileName()), StandardCharsets.UTF_8);
+     JsonObject report = JsonParser.parseString(validationReport).getAsJsonObject();
+     assertThat(report.has("skippedNoticeCodesByValidator")).isFalse();
++    assertThat(report.has("partiallyCheckedNoticeCodesByValidator")).isFalse();
+     assertThat(Files.readString(outputDirectory.resolve(config.htmlReportFileName())))
+         .doesNotContain("Checks affected by input errors");
+     assertThat(validationReport).contains(filename);
+@@ -281,6 +282,73 @@ public class ValidationRunnerTest {
+     assertThat(html).doesNotContain("duplicate_fare_media");
+   }
+ 
++  private JsonObject routeCoverage(String rows, boolean partial) throws IOException {
++    Path source = temporaryFolder.newFolder("input").toPath();
++    Files.writeString(
++        source.resolve("agency.txt"),
++        "agency_id,agency_name,agency_url,agency_timezone\nA,Test,https://example.org/,America/New_York\n");
++    Files.writeString(
++        source.resolve("routes.txt"),
++        "route_id,agency_id,route_short_name,route_type,route_color,route_text_color\n" + rows);
++    Files.writeString(
++        source.resolve("calendar_dates.txt"), "service_id,date,exception_type\nS,20300101,1\n");
++    Files.writeString(
++        source.resolve("stops.txt"),
++        "stop_id,stop_name,stop_lat,stop_lon\nA,Elm,42.33,-71.1\nB,Oak,42.34,-71.1\n");
++    Files.writeString(source.resolve("trips.txt"), "route_id,service_id,trip_id\nR,S,T\n");
++    Files.writeString(
++        source.resolve("stop_times.txt"),
++        "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
++            + "T,08:00:00,08:00:00,A,1\nT,08:10:00,08:10:00,B,2\n");
++    Path output = temporaryFolder.newFolder("output").toPath();
++    ValidationRunnerConfig config =
++        ValidationRunnerConfig.builder()
++            .setGtfsSource(source.toUri())
++            .setOutputDirectory(output)
++            .setNumThreads(1)
++            .setCountryCode(CountryCode.forStringOrUnknown(""))
++            .setSkipValidatorUpdate(true)
++            .build();
++
++    new ValidationRunner(new VersionResolver(ApplicationType.CLI)).run(config);
++    String html = Files.readString(output.resolve(config.htmlReportFileName()));
++    assertThat(html.contains("Checks that ran on some rows")).isEqualTo(partial);
++    return JsonParser.parseString(
++            Files.readString(output.resolve(config.validationReportFileName())))
++        .getAsJsonObject();
++  }
++
++  @Test
++  public void mixedRowsReportPartialCoverageAndPreserveActualNotices() throws IOException {
++    JsonObject report = routeCoverage("R,A,7,3,222222,222222\nQ,A,7,3,ZZZZZZ,222222\n", true);
++    JsonObject partial = report.getAsJsonObject("partiallyCheckedNoticeCodesByValidator");
++    assertThat(partial.keySet()).isInStrictOrder();
++    assertThat(partial.getAsJsonArray("RouteColorContrastValidator").get(0).getAsString())
++        .isEqualTo("route_color_contrast");
++    JsonObject blocked = report.getAsJsonObject("skippedNoticeCodesByValidator");
++    assertThat(blocked.has("RouteColorContrastValidator")).isFalse();
++    assertThat(blocked.has("DuplicateRouteNameValidator")).isTrue();
++    assertThat(report.getAsJsonArray("notices").toString()).contains("route_color_contrast");
++  }
++
++  @Test
++  public void allRowsUnreadableReportsFullyBlockedCheck() throws IOException {
++    JsonObject report = routeCoverage("R,A,7,3,ZZZZZZ,222222\n", false);
++    assertThat(report.has("partiallyCheckedNoticeCodesByValidator")).isFalse();
++    assertThat(
++            report
++                .getAsJsonObject("skippedNoticeCodesByValidator")
++                .has("RouteColorContrastValidator"))
++        .isTrue();
++  }
++
++  @Test
++  public void cleanRowsOmitBothCoverageMaps() throws IOException {
++    JsonObject report = routeCoverage("R,A,7,3,FFFFFF,000000\n", false);
++    assertThat(report.has("partiallyCheckedNoticeCodesByValidator")).isFalse();
++    assertThat(report.has("skippedNoticeCodesByValidator")).isFalse();
++  }
++
+   @Test
+   public void builderShouldDefaultStdoutOutputToFalse() {
+     ValidationRunnerConfig config =
