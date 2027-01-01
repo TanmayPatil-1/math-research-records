@@ -1,0 +1,8 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station,wheelchair_boarding,level_id
+S,Sample Station,42.35000,-71.06000,1,,1,
+EN,East Entrance,42.35000,-71.05994,2,S,1,L0
+EX,West Exit,42.35000,-71.06007,2,S,1,L0
+G0,Ground Lobby,42.35000,-71.06000,3,S,,L0
+G4,Upper Lobby,42.35000,-71.06000,3,S,,L4
+P,Sample Station,42.35008,-71.06000,0,S,1,L4
+B,Garden Square,42.36000,-71.06000,0,,1,

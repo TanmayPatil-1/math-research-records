@@ -1,0 +1,110 @@
+case_id,filter,station,origin,destination,before_ms,after_ms,experimental_ms,experimental_delta_ms,before_links,after_links,experimental_links,before_cost,after_cost,experimental_cost
+base,none,Sample Station,EN,P,123000,123000,148000,25000,entry|local|hall,entry|local|hall,entry|express|hall,262.000000,262.000000,312.000000
+base,none,Sample Station,G0,G4,110000,110000,135000,25000,local,local,express,236.000000,236.000000,286.000000
+base,none,Sample Station,G4,G0,110000,110000,135000,25000,local,local,express,236.000000,236.000000,286.000000
+base,none,Sample Station,P,EX,125000,125000,150000,25000,hall|local|exit,hall|local|exit,hall|express|exit,266.000000,266.000000,316.000000
+oneWay,none,Sample Station,EN,P,123000,123000,183000,60000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,382.000000
+oneWay,none,Sample Station,G0,G4,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+fraction,none,Sample Station,EN,P,123000,123000,133000,10000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,282.000000
+fraction,none,Sample Station,G0,G4,110000,110000,120000,10000,local,local,local,236.000000,236.000000,256.000000
+fraction,none,Sample Station,G4,G0,110000,110000,120000,10000,local,local,local,236.000000,236.000000,256.000000
+fraction,none,Sample Station,P,EX,125000,125000,135000,10000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,286.000000
+mixed,none,Sample Station,EN,P,123000,123000,183000,60000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,382.000000
+mixed,none,Sample Station,G0,G4,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+mixed,none,Sample Station,G4,G0,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+mixed,none,Sample Station,P,EX,125000,125000,185000,60000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,386.000000
+unnamed,none,Sample Station,EN,P,123000,123000,183000,60000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,382.000000
+unnamed,none,Sample Station,G0,G4,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+unnamed,none,Sample Station,G4,G0,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+unnamed,none,Sample Station,P,EX,125000,125000,185000,60000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,386.000000
+stationVBBTest,none,S+U Berlin Hauptbahnhof,000300258020,000300258076,110000,110000,170000,60000,219490,219490,219490,236.000000,236.000000,356.000000
+stationEdmonton,none,MacEwan Station,11171,E153,205488,205488,225488,20000,Mac-02|Mac-09,Mac-02|Mac-09,Mac-02|Mac-09,426.976000,426.976000,466.976000
+stationEdmonton,none,MacEwan Station,11171,E156,122030,122030,142030,20000,Mac-02|Mac-11,Mac-02|Mac-11,Mac-02|Mac-11,260.060000,260.060000,300.060000
+stationEdmonton,none,MacEwan Station,11172,E153,205488,205488,225488,20000,Mac-03|Mac-09,Mac-03|Mac-09,Mac-03|Mac-09,426.976000,426.976000,466.976000
+stationEdmonton,none,MacEwan Station,11172,E156,122030,122030,142030,20000,Mac-03|Mac-11,Mac-03|Mac-11,Mac-03|Mac-11,260.060000,260.060000,300.060000
+stationEdmonton,none,Southgate Station,21131,E25,250000,250000,270000,20000,Sgt-05|Sgt-01,Sgt-05|Sgt-01,Sgt-05|Sgt-01,532.000000,532.000000,572.000000
+stationEdmonton,none,Southgate Station,21132,E25,250000,250000,270000,20000,Sgt-07|Sgt-01,Sgt-07|Sgt-01,Sgt-07|Sgt-01,532.000000,532.000000,572.000000
+stationEdmonton,none,Century Park Station,49821,E40,150601,150601,170601,20000,CenPk-03|CenPk-01,CenPk-03|CenPk-01,CenPk-03|CenPk-01,317.202000,317.202000,357.202000
+stationEdmonton,none,Century Park Station,49821,E48,259849,259849,299849,40000,CenPk-03|CenPk-04|CenPk-08,CenPk-03|CenPk-04|CenPk-08,CenPk-03|CenPk-04|CenPk-08,551.698000,551.698000,631.698000
+stationEdmonton,none,Century Park Station,49822,E40,150601,150601,170601,20000,CenPk-11|CenPk-01,CenPk-11|CenPk-01,CenPk-11|CenPk-01,317.202000,317.202000,357.202000
+stationEdmonton,none,Century Park Station,49822,E48,259849,259849,299849,40000,CenPk-11|CenPk-04|CenPk-08,CenPk-11|CenPk-04|CenPk-08,CenPk-11|CenPk-04|CenPk-08,551.698000,551.698000,631.698000
+stationEdmonton,none,Belvedere Station,78301,E180,220000,220000,260000,40000,Belv-04|Belv-01,Belv-04|Belv-01,Belv-04|Belv-01,472.000000,472.000000,552.000000
+stationEdmonton,none,Belvedere Station,78301,E182,220000,220000,260000,40000,Belv-04|Belv-11,Belv-04|Belv-11,Belv-04|Belv-11,472.000000,472.000000,552.000000
+stationEdmonton,none,Belvedere Station,78302,E180,220000,220000,260000,40000,Belv-03|Belv-01,Belv-03|Belv-01,Belv-03|Belv-01,472.000000,472.000000,552.000000
+stationEdmonton,none,Belvedere Station,78302,E182,220000,220000,260000,40000,Belv-03|Belv-11,Belv-03|Belv-11,Belv-03|Belv-11,472.000000,472.000000,552.000000
+stationEdmonton,none,Clareview Station,79771,E186,218270,218270,238270,20000,Clv-07|Clv-04|Clv-01,Clv-07|Clv-04|Clv-01,Clv-07|Clv-04|Clv-01,452.540000,452.540000,492.540000
+stationEdmonton,none,Clareview Station,79771,E189,219021,219021,239021,20000,Clv-07|Clv-04|Clv-09,Clv-07|Clv-04|Clv-09,Clv-07|Clv-04|Clv-09,454.042000,454.042000,494.042000
+stationEdmonton,none,Clareview Station,79772,E193,344059,344059,364059,20000,Clv-16|Clv-04|Clv-07|Clv-03,Clv-16|Clv-04|Clv-07|Clv-03,Clv-16|Clv-04|Clv-07|Clv-03,720.118000,720.118000,760.118000
+stationEdmonton,none,MacEwan Station,E153,11171,205488,205488,225488,20000,Mac-09|Mac-02,Mac-09|Mac-02,Mac-09|Mac-02,426.976000,426.976000,466.976000
+stationEdmonton,none,MacEwan Station,E153,11172,205488,205488,225488,20000,Mac-09|Mac-03,Mac-09|Mac-03,Mac-09|Mac-03,426.976000,426.976000,466.976000
+stationEdmonton,none,MacEwan Station,E156,11171,122030,122030,142030,20000,Mac-11|Mac-02,Mac-11|Mac-02,Mac-11|Mac-02,260.060000,260.060000,300.060000
+stationEdmonton,none,MacEwan Station,E156,11172,122030,122030,142030,20000,Mac-11|Mac-03,Mac-11|Mac-03,Mac-11|Mac-03,260.060000,260.060000,300.060000
+stationEdmonton,none,Belvedere Station,E180,78301,220000,220000,260000,40000,Belv-01|Belv-04,Belv-01|Belv-04,Belv-01|Belv-04,472.000000,472.000000,552.000000
+stationEdmonton,none,Belvedere Station,E180,78302,220000,220000,260000,40000,Belv-01|Belv-03,Belv-01|Belv-03,Belv-01|Belv-03,472.000000,472.000000,552.000000
+stationEdmonton,none,Belvedere Station,E182,78301,220000,220000,260000,40000,Belv-11|Belv-04,Belv-11|Belv-04,Belv-11|Belv-04,472.000000,472.000000,552.000000
+stationEdmonton,none,Belvedere Station,E182,78302,220000,220000,260000,40000,Belv-11|Belv-03,Belv-11|Belv-03,Belv-11|Belv-03,472.000000,472.000000,552.000000
+stationEdmonton,none,Clareview Station,E186,79771,218270,218270,238270,20000,Clv-01|Clv-04|Clv-07,Clv-01|Clv-04|Clv-07,Clv-01|Clv-04|Clv-07,452.540000,452.540000,492.540000
+stationEdmonton,none,Clareview Station,E189,79771,219021,219021,239021,20000,Clv-09|Clv-04|Clv-07,Clv-09|Clv-04|Clv-07,Clv-09|Clv-04|Clv-07,454.042000,454.042000,494.042000
+stationEdmonton,none,Clareview Station,E193,79772,344059,344059,364059,20000,Clv-03|Clv-07|Clv-04|Clv-16,Clv-03|Clv-07|Clv-04|Clv-16,Clv-03|Clv-07|Clv-04|Clv-16,720.118000,720.118000,760.118000
+stationEdmonton,none,Southgate Station,E25,21131,250000,250000,270000,20000,Sgt-01|Sgt-05,Sgt-01|Sgt-05,Sgt-01|Sgt-05,532.000000,532.000000,572.000000
+stationEdmonton,none,Southgate Station,E25,21132,250000,250000,270000,20000,Sgt-01|Sgt-07,Sgt-01|Sgt-07,Sgt-01|Sgt-07,532.000000,532.000000,572.000000
+stationEdmonton,none,Century Park Station,E40,49821,150601,150601,170601,20000,CenPk-01|CenPk-03,CenPk-01|CenPk-03,CenPk-01|CenPk-03,317.202000,317.202000,357.202000
+stationEdmonton,none,Century Park Station,E40,49822,150601,150601,170601,20000,CenPk-01|CenPk-11,CenPk-01|CenPk-11,CenPk-01|CenPk-11,317.202000,317.202000,357.202000
+stationEdmonton,none,Century Park Station,E48,49821,259849,259849,299849,40000,CenPk-08|CenPk-04|CenPk-03,CenPk-08|CenPk-04|CenPk-03,CenPk-08|CenPk-04|CenPk-03,551.698000,551.698000,631.698000
+stationEdmonton,none,Century Park Station,E48,49822,259849,259849,299849,40000,CenPk-08|CenPk-04|CenPk-11,CenPk-08|CenPk-04|CenPk-11,CenPk-08|CenPk-04|CenPk-11,551.698000,551.698000,631.698000
+stationEdmonton,stepFree,MacEwan Station,11171,E153,205488,205488,225488,20000,Mac-02|Mac-09,Mac-02|Mac-09,Mac-02|Mac-09,426.976000,426.976000,466.976000
+stationEdmonton,stepFree,MacEwan Station,11171,E156,122030,122030,142030,20000,Mac-02|Mac-11,Mac-02|Mac-11,Mac-02|Mac-11,260.060000,260.060000,300.060000
+stationEdmonton,stepFree,MacEwan Station,11172,E153,205488,205488,225488,20000,Mac-03|Mac-09,Mac-03|Mac-09,Mac-03|Mac-09,426.976000,426.976000,466.976000
+stationEdmonton,stepFree,MacEwan Station,11172,E156,122030,122030,142030,20000,Mac-03|Mac-11,Mac-03|Mac-11,Mac-03|Mac-11,260.060000,260.060000,300.060000
+stationEdmonton,stepFree,Southgate Station,21131,E25,250000,250000,270000,20000,Sgt-05|Sgt-01,Sgt-05|Sgt-01,Sgt-05|Sgt-01,532.000000,532.000000,572.000000
+stationEdmonton,stepFree,Southgate Station,21132,E25,250000,250000,270000,20000,Sgt-07|Sgt-01,Sgt-07|Sgt-01,Sgt-07|Sgt-01,532.000000,532.000000,572.000000
+stationEdmonton,stepFree,Century Park Station,49821,E40,150601,150601,170601,20000,CenPk-03|CenPk-01,CenPk-03|CenPk-01,CenPk-03|CenPk-01,317.202000,317.202000,357.202000
+stationEdmonton,stepFree,Century Park Station,49821,E48,259849,259849,299849,40000,CenPk-03|CenPk-04|CenPk-08,CenPk-03|CenPk-04|CenPk-08,CenPk-03|CenPk-04|CenPk-08,551.698000,551.698000,631.698000
+stationEdmonton,stepFree,Century Park Station,49822,E40,150601,150601,170601,20000,CenPk-11|CenPk-01,CenPk-11|CenPk-01,CenPk-11|CenPk-01,317.202000,317.202000,357.202000
+stationEdmonton,stepFree,Century Park Station,49822,E48,259849,259849,299849,40000,CenPk-11|CenPk-04|CenPk-08,CenPk-11|CenPk-04|CenPk-08,CenPk-11|CenPk-04|CenPk-08,551.698000,551.698000,631.698000
+stationEdmonton,stepFree,Belvedere Station,78301,E180,220000,220000,260000,40000,Belv-04|Belv-01,Belv-04|Belv-01,Belv-04|Belv-01,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Belvedere Station,78301,E182,220000,220000,260000,40000,Belv-04|Belv-11,Belv-04|Belv-11,Belv-04|Belv-11,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Belvedere Station,78302,E180,220000,220000,260000,40000,Belv-03|Belv-01,Belv-03|Belv-01,Belv-03|Belv-01,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Belvedere Station,78302,E182,220000,220000,260000,40000,Belv-03|Belv-11,Belv-03|Belv-11,Belv-03|Belv-11,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Clareview Station,79771,E186,218270,218270,238270,20000,Clv-07|Clv-04|Clv-01,Clv-07|Clv-04|Clv-01,Clv-07|Clv-04|Clv-01,452.540000,452.540000,492.540000
+stationEdmonton,stepFree,Clareview Station,79771,E189,219021,219021,239021,20000,Clv-07|Clv-04|Clv-09,Clv-07|Clv-04|Clv-09,Clv-07|Clv-04|Clv-09,454.042000,454.042000,494.042000
+stationEdmonton,stepFree,Clareview Station,79772,E193,344059,344059,364059,20000,Clv-16|Clv-04|Clv-07|Clv-03,Clv-16|Clv-04|Clv-07|Clv-03,Clv-16|Clv-04|Clv-07|Clv-03,720.118000,720.118000,760.118000
+stationEdmonton,stepFree,MacEwan Station,E153,11171,205488,205488,225488,20000,Mac-09|Mac-02,Mac-09|Mac-02,Mac-09|Mac-02,426.976000,426.976000,466.976000
+stationEdmonton,stepFree,MacEwan Station,E153,11172,205488,205488,225488,20000,Mac-09|Mac-03,Mac-09|Mac-03,Mac-09|Mac-03,426.976000,426.976000,466.976000
+stationEdmonton,stepFree,MacEwan Station,E156,11171,122030,122030,142030,20000,Mac-11|Mac-02,Mac-11|Mac-02,Mac-11|Mac-02,260.060000,260.060000,300.060000
+stationEdmonton,stepFree,MacEwan Station,E156,11172,122030,122030,142030,20000,Mac-11|Mac-03,Mac-11|Mac-03,Mac-11|Mac-03,260.060000,260.060000,300.060000
+stationEdmonton,stepFree,Belvedere Station,E180,78301,220000,220000,260000,40000,Belv-01|Belv-04,Belv-01|Belv-04,Belv-01|Belv-04,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Belvedere Station,E180,78302,220000,220000,260000,40000,Belv-01|Belv-03,Belv-01|Belv-03,Belv-01|Belv-03,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Belvedere Station,E182,78301,220000,220000,260000,40000,Belv-11|Belv-04,Belv-11|Belv-04,Belv-11|Belv-04,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Belvedere Station,E182,78302,220000,220000,260000,40000,Belv-11|Belv-03,Belv-11|Belv-03,Belv-11|Belv-03,472.000000,472.000000,552.000000
+stationEdmonton,stepFree,Clareview Station,E186,79771,218270,218270,238270,20000,Clv-01|Clv-04|Clv-07,Clv-01|Clv-04|Clv-07,Clv-01|Clv-04|Clv-07,452.540000,452.540000,492.540000
+stationEdmonton,stepFree,Clareview Station,E189,79771,219021,219021,239021,20000,Clv-09|Clv-04|Clv-07,Clv-09|Clv-04|Clv-07,Clv-09|Clv-04|Clv-07,454.042000,454.042000,494.042000
+stationEdmonton,stepFree,Clareview Station,E193,79772,344059,344059,364059,20000,Clv-03|Clv-07|Clv-04|Clv-16,Clv-03|Clv-07|Clv-04|Clv-16,Clv-03|Clv-07|Clv-04|Clv-16,720.118000,720.118000,760.118000
+stationEdmonton,stepFree,Southgate Station,E25,21131,250000,250000,270000,20000,Sgt-01|Sgt-05,Sgt-01|Sgt-05,Sgt-01|Sgt-05,532.000000,532.000000,572.000000
+stationEdmonton,stepFree,Southgate Station,E25,21132,250000,250000,270000,20000,Sgt-01|Sgt-07,Sgt-01|Sgt-07,Sgt-01|Sgt-07,532.000000,532.000000,572.000000
+stationEdmonton,stepFree,Century Park Station,E40,49821,150601,150601,170601,20000,CenPk-01|CenPk-03,CenPk-01|CenPk-03,CenPk-01|CenPk-03,317.202000,317.202000,357.202000
+stationEdmonton,stepFree,Century Park Station,E40,49822,150601,150601,170601,20000,CenPk-01|CenPk-11,CenPk-01|CenPk-11,CenPk-01|CenPk-11,317.202000,317.202000,357.202000
+stationEdmonton,stepFree,Century Park Station,E48,49821,259849,259849,299849,40000,CenPk-08|CenPk-04|CenPk-03,CenPk-08|CenPk-04|CenPk-03,CenPk-08|CenPk-04|CenPk-03,551.698000,551.698000,631.698000
+stationEdmonton,stepFree,Century Park Station,E48,49822,259849,259849,299849,40000,CenPk-08|CenPk-04|CenPk-11,CenPk-08|CenPk-04|CenPk-11,CenPk-08|CenPk-04|CenPk-11,551.698000,551.698000,631.698000
+boardingArea,none,Sample Station,G0,G4,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+boardingArea,none,Sample Station,G4,G0,110000,110000,170000,60000,local,local,local,236.000000,236.000000,356.000000
+sparseLevels,none,Sample Station,EN,P,123000,123000,22022,-100978,entry|local|hall,entry|local|hall,entry|stairs|hall,262.000000,262.000000,477.100000
+sparseLevels,none,Sample Station,G0,G8,110000,110000,9022,-100978,local,local,stairs,236.000000,236.000000,451.100000
+sparseLevels,none,Sample Station,G8,G0,110000,110000,9022,-100978,local,local,stairs,236.000000,236.000000,451.100000
+sparseLevels,none,Sample Station,P,EX,125000,125000,24022,-100978,hall|local|exit,hall|local|exit,hall|stairs|exit,266.000000,266.000000,481.100000
+sparseLevels,stepFree,Sample Station,EN,P,123000,123000,263000,140000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,542.000000
+sparseLevels,stepFree,Sample Station,G0,G8,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+sparseLevels,stepFree,Sample Station,G8,G0,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+sparseLevels,stepFree,Sample Station,P,EX,125000,125000,265000,140000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,546.000000
+countedStairs,none,Sample Station,EN,P,123000,123000,263000,140000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,542.000000
+countedStairs,none,Sample Station,G0,G8,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+countedStairs,none,Sample Station,G8,G0,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+countedStairs,none,Sample Station,P,EX,125000,125000,265000,140000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,546.000000
+countedStairs,stepFree,Sample Station,EN,P,123000,123000,263000,140000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,542.000000
+countedStairs,stepFree,Sample Station,G0,G8,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+countedStairs,stepFree,Sample Station,G8,G0,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+countedStairs,stepFree,Sample Station,P,EX,125000,125000,265000,140000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,546.000000
+shortStairs,stepFree,Sample Station,EN,P,123000,123000,263000,140000,entry|local|hall,entry|local|hall,entry|local|hall,262.000000,262.000000,542.000000
+shortStairs,stepFree,Sample Station,G0,G8,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+shortStairs,stepFree,Sample Station,G8,G0,110000,110000,250000,140000,local,local,local,236.000000,236.000000,516.000000
+shortStairs,stepFree,Sample Station,P,EX,125000,125000,265000,140000,hall|local|exit,hall|local|exit,hall|local|exit,266.000000,266.000000,546.000000

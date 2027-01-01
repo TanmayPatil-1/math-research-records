@@ -1,0 +1,170 @@
+{
+  "elevators": {
+    "after": {
+      "instructions": {
+        "DOWN": 49,
+        "UNKNOWN": 14,
+        "UP": 49
+      },
+      "labels": 224
+    },
+    "before": {
+      "instructions": {
+        "UNKNOWN": 112
+      },
+      "labels": 62
+    },
+    "directions": 112,
+    "experimental_delta_ms": {
+      "0": 90,
+      "20000": 22
+    },
+    "experimental_gap_changed": 28,
+    "explicit": 58,
+    "proposed_time_changes": 0,
+    "untimed": 54
+  },
+  "experimental_stepFree_structure": {
+    "all_ordered_distinct_pairs": 43890,
+    "bridges": [
+      "Belv-01",
+      "Belv-03",
+      "Belv-04",
+      "Belv-11",
+      "CenPk-03",
+      "CenPk-08",
+      "CenPk-11",
+      "Clv-04",
+      "Sgt-01"
+    ],
+    "connected": 1012,
+    "cut_edge_increment_x1000": 40000,
+    "other_changed_links": [
+      "Mac-02",
+      "Mac-03"
+    ],
+    "selected_path_changed": 0,
+    "time_changed": 96,
+    "two_lifts_weight_before_x1000": 472000,
+    "walk_instead": [
+      "Mac-05",
+      "Mac-06"
+    ],
+    "walk_weight_x1000": 150372
+  },
+  "linked_locations": 210,
+  "mapped_1_m_per_s": {
+    "queries": {
+      "none": {
+        "before_stairs": 156,
+        "experimental_delta_ms": {
+          "0": 380,
+          "20000": 22,
+          "40000": 12
+        },
+        "experimental_delta_ms_served_direction": {
+          "0": 361,
+          "20000": 17,
+          "40000": 10
+        },
+        "experimental_path_changes": 0,
+        "proposed_path_changes": 0,
+        "proposed_time_changes": 0,
+        "queries": 432,
+        "reachable": 414,
+        "reachable_and_served_direction": 388,
+        "served_direction": 406,
+        "ties_after": 4,
+        "ties_before": 4,
+        "unreachable": 18
+      },
+      "stepFree": {
+        "before_stairs": 0,
+        "experimental_delta_ms": {
+          "0": 224,
+          "20000": 22,
+          "40000": 12
+        },
+        "experimental_delta_ms_served_direction": {
+          "0": 209,
+          "20000": 17,
+          "40000": 10
+        },
+        "experimental_path_changes": 0,
+        "proposed_path_changes": 0,
+        "proposed_time_changes": 0,
+        "queries": 432,
+        "reachable": 258,
+        "reachable_and_served_direction": 236,
+        "served_direction": 406,
+        "ties_after": 0,
+        "ties_before": 0,
+        "unreachable": 174
+      }
+    },
+    "stairs": {
+      "baseline_uses_stairs_despite_alternative": 0,
+      "experimental_timing_uses_stairs_despite_alternative": 0,
+      "hard_filter_reachable": 258,
+      "python_mode_penalty_changed_links": 0,
+      "python_mode_penalty_uses_stairs_despite_alternative": 0
+    }
+  },
+  "platforms": 60,
+  "queries": {
+    "none": {
+      "before_stairs": 156,
+      "experimental_delta_ms": {
+        "0": 380,
+        "20000": 22,
+        "40000": 12
+      },
+      "experimental_delta_ms_served_direction": {
+        "0": 361,
+        "20000": 17,
+        "40000": 10
+      },
+      "experimental_path_changes": 0,
+      "proposed_path_changes": 0,
+      "proposed_time_changes": 0,
+      "queries": 432,
+      "reachable": 414,
+      "reachable_and_served_direction": 388,
+      "served_direction": 406,
+      "ties_after": 4,
+      "ties_before": 4,
+      "unreachable": 18
+    },
+    "stepFree": {
+      "before_stairs": 0,
+      "experimental_delta_ms": {
+        "0": 224,
+        "20000": 22,
+        "40000": 12
+      },
+      "experimental_delta_ms_served_direction": {
+        "0": 209,
+        "20000": 17,
+        "40000": 10
+      },
+      "experimental_path_changes": 0,
+      "proposed_path_changes": 0,
+      "proposed_time_changes": 0,
+      "queries": 432,
+      "reachable": 258,
+      "reachable_and_served_direction": 236,
+      "served_direction": 406,
+      "ties_after": 0,
+      "ties_before": 0,
+      "unreachable": 174
+    }
+  },
+  "stairs": {
+    "baseline_uses_stairs_despite_alternative": 0,
+    "experimental_timing_uses_stairs_despite_alternative": 0,
+    "hard_filter_reachable": 258,
+    "python_mode_penalty_changed_links": 0,
+    "python_mode_penalty_uses_stairs_despite_alternative": 0
+  },
+  "station_groups": 30
+}

@@ -1,0 +1,8 @@
+Compiled from "AddTransitEntitiesToGraph.java"
+public class org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraph {
+  public static void addToGraph(org.opentripplanner.model.TransitDataImport, int, org.opentripplanner.street.graph.Graph, org.opentripplanner.street.service.streetdetails.StreetDetailsRepository);
+    descriptor: (Lorg/opentripplanner/model/TransitDataImport;ILorg/opentripplanner/street/graph/Graph;Lorg/opentripplanner/street/service/streetdetails/StreetDetailsRepository;)V
+
+  public org.opentripplanner.transit.model.site.StopLevel findStopLevel(org.opentripplanner.street.model.vertex.StationElementVertex);
+    descriptor: (Lorg/opentripplanner/street/model/vertex/StationElementVertex;)Lorg/opentripplanner/transit/model/site/StopLevel;
+}

@@ -1,0 +1,918 @@
+{
+  "catalogue": {
+    "url": "https://files.mobilitydatabase.org/feeds_v2.csv",
+    "observed": "2027-01-01T21:10:53+00:00",
+    "generation": "1798776266418912",
+    "last_modified": "Fri, 01 Jan 2027 04:04:26 GMT",
+    "bytes": 3214691,
+    "sha256": "69a9fe0904672256e21151bb487c8f01eb690ab5e2c2b7f152ed74cba4c90657",
+    "flags": {
+      "bytes": 149205,
+      "sha256": "f27062ecc3f1112c87110c7b8436d6a786903ee5bc07cb509132dff3810a070b"
+    },
+    "license": "https://github.com/MobilityData/mobility-database-catalogs/blob/02e9e0f88b741841563ff0a2043e2079fb698474/README.md#license"
+  },
+  "screen": [
+    {
+      "id": "mdb-57",
+      "provider": "Santa Clara Valley Transportation Authority (VTA)",
+      "url": "https://files.mobilitydatabase.org/mdb-57/latest.zip",
+      "source": "https://gtfs.vta.org/gtfs_vta.zip",
+      "observation": "2027-01-01T21:13:00.522823+00:00",
+      "archive_bytes": 4581400,
+      "storage_generation": "1798676872019368",
+      "last_modified": "Thu, 31 Dec 2026 00:27:52 GMT",
+      "etag": "\"099f27dbcc1bcc94d834fc11e89e249e\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "281671f1ab047f025e14f59fe13d676490452ec4f60912e17e454d4202674bb2",
+      "country": "US",
+      "catalogue_terms_link": "",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 137,
+          "sha256": "d76bb38f7056e1834cdf28cbfd5c0d931b7d5ba8f43e71aa38e5d543b75997f2"
+        },
+        "stops.txt": {
+          "bytes": 248945,
+          "sha256": "18c81dcb097884319b2755380a16796d345e07c8688059ea3a9020559e5478ff"
+        },
+        "pathways.txt": {
+          "bytes": 1139,
+          "sha256": "ea558b5236fda767396015a0af31ca2e366b85398820fd8e4be5596f56c01500"
+        }
+      },
+      "counts": {
+        "pathways": 20,
+        "lift_rows": 3,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 292,
+        "sha256": "15f59409c9286a6e2cf237e8677e006b9f399796b96c0e44965e0eb49abe653a"
+      },
+      "feed_start_date": "20261026",
+      "feed_end_date": "20270110"
+    },
+    {
+      "id": "mdb-205",
+      "provider": "Metro Transit",
+      "url": "https://files.mobilitydatabase.org/mdb-205/latest.zip",
+      "source": "https://svc.metrotransit.org/mtgtfs/gtfs.zip",
+      "observation": "2027-01-01T21:11:38.556308+00:00",
+      "archive_bytes": 12443571,
+      "storage_generation": "1798336465846488",
+      "last_modified": "Sun, 27 Dec 2026 01:54:25 GMT",
+      "etag": "\"353d7eb62add17c27e2ddf9d08a46d62\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "d3ecb3d6c55747189a9f2083b9ee5f3b0e51d54054555f8b679376909ff5ce71",
+      "country": "US",
+      "catalogue_terms_link": "",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 69,
+          "sha256": "5cb7cfca18f266f2c0bc5c75e52d2190fdfbb273787451d2856bc602ae501194"
+        },
+        "stops.txt": {
+          "bytes": 1056838,
+          "sha256": "814237fb4b7e98f559dabd93dbaff1d4a8eb489ab94b197fe4fe3c314b6897fb"
+        },
+        "pathways.txt": {
+          "bytes": 4119,
+          "sha256": "a8049eedb77d6d8fc33ae8768b06fb2df240521798e96268393493ff0fdc8ea1"
+        }
+      },
+      "counts": {
+        "pathways": 42,
+        "lift_rows": 4,
+        "untimed_rows": 4,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 257,
+        "sha256": "29c0076d9442db60d222fd991dba838480a9f520403905e06e95407d47750230"
+      },
+      "feed_start_date": "20261226",
+      "feed_end_date": "20270212"
+    },
+    {
+      "id": "mdb-470",
+      "provider": "Maryland Transit Administration Metro Subway",
+      "url": "https://files.mobilitydatabase.org/mdb-470/latest.zip",
+      "source": "https://mdotmta-gtfs.s3.amazonaws.com/mdotmta_gtfs_metro.zip",
+      "observation": "2027-01-01T21:13:01.314488+00:00",
+      "archive_bytes": 56256,
+      "storage_generation": "1797039067759976",
+      "last_modified": "Sat, 12 Dec 2026 01:31:07 GMT",
+      "etag": "\"bb0ea738820b180f7b9225658d5d39ac\"",
+      "directory_suffix_bytes": 56256,
+      "directory_suffix_sha256": "aff3faea1233ff34e9237e2598228eb42709b0d3191f3752d7f4d8636b0650c1",
+      "country": "US",
+      "catalogue_terms_link": "",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 168,
+          "sha256": "43ddc9d40dc1c61be7a20235ef4221e1f5e81659028e23ced1a64b174b736f96"
+        },
+        "stops.txt": {
+          "bytes": 25236,
+          "sha256": "a9219bfe4e15d7c889f0dc69651fe17a253337bfd27871674e268bcc2e832948"
+        },
+        "pathways.txt": {
+          "bytes": 17265,
+          "sha256": "cd24fc573551bdac39d9d2fa4778e76e49c3e67c3eb0211a7bdf3de2e12761be"
+        }
+      },
+      "counts": {
+        "pathways": 319,
+        "lift_rows": 33,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      }
+    },
+    {
+      "id": "mdb-502",
+      "provider": "Southeastern Pennsylvania Transportation Authority (SEPTA)",
+      "url": "https://files.mobilitydatabase.org/mdb-502/latest.zip",
+      "source": "https://www3.septa.org/developer/google_bus.zip",
+      "observation": "2027-01-01T21:13:01.470888+00:00",
+      "archive_bytes": 25329633,
+      "storage_generation": "1797382060411985",
+      "last_modified": "Wed, 16 Dec 2026 00:47:40 GMT",
+      "etag": "\"ef200068653d3f18ce072119d614b86c\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "c23c334062b0c080ae3b78aa00d191cdd8a86529604016427c0a8ebb58a12825",
+      "country": "US",
+      "catalogue_terms_link": "https://www3.septa.org/developer/",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 536,
+          "sha256": "13091ca2182aefadf2e658cb8b77392fc0c0458dcaa71afb274c5e14763f8c20"
+        },
+        "stops.txt": {
+          "bytes": 1008927,
+          "sha256": "46a4c6ad992a745bba81f2994045235801ab143a904ae3634917181bc51642fc"
+        },
+        "pathways.txt": {
+          "bytes": 130002,
+          "sha256": "3632f86c684237e065f1e46562d385b87dc43cb05281f58b98461a17ceacbb16"
+        }
+      },
+      "counts": {
+        "pathways": 885,
+        "lift_rows": 27,
+        "untimed_rows": 3,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 151,
+        "sha256": "d25238de97d6f2e8c55c752ca91614b02174873b13569c66fde024e95744c595"
+      },
+      "feed_start_date": "20261220",
+      "feed_end_date": "20270220"
+    },
+    {
+      "id": "mdb-714",
+      "provider": "Edmonton Transit System",
+      "url": "https://files.mobilitydatabase.org/mdb-714/latest.zip",
+      "source": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/GTFS/GTFS.zip",
+      "observation": "2027-01-01T21:13:01.966400+00:00",
+      "archive_bytes": 19126885,
+      "storage_generation": "1796434412119256",
+      "last_modified": "Sat, 05 Dec 2026 01:33:32 GMT",
+      "etag": "\"c1b89d25298035f4d514d8262a983528\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "d2b8af87d96a61c60915079b356018b6b132deb1119e553f6eaa3eefa1c97936",
+      "country": "CA",
+      "catalogue_terms_link": "https://data.strathcona.ca/Transportation/Transit-Bus-Schedule-GTFS-Data-Feed-Zip-File/2ek5-rxs5/data?no_mobile=true",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 154,
+          "sha256": "fea5f2e54856621fbf767a02ec1eda524fc8df69f02c259a2e2890959724e1dd"
+        },
+        "stops.txt": {
+          "bytes": 559216,
+          "sha256": "0a8dadf89a98b16429067256235049ac9fa0c1baa56137edadc9ba31dfd94911"
+        },
+        "pathways.txt": {
+          "bytes": 16760,
+          "sha256": "f2dea4e1bb7f923341c9892bedffc37f326840a91bf1bab631b3b30bb459fe11"
+        }
+      },
+      "counts": {
+        "pathways": 295,
+        "lift_rows": 56,
+        "untimed_rows": 27,
+        "unresolved_rows": 0,
+        "matches": 11,
+        "generic_pairs": 1,
+        "match_directions": 22
+      },
+      "feed_info": {
+        "bytes": 218,
+        "sha256": "eb49a8620e33577dbf82b390a5c21876dbc6eba6259f516c1699568794d8ac87"
+      },
+      "feed_start_date": "20261126",
+      "feed_end_date": "20270206"
+    },
+    {
+      "id": "mdb-767",
+      "provider": "Prazska integrovana doprava (PID)",
+      "url": "https://files.mobilitydatabase.org/mdb-767/latest.zip",
+      "source": "https://data.pid.cz/PID_GTFS.zip",
+      "observation": "2027-01-01T21:13:02.797210+00:00",
+      "archive_bytes": 45206507,
+      "storage_generation": "1798779214388438",
+      "last_modified": "Fri, 01 Jan 2027 04:53:34 GMT",
+      "etag": "\"c36ea5a8c0654e537884c5e0bbf673cf\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "ce6b73d67671b8b4e64a0415e8b816dd5f3c7176e88675b3a09f34313534e826",
+      "country": "CZ",
+      "catalogue_terms_link": "https://pid.cz/o-systemu/opendata/",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 4067,
+          "sha256": "ce3970acadd0aba92b968ba500c72247901499a77b3ea83e43fc542dff5d356b"
+        },
+        "stops.txt": {
+          "bytes": 1411576,
+          "sha256": "de59501d7561e27a25d581195a241d1e71b051ac3db79aa7ea9beebc0c20630f"
+        },
+        "pathways.txt": {
+          "bytes": 71482,
+          "sha256": "cfab7909db5663879a8b189bdf36f4301b19b0b791d653150f4fa93030bc3dec"
+        }
+      },
+      "counts": {
+        "pathways": 1543,
+        "lift_rows": 101,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 164,
+        "sha256": "69cb2ffe28817d381f778b9c64343265898a874291467585c42a28f4a0b7cf67"
+      },
+      "feed_start_date": "20270101",
+      "feed_end_date": "20270114"
+    },
+    {
+      "id": "mdb-1985",
+      "provider": "Aeroexpreso",
+      "url": "https://files.mobilitydatabase.org/mdb-1985/latest.zip",
+      "source": "https://aeroexpreso.com.pe/gtfs",
+      "observation": "2027-01-01T21:13:03.635299+00:00",
+      "archive_bytes": 1405255,
+      "storage_generation": "1798770590444688",
+      "last_modified": "Fri, 01 Jan 2027 02:29:50 GMT",
+      "etag": "\"ec8a8fc6fcae65e57338654f0a2c894a\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "3543d551d36101a10f12a19374f18ccd120c5df5f70c486658998356cd2fe2b1",
+      "country": "PE",
+      "catalogue_terms_link": "",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "pathways.txt": {
+          "bytes": 25512,
+          "sha256": "b64fb749239d654bdcb504db30a78e74af9dc1aa7b3f50850a035743d3fa07e3"
+        }
+      },
+      "counts": {
+        "pathways": 332,
+        "lift_rows": 0,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      }
+    },
+    {
+      "id": "mdb-2098",
+      "provider": "Asociația de Dezvoltare Intercomunitară pentru Transport Public București – Ilfov (TPBI)",
+      "url": "https://files.mobilitydatabase.org/mdb-2098/latest.zip",
+      "source": "https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip",
+      "observation": "2027-01-01T21:11:40.363734+00:00",
+      "archive_bytes": 9688203,
+      "storage_generation": "1798591625197221",
+      "last_modified": "Wed, 30 Dec 2026 00:47:05 GMT",
+      "etag": "\"aa56372da05631844d2b6763b7e023a9\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "ec302ca29a7cebce4910293e094de7a09cb48881c64b7563b3f05c20fc821bae",
+      "country": "RO",
+      "catalogue_terms_link": "",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 132,
+          "sha256": "2a64b51ff65918d82dd2d81731c8cb2bd185aad00aa23be67a64443168ae28ee"
+        },
+        "stops.txt": {
+          "bytes": 311537,
+          "sha256": "b62386745e3befcbdb6325dafa43c7759f98a41da3d78edf4b2b1f356fd77bad"
+        },
+        "pathways.txt": {
+          "bytes": 19361,
+          "sha256": "9bfb265191185f597f6ca6e11ace2a80d0df1c59e772c39af21696525633a225"
+        }
+      },
+      "counts": {
+        "pathways": 801,
+        "lift_rows": 184,
+        "untimed_rows": 184,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 123,
+        "sha256": "ab252f8dd2e47cbb54c08b7e2739f713851a48944787bd0aaf2dd53ed44c58c5"
+      }
+    },
+    {
+      "id": "mdb-2141",
+      "provider": "Consorcio de Transportes de Mallorca",
+      "url": "https://files.mobilitydatabase.org/mdb-2141/latest.zip",
+      "source": "https://www.tib.org/documents/20124/478141/ctm-mallorca-es.zip",
+      "observation": "2027-01-01T21:13:03.927780+00:00",
+      "archive_bytes": 4823123,
+      "storage_generation": "1798075759601599",
+      "last_modified": "Thu, 24 Dec 2026 01:29:19 GMT",
+      "etag": "\"5f4cf9555f53782018a0edf02220a260\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "2c45703636bf37b6acd7cd7ffa851731068dfdc23b0a6e1c1a171a13cae60b93",
+      "country": "ES",
+      "catalogue_terms_link": "https://www.tib.org/en/sobre-ctm/portal-de-transparencia/dades-obertes",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 77,
+          "sha256": "ec384ee55962c57e4eb41ff9e4500e83ff35410abe8873a293d308822538d097"
+        },
+        "stops.txt": {
+          "bytes": 83675,
+          "sha256": "903ae7268cbb2fd9852efebe8fa356b2519a82536598c00b7336067d31a303a1"
+        },
+        "pathways.txt": {
+          "bytes": 1920,
+          "sha256": "dc1149c5bd95392ff7b7fedbb1b5114911fdf2b2cdad14c8165fb978e2e585b2"
+        }
+      },
+      "counts": {
+        "pathways": 30,
+        "lift_rows": 5,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 312,
+        "sha256": "2df4c678f83632ea417da5627a18378348816db58e3bd4c92fef0ef081f87b7a"
+      },
+      "feed_start_date": "20231101",
+      "feed_end_date": "20270623"
+    },
+    {
+      "id": "mdb-2333",
+      "provider": "Münchner Verkehrsgesellschaft (MVG)",
+      "url": "https://files.mobilitydatabase.org/mdb-2333/latest.zip",
+      "source": "https://www.mvg.de/static/gtfs/google_transit.zip",
+      "observation": "2027-01-01T21:13:04.253690+00:00",
+      "archive_bytes": 11363202,
+      "storage_generation": "1798683692053148",
+      "last_modified": "Thu, 31 Dec 2026 02:21:32 GMT",
+      "etag": "\"5b303498e64ebd9a1ae1a6cd87ff99fd\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "7012b336ea8a4fd21fa64df5d07a030cf614f14d01f7a816ee4ed4a44881200a",
+      "country": "DE",
+      "catalogue_terms_link": "https://www.mvg.de/verbindungen/Fahrplandaten.html",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 141,
+          "sha256": "136cb2326047b0e12d73d9f439700fb92ca2e1dc5eb0c2a740ee345f94fdb25c"
+        },
+        "stops.txt": {
+          "bytes": 762473,
+          "sha256": "1482082a78b52b83c1ec244885e8bd4e977ae965ae97f4c22cc0dbac1b37f589"
+        },
+        "pathways.txt": {
+          "bytes": 630890,
+          "sha256": "8d7cda5abffb81f48f1cfe50bdf9c2c7e672f454dafa7860b04ce664fde89d7e"
+        }
+      },
+      "counts": {
+        "pathways": 6497,
+        "lift_rows": 766,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      }
+    },
+    {
+      "id": "mdb-2848",
+      "provider": "Urban Mobility Center - Sofia Traffic",
+      "url": "https://files.mobilitydatabase.org/mdb-2848/latest.zip",
+      "source": "https://gtfs.sofiatraffic.bg/api/v1/static",
+      "observation": "2027-01-01T21:11:41.423880+00:00",
+      "archive_bytes": 20184220,
+      "storage_generation": "1798770797354368",
+      "last_modified": "Fri, 01 Jan 2027 02:33:17 GMT",
+      "etag": "\"347c6b887edc59a2a6ac10426c08ab24\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "91431e91c3ad0b44338566be3d4cd6292844f21ad4e0900521887635b52ee861",
+      "country": "BG",
+      "catalogue_terms_link": "https://www.sofiatraffic.bg/bg/info-center/gtfs-danni",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 60,
+          "sha256": "0695487b0980d6ccd6e7ec0dd92f993f880f0f487f296faaf6f52e687f57d953"
+        },
+        "stops.txt": {
+          "bytes": 421606,
+          "sha256": "550d517cf0b02de7a5761174cea4b17fe68a1a072a079e86407ba883768f6205"
+        },
+        "pathways.txt": {
+          "bytes": 15641,
+          "sha256": "228a8efd8c823872ab4e5919e0ae6d6e54a41813670110220f69ca3de08c1f85"
+        }
+      },
+      "counts": {
+        "pathways": 358,
+        "lift_rows": 18,
+        "untimed_rows": 18,
+        "unresolved_rows": 0,
+        "matches": 8,
+        "generic_pairs": 2,
+        "match_directions": 16
+      },
+      "feed_info": {
+        "bytes": 302,
+        "sha256": "8fa980e6445ac9c109cae53594848ccf6b141b6e253dc5bf909f5ce5d30e9a3e"
+      },
+      "feed_start_date": "20270101",
+      "feed_end_date": "20280101"
+    },
+    {
+      "id": "mdb-3357",
+      "provider": "Red Metropolitana de Movilida, EFE Trenes de Chile, Bus de Acercamiento Aeropuerto, Metro de Santiago",
+      "url": "https://files.mobilitydatabase.org/mdb-3357/latest.zip",
+      "source": "https://www.dtpm.cl/descargas/gtfs/GTFS_20260704.zip",
+      "observation": "2027-01-01T21:13:04.903927+00:00",
+      "archive_bytes": 10747530,
+      "storage_generation": "1783914240346352",
+      "last_modified": "Mon, 13 Jul 2026 03:44:00 GMT",
+      "etag": "\"b81ddd6fb054fb9f9ecf14fa099d1430\"",
+      "directory_suffix_bytes": 65536,
+      "directory_suffix_sha256": "72c7711216c6160454f1bc9ea0a1c48d872405b171c2711f1f3882f8287ed585",
+      "country": "CL",
+      "catalogue_terms_link": "https://www.dtpm.cl/index.php/gtfs-vigente",
+      "schedule_tables_present": true,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 15419,
+          "sha256": "fee0e5a89d9b8be7ec9d1df0753211e5809228fab0cb3e8488047a694bf3a270"
+        },
+        "stops.txt": {
+          "bytes": 1433861,
+          "sha256": "4b32f0c8c641a6e15369bbc1b88f2ffb60db4aa5ca89433e7cf3245ca3e37bff"
+        },
+        "pathways.txt": {
+          "bytes": 404544,
+          "sha256": "076ac9f0ba926a59c8d991baf29e5658bf889710810a6017f20fc3e7e87eb013"
+        }
+      },
+      "counts": {
+        "pathways": 7388,
+        "lift_rows": 509,
+        "untimed_rows": 0,
+        "unresolved_rows": 0,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      },
+      "feed_info": {
+        "bytes": 165,
+        "sha256": "b85176370f94e7a53d24450294234217fb57d23fb6bb0775a6b105d061e164dd"
+      },
+      "feed_start_date": "20260704",
+      "feed_end_date": "20261231"
+    },
+    {
+      "id": "mdb-3667",
+      "provider": "Delhi Accessibility",
+      "url": "https://files.mobilitydatabase.org/mdb-3667/latest.zip",
+      "source": "https://dts-backend.transportstack.in/api/dataset/otd/download-file?agency=dmrc&category=accessibility&filename=pathways.zip",
+      "observation": "2027-01-01T21:11:41.897716+00:00",
+      "archive_bytes": 38736,
+      "storage_generation": "1795452864260628",
+      "last_modified": "Mon, 23 Nov 2026 16:54:24 GMT",
+      "etag": "\"68788074dccd129c65097525cef9b9e8\"",
+      "directory_suffix_bytes": 38736,
+      "directory_suffix_sha256": "52c266d7b512310b1be04e046d08ea6ef59357f28f5e9f0eab4e8c944dffcee4",
+      "country": "IN",
+      "catalogue_terms_link": "https://dts-backend.transportstack.in/api/document/download/5/02fde801-a396-4463-a7ba-3dab62638f68",
+      "schedule_tables_present": false,
+      "checked_tables": {
+        "levels.txt": {
+          "bytes": 210,
+          "sha256": "b654e7d9770f498b461444f28c2f93706a0ad792ff17c4e523c2beab9780061c"
+        },
+        "stops.txt": {
+          "bytes": 168260,
+          "sha256": "8638c5ca44d4b142b16e7bcf3165e1de7a25390709ec6fd5a29ac0c61a0d3eb7"
+        },
+        "pathways.txt": {
+          "bytes": 79593,
+          "sha256": "9cce91126b9374e6e8b3075c27660cdf528090ab669a6ffcc68d61378eba15a3"
+        }
+      },
+      "counts": {
+        "pathways": 1635,
+        "lift_rows": 1635,
+        "untimed_rows": 1635,
+        "unresolved_rows": 56,
+        "matches": 0,
+        "generic_pairs": 0,
+        "match_directions": 0
+      }
+    }
+  ],
+  "edmonton": {
+    "url": "https://files.mobilitydatabase.org/mdb-714/latest.zip",
+    "final_url": "https://files.mobilitydatabase.org/mdb-714/latest.zip",
+    "recorded": "2027-01-01T21:13:25.233389+00:00",
+    "bytes": 19126885,
+    "sha256": "7705458bfcce8392a87acc71005721205cb5f148ce2bc1593d2ebd8b73cdeb0a",
+    "headers": {
+      "x-goog-generation": "1796434412119256",
+      "date": "Fri, 01 Jan 2027 21:13:02 GMT",
+      "last-modified": "Sat, 05 Dec 2026 01:33:32 GMT",
+      "etag": "\"c1b89d25298035f4d514d8262a983528\"",
+      "content-type": "application/zip",
+      "content-length": "19126885"
+    },
+    "members": {
+      "pathways.txt": {
+        "bytes": 16760,
+        "sha256": "f2dea4e1bb7f923341c9892bedffc37f326840a91bf1bab631b3b30bb459fe11"
+      },
+      "levels.txt": {
+        "bytes": 154,
+        "sha256": "fea5f2e54856621fbf767a02ec1eda524fc8df69f02c259a2e2890959724e1dd"
+      },
+      "stops.txt": {
+        "bytes": 559216,
+        "sha256": "0a8dadf89a98b16429067256235049ac9fa0c1baa56137edadc9ba31dfd94911"
+      },
+      "feed_info.txt": {
+        "bytes": 218,
+        "sha256": "eb49a8620e33577dbf82b390a5c21876dbc6eba6259f516c1699568794d8ac87"
+      },
+      "calendar_dates.txt": {
+        "bytes": 592774,
+        "sha256": "55e26e767fef6ba08fb87566880cd30519d07da08cc913183bea77fa8c84c661"
+      },
+      "agency.txt": {
+        "bytes": 1343,
+        "sha256": "49f5d8c7a029c3c7e9eda1198db88f45488dfd4ca9054c7c0baca7a85a41aa62"
+      },
+      "trips.txt": {
+        "bytes": 8618258,
+        "sha256": "d7ae8193334b72da971cb33556499c3069f812d297176633581faed8eced210f"
+      },
+      "routes.txt": {
+        "bytes": 13990,
+        "sha256": "a725424ee1054ebe8fc119a861afefe26eb9112fa2558c6bffe8036aa99df51e"
+      },
+      "attributions.txt": {
+        "bytes": 556,
+        "sha256": "cbee519575cef1c2a9b8d8666a6805f5f0f8762fcf648ff90ef4c4c1e6e148e3"
+      },
+      "stop_times.txt": {
+        "bytes": 180267672,
+        "sha256": "3f63b52191ae675cc70978985d49743fdbe0d4fa1489234f6522870f9b8f99dc"
+      }
+    },
+    "feed_version": "261126_1307",
+    "feed_start_date": "20261126",
+    "feed_end_date": "20270206",
+    "feed_publisher": "Edmonton Transit Service",
+    "zip_members": [
+      {
+        "name": "agency.txt",
+        "bytes": 1343,
+        "crc32": "40c64bb8"
+      },
+      {
+        "name": "areas.txt",
+        "bytes": 150,
+        "crc32": "c6adfad4"
+      },
+      {
+        "name": "attributions.txt",
+        "bytes": 556,
+        "crc32": "423f84b5"
+      },
+      {
+        "name": "calendar_dates.txt",
+        "bytes": 592774,
+        "crc32": "c31a1e74"
+      },
+      {
+        "name": "fare_leg_rules.txt",
+        "bytes": 2031,
+        "crc32": "ffe3faf4"
+      },
+      {
+        "name": "fare_media.txt",
+        "bytes": 82,
+        "crc32": "77370fd3"
+      },
+      {
+        "name": "fare_products.txt",
+        "bytes": 2430,
+        "crc32": "a4982743"
+      },
+      {
+        "name": "fare_transfer_rules.txt",
+        "bytes": 3986,
+        "crc32": "b8beb638"
+      },
+      {
+        "name": "feed_info.txt",
+        "bytes": 218,
+        "crc32": "c60854b4"
+      },
+      {
+        "name": "levels.txt",
+        "bytes": 154,
+        "crc32": "375c98cd"
+      },
+      {
+        "name": "pathways.txt",
+        "bytes": 16760,
+        "crc32": "b22390b8"
+      },
+      {
+        "name": "routes.txt",
+        "bytes": 13990,
+        "crc32": "46fc1be5"
+      },
+      {
+        "name": "shapes.txt",
+        "bytes": 13143186,
+        "crc32": "72c42a36"
+      },
+      {
+        "name": "stops.txt",
+        "bytes": 559216,
+        "crc32": "fe064483"
+      },
+      {
+        "name": "stop_areas.txt",
+        "bytes": 71609,
+        "crc32": "970ee0ed"
+      },
+      {
+        "name": "stop_times.txt",
+        "bytes": 180267672,
+        "crc32": "e574b31a"
+      },
+      {
+        "name": "transfers.txt",
+        "bytes": 62881,
+        "crc32": "3a935595"
+      },
+      {
+        "name": "trips.txt",
+        "bytes": 8618258,
+        "crc32": "aa175ff6"
+      },
+      {
+        "name": "trip_pattern.txt",
+        "bytes": 1394085,
+        "crc32": "6e5e5a82"
+      }
+    ]
+  },
+  "sofia": {
+    "url": "https://gtfs.sofiatraffic.bg/api/v1/static",
+    "final_url": "https://gtfs.sofiatraffic.bg/api/v1/static",
+    "recorded": "2027-01-01T21:12:43.162374+00:00",
+    "bytes": 20184220,
+    "sha256": "25a43f359841dd75b47b0f6e4e6ba9a4f8a4143f71539cb3b2271b5ec87f9c73",
+    "headers": {
+      "date": "Fri, 01 Jan 2027 21:12:41 GMT",
+      "content-type": "application/zip",
+      "content-disposition": "attachment; filename=gtfs-static.zip"
+    },
+    "members": {
+      "pathways.txt": {
+        "bytes": 15641,
+        "sha256": "228a8efd8c823872ab4e5919e0ae6d6e54a41813670110220f69ca3de08c1f85"
+      },
+      "levels.txt": {
+        "bytes": 60,
+        "sha256": "0695487b0980d6ccd6e7ec0dd92f993f880f0f487f296faaf6f52e687f57d953"
+      },
+      "stops.txt": {
+        "bytes": 421606,
+        "sha256": "550d517cf0b02de7a5761174cea4b17fe68a1a072a079e86407ba883768f6205"
+      },
+      "feed_info.txt": {
+        "bytes": 302,
+        "sha256": "8fa980e6445ac9c109cae53594848ccf6b141b6e253dc5bf909f5ce5d30e9a3e"
+      },
+      "agency.txt": {
+        "bytes": 219,
+        "sha256": "1846c3a4897eecd9f6cbb2f2858e037e6673ca88b9c135bd5ed0b0f707ed4213"
+      },
+      "trips.txt": {
+        "bytes": 3395357,
+        "sha256": "e6d8d7a23eb285a6ebe3b63a1dc94b3c67c5a9eebbad69d6d48ade5e2e2a91f1"
+      },
+      "routes.txt": {
+        "bytes": 25990,
+        "sha256": "4acf98be34b0f9493b2dca1873b35adb39cda25a7d1c02640b14858cc193c70a"
+      },
+      "stop_times.txt": {
+        "bytes": 49226533,
+        "sha256": "f6747ab6a8e4febf17a9d2f0b7684738a697364c3624fc99e72cfd1ab53df3a9"
+      },
+      "calendar_dates.txt": {
+        "bytes": 10580056,
+        "sha256": "0414950429ad4290eeecf8806c0fd0de93b9cfc491177d9e541a498739efbe7b"
+      }
+    },
+    "feed_version": "1.2",
+    "feed_start_date": "20270101",
+    "feed_end_date": "20280101",
+    "feed_publisher": "Център за градска мобилност",
+    "zip_members": [
+      {
+        "name": "agency.txt",
+        "bytes": 219,
+        "crc32": "f4f612a1"
+      },
+      {
+        "name": "stops.txt",
+        "bytes": 421606,
+        "crc32": "45f1d34a"
+      },
+      {
+        "name": "routes.txt",
+        "bytes": 25990,
+        "crc32": "258cef50"
+      },
+      {
+        "name": "trips.txt",
+        "bytes": 3395357,
+        "crc32": "a875185c"
+      },
+      {
+        "name": "stop_times.txt",
+        "bytes": 49226533,
+        "crc32": "0bb9bd76"
+      },
+      {
+        "name": "shapes.txt",
+        "bytes": 40749964,
+        "crc32": "05546de1"
+      },
+      {
+        "name": "calendar_dates.txt",
+        "bytes": 10580056,
+        "crc32": "3f0ec858"
+      },
+      {
+        "name": "fare_attributes.txt",
+        "bytes": 125,
+        "crc32": "38de41b0"
+      },
+      {
+        "name": "transfers.txt",
+        "bytes": 3237834,
+        "crc32": "b1272e04"
+      },
+      {
+        "name": "pathways.txt",
+        "bytes": 15641,
+        "crc32": "dffe35ad"
+      },
+      {
+        "name": "levels.txt",
+        "bytes": 60,
+        "crc32": "6075bf85"
+      },
+      {
+        "name": "feed_info.txt",
+        "bytes": 302,
+        "crc32": "69df8f5c"
+      },
+      {
+        "name": "translations.txt",
+        "bytes": 192098,
+        "crc32": "eba6f75b"
+      }
+    ]
+  },
+  "sofia_mirror": {
+    "url": "https://files.mobilitydatabase.org/mdb-2848/latest.zip",
+    "final_url": "https://files.mobilitydatabase.org/mdb-2848/latest.zip",
+    "recorded": "2027-01-01T21:12:40.391403+00:00",
+    "bytes": 20184220,
+    "sha256": "25a43f359841dd75b47b0f6e4e6ba9a4f8a4143f71539cb3b2271b5ec87f9c73",
+    "headers": {
+      "x-goog-generation": "1798770797354368",
+      "date": "Fri, 01 Jan 2027 21:11:41 GMT",
+      "last-modified": "Fri, 01 Jan 2027 02:33:17 GMT",
+      "etag": "\"347c6b887edc59a2a6ac10426c08ab24\"",
+      "content-type": "application/zip",
+      "content-length": "20184220"
+    }
+  },
+  "publications": {
+    "edmonton_dataset": {
+      "url": "https://data.edmonton.ca/api/views/urjq-fvmq.json",
+      "status": 200,
+      "final_url": "https://data.edmonton.ca/api/views/urjq-fvmq.json",
+      "observed": "2027-01-01T21:14:04.934366+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "last_modified": null,
+      "etag": null,
+      "bytes": 4091,
+      "sha256": "de0fd9d47c4251aff1edb2e1fe9503d381bc68d24d4691d37eb2008f35bcbeed"
+    },
+    "edmonton_licence": {
+      "title": "Open Government Licence - Edmonton",
+      "landing": "https://data.edmonton.ca/stories/s/City-of-Edmonton-Open-Data-Terms-of-Use/msh8-if28/",
+      "public_document_id": 931509,
+      "observed": "2027-01-01T21:14:46.795970+00:00",
+      "last_modified": "Fri, 22 Jul 2022 21:25:25 GMT",
+      "sha256": "44a89d997f8cee1719bba599a4392443bcda5850261f351d927ff4d78f87fe8d",
+      "bytes": 14561,
+      "kind": "text/html"
+    },
+    "sofia_announcement": {
+      "url": "https://www.sofiatraffic.bg/bg/info-center/gtfs-danni",
+      "status": 200,
+      "final_url": "https://www.sofiatraffic.bg/bg/info-center/gtfs-danni",
+      "observed": "2027-01-01T21:11:53.797234+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null,
+      "etag": null,
+      "bytes": 1711660,
+      "sha256": "791cb7acb120b71c63caab92bcb3e5ee860455680c8154dee02cacc4819cb747"
+    },
+    "sofia_announcement_en": {
+      "url": "https://www.sofiatraffic.bg/en/info-center/gtfs-danni",
+      "status": 200,
+      "final_url": "https://www.sofiatraffic.bg/en/info-center/gtfs-danni",
+      "observed": "2027-01-01T21:26:49.615391+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null,
+      "etag": null,
+      "bytes": 570367,
+      "sha256": "f878232e1912bbbfa93411eb0d4951d9d5fbbc47e021d3b37863040be77e3890"
+    },
+    "gtfs_reference": {
+      "url": "https://raw.githubusercontent.com/MobilityData/gtfs/68a4380eff479acf29f8feaa48eb002706f1868c/gtfs/spec/en/reference.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/MobilityData/gtfs/68a4380eff479acf29f8feaa48eb002706f1868c/gtfs/spec/en/reference.md",
+      "observed": "2027-01-01T21:28:53.409086+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "last_modified": null,
+      "etag": "\"269e766512c82faae3917dd00c9cff4496d4a67c964d0920eac141dd80cb8e63\"",
+      "bytes": 152412,
+      "sha256": "299be3ad13185cfe43aea45796b2b5021f714e2373f5d92456ff2d6832ea9f80"
+    }
+  }
+}

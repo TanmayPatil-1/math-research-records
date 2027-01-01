@@ -1,0 +1,31 @@
+station,name,queries_per_filter,stepFree_reachable,stepFree_reachable_served,experimental_stepFree_plus20,experimental_stepFree_plus40,experimental_stepFree_changed_served,native_reachable,native_using_stairs
+Q102St,102 St Stop,8,8,4,0,0,0,8,0
+Q7000,Bay Enterprise Station,24,4,4,0,0,0,24,20
+Q7001,Belvedere Station,8,8,8,0,8,8,8,0
+Q7002,NAIT-Blatchford Market Station,8,8,4,0,0,0,8,0
+Q7003,Central Station,44,4,4,0,0,0,44,40
+Q7004,Churchill Station Underground,56,36,36,0,0,0,52,16
+Q7005,Clareview Station,20,12,6,6,0,3,20,8
+Q7006,Coliseum Station,24,8,8,0,0,0,24,16
+Q7007,Corona Station,16,4,4,0,0,0,16,12
+Q7008,Government Station,32,16,16,0,0,0,32,16
+Q7009,Health Sciences Jubilee Station,8,8,8,0,0,0,8,0
+Q7010,Kingsway RAH Station,8,8,8,0,0,0,8,0
+Q7011,McKernan Belgravia Station,8,8,8,0,0,0,8,0
+Q7012,South Camputs Ft. Edmonton Station,8,8,8,0,0,0,8,0
+Q7013,Southgate Station,16,8,8,4,0,4,16,8
+Q7014,Stadium Station,8,8,8,0,0,0,8,0
+Q7015,University Station,16,4,4,0,0,0,16,12
+Q7016,MacEwan Station,12,12,12,8,0,8,12,0
+Q7018,Century Park Station,8,8,4,4,4,4,8,0
+QAVO,Avonmore Stop,16,8,8,0,0,0,8,0
+QBON,Bonnie Doon Stop,8,8,8,0,0,0,8,0
+QCHU,Churchill Stop,8,8,8,0,0,0,8,0
+QDAV,Davies Station,16,8,8,0,0,0,16,8
+QGRN,Grey Nuns Stop,4,4,4,0,0,0,4,0
+QHOL,Holyrood Stop,12,6,6,0,0,0,6,0
+QMUT,Muttart Stop,8,8,8,0,0,0,8,0
+QMW,Mill Woods Stop,8,8,4,0,0,0,8,0
+QMWO,Millbourne/Woodvale Stop,4,4,4,0,0,0,4,0
+QQUA,Quarters Stop,8,8,8,0,0,0,8,0
+QSTR,Strathearn Stop,8,8,8,0,0,0,8,0

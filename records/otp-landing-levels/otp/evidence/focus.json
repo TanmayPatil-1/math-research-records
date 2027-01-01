@@ -1,0 +1,70 @@
+{
+  "after": {
+    "fixed": {
+      "cases": {
+        "elevatorBetweenPathwayNodesKeepsDefaultHopCount": "passed",
+        "escalatorPathway": "passed",
+        "escalatorPathwayWithoutTraversalTime": "passed",
+        "timedElevatorRetainsLandingLevels": "passed",
+        "walkwayPathway": "passed"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 5
+      },
+      "suite": "org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraphTest"
+    },
+    "test_only": {
+      "cases": {
+        "elevatorBetweenPathwayNodesKeepsDefaultHopCount": "value of              : findHorizontalEdgeLevelInfo(...)\nexpected to have value: Level{level: -1.0, name: 'Platform'}\nbut was empty",
+        "escalatorPathway": "passed",
+        "escalatorPathwayWithoutTraversalTime": "passed",
+        "timedElevatorRetainsLandingLevels": "value of              : findHorizontalEdgeLevelInfo(...)\nexpected to have value: Level{level: 2.5, name: '2.5'}\nbut was empty",
+        "walkwayPathway": "passed"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "tests": 5
+      },
+      "suite": "org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraphTest"
+    }
+  },
+  "experimental": {
+    "fixed": {
+      "cases": {
+        "elevatorBetweenPathwayNodes": "passed",
+        "escalatorPathway": "passed",
+        "escalatorPathwayWithoutTraversalTime": "passed",
+        "timedElevatorRetainsLandingLevels": "passed",
+        "walkwayPathway": "passed"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 5
+      },
+      "suite": "org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraphTest"
+    },
+    "test_only": {
+      "cases": {
+        "elevatorBetweenPathwayNodes": "expected: 3.5\nbut was : 1.0",
+        "escalatorPathway": "passed",
+        "escalatorPathwayWithoutTraversalTime": "passed",
+        "timedElevatorRetainsLandingLevels": "value of              : findHorizontalEdgeLevelInfo(...)\nexpected to have value: Level{level: -1.0, name: 'Platform'}\nbut was empty",
+        "walkwayPathway": "passed"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "tests": 5
+      },
+      "suite": "org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraphTest"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "edmonton": {
+    "bytes": 19126885,
+    "feed_version": "261126_1307",
+    "members": {
+      "levels.txt": {
+        "bytes": 154,
+        "sha256": "fea5f2e54856621fbf767a02ec1eda524fc8df69f02c259a2e2890959724e1dd"
+      },
+      "pathways.txt": {
+        "bytes": 16760,
+        "sha256": "f2dea4e1bb7f923341c9892bedffc37f326840a91bf1bab631b3b30bb459fe11"
+      },
+      "stops.txt": {
+        "bytes": 559216,
+        "sha256": "0a8dadf89a98b16429067256235049ac9fa0c1baa56137edadc9ba31dfd94911"
+      }
+    },
+    "producer": "Edmonton Transit Service",
+    "sha256": "7705458bfcce8392a87acc71005721205cb5f148ce2bc1593d2ebd8b73cdeb0a",
+    "url": "https://files.mobilitydatabase.org/mdb-714/latest.zip"
+  },
+  "mbta": {
+    "bytes": 25129746,
+    "members": {
+      "agency.txt": {
+        "bytes": 349,
+        "sha256": "c7199a27c58530b17ec96b69e24752da8b0fb0a9032669a3725cdfed2adc9c39"
+      },
+      "levels.txt": {
+        "bytes": 3694,
+        "sha256": "7ab1cbbb1ca5f8ffcde6ad9ad7efab256adda0fdcaf6ce9398f4d5244163b9fc"
+      },
+      "pathways.txt": {
+        "bytes": 1739271,
+        "sha256": "57365eef1cc2e9cc6b42b5cd058027fe5ba8a102061752bfeb0e69f4b88014ec"
+      },
+      "stops.txt": {
+        "bytes": 1582452,
+        "sha256": "7e6a836e1c546562f0e06cfbfde1f0b0931bf5c960a7177cbb39a30640cdd46a"
+      }
+    },
+    "sha256": "a21264e080294e9515cc8ef5a1953a3534eec7c5cae65d8843ea6f27c379efde",
+    "url": "https://cdn.mbtace.com/archive/20261221.zip"
+  },
+  "vbb": {
+    "archive_bytes": 77359235,
+    "directory_input_bytes": 65536,
+    "directory_input_sha256": "b40aa48d6dda8e9b32f558c656baaabf7773b7595f919988debafe9e2b1ad8c5",
+    "directory_members": [
+      "agency.txt",
+      "calendar.txt",
+      "calendar_dates.txt",
+      "frequencies.txt",
+      "levels.txt",
+      "pathways.txt",
+      "routes.txt",
+      "shapes.txt",
+      "stop_times.txt",
+      "stops.txt",
+      "transfers.txt",
+      "trips.txt"
+    ],
+    "etag": "\"3c8a99a40810a372a3dc18c03062ff75\"",
+    "id": "mdb-3233",
+    "last_modified": "Fri, 25 Dec 2026 02:19:06 GMT",
+    "license_link": "https://creativecommons.org/licenses/by/4.0/deed.en",
+    "location.country_code": "DE",
+    "location.subdivision_name": "Berlin",
+    "members": {
+      "levels.txt": {
+        "bytes": 11669,
+        "sha256": "b4794110fae59e67e2b15d3a752b12ecad05c54e02d0b02f53a1792ddb589f04"
+      },
+      "pathways.txt": {
+        "bytes": 9866216,
+        "sha256": "c9bf822d51ff2ac3dea56ee165a0925d2dfa2b3b8d32934e7e180c52f513cdd4"
+      },
+      "stops.txt": {
+        "bytes": 7407281,
+        "sha256": "7905804151646a1b768ec29a8896ec6f2865550397eb72c70aaf94bf67e33089"
+      }
+    },
+    "name": "Powered by VBB: http://www.vbb.de/",
+    "observation": "2026-12-31T07:02:52.970577+00:00",
+    "provider": "Verkehrsverbund Berlin-Brandenburg (VBB)",
+    "status": "active",
+    "url": "https://files.mobilitydatabase.org/mdb-3233/latest.zip"
+  }
+}

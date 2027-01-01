@@ -1,0 +1,91 @@
+{
+  "adjacent": "AddTransitEntitiesToGraphTest,**/gtfs/mapping/*Test,**/transit/model/site/*Test,**/street/path/step/*Test,**/street/model/edge/*Test,**/graph_builder/module/osm/moduletests/elevator/*Test,**/*Elevator*Test",
+  "focus": "AddTransitEntitiesToGraphTest",
+  "javap_public_s": {
+    "bytes": 775,
+    "sha256": "84fefd9ac365c4a29afaf37f0a6b5aa7c1ca85f303310fa7b37a49b77b39f9c5"
+  },
+  "jvm": {
+    "java.runtime.version": "25.0.5.1+2-LTS",
+    "java.vendor": "Amazon.com Inc.",
+    "java.version": "25.0.5.1"
+  },
+  "maven": "3.9.11",
+  "platform": "Linux amd64",
+  "proposed_reactor": {
+    "errors": 0,
+    "exclusions": "Upstream default excludes the integration tag. No additional test exclusions.",
+    "failures": 0,
+    "finished_utc": "2027-01-01T21:54:38Z",
+    "maven": "SUCCESS",
+    "passed": 10341,
+    "projects": 17,
+    "reported": 10361,
+    "selector": "-pl application -am -PprettierSkip,checkstyleSkip test",
+    "skipped": 20,
+    "suites": 1456,
+    "test_configuration": "One Surefire fork instead of three in a disposable checkout. Maven heap 1152 MiB and test heap 1792 MiB."
+  },
+  "surefire_focus_and_adjacent": "3 Surefire forks each capped at 384 MiB",
+  "target": "-pl application -am",
+  "variants": {
+    "after": {
+      "adjacent": {
+        "finished_utc": "2027-01-01T21:38:13Z",
+        "maven": "SUCCESS",
+        "modules_with_zero_checkstyle_violations": 17,
+        "test_results": [
+          "Tests run: 327, Failures: 0, Errors: 0, Skipped: 0",
+          "Tests run: 8, Failures: 0, Errors: 0, Skipped: 0",
+          "Tests run: 369, Failures: 0, Errors: 0, Skipped: 0"
+        ]
+      },
+      "fixed": {
+        "classpath_entries": 362,
+        "finished_utc": "2027-01-01T21:34:52Z",
+        "maven": "SUCCESS",
+        "reactor_directories": 14
+      },
+      "formatting": {
+        "finished_utc": "2027-01-01T21:38:36Z",
+        "maven": "SUCCESS",
+        "spotless": "Spotless.Java is keeping 2 files clean - 0 needs changes to be clean, 2 were already clean, 0 were skipped because caching determined they were already clean"
+      },
+      "test_only": {
+        "classpath_entries": 362,
+        "finished_utc": "2027-01-01T21:33:27Z",
+        "maven": "FAILURE",
+        "reactor_directories": 14
+      }
+    },
+    "experimental": {
+      "adjacent": {
+        "finished_utc": "2027-01-01T21:22:49Z",
+        "maven": "SUCCESS",
+        "modules_with_zero_checkstyle_violations": 17,
+        "test_results": [
+          "Tests run: 327, Failures: 0, Errors: 0, Skipped: 0",
+          "Tests run: 8, Failures: 0, Errors: 0, Skipped: 0",
+          "Tests run: 369, Failures: 0, Errors: 0, Skipped: 0"
+        ]
+      },
+      "fixed": {
+        "classpath_entries": 362,
+        "finished_utc": "2027-01-01T21:19:43Z",
+        "maven": "SUCCESS",
+        "reactor_directories": 14
+      },
+      "formatting": {
+        "finished_utc": "2027-01-01T21:20:25Z",
+        "maven": "SUCCESS",
+        "spotless": "Spotless.Java is keeping 2 files clean - 0 needs changes to be clean, 2 were already clean, 0 were skipped because caching determined they were already clean"
+      },
+      "test_only": {
+        "classpath_entries": 362,
+        "finished_utc": "2027-01-01T21:17:20Z",
+        "maven": "FAILURE",
+        "reactor_directories": 14
+      }
+    }
+  }
+}

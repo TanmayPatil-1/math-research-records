@@ -1,0 +1,5 @@
+case_id,movements,untimed,available_labels_before,available_labels_after,known_directions_before,known_directions_after,up,down,unknown,changed_traversal_times,requests,reached,requests_with_updated_directions,routed_elevator_uses,routed_known_before,routed_known_after,changed_paths,changed_times,changed_costs
+stationMBTA,498,0,0,996,0,498,249,249,0,0,6,6,6,16,0,16,0,0,0
+stationVBB,1552,0,0,3104,0,1552,776,776,0,0,4,4,4,4,0,4,0,0,0
+stationEdmonton,112,54,62,224,0,98,49,49,14,0,864,672,340,564,0,520,0,0,0
+total,2162,54,62,4324,0,2148,1074,1074,14,0,874,682,350,584,0,540,0,0,0

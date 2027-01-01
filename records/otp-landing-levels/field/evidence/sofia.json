@@ -1,0 +1,623 @@
+{
+  "SU18_sensitivity": {
+    "1.0": {
+      "experimental_uses_stairs": false,
+      "ms": 12448,
+      "weight_x1000": 622400
+    },
+    "1.2": {
+      "experimental_uses_stairs": false,
+      "ms": 10373,
+      "weight_x1000": 518650
+    },
+    "1.25": {
+      "experimental_uses_stairs": true,
+      "ms": 9958,
+      "weight_x1000": 497900
+    },
+    "1.33": {
+      "experimental_uses_stairs": true,
+      "ms": 9359,
+      "weight_x1000": 467950
+    }
+  },
+  "lift_model": {
+    "after": {
+      "instructions": {
+        "DOWN": 18,
+        "UP": 18
+      },
+      "labels": 72
+    },
+    "before": {
+      "instructions": {
+        "UNKNOWN": 36
+      },
+      "labels": 20
+    },
+    "directions": 36,
+    "experimental_delta_ms": {
+      "140000": 16,
+      "300000": 16,
+      "460000": 4
+    },
+    "experimental_gap_changed": 36,
+    "explicit": 0,
+    "proposed_time_changes": 0,
+    "untimed": 36
+  },
+  "linked_entrances": 283,
+  "linked_platforms": 50,
+  "mapped_1_m_per_s": {
+    "queries": {
+      "none": {
+        "experimental_entrance_platform": {
+          "all": 566,
+          "before_with_stairs": 524,
+          "changed_elapsed": 46,
+          "changed_links": 0,
+          "connected": 566,
+          "experimental_with_stairs": 524,
+          "first_stair_on_path": 0,
+          "replace_one_lift_with_stairs": 0
+        },
+        "proposed_path_or_time_changes": 0,
+        "selected_directions": {
+          "M308 to OM_E1": {
+            "after": {
+              "lifts": 1,
+              "ms": 135547,
+              "stairs": 1,
+              "weight_x1000": 485758
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 135547,
+              "stairs": 1,
+              "weight_x1000": 485758
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 435547,
+              "stairs": 1,
+              "weight_x1000": 1085758
+            }
+          },
+          "M8 to SU_E1": {
+            "after": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 297339,
+              "stairs": 0,
+              "weight_x1000": 611678
+            }
+          },
+          "OM_E1 to M308": {
+            "after": {
+              "lifts": 1,
+              "ms": 135547,
+              "stairs": 1,
+              "weight_x1000": 485758
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 135547,
+              "stairs": 1,
+              "weight_x1000": 485758
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 435547,
+              "stairs": 1,
+              "weight_x1000": 1085758
+            }
+          },
+          "SU_E1 to M8": {
+            "after": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 297339,
+              "stairs": 0,
+              "weight_x1000": 611678
+            }
+          },
+          "SU_N8 to SU_N9": {
+            "after": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 250000,
+              "stairs": 0,
+              "weight_x1000": 516000
+            }
+          },
+          "SU_N9 to SU_N8": {
+            "after": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 250000,
+              "stairs": 0,
+              "weight_x1000": 516000
+            }
+          }
+        }
+      },
+      "stepFree": {
+        "experimental_entrance_platform": {
+          "all": 566,
+          "before_with_stairs": 0,
+          "changed_elapsed": 26,
+          "changed_links": 0,
+          "connected": 44,
+          "experimental_with_stairs": 0,
+          "first_stair_on_path": 0,
+          "replace_one_lift_with_stairs": 0
+        },
+        "proposed_path_or_time_changes": 0,
+        "selected_directions": {
+          "M308 to OM_E1": {
+            "after": {
+              "lifts": 2,
+              "ms": 238075,
+              "stairs": 0,
+              "weight_x1000": 509150
+            },
+            "before": {
+              "lifts": 2,
+              "ms": 238075,
+              "stairs": 0,
+              "weight_x1000": 509150
+            },
+            "experimental": {
+              "lifts": 2,
+              "ms": 678075,
+              "stairs": 0,
+              "weight_x1000": 1389150
+            }
+          },
+          "M8 to SU_E1": {
+            "after": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 297339,
+              "stairs": 0,
+              "weight_x1000": 611678
+            }
+          },
+          "OM_E1 to M308": {
+            "after": {
+              "lifts": 2,
+              "ms": 238075,
+              "stairs": 0,
+              "weight_x1000": 509150
+            },
+            "before": {
+              "lifts": 2,
+              "ms": 238075,
+              "stairs": 0,
+              "weight_x1000": 509150
+            },
+            "experimental": {
+              "lifts": 2,
+              "ms": 678075,
+              "stairs": 0,
+              "weight_x1000": 1389150
+            }
+          },
+          "SU_E1 to M8": {
+            "after": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 157339,
+              "stairs": 0,
+              "weight_x1000": 331678
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 297339,
+              "stairs": 0,
+              "weight_x1000": 611678
+            }
+          },
+          "SU_N8 to SU_N9": {
+            "after": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 250000,
+              "stairs": 0,
+              "weight_x1000": 516000
+            }
+          },
+          "SU_N9 to SU_N8": {
+            "after": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "before": {
+              "lifts": 1,
+              "ms": 110000,
+              "stairs": 0,
+              "weight_x1000": 236000
+            },
+            "experimental": {
+              "lifts": 1,
+              "ms": 250000,
+              "stairs": 0,
+              "weight_x1000": 516000
+            }
+          }
+        }
+      }
+    },
+    "stairs": {
+      "baseline_uses_stairs_despite_alternative": 2,
+      "experimental_timing_uses_stairs_despite_alternative": 2,
+      "hard_filter_reachable": 44,
+      "python_mode_penalty_changed_links": 2,
+      "python_mode_penalty_uses_stairs_despite_alternative": 0
+    }
+  },
+  "queries": {
+    "none": {
+      "experimental_entrance_platform": {
+        "all": 566,
+        "before_with_stairs": 524,
+        "changed_elapsed": 46,
+        "changed_links": 16,
+        "connected": 566,
+        "experimental_with_stairs": 526,
+        "first_stair_on_path": 2,
+        "replace_one_lift_with_stairs": 16
+      },
+      "proposed_path_or_time_changes": 0,
+      "selected_directions": {
+        "M308 to OM_E1": {
+          "after": {
+            "lifts": 1,
+            "ms": 129208,
+            "stairs": 1,
+            "weight_x1000": 424024
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 129208,
+            "stairs": 1,
+            "weight_x1000": 424024
+          },
+          "experimental": {
+            "lifts": 1,
+            "ms": 429208,
+            "stairs": 1,
+            "weight_x1000": 1024024
+          }
+        },
+        "M8 to SU_E1": {
+          "after": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "experimental": {
+            "lifts": 0,
+            "ms": 44951,
+            "stairs": 1,
+            "weight_x1000": 540134
+          }
+        },
+        "OM_E1 to M308": {
+          "after": {
+            "lifts": 1,
+            "ms": 129208,
+            "stairs": 1,
+            "weight_x1000": 424024
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 129208,
+            "stairs": 1,
+            "weight_x1000": 424024
+          },
+          "experimental": {
+            "lifts": 1,
+            "ms": 429208,
+            "stairs": 1,
+            "weight_x1000": 1024024
+          }
+        },
+        "SU_E1 to M8": {
+          "after": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "experimental": {
+            "lifts": 0,
+            "ms": 44951,
+            "stairs": 1,
+            "weight_x1000": 540134
+          }
+        },
+        "SU_N8 to SU_N9": {
+          "after": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "experimental": {
+            "lifts": 0,
+            "ms": 9359,
+            "stairs": 1,
+            "weight_x1000": 467950
+          }
+        },
+        "SU_N9 to SU_N8": {
+          "after": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "experimental": {
+            "lifts": 0,
+            "ms": 9359,
+            "stairs": 1,
+            "weight_x1000": 467950
+          }
+        }
+      }
+    },
+    "stepFree": {
+      "experimental_entrance_platform": {
+        "all": 566,
+        "before_with_stairs": 0,
+        "changed_elapsed": 26,
+        "changed_links": 0,
+        "connected": 44,
+        "experimental_with_stairs": 0,
+        "first_stair_on_path": 0,
+        "replace_one_lift_with_stairs": 0
+      },
+      "proposed_path_or_time_changes": 0,
+      "selected_directions": {
+        "M308 to OM_E1": {
+          "after": {
+            "lifts": 2,
+            "ms": 233590,
+            "stairs": 0,
+            "weight_x1000": 500180
+          },
+          "before": {
+            "lifts": 2,
+            "ms": 233590,
+            "stairs": 0,
+            "weight_x1000": 500180
+          },
+          "experimental": {
+            "lifts": 2,
+            "ms": 673590,
+            "stairs": 0,
+            "weight_x1000": 1380180
+          }
+        },
+        "M8 to SU_E1": {
+          "after": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "experimental": {
+            "lifts": 1,
+            "ms": 285592,
+            "stairs": 0,
+            "weight_x1000": 588184
+          }
+        },
+        "OM_E1 to M308": {
+          "after": {
+            "lifts": 2,
+            "ms": 233590,
+            "stairs": 0,
+            "weight_x1000": 500180
+          },
+          "before": {
+            "lifts": 2,
+            "ms": 233590,
+            "stairs": 0,
+            "weight_x1000": 500180
+          },
+          "experimental": {
+            "lifts": 2,
+            "ms": 673590,
+            "stairs": 0,
+            "weight_x1000": 1380180
+          }
+        },
+        "SU_E1 to M8": {
+          "after": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 145592,
+            "stairs": 0,
+            "weight_x1000": 308184
+          },
+          "experimental": {
+            "lifts": 1,
+            "ms": 285592,
+            "stairs": 0,
+            "weight_x1000": 588184
+          }
+        },
+        "SU_N8 to SU_N9": {
+          "after": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "experimental": {
+            "lifts": 1,
+            "ms": 250000,
+            "stairs": 0,
+            "weight_x1000": 516000
+          }
+        },
+        "SU_N9 to SU_N8": {
+          "after": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "before": {
+            "lifts": 1,
+            "ms": 110000,
+            "stairs": 0,
+            "weight_x1000": 236000
+          },
+          "experimental": {
+            "lifts": 1,
+            "ms": 250000,
+            "stairs": 0,
+            "weight_x1000": 516000
+          }
+        }
+      }
+    }
+  },
+  "service": {
+    "20270101": {
+      "M8_calls": 350,
+      "platforms_with_pickup_and_dropoff": 50,
+      "platforms_with_pickup_on_trip_marked_accessible": 0
+    },
+    "20270104": {
+      "M8_calls": 516,
+      "platforms_with_pickup_and_dropoff": 50,
+      "platforms_with_pickup_on_trip_marked_accessible": 0
+    }
+  },
+  "stairs": {
+    "baseline_uses_stairs_despite_alternative": 2,
+    "experimental_timing_uses_stairs_despite_alternative": 4,
+    "hard_filter_reachable": 44,
+    "python_mode_penalty_changed_links": 2,
+    "python_mode_penalty_uses_stairs_despite_alternative": 0
+  }
+}

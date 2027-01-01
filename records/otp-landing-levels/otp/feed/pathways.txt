@@ -1,0 +1,6 @@
+pathway_id,from_stop_id,to_stop_id,pathway_mode,is_bidirectional,length,traversal_time,signposted_as,reversed_signposted_as
+entry,EN,G0,6,0,5,5,Trains,
+exit,G0,EX,7,0,6,7,Exit,
+local,G0,G4,5,1,,,Local up,Local down
+express,G0,G4,5,1,,45,Express up,Express down
+hall,G4,P,1,1,9,8,Platform,Lifts

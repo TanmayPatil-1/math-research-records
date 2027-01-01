@@ -1,0 +1,118 @@
+{
+  "edmonton": {
+    "country": "CA",
+    "date": "2027-01-01",
+    "errors": [
+      {
+        "csvRowNumber": 2,
+        "fieldName": "agency_phone",
+        "filename": "agency.txt"
+      }
+    ],
+    "input_sha256": "7705458bfcce8392a87acc71005721205cb5f148ce2bc1593d2ebd8b73cdeb0a",
+    "missing_recommended_by_mode_and_field": {
+      "2 stair_count": 6,
+      "4 traversal_time": 47,
+      "5 traversal_time": 27
+    },
+    "notices": {
+      "duplicate_trips": {
+        "count": 13,
+        "severity": "WARNING"
+      },
+      "invalid_phone_number": {
+        "count": 1,
+        "severity": "ERROR"
+      },
+      "missing_recommended_field": {
+        "count": 80,
+        "severity": "WARNING"
+      },
+      "mixed_case_recommended_field": {
+        "count": 8,
+        "severity": "WARNING"
+      },
+      "route_color_contrast": {
+        "count": 3,
+        "severity": "WARNING"
+      },
+      "route_long_name_contains_short_name": {
+        "count": 3,
+        "severity": "WARNING"
+      },
+      "stop_without_stop_time": {
+        "count": 263,
+        "severity": "WARNING"
+      },
+      "unknown_column": {
+        "count": 1,
+        "severity": "INFO"
+      },
+      "unknown_file": {
+        "count": 1,
+        "severity": "INFO"
+      }
+    },
+    "system_errors": 0,
+    "validator": "9.0.1"
+  },
+  "sofia": {
+    "country": "BG",
+    "date": "2027-01-01",
+    "errors": [],
+    "input_sha256": "25a43f359841dd75b47b0f6e4e6ba9a4f8a4143f71539cb3b2271b5ec87f9c73",
+    "missing_recommended_by_mode_and_field": {
+      "1 length": 53,
+      "2 stair_count": 266,
+      "3 traversal_time": 2,
+      "4 traversal_time": 9,
+      "5 traversal_time": 18,
+      "6 length": 5,
+      "7 length": 5
+    },
+    "notices": {
+      "missing_recommended_field": {
+        "count": 358,
+        "severity": "WARNING"
+      },
+      "mixed_case_recommended_field": {
+        "count": 29026,
+        "severity": "WARNING"
+      },
+      "service_window_outside_feed_period": {
+        "count": 82,
+        "severity": "INFO"
+      },
+      "stop_without_stop_time": {
+        "count": 1151,
+        "severity": "WARNING"
+      },
+      "stops_too_close": {
+        "count": 951,
+        "severity": "WARNING"
+      },
+      "transfer_walking_speed_too_fast": {
+        "count": 1054,
+        "severity": "INFO"
+      },
+      "trip_coverage_not_active_for_next7_days": {
+        "count": 1,
+        "severity": "WARNING"
+      },
+      "trip_headsign_matches_intermediate_stop": {
+        "count": 1419,
+        "severity": "INFO"
+      },
+      "unsorted_stop_times": {
+        "count": 4443,
+        "severity": "INFO"
+      },
+      "unused_shape": {
+        "count": 1455,
+        "severity": "WARNING"
+      }
+    },
+    "system_errors": 0,
+    "validator": "9.0.1"
+  }
+}

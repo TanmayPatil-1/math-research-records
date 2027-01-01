@@ -1,0 +1,164 @@
+{
+  "countedStairs": {
+    "countryCode": "US",
+    "counts": {
+      "Agencies": 1,
+      "Blocks": 0,
+      "Routes": 1,
+      "Shapes": 2,
+      "Stops": 7,
+      "Trips": 2
+    },
+    "dateForValidation": "2027-01-01",
+    "feed": {
+      "bytes": 2861,
+      "sha256": "a5602010416490a47538f64efe2a6422d7aa45efed4eeb72db2b1e180bdc1e4a"
+    },
+    "notices": [
+      {
+        "code": "missing_recommended_field",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 4,
+            "fieldName": "traversal_time",
+            "filename": "pathways.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 1
+      }
+    ],
+    "systemErrors": [],
+    "validatorJarSha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "validatorVersion": "9.0.1"
+  },
+  "elevator-explicit": {
+    "countryCode": "US",
+    "counts": {
+      "Agencies": 1,
+      "Blocks": 0,
+      "Routes": 1,
+      "Shapes": 2,
+      "Stops": 7,
+      "Trips": 2
+    },
+    "dateForValidation": "2027-01-01",
+    "feed": {
+      "bytes": 2800,
+      "sha256": "ac30892b84cc4c90f161bc3616fd8a74ce7a2b115802d05d431f3ec08fc46247"
+    },
+    "notices": [],
+    "systemErrors": [],
+    "validatorJarSha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "validatorVersion": "9.0.1"
+  },
+  "elevator-levels": {
+    "countryCode": "US",
+    "counts": {
+      "Agencies": 1,
+      "Blocks": 0,
+      "Routes": 1,
+      "Shapes": 2,
+      "Stops": 7,
+      "Trips": 2
+    },
+    "dateForValidation": "2027-01-01",
+    "feed": {
+      "bytes": 2844,
+      "sha256": "8251eca0b8bec619e3706a1d941d9a220cbcb6c7f95ff142897504c02c51905a"
+    },
+    "notices": [
+      {
+        "code": "missing_recommended_field",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 4,
+            "fieldName": "traversal_time",
+            "filename": "pathways.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 1
+      }
+    ],
+    "systemErrors": [],
+    "validatorJarSha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "validatorVersion": "9.0.1"
+  },
+  "shortStairs": {
+    "countryCode": "US",
+    "counts": {
+      "Agencies": 1,
+      "Blocks": 0,
+      "Routes": 1,
+      "Shapes": 2,
+      "Stops": 7,
+      "Trips": 2
+    },
+    "dateForValidation": "2027-01-01",
+    "feed": {
+      "bytes": 2858,
+      "sha256": "307fa9ab9386e920f5bb0a69a2a261f2f06e2ff32971d2ca088b330c5fca38ef"
+    },
+    "notices": [
+      {
+        "code": "missing_recommended_field",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 4,
+            "fieldName": "traversal_time",
+            "filename": "pathways.txt"
+          },
+          {
+            "csvRowNumber": 6,
+            "fieldName": "stair_count",
+            "filename": "pathways.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      }
+    ],
+    "systemErrors": [],
+    "validatorJarSha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "validatorVersion": "9.0.1"
+  },
+  "sparseLevels": {
+    "countryCode": "US",
+    "counts": {
+      "Agencies": 1,
+      "Blocks": 0,
+      "Routes": 1,
+      "Shapes": 2,
+      "Stops": 7,
+      "Trips": 2
+    },
+    "dateForValidation": "2027-01-01",
+    "feed": {
+      "bytes": 2859,
+      "sha256": "329a62f32b145a9f6c06a0ecf050ec711d8d634249f3157d56355af50053e59a"
+    },
+    "notices": [
+      {
+        "code": "missing_recommended_field",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 4,
+            "fieldName": "traversal_time",
+            "filename": "pathways.txt"
+          },
+          {
+            "csvRowNumber": 6,
+            "fieldName": "stair_count",
+            "filename": "pathways.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      }
+    ],
+    "systemErrors": [],
+    "validatorJarSha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "validatorVersion": "9.0.1"
+  }
+}

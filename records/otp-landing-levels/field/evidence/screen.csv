@@ -1,0 +1,14 @@
+id,country,provider,start,end,schedule_tables_present,pathways,lift_rows,untimed_rows,unresolved_rows,matches,generic_pairs,match_directions,observed,source
+mdb-57,US,Santa Clara Valley Transportation Authority (VTA),20261026,20270110,1,20,3,0,0,0,0,0,2027-01-01T21:13:00.522823+00:00,https://files.mobilitydatabase.org/mdb-57/latest.zip
+mdb-205,US,Metro Transit,20261226,20270212,1,42,4,4,0,0,0,0,2027-01-01T21:11:38.556308+00:00,https://files.mobilitydatabase.org/mdb-205/latest.zip
+mdb-470,US,Maryland Transit Administration Metro Subway,,,1,319,33,0,0,0,0,0,2027-01-01T21:13:01.314488+00:00,https://files.mobilitydatabase.org/mdb-470/latest.zip
+mdb-502,US,Southeastern Pennsylvania Transportation Authority (SEPTA),20261220,20270220,1,885,27,3,0,0,0,0,2027-01-01T21:13:01.470888+00:00,https://files.mobilitydatabase.org/mdb-502/latest.zip
+mdb-714,CA,Edmonton Transit System,20261126,20270206,1,295,56,27,0,11,1,22,2027-01-01T21:13:01.966400+00:00,https://files.mobilitydatabase.org/mdb-714/latest.zip
+mdb-767,CZ,Prazska integrovana doprava (PID),20270101,20270114,1,1543,101,0,0,0,0,0,2027-01-01T21:13:02.797210+00:00,https://files.mobilitydatabase.org/mdb-767/latest.zip
+mdb-1985,PE,Aeroexpreso,,,1,332,0,0,0,0,0,0,2027-01-01T21:13:03.635299+00:00,https://files.mobilitydatabase.org/mdb-1985/latest.zip
+mdb-2098,RO,Asociația de Dezvoltare Intercomunitară pentru Transport Public București – Ilfov (TPBI),,,1,801,184,184,0,0,0,0,2027-01-01T21:11:40.363734+00:00,https://files.mobilitydatabase.org/mdb-2098/latest.zip
+mdb-2141,ES,Consorcio de Transportes de Mallorca,20231101,20270623,1,30,5,0,0,0,0,0,2027-01-01T21:13:03.927780+00:00,https://files.mobilitydatabase.org/mdb-2141/latest.zip
+mdb-2333,DE,Münchner Verkehrsgesellschaft (MVG),,,1,6497,766,0,0,0,0,0,2027-01-01T21:13:04.253690+00:00,https://files.mobilitydatabase.org/mdb-2333/latest.zip
+mdb-2848,BG,Urban Mobility Center - Sofia Traffic,20270101,20280101,1,358,18,18,0,8,2,16,2027-01-01T21:11:41.423880+00:00,https://files.mobilitydatabase.org/mdb-2848/latest.zip
+mdb-3357,CL,"Red Metropolitana de Movilida, EFE Trenes de Chile, Bus de Acercamiento Aeropuerto, Metro de Santiago",20260704,20261231,1,7388,509,0,0,0,0,0,2027-01-01T21:13:04.903927+00:00,https://files.mobilitydatabase.org/mdb-3357/latest.zip
+mdb-3667,IN,Delhi Accessibility,,,0,1635,1635,1635,56,0,0,0,2027-01-01T21:11:41.897716+00:00,https://files.mobilitydatabase.org/mdb-3667/latest.zip

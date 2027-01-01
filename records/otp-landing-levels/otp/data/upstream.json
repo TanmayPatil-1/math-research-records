@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "1d1b27b72588dbc97e2f1615f0ea3f946b7ebe0fceb75d4ca0b2b9dea991bb1a",
+  "archive_url": "https://codeload.github.com/opentripplanner/OpenTripPlanner/tar.gz/127720170ecc3486057053b4146a1c3be82bbdc0",
+  "commit": "127720170ecc3486057053b4146a1c3be82bbdc0",
+  "default_branch": "dev-2.x",
+  "paths": {
+    "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": {
+      "after": "da861cd90e59fe2b421ef7f4b9e44a102ddca586",
+      "before": "a81280ccf3d7e12afcacc0dec7b135609a5129b8",
+      "experimental": "8b8d71f93c7f563b9b09e538d3d4588e8c1a5a13"
+    },
+    "application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java": {
+      "after": "95da3d1ecf57fe0e4077652e2e612a90dc3493f2",
+      "before": "b8bdefe5f2d0662d9e37ddf9d2c1793b641b8bf9",
+      "experimental": "d26eea62e836f2a5fe58187d2399de81bf1d9c30"
+    }
+  },
+  "repository": "https://github.com/opentripplanner/OpenTripPlanner",
+  "tree": "91be9bb3d38139f6497eddfff994cd0d1ef34fb6"
+}

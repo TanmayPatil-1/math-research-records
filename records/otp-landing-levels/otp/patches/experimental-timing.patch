@@ -1,0 +1,148 @@
+diff --git a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+index a81280ccf3d7e12afcacc0dec7b135609a5129b8..8b8d71f93c7f563b9b09e538d3d4588e8c1a5a13 100644
+--- a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
++++ b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+@@ -268,8 +268,9 @@ public class AddTransitEntitiesToGraph {
+   ) {
+     StreetTraversalPermission permission = StreetTraversalPermission.PEDESTRIAN_AND_BICYCLE;
+     int traversalTime = pathway.getTraversalTime();
+-    StopLevel fromLevel = findStopLevel(fromVertex);
+-    StopLevel toLevel = findStopLevel(toVertex);
++    // Entrances, pathway nodes and boarding areas are absent from the regular stop index.
++    StopLevel fromLevel = findStopLevel(pathway.getFromStop());
++    StopLevel toLevel = findStopLevel(pathway.getToStop());
+     double levels = 1;
+     if (fromLevel != null && toLevel != null && fromLevel.index() != toLevel.index()) {
+       levels = Math.abs(fromLevel.index() - toLevel.index());
+@@ -358,14 +359,17 @@ public class AddTransitEntitiesToGraph {
+   }
+ 
+   /**
+-   * Try to find a stop level. If one can not be found, return null. If a name is not present,
+-   * default to the index as the name.
++   * Look up a regular stop's level, using the index as its name if necessary.
+    *
+-   * @return null or StopLevel without any null fields
++   * @return null if the vertex has no regular stop or the stop has no level
+    */
+   @Nullable
+   public StopLevel findStopLevel(StationElementVertex vertex) {
+-    var stop = dataImport.siteRepository().getRegularStop(vertex.getId());
++    return findStopLevel(dataImport.siteRepository().getRegularStop(vertex.getId()));
++  }
++
++  @Nullable
++  private static StopLevel findStopLevel(@Nullable StationElement<?, ?> stop) {
+     if (stop == null || stop.level() == null) {
+       return null;
+     } else {
+diff --git a/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java b/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java
+index b8bdefe5f2d0662d9e37ddf9d2c1793b641b8bf9..d26eea62e836f2a5fe58187d2399de81bf1d9c30 100644
+--- a/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java
++++ b/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java
+@@ -1,25 +1,57 @@
+ package org.opentripplanner.graph_builder.module;
+ 
++import static com.google.common.collect.Iterables.getOnlyElement;
+ import static com.google.common.truth.Truth.assertThat;
+ import static org.opentripplanner.core.model.id.FeedScopedIdForTestFactory.id;
+ import static org.opentripplanner.graph_builder.issue.api.DataImportIssueStore.NOOP;
+ 
++import java.time.Duration;
+ import java.util.List;
+ import org.junit.jupiter.api.Test;
+ import org.opentripplanner.model.impl.TransitDataImportBuilder;
+ import org.opentripplanner.street.graph.Graph;
+ import org.opentripplanner.street.graph.summary.GraphSummarizer;
++import org.opentripplanner.street.model.edge.ElevatorHopEdge;
++import org.opentripplanner.street.model.vertex.VertexLabel;
+ import org.opentripplanner.street.service.streetdetails.internal.DefaultStreetDetailsRepository;
++import org.opentripplanner.street.service.streetdetails.model.Level;
+ import org.opentripplanner.transit.model._data.TransitRepositoryForTest;
+ import org.opentripplanner.transit.model.site.Pathway;
+ import org.opentripplanner.transit.model.site.PathwayMode;
++import org.opentripplanner.transit.model.site.PathwayNode;
+ import org.opentripplanner.transit.model.site.RegularStop;
++import org.opentripplanner.transit.model.site.StopLevel;
++import org.opentripplanner.utils.collection.ListUtils;
+ 
+ class AddTransitEntitiesToGraphTest {
+ 
+   private final TransitRepositoryForTest TEST_MODEL = TransitRepositoryForTest.of();
+   private final RegularStop STOP_A = TEST_MODEL.stop("A", 60.0, 10.0).build();
+   private final RegularStop STOP_B = TEST_MODEL.stop("B", 60.0001, 10.0).build();
++  private final DefaultStreetDetailsRepository streetDetails = new DefaultStreetDetailsRepository();
++
++  @Test
++  void elevatorBetweenPathwayNodes() {
++    var graph = buildElevator(0);
++    var hops = ListUtils.ofIterable(graph.findEdges(ElevatorHopEdge.class));
++    assertThat(hops).hasSize(2);
++    for (var hop : hops) {
++      assertThat(hop.getLevels()).isEqualTo(3.5);
++      assertThat(hop.getTravelTime()).isEmpty();
++    }
++  }
++
++  @Test
++  void timedElevatorRetainsLandingLevels() {
++    var graph = buildElevator(45);
++    var hops = ListUtils.ofIterable(graph.findEdges(ElevatorHopEdge.class));
++    assertThat(hops).hasSize(2);
++    for (var hop : hops) {
++      assertThat(hop.getTravelTime()).hasValue(Duration.ofSeconds(45));
++    }
++    assertLandingLevel(graph, "lower", new Level(-1, "Platform"));
++    assertLandingLevel(graph, "upper", new Level(2.5, "2.5"));
++  }
+ 
+   @Test
+   void escalatorPathway() {
+@@ -76,17 +108,40 @@ class AddTransitEntitiesToGraphTest {
+     );
+   }
+ 
+-  private Graph buildGraph(Pathway pathway) {
++  private Graph buildElevator(int traversalTime) {
++    var lower = PathwayNode.of(id("lower"))
++      .withCoordinate(60.0, 10.0)
++      .withLevel(new StopLevel("Platform", -1))
++      .build();
++    var upper = PathwayNode.of(id("upper"))
++      .withCoordinate(60.0, 10.0)
++      .withLevel(new StopLevel(null, 2.5))
++      .build();
++    var pathway = Pathway.of(id("lift"))
++      .withPathwayMode(PathwayMode.ELEVATOR)
++      .withFromStop(lower)
++      .withToStop(upper)
++      .withTraversalTime(traversalTime)
++      .withIsBidirectional(true)
++      .build();
++    return buildGraph(pathway, lower, upper);
++  }
++
++  private void assertLandingLevel(Graph graph, String nodeId, Level level) {
++    var landing = graph.getVertex(VertexLabel.feedScopedId(id(nodeId)));
++    var board = getOnlyElement(landing.getOutgoing());
++    var alight = getOnlyElement(landing.getIncoming());
++    assertThat(streetDetails.findHorizontalEdgeLevelInfo(board)).hasValue(level);
++    assertThat(streetDetails.findHorizontalEdgeLevelInfo(alight)).hasValue(level);
++  }
++
++  private Graph buildGraph(Pathway pathway, PathwayNode... nodes) {
+     var builder = new TransitDataImportBuilder(TEST_MODEL.siteRepositoryBuilder().build(), NOOP);
+     builder.siteRepository().withRegularStops(List.of(STOP_A, STOP_B));
++    builder.getPathwayNodes().addAll(List.of(nodes));
+     builder.getPathways().add(pathway);
+     var graph = new Graph();
+-    AddTransitEntitiesToGraph.addToGraph(
+-      builder.build(),
+-      0,
+-      graph,
+-      new DefaultStreetDetailsRepository()
+-    );
++    AddTransitEntitiesToGraph.addToGraph(builder.build(), 0, graph, streetDetails);
+     graph.index();
+     return graph;
+   }
