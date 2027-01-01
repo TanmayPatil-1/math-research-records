@@ -1,0 +1,9 @@
+build,station,walk_start,walk_end,walk_s,trip_id,train_start,train_end,from_level,from_name,to_level,to_name,vertical_direction,en,fi,sv,separate_labelled_trace
+release,Haymarket,09:03:18,09:04:00,42,79950013,09:04:00,09:18:00,,,,,,,,,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085
+release,Jackson Square,09:18:00,09:21:00,180,79950013,09:04:00,09:18:00,,,,,UNKNOWN,Elevator,Hissi,Hiss,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021
+patched,Haymarket,09:03:18,09:04:00,42,79950013,09:04:00,09:18:00,,,,,,,,,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085
+patched,Jackson Square,09:18:00,09:21:00,180,79950013,09:04:00,09:18:00,-1.0,Platform,0.0,Street,UP,Elevator to floor Street,Hissi kerrokseen Street,Hiss till våning Street,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021
+signed,Haymarket,09:07:44,09:11:00,196,79950014,09:11:00,09:25:00,,,,,UNKNOWN,Elevator,Hissi,Hiss,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083
+signed,Jackson Square,09:25:00,09:28:00,180,79950014,09:11:00,09:25:00,,,,,UNKNOWN,Elevator,Hissi,Hiss,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021
+both,Haymarket,09:07:44,09:11:00,196,79950014,09:11:00,09:25:00,0.0,Street,-1.0,Orange Line platforms,DOWN,Elevator to floor Orange Line platforms,Hissi kerrokseen Orange Line platforms,Hiss till våning Orange Line platforms,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083
+both,Jackson Square,09:25:00,09:28:00,180,79950014,09:11:00,09:25:00,-1.0,Platform,0.0,Street,UP,Elevator to floor Street,Hissi kerrokseen Street,Hiss till våning Street,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021

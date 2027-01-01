@@ -1,0 +1,9 @@
+{
+  "commit": "127720170ecc3486057053b4146a1c3be82bbdc0",
+  "files": {
+    "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": {
+      "git_blob": "41fbfa423fde24612c43f7d62609f1129b2f4656",
+      "sha256": "8ad062b221cd598123ef0ad279aa0d4181c13b68b068d97666f1c510f2b27846"
+    }
+  }
+}

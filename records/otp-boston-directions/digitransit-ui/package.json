@@ -1,0 +1,267 @@
+{
+  "name": "digitransit-ui",
+  "version": "0.0.1",
+  "description": "Digitransit UI - open nationwide journey planning platform",
+  "author": "digitransit@hsl.fi",
+  "license": "(AGPL-3.0 OR EUPL-1.2)",
+  "private": true,
+  "packageManager": "yarn@4.19.0",
+  "workspaces": [
+    "packages/*/*"
+  ],
+  "scripts": {
+    "setup": "yarn install && yarn packages-build",
+    "static": "node scripts/build/copyStatic.js",
+    "sprites": "node scripts/build/buildSprites.js",
+    "relay": "relay-compiler",
+    "relay-watch": "relay-compiler --watch",
+    "prebuild": "yarn run static && yarn run sprites && yarn run relay",
+    "build": "NODE_ENV=production sh -c 'yarn prebuild && node --max_old_space_size=4096 node_modules/.bin/webpack --progress --color'",
+    "start": "NODE_ENV=production node $NODE_OPTS src/server/server.js",
+    "dev": "bash scripts/dev.sh",
+    "dev-nowatch": "RUN_ENV=development NODE_ENV=development node src/server/server.js",
+    "test-unit": "yarn relay && yarn packages-build && vitest run",
+    "test-unit-client": "yarn relay && yarn packages-build && vitest run --project client",
+    "test-unit-server": "vitest run --project server",
+    "lint": "echo 'Lint: ESLint' && yarn run eslint && echo 'Lint: Prettier styles' && yarn run prettier-styles && echo 'Lint: Prettier icons' && yarn run prettier-icons && echo 'Lint: Stylelint' && yarn run stylelint && echo 'Lint: package dependencies' && yarn run packages-dependencies-check",
+    "format": "yarn run sort-translations && echo 'Format: ESLint' && yarn run eslint-fix && echo 'Format: Prettier' && yarn run prettier-styles-fix && yarn run prettier-icons-fix && echo 'Format: Stylelint' && yarn run stylelint-fix",
+    "sort-translations": "node scripts/sort-translations.js",
+    "eslint": "eslint . --ext .js,.jsx,.cjs",
+    "eslint-fix": "eslint . --ext .js,.jsx,.cjs --fix",
+    "prettier-styles": "prettier src/**/*.scss packages/digitransit-component/**/*.scss --check",
+    "prettier-styles-fix": "prettier src/**/*.scss packages/digitransit-component/**/*.scss --write --list-different",
+    "prettier-icons": "prettier 'src/client/assets/icons/**/*.svg' --check",
+    "prettier-icons-fix": "prettier 'src/client/assets/icons/**/*.svg' --write --list-different",
+    "stylelint": "stylelint src/**/*.scss packages/digitransit-component/**/*.scss",
+    "stylelint-fix": "stylelint src/**/*.scss packages/digitransit-component/**/*.scss --fix",
+    "add-theme": "node scripts/theme/add-theme.js",
+    "packages-publish": "lerna publish from-package --no-git-tag-version --no-push --summary-file",
+    "packages-publish-ci": "lerna publish from-package --no-git-tag-version --no-push --summary-file -y",
+    "packages-docs": "node scripts/packages/generate-readmes.js",
+    "packages-watch": "node scripts/packages/watch.js",
+    "packages-build": "lerna run build",
+    "packages-test": "yarn packages-build && vitest run --project=!client --project=!server",
+    "packages-clean": "lerna run clean && rm -rf node_modules/.cache .nx",
+    "packages-changeset": "changeset",
+    "packages-changeset-check": "node scripts/packages/check-changesets.js",
+    "packages-dependencies-check": "node scripts/packages/check-dependencies.js"
+  },
+  "main": "server.js",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HSLdevcom/digitransit-ui"
+  },
+  "bugs": {
+    "url": "https://github.com/HSLdevcom/digitransit-ui/issues"
+  },
+  "engineStrict": true,
+  "engines": {
+    "node": ">=24.14.1"
+  },
+  "browserslist": [
+    "> 0.1% and defaults and fully supports es6-module",
+    "> 0.1% in FI and fully supports es6-module"
+  ],
+  "prettier": {
+    "arrowParens": "avoid",
+    "printWidth": 100,
+    "objectWrap": "collapse",
+    "endOfLine": "auto",
+    "singleQuote": true,
+    "trailingComma": "all",
+    "plugins": [
+      "@prettier/plugin-xml"
+    ],
+    "overrides": [
+      {
+        "files": "*.svg",
+        "options": {
+          "parser": "xml",
+          "printWidth": 100000,
+          "xmlSelfClosingSpace": false,
+          "xmlWhitespaceSensitivity": "preserve"
+        }
+      }
+    ]
+  },
+  "lint-staged": {
+    "*.{js,jsx,cjs}": [
+      "eslint"
+    ],
+    "*.scss": [
+      "prettier --check",
+      "stylelint"
+    ],
+    "src/client/assets/icons/**/*.svg": [
+      "prettier --check"
+    ]
+  },
+  "git-precommit-checks": {
+    "rules": [
+      {
+        "message": "You have unresolved conflict markers",
+        "regex": "/^(<{7} |\\|{7} |={7}$|>{7} )/m"
+      },
+      {
+        "filter": "\\.js$",
+        "nonBlocking": "true",
+        "message": "You are using `console.log` in your JavaScripts",
+        "regex": "console\\.log"
+      }
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged && git-precommit-checks",
+      "pre-push": "yarn run test-unit"
+    }
+  },
+  "relay": {
+    "src": "./src/client",
+    "schema": "./packages/private/schema/schema.graphql",
+    "language": "javascript",
+    "eagerEsModules": true
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.10.4",
+    "@dnd-kit/react": "0.5.4",
+    "@hsl-fi/assets": "^2.1.2",
+    "@hsl-fi/design-system-core": "^2.7.2",
+    "@hsl-fi/design-tokens": "^1.25.0",
+    "@hsl-fi/dialog": "^3.2.2",
+    "@hsl-fi/form": "^5.1.1",
+    "@hsl-fi/icons": "^2.5.1",
+    "@hsl-fi/layout-primitives": "^4.10.1",
+    "@hsl-fi/loading-indicators": "^2.0.0",
+    "@hsl-fi/modal": "^0.3.2",
+    "@hsl-fi/navigation": "^3.5.0",
+    "@hsl-fi/notifications": "^5.0.0",
+    "@hsl-fi/site-footer": "^6.0.3",
+    "@hsl-fi/site-header": "6.5.5",
+    "@mapbox/sphericalmercator": "1.2.0",
+    "@mapbox/vector-tile": "1.3.1",
+    "axios": "1.22.0",
+    "classnames": "2.5.1",
+    "connect-redis": "5.0.0",
+    "core-js": "3.52.0",
+    "debug": "4.4.3",
+    "downshift": "^9.6.0",
+    "express": "5.3.0",
+    "express-session": "1.19.0",
+    "express-static-gzip": "3.0.2",
+    "farce": "0.4.5",
+    "fast-xml-parser": "5.12.1",
+    "found": "1.3.0",
+    "found-relay": "1.0.2",
+    "helmet": "9.0.0",
+    "leaflet": "1.6.0",
+    "lodash": "4.18.1",
+    "lodash-es": "4.18.1",
+    "lru-cache": "6.0.0",
+    "luxon": "^3.7.2",
+    "modern-normalize": "3.0.1",
+    "morgan": "1.12.1",
+    "mqtt": "5.18.0",
+    "openid-client": "5.6.4",
+    "passport": "0.7.0",
+    "pbf": "3.3.0",
+    "point-in-polygon": "1.1.0",
+    "polyline-encoded": "0.0.9",
+    "prop-types": "15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet": "6.1.0",
+    "react-intl": "13.0.0",
+    "react-leaflet": "2.7.0",
+    "react-modal": "^3.16.3",
+    "react-relay": "21.0.1",
+    "react-relay-network-modern": "6.2.2",
+    "react-select": "5.10.2",
+    "react-swipe": "6.0.4",
+    "react-truncate-markup": "5.1.2",
+    "redis": "2.8.0",
+    "relay-runtime": "21.0.1",
+    "serialize-javascript": "7.1.5",
+    "suncalc": "1.9.0",
+    "supercluster": "^7.1.5",
+    "universal-cookie": "8.1.2",
+    "uuid": "14.0.3"
+  },
+  "peerDependencies": {
+    "@octokit/core": ">=3",
+    "@types/node": "^24",
+    "typescript": ">2.7"
+  },
+  "devDependencies": {
+    "@azure/storage-blob": "^12.34.0",
+    "@babel/core": "7.29.21",
+    "@babel/eslint-parser": "7.29.20",
+    "@babel/plugin-transform-runtime": "7.29.20",
+    "@babel/preset-env": "7.29.20",
+    "@babel/preset-react": "7.29.17",
+    "@babel/runtime": "7.29.20",
+    "@changesets/cli": "3.2.0",
+    "@graphql-eslint/eslint-plugin": "3.20.1",
+    "@prettier/plugin-xml": "3.4.2",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "async": "^3.2.6",
+    "axe-core": "4.14.1",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-dynamic-import-node": "2.3.3",
+    "babel-plugin-relay": "21.0.1",
+    "base64-arraybuffer": "1.0.2",
+    "browserslist": "4.30.0",
+    "browserslist-to-esbuild": "2.1.1",
+    "compression-webpack-plugin": "^12.0.0",
+    "css-loader": "7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "documentation": "13.2.5",
+    "eslint": "8.57.1",
+    "eslint-config-airbnb": "19.0.4",
+    "eslint-config-airbnb-base": "15.0.0",
+    "eslint-config-prettier": "9.1.2",
+    "eslint-plugin-compat": "4.2.0",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-prettier": "5.5.7",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "4.6.2",
+    "favicons": "^7.3.1",
+    "favicons-webpack-plugin": "^6.0.1",
+    "fetch-mock": "^12.6.0",
+    "git-precommit-checks": "3.1.0",
+    "graphql": "16.15.0",
+    "husky": "4.3.8",
+    "jsdom": "26.1.0",
+    "lerna": "10.1.3",
+    "lightningcss": "1.33.0",
+    "lint-staged": "10.5.4",
+    "mini-css-extract-plugin": "^2.10.2",
+    "mock-local-storage": "1.1.24",
+    "mockdate": "3.0.5",
+    "prettier": "3.10.3",
+    "relay-compiler": "21.0.1",
+    "sass": "1.109.0",
+    "sass-loader": "17.2.0",
+    "stylelint": "15.11.0",
+    "stylelint-config-standard-scss": "11.1.0",
+    "supertest": "^7.3.2",
+    "terser-webpack-plugin": "^5.6.1",
+    "vite": "8.4.5",
+    "vite-plugin-svgr": "5.2.0",
+    "vitest": "5.1.2",
+    "webpack": "5.114.1",
+    "webpack-assets-manifest": "^6.5.7",
+    "webpack-bundle-analyzer": "4.10.2",
+    "webpack-cli": "7.3.3",
+    "webpack-dev-middleware": "8.9.1"
+  },
+  "resolutions": {
+    "html-webpack-plugin": "5.6.8",
+    "cheerio": "1.0.0-rc.10"
+  }
+}

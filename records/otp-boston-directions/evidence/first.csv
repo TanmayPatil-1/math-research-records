@@ -1,0 +1,97 @@
+case,build,request,trip_id,access_seconds,train_departure,train_arrival,egress_seconds,api_access_floor,api_egress_floor
+boston,both,access-chair,79950013,196,09:04:00,09:18:00,180,Orange Line platforms,Street
+boston,both,access-chair-085930,79950013,196,09:04:00,09:18:00,180,Orange Line platforms,Street
+boston,both,access-chair-090000,79950013,196,09:04:00,09:18:00,180,Orange Line platforms,Street
+boston,both,access-chair-090030,79950013,196,09:04:00,09:18:00,180,Orange Line platforms,Street
+boston,both,access-chair-090100,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090130,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090200,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090230,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090300,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090330,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090400,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-chair-090430,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+boston,both,access-regular,79950012,53,08:57:00,09:11:00,58,,
+boston,both,egress-chair,79949794,178,09:12:00,09:26:00,180,Platform,Street
+boston,both,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+boston,patched,access-chair,79950012,42,08:57:00,09:11:00,180,,Street
+boston,patched,access-chair-085930,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090000,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090030,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090100,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090130,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090200,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090230,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090300,79950013,42,09:04:00,09:18:00,180,,Street
+boston,patched,access-chair-090330,79950014,42,09:11:00,09:25:00,180,,Street
+boston,patched,access-chair-090400,79950014,42,09:11:00,09:25:00,180,,Street
+boston,patched,access-chair-090430,79950014,42,09:11:00,09:25:00,180,,Street
+boston,patched,access-regular,79950012,42,08:57:00,09:11:00,58,,
+boston,patched,egress-chair,79949794,178,09:12:00,09:26:00,180,Platform,Street
+boston,patched,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+boston,release,access-chair,79950012,42,08:57:00,09:11:00,180,,UNKNOWN
+boston,release,access-chair-085930,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090000,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090030,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090100,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090130,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090200,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090230,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090300,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+boston,release,access-chair-090330,79950014,42,09:11:00,09:25:00,180,,UNKNOWN
+boston,release,access-chair-090400,79950014,42,09:11:00,09:25:00,180,,UNKNOWN
+boston,release,access-chair-090430,79950014,42,09:11:00,09:25:00,180,,UNKNOWN
+boston,release,access-regular,79950012,42,08:57:00,09:11:00,58,,
+boston,release,egress-chair,79949794,178,09:12:00,09:26:00,180,UNKNOWN,UNKNOWN
+boston,release,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+boston,signed,access-chair,79950013,196,09:04:00,09:18:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-085930,79950013,196,09:04:00,09:18:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090000,79950013,196,09:04:00,09:18:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090030,79950013,196,09:04:00,09:18:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090100,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090130,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090200,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090230,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090300,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090330,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090400,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-chair-090430,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+boston,signed,access-regular,79950012,53,08:57:00,09:11:00,58,,
+boston,signed,egress-chair,79949794,178,09:12:00,09:26:00,180,UNKNOWN,UNKNOWN
+boston,signed,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+choice,patched,access-chair,OUT,165,09:00:00,09:03:00,151,Fourth,
+choice,patched,access-regular,OUT,165,09:00:00,09:03:00,151,Fourth,
+choice,patched,egress-chair,BACK,151,09:10:00,09:13:00,178,,Ground
+choice,patched,egress-regular,BACK,151,09:10:00,09:13:00,178,,Ground
+choice,release,access-chair,OUT,140,09:00:00,09:03:00,151,UNKNOWN,
+choice,release,access-regular,OUT,140,09:00:00,09:03:00,151,UNKNOWN,
+choice,release,egress-chair,BACK,151,09:10:00,09:13:00,153,,UNKNOWN
+choice,release,egress-regular,BACK,151,09:10:00,09:13:00,153,,UNKNOWN
+explicit,patched,access-chair,OUT,193,09:00:00,09:03:00,151,Fourth,
+explicit,patched,access-regular,OUT,193,09:00:00,09:03:00,151,Fourth,
+explicit,patched,egress-chair,BACK,151,09:10:00,09:13:00,206,,Ground
+explicit,patched,egress-regular,BACK,151,09:10:00,09:13:00,206,,Ground
+explicit,release,access-chair,OUT,193,09:00:00,09:03:00,151,UNKNOWN,
+explicit,release,access-regular,OUT,193,09:00:00,09:03:00,151,UNKNOWN,
+explicit,release,egress-chair,BACK,151,09:10:00,09:13:00,206,,UNKNOWN
+explicit,release,egress-regular,BACK,151,09:10:00,09:13:00,206,,UNKNOWN
+trace,both,access-chair,79950013,196,09:04:00,09:18:00,180,Orange Line platforms,Street
+trace,both,access-chair-090200,79950014,196,09:11:00,09:25:00,180,Orange Line platforms,Street
+trace,both,access-regular,79950012,53,08:57:00,09:11:00,58,,
+trace,both,egress-chair,79949794,178,09:12:00,09:26:00,180,Platform,Street
+trace,both,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+trace,patched,access-chair,79950012,42,08:57:00,09:11:00,180,,Street
+trace,patched,access-chair-090200,79950013,42,09:04:00,09:18:00,180,,Street
+trace,patched,access-regular,79950012,42,08:57:00,09:11:00,58,,
+trace,patched,egress-chair,79949794,178,09:12:00,09:26:00,180,Platform,Street
+trace,patched,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+trace,release,access-chair,79950012,42,08:57:00,09:11:00,180,,UNKNOWN
+trace,release,access-chair-090200,79950013,42,09:04:00,09:18:00,180,,UNKNOWN
+trace,release,access-regular,79950012,42,08:57:00,09:11:00,58,,
+trace,release,egress-chair,79949794,178,09:12:00,09:26:00,180,UNKNOWN,UNKNOWN
+trace,release,egress-regular,79949794,55,09:12:00,09:26:00,47,,
+trace,signed,access-chair,79950013,196,09:04:00,09:18:00,180,UNKNOWN,UNKNOWN
+trace,signed,access-chair-090200,79950014,196,09:11:00,09:25:00,180,UNKNOWN,UNKNOWN
+trace,signed,access-regular,79950012,53,08:57:00,09:11:00,58,,
+trace,signed,egress-chair,79949794,178,09:12:00,09:26:00,180,UNKNOWN,UNKNOWN
+trace,signed,egress-regular,79949794,55,09:12:00,09:26:00,47,,

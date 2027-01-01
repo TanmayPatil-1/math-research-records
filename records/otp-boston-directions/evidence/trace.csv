@@ -1,0 +1,121 @@
+build,request,rank,trip_id,leg_index,seconds,pathway_ids,descending_links,descending_steps,elevator_ids
+release,access-chair,1,79950012,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-chair,1,79950012,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+release,access-chair,2,79950013,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-chair,2,79950013,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+release,access-chair,3,79950014,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-chair,3,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+release,access-regular,1,79950012,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-regular,1,79950012,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+release,access-regular,2,79950013,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-regular,2,79950013,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+release,access-regular,3,79950014,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-regular,3,79950014,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+release,egress-chair,1,79949794,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+release,egress-chair,1,79949794,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+release,egress-chair,2,79949795,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+release,egress-chair,2,79949795,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+release,egress-chair,3,79949796,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+release,egress-chair,3,79949796,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+release,egress-regular,1,79949794,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+release,egress-regular,1,79949794,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+release,egress-regular,2,79949795,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+release,egress-regular,2,79949795,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+release,egress-regular,3,79949796,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+release,egress-regular,3,79949796,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+release,access-chair-090200,1,79950013,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-chair-090200,1,79950013,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+release,access-chair-090200,2,79950014,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-chair-090200,2,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+release,access-chair-090200,3,79950015,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+release,access-chair-090200,3,79950015,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+patched,access-chair,1,79950012,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-chair,1,79950012,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+patched,access-chair,2,79950013,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-chair,2,79950013,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+patched,access-chair,3,79950014,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-chair,3,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+patched,access-regular,1,79950012,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-regular,1,79950012,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+patched,access-regular,2,79950013,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-regular,2,79950013,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+patched,access-regular,3,79950014,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-regular,3,79950014,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+patched,egress-chair,1,79949794,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+patched,egress-chair,1,79949794,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+patched,egress-chair,2,79949795,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+patched,egress-chair,2,79949795,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+patched,egress-chair,3,79949796,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+patched,egress-chair,3,79949796,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+patched,egress-regular,1,79949794,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+patched,egress-regular,1,79949794,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+patched,egress-regular,2,79949795,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+patched,egress-regular,2,79949795,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+patched,egress-regular,3,79949796,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+patched,egress-regular,3,79949796,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+patched,access-chair-090200,1,79950013,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-chair-090200,1,79950013,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+patched,access-chair-090200,2,79950014,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-chair-090200,2,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+patched,access-chair-090200,3,79950015,0,42,haecl-000 haecl-002 haecl-008 haecl-020 haecl-057 haecl-030 haecl-085,2,38,
+patched,access-chair-090200,3,79950015,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+signed,access-chair,1,79950013,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+signed,access-chair,1,79950013,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+signed,access-chair,2,79950014,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+signed,access-chair,2,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+signed,access-chair,3,79950015,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+signed,access-chair,3,79950015,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+signed,access-regular,1,79950012,0,53,haecl-000 haecl-002 haecl-008 haecl-020 haecl-056 haecl-028 haecl-084,2,38,
+signed,access-regular,1,79950012,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+signed,access-regular,2,79950013,0,53,haecl-000 haecl-002 haecl-008 haecl-020 haecl-056 haecl-028 haecl-084,2,38,
+signed,access-regular,2,79950013,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+signed,access-regular,3,79950014,0,53,haecl-000 haecl-002 haecl-008 haecl-020 haecl-056 haecl-028 haecl-084,2,38,
+signed,access-regular,3,79950014,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+signed,egress-chair,1,79949794,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+signed,egress-chair,1,79949794,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+signed,egress-chair,2,79949795,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+signed,egress-chair,2,79949795,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+signed,egress-chair,3,79949796,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+signed,egress-chair,3,79949796,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+signed,egress-regular,1,79949794,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+signed,egress-regular,1,79949794,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+signed,egress-regular,2,79949795,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+signed,egress-regular,2,79949795,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+signed,egress-regular,3,79949796,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+signed,egress-regular,3,79949796,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+signed,access-chair-090200,1,79950014,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+signed,access-chair-090200,1,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+signed,access-chair-090200,2,79950015,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+signed,access-chair-090200,2,79950015,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+signed,access-chair-090200,3,79950016,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+signed,access-chair-090200,3,79950016,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+both,access-chair,1,79950013,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+both,access-chair,1,79950013,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+both,access-chair,2,79950014,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+both,access-chair,2,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+both,access-chair,3,79950015,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+both,access-chair,3,79950015,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+both,access-regular,1,79950012,0,53,haecl-000 haecl-002 haecl-008 haecl-020 haecl-056 haecl-028 haecl-084,2,38,
+both,access-regular,1,79950012,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+both,access-regular,2,79950013,0,53,haecl-000 haecl-002 haecl-008 haecl-020 haecl-056 haecl-028 haecl-084,2,38,
+both,access-regular,2,79950013,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+both,access-regular,3,79950014,0,53,haecl-000 haecl-002 haecl-008 haecl-020 haecl-056 haecl-028 haecl-084,2,38,
+both,access-regular,3,79950014,2,58,jaksn-003 jaksn-010 jaksn-013 jaksn-023 jaksn-021,0,0,
+both,egress-chair,1,79949794,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+both,egress-chair,1,79949794,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+both,egress-chair,2,79949795,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+both,egress-chair,2,79949795,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+both,egress-chair,3,79949796,0,178,jaksn-020 jaksn-022 jaksn-007 jaksn-009 jaksn-017,0,0,jaksn-009
+both,egress-chair,3,79949796,2,180,haecl-088 haecl-023 haecl-012 haecl-003 haecl-001,0,0,haecl-023
+both,egress-regular,1,79949794,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+both,egress-regular,1,79949794,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+both,egress-regular,2,79949795,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+both,egress-regular,2,79949795,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+both,egress-regular,3,79949796,0,55,jaksn-020 jaksn-022 jaksn-006 jaksn-008 jaksn-016,1,34,
+both,egress-regular,3,79949796,2,47,haecl-089 haecl-033 haecl-053 haecl-019 haecl-011 haecl-003 haecl-001,0,0,
+both,access-chair-090200,1,79950014,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+both,access-chair-090200,1,79950014,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+both,access-chair-090200,2,79950015,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+both,access-chair-090200,2,79950015,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011
+both,access-chair-090200,3,79950016,0,196,haecl-000 haecl-002 haecl-005 haecl-016 haecl-083,0,0,haecl-016
+both,access-chair-090200,3,79950016,2,180,jaksn-004 jaksn-011 jaksn-014 jaksn-023 jaksn-021,0,0,jaksn-011

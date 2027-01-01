@@ -1,0 +1,9 @@
+graph,V,E,Stops,Patterns,ConstrainedTransfers,GraphConnectivity,GraphIslandBICYCLE,GraphIslandCAR,GraphIslandWALK,IsolatedStop,StopNotLinkedForTransfers,NoFutureDates
+boston-patched,1518,4487,124,2,442,3,127,134,127,94,90,1
+boston-release,1518,4487,124,2,442,3,127,134,127,94,90,1
+choice-patched,545,2018,2,2,0,3,1,4,1,0,0,0
+choice-release,545,2018,2,2,0,3,1,4,1,0,0,0
+explicit-patched,543,2012,2,2,0,3,1,4,1,0,0,0
+explicit-release,543,2012,2,2,0,3,1,4,1,0,0,0
+trace-patched,1518,4487,124,2,442,3,127,134,127,94,90,1
+trace-release,1518,4487,124,2,442,3,127,134,127,94,90,1

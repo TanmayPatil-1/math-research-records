@@ -1,0 +1,10 @@
+--- a/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
++++ b/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
+@@ -184,6 +184,6 @@
+   }
+ 
+   private boolean isStairs() {
+-    return steps > 0;
++    return steps != 0;
+   }
+ }

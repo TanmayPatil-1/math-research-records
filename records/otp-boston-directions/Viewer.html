@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Haymarket to Jackson Square · An offline routing test</title>
+<style>
+:root{color-scheme:light;--ink:#122c30;--soft:#456065;--paper:#f6f4ed;--line:#ccd6ce;--orange:#ff7939;--green:#00634e;--light:#dbf2e9;--dark:#0c3639;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.48 system-ui,-apple-system,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;cursor:pointer;color:inherit}button,select{border:1px solid #94aaa5;background:white;border-radius:7px;min-height:40px;padding:.36rem .76rem;font-weight:630;font-size:.92rem}
+button:hover,select:hover{background:#eef4ef}button[aria-pressed=true]{color:white;border-color:var(--dark);background:var(--dark)}
+:focus-visible{outline:3px solid #0077b2;outline-offset:4px}a{color:#075752;text-underline-offset:3px}
+header{background:var(--dark);color:white}
+.wrap{width:min(1050px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0;font:700 .75rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#deeee7}
+.brand{display:flex;align-items:center;gap:10px}.brand i{display:inline-block;width:24px;height:11px;border:3px solid var(--orange);border-radius:20px;box-shadow:inset 9px 0 var(--orange)}
+.route{padding:12px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+h1,h2,p{margin:0}h1{text-wrap:balance;font-size:clamp(1.9rem,4vw,3.1rem);letter-spacing:-.048em;line-height:1.14;font-weight:720}
+.route p{color:#cae0dd;margin-top:9px}.arrow{color:var(--orange);font-weight:440}.icon{width:92px;height:92px;flex-shrink:0}
+main{padding-block:26px 8px}.part{background:white;border:1px solid var(--line);padding:clamp(16px,3.1vw,32px);border-radius:14px;margin-bottom:20px}
+.heading{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center;margin-bottom:20px}.muted{color:var(--soft);font-size:.93rem}
+h2{font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.17;letter-spacing:-.035em;margin-bottom:6px}.tag{color:var(--green);font:700 .78rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.languages{display:flex;gap:5px}.languages button{padding-inline:13px}
+.lift{display:grid;grid-template-columns:.9fr 1fr 1.55fr;grid-template-rows:auto 1fr 1fr;align-items:center;gap:14px 24px;margin-top:15px}
+.cap{text-transform:uppercase;letter-spacing:.06em;font-size:.74rem;font-weight:740;color:var(--soft)}
+.stop{align-self:stretch;display:flex;gap:10px;align-items:center;position:relative;font-weight:700}
+.stop:before{content:"";position:relative;z-index:1;display:inline-block;width:11px;height:11px;flex:none;background:white;border-radius:100%;border:4px solid var(--ink)}
+.line{position:absolute;left:7px;top:50%;width:5px;background:#e96624;height:calc(100% + 14px)}
+.word{min-height:62px;background:#f1f3f1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:12px 14px;border-radius:8px;font-weight:580;overflow-wrap:anywhere}.new{background:#ddf4e9;color:#005d46;font-weight:720}
+.row{display:contents}.mobile{display:none}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;border-top:1px solid #e1e6e1;padding-top:16px}
+.toolbar label{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:620;cursor:pointer}.toolbar input{width:19px;height:19px;accent-color:var(--green)}
+.clock{display:flex;gap:10px;align-items:center}.clock output{min-width:8ch;font:700 clamp(1.35rem,3vw,1.8rem)/1.1 var(--mono)}.clock button{min-width:44px;min-height:44px;font-family:var(--mono)}
+.range{position:relative;padding:12px 0 0}.range input{display:block;width:100%;margin:0;accent-color:var(--green);height:30px}.band{position:absolute;left:0;right:0;top:4px;height:5px;background:linear-gradient(90deg,#d5ddd6 0% 24.83%,#e7692c 24.83% 76.33%,#d5ddd6 76.33%);border-radius:3px}
+.ends{display:flex;justify-content:space-between;font:600 .86rem var(--mono);color:var(--soft)}
+.result{display:grid;grid-template-columns:1fr 1fr minmax(190px,.8fr);gap:16px;margin:19px 0 17px}
+.train,.difference{border:1px solid var(--line);border-radius:10px;padding:15px 18px}.train b,.difference b{font-size:clamp(1.75rem,3vw,2.1rem);letter-spacing:-.045em;line-height:1.3;display:block}.train b{font-family:var(--mono);margin-block:3px}.train small,.difference small{display:block;font-size:.88rem;line-height:1.45}
+.difference{background:#ffe6d5;border-color:#ffc6a6;color:#73300c}.difference.even{background:#eff4ef;border-color:#c8d5cf;color:#2c4f46}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.jump button{font:600 .86rem/1.5 var(--mono);padding:.4rem .65rem}
+details{padding-top:16px;margin-top:20px;border-top:1px solid var(--line);font-size:.93rem}summary{font-weight:680;cursor:pointer}details p{margin:12px 0}
+footer{font-size:.87rem;color:var(--soft);padding-bottom:35px}footer p{margin-bottom:9px}
+@media(max-width:730px){.route{padding-top:4px}.icon{display:none}.lift{display:block}.row{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}.cap{display:none}.mobile{display:inline-block;font-size:.76rem;text-transform:uppercase;letter-spacing:.035em;margin-bottom:3px}.stop{margin-bottom:3px}.word{font-size:1rem;min-height:54px;padding-block:9px}.line{display:none}.train,.difference{padding:12px}.difference{grid-column:1/-1}.result{grid-template-columns:1fr 1fr;gap:8px}.headtime{gap:10px}.train b{font-size:1.72rem}.train small{font-size:.84rem}.top{font-size:.7rem;gap:6px}.clock{width:100%;justify-content:space-between}.jump button{font-size:.81rem}.toolbar{margin-top:14px}.languages button{min-width:53px;min-height:44px}}
+@media print{button,input,.band,.ends,.jump,.languages{display:none!important}.part{break-inside:avoid}.route{color:var(--ink)}header,.word{background:white}.top,.route p{color:var(--soft)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><span class="brand"><i></i>Macedon &nbsp; / &nbsp; Transit research</span><span>Boston · 31 Dec 2026 · Offline test</span></div>
+<div class="route">
+<div><h1>Haymarket <span class="arrow">→</span> Jackson&nbsp;Square</h1>
+<p>Orange Line · Wheelchair routing · OpenTripPlanner 2.10.0</p></div>
+<svg viewBox="0 0 94 94" class="icon" aria-hidden="true" fill="none" stroke="#ff915e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="15" y="29" width="64" height="54" rx="5"/><path d="M33 21V5m-8 8 8-8 8 8m20-8v16m-8-8 8 8 8-8"/>
+<g stroke="white" stroke-width="4"><path d="M33 58v14m28-14v14M47 58v14M27 60v-6a6 6 0 0 1 12 0v6m2 0v-6a6 6 0 0 1 12 0v6m2 0v-6a6 6 0 0 1 12 0v6"/><path d="M33 40v1m14-1v1m14-1v1" stroke-width="7"/></g>
+</svg>
+</div></div></header>
+<main class="wrap">
+<section class="part">
+<div class="heading"><div>
+<div class="tag">01 / Rider instructions</div><h2>Where does the elevator go?</h2>
+<p class="muted">A 09:02 request, with the path held fixed. Choose the display language.</p></div>
+<div class="languages" role="group" aria-label="Instruction language">
+<button data-lang="en" aria-pressed="true" aria-label="English">EN</button><button data-lang="fi" aria-pressed="false" aria-label="Finnish">FI</button><button data-lang="sv" aria-pressed="false" aria-label="Swedish">SV</button>
+</div></div>
+<div class="lift" aria-live="polite" id="lifts">
+<span class="cap">Station</span><span class="cap">Before</span><span class="cap">With directions patch</span>
+<div class="row"><div class="stop"><span class="line"></span>Haymarket</div><div class="word"><span class="mobile">Before</span><span id="b0"></span></div><div class="word new"><span class="mobile">With directions patch</span><span id="a0"></span></div></div>
+<div class="row"><div class="stop">Jackson Square</div><div class="word"><span class="mobile">Before</span><span id="b1"></span></div><div class="word new"><span class="mobile">With directions patch</span><span id="a1"></span></div></div>
+</div>
+<div class="toolbar"><label><input type="checkbox" id="stairs" checked>Apply upstream stair correction to both columns</label><p class="muted" id="fixed"></p></div>
+</section>
+<section class="part">
+<div class="heading headtime"><div><div class="tag">02 / Train selection</div><h2>Which train can the model catch?</h2>
+<p class="muted">Change the start time to compare the stair rules. The example above stays at 09:02.</p></div>
+<div class="clock">
+<button id="less" aria-label="One second earlier">−1s</button><output for="start" id="time"></output><button id="more" aria-label="One second later">+1s</button></div></div>
+<div class="range"><span class="band"></span><input type="range" min="0" max="300" value="150" id="start" aria-label="Earliest start time in Boston"></div>
+<div class="ends"><span>08:59:30</span><span>09:04:30</span></div>
+<div class="result" aria-live="polite">
+<div class="train"><strong>Release</strong><b id="orig"></b><small id="oldBudget"></small></div>
+<div class="train"><strong>Stairs corrected</strong><b id="next"></b><small id="newBudget"></small></div>
+<div class="difference" id="diff"><strong>Train difference</strong><b id="shift"></b><small id="why"></small></div>
+</div>
+<p class="muted">The orange interval marks 154 of 301 tested start times. The release assigns zero seconds to two descending stair links in the labelled example. The corrected route uses an elevator. Landing names alone leave the selected train unchanged.</p>
+<div class="jump" aria-label="Try an example">
+<button data-time="74">09:00:44</button><button data-time="75">09:00:45</button><button data-time="150">09:02:00</button><button data-time="228">09:03:18</button><button data-time="229">09:03:19</button>
+</div>
+<details><summary>How to verify this comparison</summary>
+<p>The labels come from isolated Digitransit components tested with the saved API responses. English station level names come from the feed and remain in English. The stair correction adapts <a href="https://github.com/opentripplanner/OpenTripPlanner/pull/8027">OpenTripPlanner #8027</a>. The direction patch is a local proposal. Each train shown is the first subway from a stored query.</p>
+<p>The start-time comparison uses separate requests for each whole second. The example has zero boarding slack. Its 42-second and 196-second approaches have last eligible starts of 09:03:18 and 09:00:44 for a 09:04 departure.</p>
+<p><a href="evidence/0902.csv">Original labels</a> · <a href="evidence/window.csv">Timing records</a> · <a href="NOTE.md">Method and limits</a> · <a href="VERIFICATION.md">Replay</a></p></details>
+</section>
+<noscript>This offline comparison uses JavaScript. The two CSV tables are available in the evidence folder.</noscript>
+</main>
+<footer class="wrap">
+<p><strong>For engineering review only.</strong> This model uses approximate timetable data for a single line and cropped streets. It cannot establish physical accessibility or what happened to passengers.</p>
+<p>Data provided by the Massachusetts Department of Transportation (MassDOT). Street data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="fixture/ODbL-1.0.txt">ODbL 1.0</a>. <a href="NOTICE.md">Credits and licenses</a></p>
+<p>Tanmay Patil directed this work. OpenAI Codex generated the tests, analysis, code and writing.</p>
+</footer>
+<script type="application/json" id="data">{"pairs":{"both":[{"en":"Elevator to floor Orange Line platforms","fi":"Hissi kerrokseen Orange Line platforms","from_name":"Street","station":"Haymarket","sv":"Hiss till våning Orange Line platforms","to_name":"Orange Line platforms","train_start":"09:11:00"},{"en":"Elevator to floor Street","fi":"Hissi kerrokseen Street","from_name":"Platform","station":"Jackson Square","sv":"Hiss till våning Street","to_name":"Street","train_start":"09:11:00"}],"patched":[{"en":"","fi":"","from_name":"","station":"Haymarket","sv":"","to_name":"","train_start":"09:04:00"},{"en":"Elevator to floor Street","fi":"Hissi kerrokseen Street","from_name":"Platform","station":"Jackson Square","sv":"Hiss till våning Street","to_name":"Street","train_start":"09:04:00"}],"release":[{"en":"","fi":"","from_name":"","station":"Haymarket","sv":"","to_name":"","train_start":"09:04:00"},{"en":"Elevator","fi":"Hissi","from_name":"","station":"Jackson Square","sv":"Hiss","to_name":"","train_start":"09:04:00"}],"signed":[{"en":"Elevator","fi":"Hissi","from_name":"","station":"Haymarket","sv":"Hiss","to_name":"","train_start":"09:11:00"},{"en":"Elevator","fi":"Hissi","from_name":"","station":"Jackson Square","sv":"Hiss","to_name":"","train_start":"09:11:00"}]},"windows":{"release":[{"approach_s":"42","first_start":"08:59:30","first_train":"09:04:00","last_start":"09:03:18","starts":"229","trip_id":"79950013"},{"approach_s":"42","first_start":"09:03:19","first_train":"09:11:00","last_start":"09:04:30","starts":"72","trip_id":"79950014"}],"signed":[{"approach_s":"196","first_start":"08:59:30","first_train":"09:04:00","last_start":"09:00:44","starts":"75","trip_id":"79950013"},{"approach_s":"196","first_start":"09:00:45","first_train":"09:11:00","last_start":"09:04:30","starts":"226","trip_id":"79950014"}]}}</script>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {pairs,windows}=JSON.parse($("data").textContent);
+let lang="en";
+function labels(){
+  const corrected=$("stairs").checked;
+  const arms=corrected?["signed","both"]:["release","patched"];
+  for(const [index,key] of arms.entries()){
+    pairs[key].forEach((row,i)=>{
+      const dest=$((index?"a":"b")+i);
+      dest.textContent=row[lang]||"No elevator step";
+      dest.lang=row[lang]?lang:"en";
+      dest.parentElement.classList.toggle("new",index===1&&Boolean(row[lang]));
+    });
+  }
+  $("fixed").textContent=pairs[arms[0]][0].train_start.slice(0,5)+" train in both columns";
+  for(const button of document.querySelectorAll("[data-lang]")){
+    button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
+  }
+}
+const seconds=t=>t.split(":").reduce((s,value)=>s*60+Number(value),0);
+const clock=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,"0")).join(":");
+function choose(time){
+  $("start").value=String(time);
+  const offset=Number($("start").value), at=seconds("08:59:30")+offset;
+  $("time").textContent=clock(at);
+  $("start").setAttribute("aria-valuetext",clock(at));
+  $("less").disabled=offset===0;
+  $("more").disabled=offset===300;
+  const train=arm=>windows[arm].find(r=>seconds(r.first_start)<=at && at<=seconds(r.last_start));
+  const old=train("release"), next=train("signed");
+  const available=seconds("09:04:00")-at;
+  for(const [row,trainId,label] of [[old,"orig","oldBudget"],[next,"next","newBudget"]]){
+    $(trainId).textContent=row.first_train.slice(0,5);
+    const margin=available-Number(row.approach_s);
+    $(label).textContent=row.approach_s+" s approach. "+(margin<0?Math.abs(margin)+" s short":margin===0?"Exactly enough time":margin+" s spare")+" for 09:04.";
+  }
+  const changed=old.first_train!==next.first_train;
+  $("diff").classList.toggle("even",!changed);
+  $("shift").textContent=changed?"+7 min":"Same train";
+  $("why").textContent=changed?"Only the release makes 09:04.":next.first_train==="09:04:00"?"Both catch the earlier train.":"Both take the later train.";
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;labels()});
+document.querySelectorAll("[data-time]").forEach(b=>b.onclick=()=>choose(b.dataset.time));
+$("stairs").onchange=labels;
+$("less").onclick=()=>choose(Number($("start").value)-1);
+$("more").onclick=()=>choose(Number($("start").value)+1);
+$("start").oninput=e=>choose(e.target.value);
+labels();choose(150);
+</script>
+</body>
+</html>

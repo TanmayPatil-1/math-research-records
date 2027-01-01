@@ -1,0 +1,76 @@
+{
+  "explicit": {
+    "feed": "elevator-explicit.zip",
+    "street": "streets.osm.pbf",
+    "coordinates": [
+      [
+        42.3498,
+        -71.05994
+      ],
+      [
+        42.3602,
+        -71.06
+      ]
+    ]
+  },
+  "choice": {
+    "feed": "elevator-levels.zip",
+    "street": "streets.osm.pbf",
+    "coordinates": [
+      [
+        42.3498,
+        -71.05994
+      ],
+      [
+        42.3602,
+        -71.06
+      ]
+    ]
+  },
+  "boston": {
+    "feed": "orange.zip",
+    "street": "streets-ma.osm.pbf",
+    "coordinates": [
+      [
+        42.3618014,
+        -71.0576829
+      ],
+      [
+        42.3228719,
+        -71.0998762
+      ]
+    ],
+    "config": "ma-build.json",
+    "southbound": [
+      "08:59:30",
+      "09:00:00",
+      "09:00:30",
+      "09:01:00",
+      "09:01:30",
+      "09:02:00",
+      "09:02:30",
+      "09:03:00",
+      "09:03:30",
+      "09:04:00",
+      "09:04:30"
+    ]
+  },
+  "trace": {
+    "feed": "orange-ids.zip",
+    "street": "streets-ma.osm.pbf",
+    "coordinates": [
+      [
+        42.3618014,
+        -71.0576829
+      ],
+      [
+        42.3228719,
+        -71.0998762
+      ]
+    ],
+    "config": "ma-build.json",
+    "southbound": [
+      "09:02:00"
+    ]
+  }
+}

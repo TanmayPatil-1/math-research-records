@@ -1,0 +1,31 @@
+--- a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
++++ b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+@@ -243,6 +243,15 @@
+       levels = Math.abs(fromLevel.index() - toLevel.index());
+     }
+ 
++    // Keep the existing ride cost. Level indices can be sparse, so recover missing
++    // endpoint levels for directions only, after deciding the number of levels.
++    if (fromLevel == null) {
++      fromLevel = findStopLevel(pathway.getFromStop());
++    }
++    if (toLevel == null) {
++      toLevel = findStopLevel(pathway.getToStop());
++    }
++
+     ElevatorHopVertex fromOnboardVertex = vertexFactory.elevator(
+       fromVertex,
+       getElevatorLabel(fromVertex, pathway)
+@@ -333,7 +342,11 @@
+    */
+   @Nullable
+   public StopLevel findStopLevel(StationElementVertex vertex) {
+-    var stop = dataImport.siteRepository().getRegularStop(vertex.getId());
++    return findStopLevel(dataImport.siteRepository().getRegularStop(vertex.getId()));
++  }
++
++  @Nullable
++  private static StopLevel findStopLevel(@Nullable StationElement<?, ?> stop) {
+     if (stop == null || stop.level() == null) {
+       return null;
+     } else {

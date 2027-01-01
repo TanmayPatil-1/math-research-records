@@ -1,0 +1,13 @@
+subway_board_slack_s=0
+subway_alight_slack_s=0
+transfer_slack_s=120
+elevator_board_slack_s=90
+elevator_hop_s=20
+walk_speed_mps=1.35
+wheelchair_stairs_reluctance=100.0
+probe_walk_speed_mps=1.35
+probe_walk_reluctance=2.0
+probe_inaccessible_reluctance=25.0
+probe_stairs_reluctance=100.0
+probe_elevator_board_slack_s=90
+probe_elevator_hop_s=20

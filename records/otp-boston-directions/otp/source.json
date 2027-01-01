@@ -1,0 +1,13 @@
+{
+  "commit": "521cd5d8acaae628878f43bf5946f4942c118548",
+  "files": {
+    "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": {
+      "git_blob": "a318f6a4db02f2c16d06f1ade20dabe954954418",
+      "sha256": "ce6ab91a99e4074919b75f5e2b1fd58c368f17eb3e6027c799e871609c1352e7"
+    },
+    "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": {
+      "git_blob": "314708d4de9ae299358c05b3896a8d16b704437b",
+      "sha256": "a2f8d5f5a6db121c19238653b0e9eb185cc1adff5639cf5a389bf963cf11a227"
+    }
+  }
+}

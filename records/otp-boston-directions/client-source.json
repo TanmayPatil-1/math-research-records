@@ -1,0 +1,23 @@
+{
+  "project": "HSLdevcom/digitransit-ui",
+  "commit": "8544467cff0fdbd55569f872a3db4b7ac1c09541",
+  "files": {
+    "LICENSE-AGPL.txt": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+    "LICENSE-EUPL.txt": "e07ff17e0299e8a302848fdb7eea20bd4b2dda69",
+    "package.json": "2a254bf0269efd3a74d4e95f48e7637b67fa380e",
+    "src/client/component/Icon.jsx": "9702f603475889804b97566926fae983a6960114",
+    "src/client/component/SrMessage.jsx": "2436491c6b7e089f2c1cbaf6fd476522bf6eea94",
+    "src/client/component/itinerary/IndoorStep.jsx": "3f8e75175f8db743a084da4031679ec549bfcd45",
+    "src/client/component/itinerary/IndoorSteps.jsx": "f5785676d6a19752e533cc643b3457e5c5159d84",
+    "src/client/component/itinerary/LegRow.jsx": "81c699a836a4010bb76aad5ec8377ddce73e75b5",
+    "src/client/component/itinerary/ShowOnMapButton.jsx": "b3ad2f3ffac2c65b52519045757fa3eb3127cfda",
+    "src/client/component/itinerary/WalkLeg.jsx": "4ef7578dbc6c2610903bd4fadaa2f26771a7702e",
+    "src/client/component/itinerary/queries/PlanConnection.js": "c45c695bf9e6f401c6fb192bd933b81958f4d4e3",
+    "src/client/translations/en.js": "54f74131fe10c60ea1f0f9e7a352e0dab2a90b7a",
+    "src/client/translations/fi.js": "05fa2cf8d1d6316ab274afc31dab79251885df31",
+    "src/client/translations/sv.js": "1dc1b8c37b0aeb19350e14054928fb8a69105e2f",
+    "src/client/utils/indoorUtils.js": "375997dd44898d46985b483203f49f967bdf6bd3",
+    "src/shared/utils/constants.js": "9674fc812402f812ea476a41255b17618a785785",
+    "src/client/component/itinerary/IndoorInfo.jsx": "93354239c436a2da8f5ccd126692878be7f93df3"
+  }
+}

@@ -1,0 +1,10 @@
+case,pathway,comparison,stair_count,distance_m,lift_time_s,old_gap,new_gap,new_from,new_to,old_ms,new_ms,old_weight,new_weight
+boston,haecl-020,signed,-19,0.0,,,,,,0,5629,1.000,28145.000
+boston,haecl-030,signed,-19,0.0,,,,,,0,5629,1.000,28145.000
+boston,jaksn-008,signed,-34,11.82925773332135,,,,,,8762,8762,438.100,43810.000
+choice,local,patched,,,,1.0,4.0,Ground,Fourth,110000,170000,,
+choice,express,patched,,,45,1.0,4.0,Ground,Fourth,135000,135000,,
+explicit,local,patched,,,73,1.0,4.0,Ground,Fourth,163000,163000,,
+boston,haecl-016,patched,,,60,1.0,1.0,Street,Orange Line platforms,150000,150000,,
+boston,haecl-024,patched,,,60,1.0,0.5,Street,Passageway,150000,150000,,
+boston,jaksn-011,patched,,,58,1.0,1.0,Platform,Street,148000,148000,,

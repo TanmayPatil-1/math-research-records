@@ -1,0 +1,38 @@
+--- a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
++++ b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+@@ -236,8 +236,8 @@
+   ) {
+     StreetTraversalPermission permission = StreetTraversalPermission.PEDESTRIAN_AND_BICYCLE;
+     int traversalTime = pathway.getTraversalTime();
+-    StopLevel fromLevel = findStopLevel(fromVertex);
+-    StopLevel toLevel = findStopLevel(toVertex);
++    StopLevel fromLevel = findStopLevel(pathway.getFromStop());
++    StopLevel toLevel = findStopLevel(pathway.getToStop());
+     double levels = 1;
+     if (fromLevel != null && toLevel != null && fromLevel.index() != toLevel.index()) {
+       levels = Math.abs(fromLevel.index() - toLevel.index());
+@@ -332,16 +332,14 @@
+    * @return null or StopLevel without any null fields
+    */
+   @Nullable
+-  public StopLevel findStopLevel(StationElementVertex vertex) {
+-    var stop = dataImport.siteRepository().getRegularStop(vertex.getId());
+-    if (stop == null || stop.level() == null) {
++  private static StopLevel findStopLevel(StationElement<?, ?> stop) {
++    var level = stop.level();
++    if (level == null) {
+       return null;
+-    } else {
+-      var level = stop.level();
+-      return new StopLevel(
+-        Objects.requireNonNullElse(level.name(), String.valueOf(level.index())),
+-        level.index()
+-      );
+-    }
++    }
++    return new StopLevel(
++      Objects.requireNonNullElse(level.name(), String.valueOf(level.index())),
++      level.index()
++    );
+   }
+ }

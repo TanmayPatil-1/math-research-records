@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-31",
+  "input_sha256": "8251eca0b8bec619e3706a1d941d9a220cbcb6c7f95ff142897504c02c51905a",
+  "notices": [
+    {
+      "code": "missing_recommended_field",
+      "sampleNotices": [
+        {
+          "csvRowNumber": 4,
+          "fieldName": "traversal_time",
+          "filename": "pathways.txt"
+        }
+      ],
+      "severity": "WARNING",
+      "totalNotices": 1
+    }
+  ],
+  "system_errors": [],
+  "version": "9.0.1"
+}
