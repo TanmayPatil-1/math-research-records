@@ -1,0 +1,5 @@
+record,from_stop_id,to_stop_id,min_transfer_time,min_walk_time,min_wheelchair_time,suggested_buffer_time
+1100,70024,70203,169,79,212,90
+1101,70024,70204,169,79,212,90
+1611,70203,70024,134,44,167,90
+1614,70204,70024,134,44,167,90

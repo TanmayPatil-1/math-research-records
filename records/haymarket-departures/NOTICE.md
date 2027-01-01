@@ -1,0 +1,7 @@
+# Credits, source data and licenses
+
+**Data provided by MassDOT.** The [archived schedule](https://cdn.mbtace.com/archive/20261221.zip), saved [alert feed](https://cdn.mbta.com/realtime/Alerts_enhanced.json), extracts and corresponding data in the examples and viewer remain subject to the [MassDOT Developers License Agreement](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/developers-license-agreement.pdf). A [text copy](evidence/MassDOT.txt) is included. MassDOT retains its rights. Keep the data credit with copies. The live alert URL changes over time. The [saved snapshots](evidence/bulletins.zip) and [capture information](evidence/captures.json) identify the historical inputs.
+
+See the transit publisher's [description of the experimental wheelchair fields and suggested buffer](https://github.com/mbta/gtfs-documentation/blob/02da961b963ba3d3a66042ca4d5bd19e21ce5c0a/reference/gtfs.md#L455-L465). This is an independent historical analysis with no agency affiliation, endorsement or warranty. Consult current agency information for travel.
+
+Tanmay Patil directed this work. OpenAI Codex produced the code, tests, analysis, proofs and writing. The [archive](https://github.com/TanmayPatil-1/math-research-records) licenses original code under [MIT](LICENSE-CODE) and original notes under [CC BY 4.0](LICENSE-NOTES). Third-party data and license texts retain their own terms.

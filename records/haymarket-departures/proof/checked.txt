@@ -1,0 +1,6 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Transfer.changesIff' depends on axioms: [propext, Quot.sound]
+'Transfer.allMinutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.twoLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.onePerArrival' depends on axioms: [propext, Quot.sound]
+Fresh Lean kernel check passed for Transfer

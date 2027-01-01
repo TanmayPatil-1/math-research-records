@@ -1,0 +1,24 @@
+{
+  "alerts-second.json": {
+    "ctype": "application/json",
+    "modified": "Tue, 29 Dec 2026 05:07:03 GMT",
+    "name": "alerts-second.json",
+    "response": "2026-12-29T05:07:31.010198+00:00",
+    "server_time": "Tue, 29 Dec 2026 05:07:30 GMT",
+    "sha256": "cfeb343759c9ca50188ba2a9fa12dedc6212df3ae014b76f20fb137afeba3400",
+    "size": 739358,
+    "start": "2026-12-29T05:07:30.389721+00:00",
+    "url": "https://cdn.mbta.com/realtime/Alerts_enhanced.json"
+  },
+  "alerts_enhanced.json": {
+    "ctype": "application/json",
+    "modified": "Tue, 29 Dec 2026 04:59:32 GMT",
+    "name": "alerts_enhanced.json",
+    "response": "2026-12-29T05:00:00.107386+00:00",
+    "server_time": "Tue, 29 Dec 2026 05:00:00 GMT",
+    "sha256": "b293e5302b29005ff3f8e4ccf72631a435bc4d548b0353e598afa8178068b7a3",
+    "size": 758494,
+    "start": "2026-12-29T04:59:59.623143+00:00",
+    "url": "https://cdn.mbta.com/realtime/Alerts_enhanced.json"
+  }
+}

@@ -1,0 +1,6 @@
+first_buffer_s,last_buffer_s,rejected_gap_minutes,eligible,later,no_replacement,unchanged
+0,10,3,549,109,0,440
+11,13,3 4,549,216,1,332
+14,70,4,549,107,1,441
+71,73,4 5,549,220,1,328
+74,120,5,548,113,0,435
