@@ -1,0 +1,83 @@
+diff --git a/doc/user/Accessibility.md b/doc/user/Accessibility.md
+index fbd01a29e0a560f37f159cfa902a1e5feb9de9d2..70666c267ca7f7086f28c13b2180208e0acaa591 100644
+--- a/doc/user/Accessibility.md
++++ b/doc/user/Accessibility.md
+@@ -22,8 +22,12 @@ configure which sort of unknown information should be taken into account.
+ 
+ ## Configuration
+ 
+-If you want to allow trips and stops of unknown wheelchair-accessibility then add the following to
+-`router-config.json`:
++By default, a wheelchair request requires trips and stops to be marked accessible.
++Elevators use a cost for unknown or inaccessible status. To also consider trips and stops
++with unknown status, set `onlyConsiderAccessible` to `false` for each in
++`router-config.json`. This also permits trips and stops marked **inaccessible**, with a
++higher cost. Merge only the settings you intend to change into your existing configuration.
++The example keeps the default street and stair penalties.
+ 
+ ```json
+ {
+@@ -41,42 +45,40 @@ If you want to allow trips and stops of unknown wheelchair-accessibility then ad
+       },
+       "elevator": {
+         "onlyConsiderAccessible": false
+-      },
+-      "inaccessibleStreetReluctance": 25,
+-      "maxSlope": 0.08333,
+-      "slopeExceededReluctance": 1,
+-      "stairsReluctance": 25
++      }
+     }
+-  },
+-  "updaters": []
++  }
+ }
+ ```
+ 
+-The parameters for `stop`, `trip` and `elevator` mean the following:
++The [wheelchair routing preferences](RouteRequest.md) under
++`routingDefaults.wheelchairAccessibility` have these defaults.
+ 
+-| name                     |                                                                                                | default |
+-| ------------------------ | ---------------------------------------------------------------------------------------------- | ------- |
+-| `onlyConsiderAccessible` | Whether to exclude unknown accessibility and inaccessible stops/trips/elevators in the search. | `true`  |
+-| `unknownCost`            | The cost to add if an entity has unknown wheelchair accessibility                              | 600     |
+-| `inaccessibleCost`       | The cost to add if an entity is known to be inaccessible                                       | 3600    |
++| Setting | Stops and trips | Elevators |
++| --- | ---: | ---: |
++| `onlyConsiderAccessible` | `true` | `false` |
++| `unknownCost` | 600 | 20 |
++| `inaccessibleCost` | 3600 | 3600 |
+ 
+-**Note**: Unless your accessibility data coverage is complete you will receive much better results
+-by setting `onlyConsiderAccessible=false`, because otherwise you receive barely any results.
++When `onlyConsiderAccessible` is `true`, OTP excludes entities with unknown or
++inaccessible status. Do not supply costs alongside `true`. When it is `false`, OTP
++adds `unknownCost` or `inaccessibleCost` in seconds of generalized cost, according to
++the status. Setting either cost without specifying `onlyConsiderAccessible` enables
++costs for that entity type.
+ 
+-Other parameters are:
++Other routing preferences include the following.
+ 
+ - `inaccessibleStreetReluctance`: if a street is marked as wheelchair-inaccessible this is the
+   penalty that is applied for wheelchair users. This should be quite high so that those are only
+   chosen as a very last resort. default: 25
+ - `maxSlope`: the maximum slope that a wheelchair user can use without incurring routing penalties (
+   leading to those ways being avoided). default: 0.083 (8.3 %)
+-- `slopeExceededReluctance`: how steep should the cost increase when you exceed the maximum slope.
+-  By default, every percent over the limit doubles the cost of the traversal, so if the regular cost
+-  is 100, being 1 percent over the limit will lead to a cost of 200, 2 percent over will lead to 400
+-  and so on. If you want an even steeper increase then set a value higher than 1. If you want it
+-  shallower use a value between 0 and 1. To disable the penalty set a value below 0. default: 1
+-- `stairsReluctance`: how much should a wheelchair user avoid stairs. This should be quite high so
+-  that they are used only as a last resort. default: 25
++- `slopeExceededReluctance` controls the extra cost for each percentage point above
++  `maxSlope`. With the default factor of 1, a cost of 100 becomes 200 at one percentage
++  point over the limit and 300 at two. For a positive factor, the multiplier is
++  `1 + percentage points above the limit × slopeExceededReluctance`.
++- `stairsReluctance` increases the cost of using stairs. Its default is 100. A finite
++  penalty still allows a route with stairs.
+ 
+ ## Accessible transfers
+ 

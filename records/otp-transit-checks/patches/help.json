@@ -1,0 +1,17 @@
+{
+  "paths": {
+    "application/src/main/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfig.java": {
+      "base": "a303edb9848aa2c98972402cf744031f2f61c6ad03fe8351231162bfe9231bad",
+      "result": "9b111b5c6638b83cc66ae1659f34b22e55b3a2b5bcf2402dd6b76916c948f9ca"
+    },
+    "application/src/test/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfigTest.java": {
+      "base": "4aec12e670d398651ef910a647793eb46a9b5eaa66a419aad68f313fd6ccba82",
+      "result": "80cfa03ecd661d6d6092607f012f53e1a122a1b26bcde5db50962cd748dba8d4"
+    },
+    "doc/user/RouteRequest.md": {
+      "base": "781a5ce27935e4552d649af693bca9457ed9e929205d8004be4dcb0a28eb8a7b",
+      "result": "d5be3fd73adf18bc211f4b201f8998e975252b9fbce006dcaf7306711aa6292f"
+    }
+  },
+  "sha256": "938f32113e46f245f3984f00460f5ef89b45a23a5160c8bff3c67e82567ce411"
+}

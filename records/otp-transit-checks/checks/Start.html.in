@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="color-scheme" content="light">
+<title>Station pathways · Offline transit tools</title>
+<style>
+:root {
+  --ink:#142f34;
+  --muted:#475f62;
+  --line:#d5e1de;
+  --green:#096354;
+  --deep:#10443f;
+  --mint:#e8f5ef;
+  --paper:#f6f8f7;
+  --accent:#cffa87;
+  --warm:#ffbf8a;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after {box-sizing:border-box}
+html {background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+body {margin:0;line-height:1.45}
+h1,h2,h3,p,fieldset,ol {margin:0}
+h1,h2,h3 {font-weight:700;line-height:1.15;letter-spacing:-.035em}
+h2 {font-size:25px;scroll-margin-top:20px}
+h3 {font-size:20px;letter-spacing:-.028em}
+svg {display:block}
+.icon {width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.symbols {position:absolute;width:0;height:0;overflow:hidden}
+.sr {position:absolute;clip-path:inset(50%);height:1px;width:1px;margin:0;padding:0;border:0;overflow:hidden;white-space:nowrap}
+a {color:var(--green);text-underline-offset:.2em}
+a:hover {text-decoration-thickness:2px}
+a,summary,label {touch-action:manipulation}
+code {font-family:var(--mono);font-size:.95em;overflow-wrap:anywhere}
+:focus-visible {outline:3px solid #216abb;outline-offset:4px}
+::selection {background:#b5dfcb;color:#082621}
+.wrap {width:min(calc(100% - 80px),1120px);margin-inline:auto}
+header {background:#fff;border-bottom:1px solid var(--line)}
+.mast,.brand,nav,.local,.primary,.demo-head,.demo-head h2,.start,.variant,summary,.section-heading,.city,.methods,.links,.links a,.sources {display:flex;align-items:center}
+.mast,.demo-head,.section-heading,.methods,.city {justify-content:space-between}
+.mast {min-height:72px;gap:20px}
+.brand {font-size:20px;line-height:1;font-weight:700;letter-spacing:-.035em;gap:11px}
+.logo {display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--accent);background:var(--deep)}
+.logo svg {width:27px;height:27px;stroke-width:2.5}
+nav {font-size:14px;font-weight:600;gap:25px}
+nav a {color:var(--ink);display:inline-block;padding:12px 2px;text-decoration:none}
+nav a:hover {color:var(--green);text-decoration:underline}
+.local {font-size:13px;font-weight:600;color:var(--green);padding:2px 0 2px 23px;border-left:1px solid var(--line)}
+.local .icon {margin-right:7px}
+.local .desktop {margin-left:.28em}
+main {padding-top:28px}
+.hero {isolation:isolate;color:white;background:linear-gradient(110deg,#103f3d 27%,#145249);border-radius:21px 21px 0 0;padding:35px 46px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:center;position:relative}
+.hero::before {content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(ellipse at 80% 45%,#2a6b5f77,transparent 54%)}
+.intro {max-width:440px}
+.kicker,.city {font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.kicker {display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.kicker::before {content:"";width:22px;height:3px;border-radius:2px;background:currentColor}
+h1 {font-size:clamp(44px,4.4vw,58px);line-height:1.01;letter-spacing:-.046em}
+.intro>p {text-wrap:pretty;font-size:17px;line-height:1.48;color:#d7ebe6;max-width:405px;margin-top:17px}
+.primary {margin-top:24px;justify-content:center;gap:17px;width:max-content;padding:13px 20px;min-height:48px;background:var(--accent);color:#133b34;border-radius:9px;text-decoration:none;font-size:16px;font-weight:700;line-height:1.25}
+.primary .icon {stroke-width:2}
+.primary:hover {background:#e0ffb0}
+.primary:focus-visible {outline-color:#e8fff3}
+.intro .hint {text-wrap:balance;font-size:14px;color:#c6ddd5;line-height:1.4;margin-top:13px}
+.hint strong {color:#e6f6f0}
+.demo {padding:1px 0;max-width:490px;width:100%;justify-self:end}
+.demo-head {gap:4px 12px;flex-wrap:wrap}
+.demo-head h2 {font-size:20px;gap:10px;letter-spacing:-.02em}
+.line,.tag {display:inline-grid;place-items:center;border-radius:6px;line-height:1;letter-spacing:-.01em;font-weight:700;font-size:16px}
+.line {padding:6px 9px;background:#e0faec;color:#123f39}
+.start {gap:5px;font-size:14px;color:#d4ebe5}
+.start time {color:white;font-weight:700}
+.start svg {margin-right:2px}
+#reason {text-wrap:pretty;color:#d7ebe6;font-size:14px;line-height:1.4;margin-top:11px;max-width:440px}
+fieldset {padding:0;border:0;min-width:0;position:relative}
+fieldset input.sr {bottom:0;left:50%}
+.station {width:100%;height:auto;margin:4px 0 1px}
+.station text {font-family:inherit;font-weight:600;font-size:15px;fill:#d7f1e7}
+.track {color:#a8c6c1;opacity:.56}
+.path {stroke:currentColor;stroke-width:3;stroke-dasharray:4 6;stroke-linecap:round;stroke-linejoin:round}
+.via {fill:#13463f;stroke:currentColor;stroke-width:2.5}
+.chevron {display:none}
+#original:checked ~ .station .short {color:var(--warm);opacity:1}
+#changed:checked ~ .station .long {color:var(--accent);opacity:1}
+#original:checked ~ .station .short .path,#changed:checked ~ .station .long .path {stroke-width:5;stroke-dasharray:none}
+#original:checked ~ .station .short .chevron,#changed:checked ~ .station .long .chevron {display:block}
+.guide {text-wrap:balance;font-size:13px;color:#cef0e6;margin:0 0 9px}
+.choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.choices label {--key:var(--warm);padding:12px 16px;border:1px solid #89b4aa;border-radius:12px;cursor:pointer;background:#0e393760;display:grid;align-content:start;gap:5px}
+.choices label[for="changed"] {--key:var(--accent)}
+.choices label:hover {background:#103832;box-shadow:inset 0 0 0 1px #e7f7f5}
+.variant {font-size:13px;font-weight:600;color:#d3e7e1;line-height:1.2;gap:8px}
+.variant::before {content:"";height:14px;width:14px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.choices strong {line-height:1.15;font-size:29px;letter-spacing:-.035em}
+.approach {font-size:14px;line-height:1.35;color:#e2f0ec}
+.duration {white-space:nowrap}
+.duration::before {content:"· "}
+#original:checked ~ .choices [for="original"],#changed:checked ~ .choices [for="changed"] {background:#0e3b37;border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}
+#original:checked ~ .choices [for="original"] .variant,#changed:checked ~ .choices [for="changed"] .variant {color:var(--key)}
+#original:checked ~ .choices [for="original"] .variant::before,#changed:checked ~ .choices [for="changed"] .variant::before {background:var(--key);box-shadow:inset 0 0 0 2.5px #103832}
+#original:focus-visible ~ .choices [for="original"],#changed:focus-visible ~ .choices [for="changed"] {outline:3px solid white;outline-offset:3px}
+.walkthrough {background:white;border-radius:0 0 20px 20px;border:1px solid #c7dbd5;border-top:0}
+summary {gap:12px;list-style:none;font-size:15px;font-weight:600;color:var(--green);cursor:pointer;padding:13px 27px;min-height:52px;border-radius:inherit}
+summary::-webkit-details-marker {display:none}
+.tag {font-size:14px;padding:5px 8px;background:#e3f3ec;color:#105548}
+summary:hover {background:#edf8f2}
+summary .icon {margin-left:auto}
+[open] summary {border-radius:0;background:#eef7f3}
+[open] summary .icon {transform:rotate(180deg)}
+.instructions {padding:23px 28px;line-height:1.55}
+.instructions ol {list-style:none;counter-reset:steps;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.instructions li {padding-left:34px;position:relative}
+.instructions li::before {counter-increment:steps;content:counter(steps);position:absolute;left:0;top:-1px;display:grid;place-items:center;font-size:13px;font-weight:700;width:24px;height:24px;background:var(--green);border-radius:50%;color:white}
+.instructions p {font-size:14px;color:var(--muted);margin-top:5px}
+.instructions a {font-weight:600}
+.instructions .context {padding-top:15px;border-top:1px solid var(--line);margin-top:20px}
+.section-heading {gap:10px 20px;align-items:baseline;margin:32px 0 16px}
+.section-heading p {font-size:14px;color:var(--muted)}
+.cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card {display:block;border-radius:15px;border:1px solid var(--line);background:white;box-shadow:0 1px 2px #102b2904;overflow:hidden;color:var(--ink);text-decoration:none}
+.card:hover,.card:focus-visible {border-color:var(--tone);box-shadow:0 3px 9px #19373313}
+.card:hover h3,.card:focus-visible h3 {color:var(--tone)}
+.card .illustration {display:block;background:var(--tint);height:110px;width:100%}
+.card .illustration text {font-family:inherit}
+.boston {--tone:#943f09;--tint:#ffecdb}
+.levels {--tone:#51429c;--tint:#efedff}
+.berlin {--tone:#20598e;--tint:#e1f0ff}
+.s5 {--tone:#146154;--tint:#dff3ea}
+.caption {padding:17px 18px 20px}
+.city {color:var(--tone);letter-spacing:.08em;margin-bottom:8px;font-size:11.5px}
+.city .icon {height:20px;width:20px;stroke-width:2}
+.caption p {text-wrap:pretty;color:var(--muted);font-size:15px;line-height:1.43;margin-top:9px}
+.methods {margin-top:32px;padding:24px 0;border-block:1px solid var(--line);gap:28px}
+.limits {max-width:620px}
+.limits h2 {font-size:20px;letter-spacing:-.022em}
+.limits p {color:var(--muted);font-size:14px;line-height:1.5;margin-top:7px}
+.links {flex-wrap:wrap;gap:12px;flex:none}
+.links a {font-weight:600;font-size:14px;gap:8px;color:var(--ink);border:1px solid #bbcdc9;border-radius:9px;padding:11px 15px;text-decoration:none;min-height:44px;background:#fff}
+.links .access {color:var(--green);background:#e8f4ed;border-color:#accabf}
+.links a:hover {border-color:#94b5b0;background:#eef6f2}
+footer {padding:23px 0 32px;color:#4e6565;font-size:13px;line-height:1.6}
+footer p+p {margin-top:5px}
+footer a {color:#185a53}
+.credit {font-size:14px;color:#30494b;margin-bottom:13px}
+.sources {flex-wrap:wrap;gap:2px 16px;margin-top:9px}
+.sources a {padding:4px 0}
+@media (prefers-reduced-motion:no-preference) {
+  .card,.primary,.track {transition:background .18s,border-color .18s,box-shadow .18s,opacity .14s}
+  .city .icon,.primary .icon {transition:transform .16s}
+  .card:hover .city .icon,.primary:hover .icon {transform:translateX(3px)}
+}
+@media(max-width:1120px) {
+  .wrap {width:calc(100% - 56px)}
+  .hero {gap:32px;padding:32px}
+  .choices label {padding:12px}
+  .approach {font-size:13px}
+  .caption {padding:16px}
+  .caption h3 {font-size:18px}
+  .cards {gap:13px}
+}
+@media(max-width:980px) {
+  .wrap {width:calc(100% - 48px)}
+  .hero {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:25px;padding:28px}
+  .intro>p {font-size:16px}
+  .intro .hint {font-size:13px}
+  .choices {gap:9px}
+  .choices strong {font-size:26px}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .caption {padding:17px 20px 20px}
+  .caption h3 {font-size:20px}
+  .methods {align-items:flex-start}
+  .links {flex-direction:column;align-items:stretch;gap:9px}
+}
+@media(max-width:790px) {
+  .mast {min-height:64px}
+  .wrap {width:min(calc(100% - 40px),660px)}
+  nav {gap:16px}
+  .local {padding-left:15px}
+  .desktop {display:none}
+  main {padding-top:22px}
+  .hero {grid-template-columns:minmax(0,1fr);gap:23px;padding:28px 36px 29px}
+  .intro {max-width:100%}
+  .kicker {margin-bottom:11px}
+  h1 {font-size:clamp(36px,6vw,43px);line-height:1.05}
+  h1 br {display:none}
+  .intro>p {max-width:500px;margin-top:14px}
+  .primary {margin-top:19px}
+  .intro .hint {margin-top:11px}
+  .demo {border-top:1px solid #ffffff42;padding-top:21px;max-width:none}
+  #reason {max-width:100%}
+  .station {max-width:470px;margin-inline:auto}
+  .choices label {padding:13px 15px}
+  .choices strong {font-size:28px}
+  .instructions ol {grid-template-columns:minmax(0,1fr);gap:17px}
+  .section-heading {display:block;margin:28px 0 14px}
+  .section-heading p {margin-top:7px}
+  .methods {flex-direction:column;gap:19px}
+  .links {flex-direction:row;gap:8px}
+  .links a {padding:10px 11px}
+}
+@media(max-width:590px) {
+  .wrap {width:calc(100% - 32px)}
+  .mast {min-height:60px;gap:8px}
+  .brand {font-size:18px;gap:8px}
+  .logo {width:32px;height:32px;border-radius:9px}
+  .logo svg {width:24px;height:24px}
+  nav a {display:none}
+  .local {padding:0;border:0}
+  main {padding-top:16px}
+  .hero {padding:25px 22px 22px;border-radius:16px 16px 0 0}
+  h1 {font-size:clamp(37px,9vw,44px)}
+  h1 br {display:inline}
+  .intro .hint {font-size:13px}
+  .demo-head h2 {font-size:17px;gap:7px}
+  .guide {font-size:13px;max-width:350px}
+  .line {padding:5px 7px;font-size:14px}
+  .start {font-size:13px;gap:4px}
+  .station {margin-top:7px;margin-bottom:3px}
+  .choices label {padding:12px}
+  .choices strong {font-size:24px}
+  .approach {font-size:13px}
+  .duration {display:block}
+  .duration::before {content:none}
+  .walkthrough {border-radius:0 0 16px 16px}
+  summary {padding:13px 18px;gap:9px;font-size:14px}
+  .instructions {padding:20px 18px}
+  .cards {grid-template-columns:minmax(0,1fr);gap:14px}
+  .card {display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;background:linear-gradient(90deg,var(--tint) 30%,white 30%)}
+  .card .illustration {height:auto}
+  .caption {padding:15px 16px}
+  .caption h3 {font-size:18px}
+  .caption p {font-size:14px;margin-top:7px}
+  .city {margin-bottom:6px}
+  .links .access {flex-basis:100%}
+  .links a {padding:10px 12px;justify-content:center;flex:1 1 auto}
+  .methods {margin-top:24px}
+}
+@media(max-width:410px) {
+  .wrap {width:calc(100% - 26px)}
+  .hero {padding-inline:18px}
+  .choices label {padding:11px 10px}
+  .start svg {display:none}
+  .demo-head h2 {font-size:16px}
+  .intro .hint {max-width:100%}
+  .links {gap:8px;width:100%}
+  .links a {font-size:13px;padding:10px}
+  .tag {display:none}
+  .caption {padding:14px 12px}
+}
+@media(max-width:440px) {
+  .card {display:block;background:white}
+  .card .illustration {height:92px}
+  .caption {padding:15px 17px}
+}
+@media(max-width:350px) {
+  .brand {font-size:16px}
+  .start {font-size:12px}
+  .choices strong {font-size:21px}
+  .approach {font-size:12px}
+  .choices label {padding:10px 8px}
+  .variant {font-size:12px;gap:5px}
+  .links {display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  .links a {justify-content:center;font-size:14px}
+}
+@media(forced-colors:active) {
+  .hero,.primary,.choices label,.walkthrough,.card {border:1px solid}
+  .choices label {color:ButtonText}
+  #original:checked ~ .choices [for="original"],#changed:checked ~ .choices [for="changed"] {border:3px solid Highlight}
+  #original:checked ~ .choices [for="original"] .variant::before,#changed:checked ~ .choices [for="changed"] .variant::before {border:5px solid Highlight}
+  #original:focus-visible ~ .choices [for="original"],#changed:focus-visible ~ .choices [for="changed"] {outline-color:Highlight}
+  .station,.illustration {forced-color-adjust:none}
+  .station {background:#103f3d}
+}
+@media print {
+  html {background:white}
+  header nav,.primary,.intro .hint,.walkthrough:not([open]) {display:none}
+  .wrap {width:100%}
+  .hero,.card,.methods {print-color-adjust:exact;break-inside:avoid}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="brand" viewBox="0 0 32 32"><path d="M5 23h7v-6h7v-6h8M6 8h6m-3-3v7M23 20v7m-3-3 3 3 3-3"/><circle cx="5" cy="23" r="2.8" fill="currentColor"/><circle cx="27" cy="11" r="2.8" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v6l4 2"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6Zm0 0v6h6M9 13h6m-6 4h5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div class="wrap mast">
+  <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#brand"/></svg></span>Station pathways</div>
+  <nav aria-label="On this page">
+   <a href="#studies">Studies</a>
+   <a href="#methods">Methods</a>
+   <span class="local"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Offline<span class="desktop"> toolkit</span></span>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero" aria-labelledby="main-title">
+  <div class="intro">
+   <div class="kicker">GTFS Schedule</div>
+   <h1 id="main-title">From entrance <br>to platform</h1>
+   <p>Check stair counts and elevator levels, then look for a mapped detour in your GTFS ZIP.</p>
+   <a class="primary" href="StationReview/Review.html" id="review">Review my feed <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+   <p class="hint">No ZIP? Choose <strong>Try the sample</strong> in the reviewer.</p>
+  </div>
+  <section class="demo" aria-label="Compare two simulated S5 departures">
+   <div class="demo-head">
+    <h2><span class="line">S5</span> Neuenhagen</h2>
+    <span class="start"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><time>10:01:20</time> request</span>
+   </div>
+   <p id="reason">The stair count is blank. Applying the wheelchair stair penalty changes the selected S5 departure by 20 minutes.</p>
+   <fieldset aria-describedby="reason">
+    <legend class="sr">Highlight one route and its S5 departure</legend>
+    <input class="sr" type="radio" name="route" id="original" checked>
+    <input class="sr" type="radio" name="route" id="changed">
+<svg class="station" aria-hidden="true" viewBox="0 0 480 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+      <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+       <circle cx="3" cy="3" r=".8" fill="#99d0bf" opacity=".36"/>
+      </pattern>
+      <linearGradient id="sky" x2="0" y2="1">
+       <stop stop-color="#abe1ce" stop-opacity="0"/>
+       <stop offset="1" stop-color="#abe1ce" stop-opacity=".17"/>
+      </linearGradient>
+      <linearGradient id="paint" x2="0" y2="1">
+       <stop stop-color="#ecfbf1"/>
+       <stop offset="1" stop-color="#a4d7cb"/>
+      </linearGradient>
+     </defs>
+     <rect x="1" y="6" width="477" height="110" fill="url(#dots)"/>
+     <path d="M114 50V27h13V10h32V4h33v23h14v-9h44v12h25V15h17V6h31v28h-10l-79 72H115Z" fill="url(#sky)"/>
+     <g stroke="#75a99e" stroke-width="1.5" stroke-linecap="round" opacity=".74">
+      <path d="M6 111h98m12 0h65l51-25h45l26-27h166M318 63h142m-111 42h94m-106-5h29m94 0h8"/>
+      <path d="M11 89h18V62m14 17V55h24v34m16-18V44m-57-3V31h61v9"/>
+     </g>
+     <!-- Entrance canopy, gate and handrail -->
+     <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 45h77l-11-9H29Z" fill="#9ec8ad"/>
+      <path d="M26 87V48h61v23" stroke="#c4e7d6" stroke-width="3"/>
+      <path d="M16 46h81" stroke="#e8f7df" stroke-width="4"/>
+      <path d="M41 84V61h27v23m-15-12 3 3 6-7" stroke="#c1e8d7" stroke-width="2.7"/>
+      <path d="M91 77V63l48-43h19v9m-42 12v16" stroke="#82b7a9" stroke-width="2"/>
+      <path d="M162 30h119" stroke="#8abfb2" stroke-width="1.4"/>
+      <path d="M308 47h164m-155 5h149" stroke="#acd6cc" stroke-width="2.4"/>
+      <path d="M360 10h50m-31-4h20" stroke="#9acabb" stroke-width="2.7"/>
+      <!-- An illustrative railcar at the platform -->
+      <g fill="#0f3939" stroke="#92bfba" stroke-width="1.7">
+       <circle cx="356" cy="42" r="4"/>
+       <circle cx="429" cy="42" r="4"/>
+      </g>
+      <path d="M462 11h-99c-10 0-14 5-18 12l-5 10c-2 6 3 8 9 8h113Z" fill="url(#paint)"/>
+      <path d="M462 31H341l-1 5h122Z" fill="#abd86e"/>
+      <path d="M366 15h-4c-6 0-8 4-12 12h16Zm8 0h16v12h-16Zm45 0h17v12h-17Zm25 0h18v12h-18Z" fill="#184e4b"/>
+      <rect x="396" y="15" width="17" height="25" rx="1.5" fill="#317370"/>
+      <path d="M404.5 16v23m-56-2h3" stroke="#f2fcdf" stroke-width="1.5"/>
+     </g>
+     <g class="track short">
+      <path class="path" d="M55 99H88V87H100V75H112V63H124V51H136V39H311"/>
+      <circle class="via" cx="155" cy="39" r="5"/>
+      <path class="chevron" d="m227 33 7 6-7 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+     <g class="track long">
+      <path class="path" d="M55 99H175L229 73H277L311 39"/>
+      <circle class="via" cx="175" cy="99" r="5"/>
+      <circle class="via" cx="229" cy="73" r="5"/>
+      <path class="chevron" d="m136 93 7 6-7 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+     <g fill="#113e3a" stroke="#fafdee" stroke-width="4">
+      <circle cx="55" cy="99" r="7"/>
+      <circle cx="311" cy="39" r="7"/>
+     </g>
+     <text x="54" y="24" text-anchor="middle">Entrance</text>
+     <text x="383" y="86" text-anchor="middle">Platform 1</text>
+    </svg>
+    <p class="guide">Choose an S5 departure to update the schematic.</p>
+    <div class="choices">
+     <label for="original">
+      <span class="variant">Original</span>
+      <strong><span class="sr">S5 departs at </span><time>10:02:54</time></strong>
+      <span class="approach">Stairs + walkway <span class="duration">30 s</span></span>
+     </label>
+     <label for="changed">
+      <span class="variant">With patch</span>
+      <strong><span class="sr">S5 departs at </span><time>10:22:54</time></strong>
+      <span class="approach">Three walkways <span class="duration">161 s</span></span>
+     </label>
+    </div>
+   </fieldset>
+  </section>
+ </section>
+ <details class="walkthrough" id="sample">
+  <summary><span class="tag">S5</span><span>Trace this detour in the reviewer</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+  <div class="instructions">
+   <ol>
+    <li><strong>Open the S5 feed</strong><p>Drop the included <a href="StairMode/field/inputs/s5.zip" download="s5.zip">s5.zip</a> into the <a href="StationReview/Review.html">reviewer</a> or use <b>Choose files</b>. Leave the ZIP intact.</p></li>
+    <li><strong>Find the blank count</strong><p>Search for <code>#19</code>. Open stair <code>139053</code> and select <b>Mapped detour</b>.</p></li>
+    <li><strong>Check the platform</strong><p>Select <code>de:12064:900320007:1:50</code> as the destination. Choose <b>Check for a detour</b> to see the three walkways.</p></li>
+   </ol>
+   <p class="context">The <a href="StairMode/field/view.html">S5 study</a> compares wheelchair requests from the entrance to Fredersdorf on 28 December 2026, local time. The reviewer traces links only. The train times come from the recorded OpenTripPlanner runs.</p>
+  </div>
+ </details>
+ <section aria-labelledby="studies" class="studies">
+  <div class="section-heading">
+   <h2 id="studies" tabindex="-1">Explore the studies</h2>
+   <p>All journeys are simulations. Do not use them to plan travel.</p>
+  </div>
+  <div class="cards">
+   <a class="card boston" href="BostonDirections/Viewer.html">
+<svg class="illustration" aria-hidden="true" viewBox="0 0 264 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 92V45h19V29h17V11h23v15h10V17h20V7h9v23h23v56h42V15h13v-5h22v31h25v51Z" fill="#ffdfc0"/>
+      <path d="M10 91h244m-224 6h91m48 0h59" stroke="#dc9e6e" stroke-width="1.6"/>
+      <path d="M68 88V15m125 73V15" stroke="#824f37" stroke-width="4"/>
+      <rect x="44" y="21" width="173" height="36" rx="5" fill="#6e3d28"/>
+      <path d="M48 55h165" stroke="#ef8738" stroke-width="4.5"/>
+      <g stroke="#fff1d8" stroke-width="2">
+       <rect x="54" y="34" width="17" height="13" rx="1.5"/>
+       <path d="M62.5 35v11M55 30l3-3 3 3m3-2 3 3 3-3m123 11h14m-5-5 5 5-5 5"/>
+      </g>
+      <text x="82" y="43" font-size="14" font-weight="700" fill="#fff7eb">Orange Line</text>
+      <g fill="#fff9ed" stroke="#aa5726" stroke-width="2">
+       <path d="M19 62h87q11 0 16 10l4 8q4 7-4 8H19Z"/>
+       <circle cx="39" cy="89" r="4" fill="#8e4024"/>
+       <circle cx="100" cy="89" r="4" fill="#8e4024"/>
+      </g>
+      <path d="M20 80h104" stroke="#ee792c" stroke-width="5"/>
+      <path d="M22 67h17v8H22zm24 0h15v8H46zm47 0h13q6 0 10 8H93Z" fill="#6e4130"/>
+      <path d="M68 87V66h17v21" fill="#f4b27b" stroke="#b75e27" stroke-width="1.5"/>
+      <path d="M76.5 66v21" stroke="#b75e27" stroke-width="1.5"/>
+      <path d="M143 89v-8m34 0v8m-39-9h43m-39-5h35m-35-5h35" stroke="#a46139" stroke-width="3"/>
+      <path d="M218 81c-11-2-11-11-6-18 6-9 6-23 18-17 7 4 16 23 9 30-3 4-12 7-21 5Z" fill="#e6a667"/>
+      <path d="M226 90V57m0 16-7-6m7 0 5-7" stroke="#985628" stroke-width="2.2"/>
+     </g>
+    </svg>
+    <div class="caption">
+     <div class="city">Boston <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+     <h3>Elevator instructions</h3>
+     <p>Compare the same instruction in English, Finnish and Swedish.</p>
+    </div>
+   </a>
+   <a class="card levels" href="LandingLevels/Viewer.html">
+<svg class="illustration" aria-hidden="true" viewBox="0 0 264 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M11 44h88V18h18v80H11Zm159 0h83v54h-83Z" fill="#e3dffd"/>
+      <path d="M18 49h81m66 0h82M28 54h66m85 0h59M18 95h229M28 100h210" stroke="#a095d2" stroke-width="2"/>
+      <path d="M96 95V11h72v84Z" fill="#cac1ef" stroke="#6850aa" stroke-width="2.5"/>
+      <path d="M107 12v82m50-82v82M96 52h72" stroke="#9080c9" stroke-width="1.6"/>
+      <rect x="106" y="17" width="52" height="31" rx="3" fill="#e4ddfa" stroke="#a094d6" stroke-width="1.6"/>
+      <path d="M132 18v29m-19-9 9-11m16 10 10-12" stroke="#baace9" stroke-width="2"/>
+      <rect x="105" y="56" width="54" height="38" rx="2" fill="#6c54bb"/>
+      <path d="M110 93V64h44v29" fill="#bdaef2" stroke="#453580" stroke-width="1.6"/>
+      <path d="M132 65v28m-16-12 8-10m15 12 10-13m-9 19 6-7" stroke="#fff" stroke-width="2"/>
+      <path d="M48 39h39m86 47h55" stroke="#8365db" stroke-width="3.4"/>
+      <circle cx="48" cy="39" r="5" fill="#fefaff" stroke="#574299" stroke-width="3"/>
+      <circle cx="228" cy="86" r="5" fill="#fefaff" stroke="#574299" stroke-width="3"/>
+      <circle cx="202" cy="28" r="17" fill="#614ba5"/>
+      <path d="M202 19v18m-7-7 7 7 7-7" stroke="#fff" stroke-width="3"/>
+      <g font-size="14" font-weight="700" fill="#564491">
+       <text x="29" y="25">Street</text>
+       <text x="182" y="73">Lobby</text>
+      </g>
+     </g>
+    </svg>
+    <div class="caption">
+     <div class="city">Three transit feeds <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+     <h3>Missing floor names</h3>
+     <p>Search 2,162 elevator movements by landing or direction.</p>
+    </div>
+   </a>
+   <a class="card berlin" href="BerlinLifts/Viewer.html">
+<svg class="illustration" aria-hidden="true" viewBox="0 0 264 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 95V45Q65 7 132 7Q199 7 245 45v50Z" fill="#cee6fb"/>
+      <path d="M20 45Q66 7 132 7Q198 7 244 45M20 53Q67 15 132 15Q197 15 244 53" stroke="#7aabd2" stroke-width="2"/>
+      <path d="M45 29v39m30-51v54m29-61v63m28-66v65m28-62v63m29-56v57m30-45v46M27 46l22-1 20-23 9 13 26-24 13 14 15-18 15 18 13-14 26 24 9-13 20 23 22 1" stroke="#97c0e2" stroke-width="1.5"/>
+      <path d="M16 56h232M16 95h232" stroke="#7eafce" stroke-width="4"/>
+      <path d="M16 61h232M34 101h196" stroke="#8db9d9" stroke-width="1.5"/>
+      <g fill="#ecf8ff" stroke="#94b8d4" stroke-width="2">
+       <rect x="54" y="36" width="24" height="59" rx="3"/>
+       <rect x="93" y="36" width="24" height="59" rx="3"/>
+       <rect x="132" y="36" width="24" height="59" rx="3"/>
+       <rect x="174" y="25" width="24" height="70" rx="3"/>
+      </g>
+      <path d="M66 38v55m39-55v55m39-55v55m42-66v66" stroke="#abc7e2" stroke-width="1.5"/>
+      <path d="M35 83h109V70h42V42h40" stroke="#1b639e" stroke-width="5.2"/>
+      <g fill="white" stroke="#184f82" stroke-width="3">
+       <circle cx="144" cy="83" r="5.7"/>
+       <circle cx="186" cy="42" r="5.7"/>
+      </g>
+      <g fill="#ad481f" stroke="#ffefea" stroke-width="2">
+       <circle cx="66" cy="49" r="12"/>
+       <circle cx="105" cy="49" r="12"/>
+      </g>
+      <path d="m62 45 8 8m-8 0 8-8m31 0 8 8m-8 0 8-8" stroke="#fff" stroke-width="2.5"/>
+      <g fill="#184f82">
+       <rect x="23" y="69" width="27" height="23" rx="5"/>
+       <rect x="213" y="30" width="27" height="24" rx="5"/>
+      </g>
+      <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+       <text x="36.5" y="86">6</text>
+       <text x="226.5" y="47">16</text>
+      </g>
+     </g>
+    </svg>
+    <div class="caption">
+     <div class="city">Berlin <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+     <h3>Two closed lifts</h3>
+     <p>Compare routes from platform 6 to 16 with PA4 and PA5 closed.</p>
+    </div>
+   </a>
+   <a class="card s5" href="StairMode/field/view.html">
+<svg class="illustration" aria-hidden="true" viewBox="0 0 264 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 82h235v13H14Z" fill="#c7eadd"/>
+      <path d="M20 27h220M20 95h220M31 100h184" stroke="#94caba" stroke-width="1.8"/>
+      <path d="M34 94V17h146M56 17v9m-12 0h119" stroke="#538775" stroke-width="3"/>
+      <path d="M39 43h68m-55 9h36" stroke="#8dc7b3" stroke-width="2"/>
+      <circle cx="165" cy="53" r="41" fill="#297767" stroke="#16564c" stroke-width="2"/>
+      <circle cx="165" cy="53" r="35" fill="#fffef6"/>
+      <path d="M165 53V22a31 31 0 0 1 26.85 46.5Z" fill="#bcdf75"/>
+      <g stroke="#226252" stroke-width="2.4">
+       <path d="M165 22v4m0 54v4m-31-31h4m54 0h4"/>
+       <path d="M165 22v3m0 56v3m-31-31h3m56 0h3" transform="rotate(30 165 53)"/>
+       <path d="M165 22v3m0 56v3m-31-31h3m56 0h3" transform="rotate(60 165 53)"/>
+      </g>
+      <path d="M149 44l16 9 6-22" stroke="#174c42" stroke-width="4"/>
+      <circle cx="165" cy="53" r="4.5" fill="#1b654d"/>
+      <g fill="#13493e">
+       <circle cx="71" cy="90" r="4"/>
+       <circle cx="117" cy="90" r="4"/>
+      </g>
+      <path d="M17 62h91q10 0 14 5l11 13q5 8-4 8H17Z" fill="#f2fff4" stroke="#39746a" stroke-width="1.8"/>
+      <path d="M18 81h113" stroke="#4c9e78" stroke-width="4"/>
+      <path d="M20 66h18v10H20zm25 0h17v10H45zm55 0h10q5 0 15 10h-25Z" fill="#185145"/>
+      <path d="M70 88V66h20v22" fill="#82b7a4" stroke="#256458" stroke-width="1.8"/>
+      <path d="M80 66v21" stroke="#256458" stroke-width="1.6"/>
+      <path d="M211 94V70h26v24" stroke="#3c8171" stroke-width="3"/>
+      <rect x="207" y="57" width="34" height="24" rx="5" fill="#135d51"/>
+      <text x="224" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="white">S5</text>
+     </g>
+    </svg>
+    <div class="caption">
+     <div class="city">Neuenhagen <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+     <h3>A later train</h3>
+     <p>Move from 10:00:13 to 10:00:14 to see the train change.</p>
+    </div>
+   </a>
+  </div>
+ </section>
+ <section class="methods" aria-labelledby="methods">
+  <div class="limits">
+   <h2 id="methods" tabindex="-1">How to check the results</h2>
+   <p>These local <a href="TransitChecks/README.md">OpenTripPlanner tests</a> use selected schedules, maps and settings. They cannot confirm accessibility or current equipment status.</p>
+  </div>
+  <div class="links">
+   <a href="TransitChecks/Access.html" class="access"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Access time experiment<span class="sr"> with 81 starting points</span></a>
+   <a href="TransitChecks/NOTE.md"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Test protocol</a>
+   <a href="TransitChecks/patches/integrated.patch"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Integrated patch</a>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <p class="credit">Tanmay Patil directed the work. OpenAI Codex prepared the software and analysis. Independent review is pending. No agency endorsement is implied.</p>
+ <p><strong>Powered by VBB: <a href="https://www.vbb.de/" rel="external noreferrer">www.vbb.de</a></strong> · Verkehrsverbund Berlin-Brandenburg, <a href="https://creativecommons.org/licenses/by/4.0/" rel="external noreferrer">CC BY 4.0</a>. Map data © <a href="https://www.openstreetmap.org/copyright" rel="external noreferrer">OpenStreetMap contributors</a>, <a href="BerlinLifts/licenses/ODbL-1.0.txt">ODbL 1.0</a>.</p>
+ <p>Data provided by the Massachusetts Department of Transportation (MassDOT). Contains information licensed under the Open Government Licence – City of Edmonton.</p>
+ <p class="sources"><b>Sources and changes</b> <a href="BostonDirections/NOTICE.md">Boston</a> <a href="LandingLevels/otp/NOTICE.md">Landing levels</a> <a href="BerlinLifts/NOTICE.md">Berlin</a> <a href="StairMode/field/NOTICE.md">S5</a></p>
+</footer>
+</body>
+</html>

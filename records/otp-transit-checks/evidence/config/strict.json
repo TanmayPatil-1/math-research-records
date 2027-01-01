@@ -1,0 +1,15 @@
+{
+  "routingDefaults": {
+    "wheelchairAccessibility": {
+      "trip": {
+        "onlyConsiderAccessible": true
+      },
+      "elevator": {
+        "onlyConsiderAccessible": true
+      },
+      "stop": {
+        "onlyConsiderAccessible": true
+      }
+    }
+  }
+}

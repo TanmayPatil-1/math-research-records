@@ -1,0 +1,1160 @@
+diff --git a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+index a81280ccf3d7e12afcacc0dec7b135609a5129b8..119cb37447be377f7bbcc33835b4a5ba2ae1dcaa 100644
+--- a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
++++ b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+@@ -32,6 +32,7 @@ import org.opentripplanner.transit.model.network.TripPattern;
+ import org.opentripplanner.transit.model.site.BoardingArea;
+ import org.opentripplanner.transit.model.site.Entrance;
+ import org.opentripplanner.transit.model.site.Pathway;
++import org.opentripplanner.transit.model.site.PathwayMode;
+ import org.opentripplanner.transit.model.site.PathwayNode;
+ import org.opentripplanner.transit.model.site.RegularStop;
+ import org.opentripplanner.transit.model.site.Station;
+@@ -200,6 +201,7 @@ public class AddTransitEntitiesToGraph {
+     StationElementVertex toVertex
+   ) {
+     double distance = pathway.getLengthWithFallback();
++    boolean stairs = pathway.getPathwayMode() == PathwayMode.STAIRS;
+     PathwayEdge.createPathwayEdge(
+       fromVertex,
+       toVertex,
+@@ -208,7 +210,8 @@ public class AddTransitEntitiesToGraph {
+       distance,
+       pathway.getStairCount(),
+       pathway.getSlope(),
+-      pathway.isPathwayModeWheelchairAccessible()
++      pathway.isPathwayModeWheelchairAccessible(),
++      stairs
+     );
+     if (pathway.isBidirectional()) {
+       PathwayEdge.createPathwayEdge(
+@@ -219,7 +222,8 @@ public class AddTransitEntitiesToGraph {
+         distance,
+         -1 * pathway.getStairCount(),
+         -1 * pathway.getSlope(),
+-        pathway.isPathwayModeWheelchairAccessible()
++        pathway.isPathwayModeWheelchairAccessible(),
++        stairs
+       );
+     }
+   }
+@@ -275,6 +279,16 @@ public class AddTransitEntitiesToGraph {
+       levels = Math.abs(fromLevel.index() - toLevel.index());
+     }
+ 
++    // Entrances, pathway nodes and boarding areas are absent from the regular stop index.
++    // Use their levels for directions only. GTFS level indices give relative order and can
++    // have large gaps, so using the difference for untimed rides would change routing costs.
++    if (fromLevel == null) {
++      fromLevel = findStopLevel(pathway.getFromStop());
++    }
++    if (toLevel == null) {
++      toLevel = findStopLevel(pathway.getToStop());
++    }
++
+     ElevatorHopVertex fromOnboardVertex = vertexFactory.elevator(
+       fromVertex,
+       getElevatorLabel(fromVertex, pathway)
+@@ -358,14 +372,17 @@ public class AddTransitEntitiesToGraph {
+   }
+ 
+   /**
+-   * Try to find a stop level. If one can not be found, return null. If a name is not present,
+-   * default to the index as the name.
++   * Look up a regular stop's level, using the index as its name if necessary.
+    *
+-   * @return null or StopLevel without any null fields
++   * @return null if the vertex has no regular stop or the stop has no level
+    */
+   @Nullable
+   public StopLevel findStopLevel(StationElementVertex vertex) {
+-    var stop = dataImport.siteRepository().getRegularStop(vertex.getId());
++    return findStopLevel(dataImport.siteRepository().getRegularStop(vertex.getId()));
++  }
++
++  @Nullable
++  private static StopLevel findStopLevel(@Nullable StationElement<?, ?> stop) {
+     if (stop == null || stop.level() == null) {
+       return null;
+     } else {
+diff --git a/application/src/main/java/org/opentripplanner/standalone/config/buildconfig/TransferProfilesConfigMapper.java b/application/src/main/java/org/opentripplanner/standalone/config/buildconfig/TransferProfilesConfigMapper.java
+index 6c1e74a3037a6c30c65edb8087cb7577652a3c75..9e8052212ac2e15ba40362f6eee77e219a9f5025 100644
+--- a/application/src/main/java/org/opentripplanner/standalone/config/buildconfig/TransferProfilesConfigMapper.java
++++ b/application/src/main/java/org/opentripplanner/standalone/config/buildconfig/TransferProfilesConfigMapper.java
+@@ -109,9 +109,11 @@ public class TransferProfilesConfigMapper {
+       .description(
+         """
+         At graph build, find alternative regular transfer paths for the transfers that use elevators
+-        with an id (see `elevatorRefTags`). For a path with n such elevators, 2^n - 1 extra street
+-        searches are made from the stop, or one search that avoids all of them if there are more
+-        than 8. It costs extra build time and graph size.
++        with an id (see `elevatorRefTags`). Search for each non-empty subset of the best path's
++        elevator ids. Also search for combinations that block the detours. The build considers up to
++        8 distinct ids per transfer (at most 255 searches), sharing searches across targets of one
++        stop and profile. If detours push the number of ids over 8, finish only the original subsets.
++        A best path with more than 8 ids gets one search avoiding all of them.
+ 
+         It is required if the elevator status is updated at runtime, for example with the
+         `siri-fm-elevator` updater: without the alternative paths, the regular transfers do not
+diff --git a/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java b/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java
+index b8bdefe5f2d0662d9e37ddf9d2c1793b641b8bf9..95da3d1ecf57fe0e4077652e2e612a90dc3493f2 100644
+--- a/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java
++++ b/application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java
+@@ -1,25 +1,59 @@
+ package org.opentripplanner.graph_builder.module;
+ 
++import static com.google.common.collect.Iterables.getOnlyElement;
+ import static com.google.common.truth.Truth.assertThat;
+ import static org.opentripplanner.core.model.id.FeedScopedIdForTestFactory.id;
+ import static org.opentripplanner.graph_builder.issue.api.DataImportIssueStore.NOOP;
+ 
++import java.time.Duration;
+ import java.util.List;
+ import org.junit.jupiter.api.Test;
+ import org.opentripplanner.model.impl.TransitDataImportBuilder;
+ import org.opentripplanner.street.graph.Graph;
+ import org.opentripplanner.street.graph.summary.GraphSummarizer;
++import org.opentripplanner.street.model.edge.ElevatorHopEdge;
++import org.opentripplanner.street.model.vertex.VertexLabel;
+ import org.opentripplanner.street.service.streetdetails.internal.DefaultStreetDetailsRepository;
++import org.opentripplanner.street.service.streetdetails.model.Level;
+ import org.opentripplanner.transit.model._data.TransitRepositoryForTest;
+ import org.opentripplanner.transit.model.site.Pathway;
+ import org.opentripplanner.transit.model.site.PathwayMode;
++import org.opentripplanner.transit.model.site.PathwayNode;
+ import org.opentripplanner.transit.model.site.RegularStop;
++import org.opentripplanner.transit.model.site.StopLevel;
++import org.opentripplanner.utils.collection.ListUtils;
+ 
+ class AddTransitEntitiesToGraphTest {
+ 
+   private final TransitRepositoryForTest TEST_MODEL = TransitRepositoryForTest.of();
+   private final RegularStop STOP_A = TEST_MODEL.stop("A", 60.0, 10.0).build();
+   private final RegularStop STOP_B = TEST_MODEL.stop("B", 60.0001, 10.0).build();
++  private final DefaultStreetDetailsRepository streetDetails = new DefaultStreetDetailsRepository();
++
++  @Test
++  void elevatorBetweenPathwayNodesKeepsDefaultHopCount() {
++    var graph = buildElevator(0);
++    var hops = ListUtils.ofIterable(graph.findEdges(ElevatorHopEdge.class));
++    assertThat(hops).hasSize(2);
++    for (var hop : hops) {
++      assertThat(hop.getLevels()).isEqualTo(1.0);
++      assertThat(hop.getTravelTime()).isEmpty();
++    }
++    assertLandingLevel(graph, "lower", new Level(-1, "Platform"));
++    assertLandingLevel(graph, "upper", new Level(2.5, "2.5"));
++  }
++
++  @Test
++  void timedElevatorRetainsLandingLevels() {
++    var graph = buildElevator(45);
++    var hops = ListUtils.ofIterable(graph.findEdges(ElevatorHopEdge.class));
++    assertThat(hops).hasSize(2);
++    for (var hop : hops) {
++      assertThat(hop.getTravelTime()).hasValue(Duration.ofSeconds(45));
++    }
++    assertLandingLevel(graph, "upper", new Level(2.5, "2.5"));
++    assertLandingLevel(graph, "lower", new Level(-1, "Platform"));
++  }
+ 
+   @Test
+   void escalatorPathway() {
+@@ -76,17 +110,40 @@ class AddTransitEntitiesToGraphTest {
+     );
+   }
+ 
+-  private Graph buildGraph(Pathway pathway) {
++  private Graph buildElevator(int traversalTime) {
++    var lower = PathwayNode.of(id("lower"))
++      .withCoordinate(60.0, 10.0)
++      .withLevel(new StopLevel("Platform", -1))
++      .build();
++    var upper = PathwayNode.of(id("upper"))
++      .withCoordinate(60.0, 10.0)
++      .withLevel(new StopLevel(null, 2.5))
++      .build();
++    var pathway = Pathway.of(id("lift"))
++      .withPathwayMode(PathwayMode.ELEVATOR)
++      .withFromStop(lower)
++      .withToStop(upper)
++      .withTraversalTime(traversalTime)
++      .withIsBidirectional(true)
++      .build();
++    return buildGraph(pathway, lower, upper);
++  }
++
++  private void assertLandingLevel(Graph graph, String nodeId, Level level) {
++    var landing = graph.getVertex(VertexLabel.feedScopedId(id(nodeId)));
++    var board = getOnlyElement(landing.getOutgoing());
++    var alight = getOnlyElement(landing.getIncoming());
++    assertThat(streetDetails.findHorizontalEdgeLevelInfo(board)).hasValue(level);
++    assertThat(streetDetails.findHorizontalEdgeLevelInfo(alight)).hasValue(level);
++  }
++
++  private Graph buildGraph(Pathway pathway, PathwayNode... nodes) {
+     var builder = new TransitDataImportBuilder(TEST_MODEL.siteRepositoryBuilder().build(), NOOP);
+     builder.siteRepository().withRegularStops(List.of(STOP_A, STOP_B));
++    builder.getPathwayNodes().addAll(List.of(nodes));
+     builder.getPathways().add(pathway);
+     var graph = new Graph();
+-    AddTransitEntitiesToGraph.addToGraph(
+-      builder.build(),
+-      0,
+-      graph,
+-      new DefaultStreetDetailsRepository()
+-    );
++    AddTransitEntitiesToGraph.addToGraph(builder.build(), 0, graph, streetDetails);
+     graph.index();
+     return graph;
+   }
+diff --git a/application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java b/application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..c2302375cddf36bcfa84e92f4a7d3af32f96007e
+--- /dev/null
++++ b/application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java
+@@ -0,0 +1,158 @@
++package org.opentripplanner.graph_builder.module;
++
++import static com.google.common.truth.Truth.assertThat;
++import static org.opentripplanner.core.model.id.FeedScopedIdForTestFactory.id;
++import static org.opentripplanner.graph_builder.issue.api.DataImportIssueStore.NOOP;
++
++import java.util.List;
++import org.junit.jupiter.api.Test;
++import org.opentripplanner.core.model.i18n.NonLocalizedString;
++import org.opentripplanner.model.impl.TransitDataImportBuilder;
++import org.opentripplanner.street.api.request.StreetSearchRequest;
++import org.opentripplanner.street.graph.Graph;
++import org.opentripplanner.street.model.StreetMode;
++import org.opentripplanner.street.model.edge.PathwayEdge;
++import org.opentripplanner.street.search.state.State;
++import org.opentripplanner.street.service.streetdetails.internal.DefaultStreetDetailsRepository;
++import org.opentripplanner.transit.model.site.Pathway;
++import org.opentripplanner.transit.model.site.PathwayMode;
++import org.opentripplanner.transit.model.site.RegularStop;
++import org.opentripplanner.transit.service.SiteRepository;
++import org.opentripplanner.transit.service.SiteRepositoryBuilder;
++import org.opentripplanner.utils.collection.ListUtils;
++
++class StairPathwayTest {
++
++  private final SiteRepositoryBuilder site = SiteRepository.of();
++  // Use the same coordinates so a missing length cannot fall back to a horizontal distance.
++  private final RegularStop start = stop("A");
++  private final RegularStop end = stop("B");
++
++  private RegularStop stop(String name) {
++    return site
++      .regularStop(id(name))
++      .withName(new NonLocalizedString(name))
++      .withCoordinate(60.0, 10.0)
++      .build();
++  }
++
++  @Test
++  void stairsWithoutCountUseWheelchairStairsReluctanceInBothDirections() {
++    // stair_count is optional. Both directions already have an explicit mode and time.
++    var graph = buildGraph(
++      Pathway.of(id("stairs"))
++        .withPathwayMode(PathwayMode.STAIRS)
++        .withFromStop(start)
++        .withToStop(end)
++        .withLength(7)
++        .withTraversalTime(5)
++        .withIsBidirectional(true)
++        .build()
++    );
++
++    var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++    assertThat(edges).hasSize(2);
++    for (var edge : edges) {
++      var wheelchair = traverse(edge, true);
++      assertThat(wheelchair.getElapsedTimeSeconds()).isEqualTo(5);
++      assertThat(wheelchair.getWeight()).isEqualTo(5 * 2 * 25 * 100);
++      assertThat(edge.isStairs()).isTrue();
++      assertThat(edge.getStairCount()).isEqualTo(0);
++      assertThat(edge.isWheelchairAccessible()).isFalse();
++      assertThat(traverse(edge, false).getWeight()).isEqualTo(10);
++    }
++  }
++
++  @Test
++  void stairsWithoutCountUseTheConfiguredPenaltyWhenOnlyLengthIsKnown() {
++    var graph = buildGraph(
++      Pathway.of(id("stairs"))
++        .withPathwayMode(PathwayMode.STAIRS)
++        .withFromStop(start)
++        .withToStop(end)
++        .withLength(7)
++        .build()
++    );
++    var request = StreetSearchRequest.of()
++      .withMode(StreetMode.WALK)
++      .withWalk(b -> b.withSpeed(1).withReluctance(2).build())
++      .withWheelchairEnabled(true)
++      .withWheelchair(b -> b.withStairsReluctance(3).withInaccessibleStreetReluctance(5).build())
++      .build();
++    var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++    assertThat(edges).hasSize(1);
++    var edge = edges.getFirst();
++    var result = edge.traverse(new State(edge.getFromVertex(), request))[0];
++    assertThat(result.getElapsedTimeSeconds()).isEqualTo(7);
++    assertThat(result.getWeight()).isEqualTo(7 * 2 * 5 * 3);
++  }
++
++  @Test
++  void noTimeLengthOrCountDoesNotInventSteps() {
++    var graph = buildGraph(
++      Pathway.of(id("stairs"))
++        .withPathwayMode(PathwayMode.STAIRS)
++        .withFromStop(start)
++        .withToStop(end)
++        .build()
++    );
++    var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++    assertThat(edges).hasSize(1);
++    var edge = edges.getFirst();
++    assertThat(edge.isStairs()).isTrue();
++    assertThat(edge.getStairCount()).isEqualTo(0);
++    var result = traverse(edge, true);
++    assertThat(result.getElapsedTimeSeconds()).isEqualTo(0);
++    assertThat(result.getWeight()).isEqualTo(1);
++  }
++
++  @Test
++  void bothSignsAndWalkwaysKeepTheirCosts() {
++    for (var mode : List.of(PathwayMode.STAIRS, PathwayMode.WALKWAY)) {
++      boolean stairs = mode == PathwayMode.STAIRS;
++      var graph = buildGraph(
++        Pathway.of(id("path"))
++          .withPathwayMode(mode)
++          .withFromStop(start)
++          .withToStop(end)
++          .withTraversalTime(5)
++          .withStairCount(stairs ? 19 : 0)
++          .withIsBidirectional(true)
++          .build()
++      );
++      var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++      assertThat(edges).hasSize(2);
++      int sum = 0;
++      for (var edge : edges) {
++        sum += edge.getStairCount();
++        assertThat(Math.abs(edge.getStairCount())).isEqualTo(stairs ? 19 : 0);
++        assertThat(edge.isStairs()).isEqualTo(stairs);
++        assertThat(traverse(edge, true).getWeight()).isEqualTo(stairs ? 25_000 : 10);
++      }
++      assertThat(sum).isEqualTo(0);
++    }
++  }
++
++  private static State traverse(PathwayEdge edge, boolean wheelchair) {
++    var request = StreetSearchRequest.of()
++      .withMode(StreetMode.WALK)
++      .withWheelchairEnabled(wheelchair)
++      .build();
++    return edge.traverse(new State(edge.getFromVertex(), request))[0];
++  }
++
++  private Graph buildGraph(Pathway pathway) {
++    var builder = new TransitDataImportBuilder(site.build(), NOOP);
++    builder.siteRepository().withRegularStops(List.of(start, end));
++    builder.getPathways().add(pathway);
++    var graph = new Graph();
++    AddTransitEntitiesToGraph.addToGraph(
++      builder.build(),
++      0,
++      graph,
++      new DefaultStreetDetailsRepository()
++    );
++    graph.index();
++    return graph;
++  }
++}
+diff --git a/doc/templates/TransferConfiguration.md b/doc/templates/TransferConfiguration.md
+index 4bacf7c1fcb5f702e65931cabe23c59d19cddfd5..155b8d3f032ed45784be00860514ad6661d82e12 100644
+--- a/doc/templates/TransferConfiguration.md
++++ b/doc/templates/TransferConfiguration.md
+@@ -222,8 +222,13 @@ If you use the updater but `elevatorAlternatives` is off, the transfers do not f
+ status. A transfer can keep using an elevator that is out of service, or stay missing after it is
+ back in service, until OTP restarts. OTP logs a warning at startup in this case.
+ 
+-**Cost.** The setting makes the graph build slower and the graph larger: on the Hamburg data, the
+-graph is about 1.5% larger. It is off by default. When it is off, the build is unchanged.
++If elevator A is out and the detour uses elevator B, OTP also looks for a path with both A and B
++out at build time. It repeats this for larger closures. Extra detours are used only when every
++earlier choice is blocked. The search is bounded, so some closures may still leave no stored
++path even if a connection exists. See the eight-id limit in `elevatorAlternatives` below.
++
++**Cost.** The setting increases graph build time and can increase graph size. It is off by default.
++When it is off, the build is unchanged. Rebuild the graph to use the additional detours.
+ 
+ **More transfers kept.** `ConsiderPatternsForDirectTransfers` is on by default, and it normally
+ keeps only the transfer to the closest stop of each pattern. With `elevatorAlternatives`, OTP also
+diff --git a/doc/user/TransferConfiguration.md b/doc/user/TransferConfiguration.md
+index e43a4005af4f607e580e40b4ae59807633c99c69..60bca8e9e5b216b62bdd8f55c0c34e53f617190d 100644
+--- a/doc/user/TransferConfiguration.md
++++ b/doc/user/TransferConfiguration.md
+@@ -222,8 +222,13 @@ If you use the updater but `elevatorAlternatives` is off, the transfers do not f
+ status. A transfer can keep using an elevator that is out of service, or stay missing after it is
+ back in service, until OTP restarts. OTP logs a warning at startup in this case.
+ 
+-**Cost.** The setting makes the graph build slower and the graph larger: on the Hamburg data, the
+-graph is about 1.5% larger. It is off by default. When it is off, the build is unchanged.
++If elevator A is out and the detour uses elevator B, OTP also looks for a path with both A and B
++out at build time. It repeats this for larger closures. Extra detours are used only when every
++earlier choice is blocked. The search is bounded, so some closures may still leave no stored
++path even if a connection exists. See the eight-id limit in `elevatorAlternatives` below.
++
++**Cost.** The setting increases graph build time and can increase graph size. It is off by default.
++When it is off, the build is unchanged. Rebuild the graph to use the additional detours.
+ 
+ **More transfers kept.** `ConsiderPatternsForDirectTransfers` is on by default, and it normally
+ keeps only the transfer to the closest stop of each pattern. With `elevatorAlternatives`, OTP also
+@@ -555,9 +560,11 @@ otherwise.
+ Find alternative transfer paths that avoid elevators if closed in real time.
+ 
+ At graph build, find alternative regular transfer paths for the transfers that use elevators
+-with an id (see `elevatorRefTags`). For a path with n such elevators, 2^n - 1 extra street
+-searches are made from the stop, or one search that avoids all of them if there are more
+-than 8. It costs extra build time and graph size.
++with an id (see `elevatorRefTags`). Search for each non-empty subset of the best path's
++elevator ids. Also search for combinations that block the detours. The build considers up to
++8 distinct ids per transfer (at most 255 searches), sharing searches across targets of one
++stop and profile. If detours push the number of ids over 8, finish only the original subsets.
++A best path with more than 8 ids gets one search avoiding all of them.
+ 
+ It is required if the elevator status is updated at runtime, for example with the
+ `siri-fm-elevator` updater: without the alternative paths, the regular transfers do not
+diff --git a/pom.xml b/pom.xml
+index a16bb23afc65b2da15789ff0e430b3cc842b7b65..fcfc7795456ca2e6028ec6e19b6a179b3e688078 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -58,7 +58,7 @@
+ 
+ 
+     <properties>
+-        <otp.serialization.version.id>302</otp.serialization.version.id>
++        <otp.serialization.version.id>303</otp.serialization.version.id>
+ 
+         <!-- Lib versions - keep list sorted on property name -->
+         <geotools.version>35.2</geotools.version>
+diff --git a/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java b/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
+index 41fbfa423fde24612c43f7d62609f1129b2f4656..0fe9055e72b86efd11ea100d40cca6027b1e0181 100644
+--- a/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
++++ b/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
+@@ -27,6 +27,7 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+   private final int traversalTime;
+   private final double distance;
+   private final int stairCount;
++  private final boolean stairs;
+   private final double slope;
+ 
+   private final boolean wheelchairAccessible;
+@@ -39,12 +40,14 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+     double distance,
+     int stairCount,
+     double slope,
+-    boolean wheelchairAccessible
++    boolean wheelchairAccessible,
++    boolean stairMode
+   ) {
+     super(fromv, tov);
+     this.signpostedAs = signpostedAs;
+     this.traversalTime = traversalTime;
+     this.stairCount = stairCount;
++    this.stairs = stairMode || stairCount != 0;
+     this.slope = slope;
+     this.wheelchairAccessible = wheelchairAccessible;
+     this.distance = distance;
+@@ -72,6 +75,34 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+     int stairCount,
+     double slope,
+     boolean wheelchairAccessible
++  ) {
++    return createPathwayEdge(
++      fromv,
++      tov,
++      signpostedAs,
++      traversalTime,
++      distance,
++      stairCount,
++      slope,
++      wheelchairAccessible,
++      false
++    );
++  }
++
++  /**
++   * The GTFS pathway mode can identify stairs even when the optional count is absent.
++   * Keep the count separate so a missing value cannot invent a direction or travel time.
++   */
++  public static PathwayEdge createPathwayEdge(
++    Vertex fromv,
++    Vertex tov,
++    I18NString signpostedAs,
++    int traversalTime,
++    double distance,
++    int stairCount,
++    double slope,
++    boolean wheelchairAccessible,
++    boolean stairMode
+   ) {
+     return connectToGraph(
+       new PathwayEdge(
+@@ -82,7 +113,8 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+         distance,
+         stairCount,
+         slope,
+-        wheelchairAccessible
++        wheelchairAccessible,
++        stairMode
+       )
+     );
+   }
+@@ -101,7 +133,7 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+     if (time_ms == 0) {
+       if (distance > 0) {
+         time_ms = (long) ((1000.0 * distance) / request.walk().speed());
+-      } else if (isStairs()) {
++      } else if (stairCount != 0) {
+         // 1 step corresponds to 20cm, doubling that to compensate for elevation;
+         time_ms = (long) ((1000.0 * 0.4 * Math.abs(stairCount)) / request.walk().speed());
+       }
+@@ -117,11 +149,12 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+           isStairs()
+         );
+       } else {
++        // Retain the existing count-based cost for walking and walking a bicycle.
+         weight *= StreetEdgeReluctanceCalculator.computeReluctance(
+           request,
+           TraverseMode.WALK,
+           s0.currentMode() == TraverseMode.BICYCLE,
+-          isStairs()
++          stairCount != 0
+         );
+       }
+       s1.incrementTimeInMilliseconds(time_ms);
+@@ -198,6 +231,6 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+   }
+ 
+   public boolean isStairs() {
+-    return stairCount != 0;
++    return stairs;
+   }
+ }
+diff --git a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/package.md b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/package.md
+index c7c4e6815b6aae0cd45824c755c08994f05a4aff..48b9e2be49b7ecc165c75a8d8b8431cc8a71efb6 100644
+--- a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/package.md
++++ b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/package.md
+@@ -72,8 +72,14 @@ The remaining work is tracked in
+ - **Closable facilities.** A path may depend on facilities that can be closed, for example
+   elevators, given as opaque `closableFacilityIds`. With `transfers.elevatorAlternatives` on, the
+   graph build stores the **alternative paths** of each transfer whose best path depends on such ids:
+-  for every non-empty subset of the ids, the best path of the profile that avoids it. They are
+-  stored in the cost order of the profile, the best path first.
++  for each non-empty subset of those ids, the best path of the profile that avoids it. Additional
++  searches for closures that also affect detours run in order of increasing closure count. If an
++  existing path is open, or a smaller set of closures already left no path, skip the extra search.
++  The limit of eight distinct ids applies across the best path and all detours of one transfer.
++  Above the limit, finish only the original subsets. A best path with more than eight ids gets
++  just one search avoiding all of them. Targets share searches from the same stop and profile.
++  Previously available choices have priority, followed by additional detours grouped by closure
++  count, with profile cost order within each group.
+ - A change of the closed facilities is **prepared** against a snapshot, off the writer thread:
+   `snapshot.prepareClosedFacilities(ids)`. The complete set of closed facilities is given. Preparing
+   marks the stops with a transfer whose paths depend on a changed id, and re-costs the Raptor
+@@ -102,9 +108,8 @@ The remaining work is tracked in
+ **What is not implemented yet.** A new stop used by a realtime update gets no transfers at runtime.
+ `RegularTransferRealtimeUpdater` defines this use case, and has no implementation. An implementation
+ is expected to run the same profile search as the graph build for the affected stops, and to write
+-the result with `replaceTransfersFrom` in a transaction. The alternatives only cover the subsets of
+-the ids of the best path: a closed facility that is only on an alternative path, for example the
+-twin of a closed elevator, has no further alternative.
++the result with `replaceTransfersFrom` in a transaction. Once the id limit is exceeded, simultaneous
++closures can still block every stored path even if another detour exists.
+ 
+ With `ConsiderPatternsForDirectTransfers` (on by default), the street search of a profile keeps only
+ the closest stop of each pattern, and the transfers to the other stops of the pattern are dropped.
+diff --git a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/RegularTransferBuildRepository.java b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/RegularTransferBuildRepository.java
+index 15411cc14fb0c434e8758c5b6a4580a2f46c802c..7916382c872febc4690c152747551f31b09a9b22 100644
+--- a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/RegularTransferBuildRepository.java
++++ b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/RegularTransferBuildRepository.java
+@@ -44,9 +44,9 @@ public interface RegularTransferBuildRepository<P> extends Serializable {
+   /**
+    * Store, for the transfers from {@code fromStop} that depend on ids, all the paths of the
+    * transfer, keyed by {@code toStop}: the best path first, then the paths that avoid some of its
+-   * closable facility ids, see {@link AlternativePath}. The list is in the cost order of the
+-   * profile: while facilities are closed, the transfer uses the first path that depends on none of
+-   * them. The best path is also stored with
++   * closable facility ids, see {@link AlternativePath}. Additional detours come last, grouped by
++   * the number of ids avoided. Each group is in profile cost order. While facilities are closed,
++   * the transfer uses the first path that depends on none of them. The best path is also stored with
+    * {@link #setPaths}, the paths here are an addition, used to choose another path when a facility
+    * is unavailable. Existing entries for other stops are kept. The given map is copied, not
+    * retained. Thread-safe.
+diff --git a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/AlternativeTransferPathFinder.java b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/AlternativeTransferPathFinder.java
+index e4b98e4f54a0c93d964c8a9bcf3201c0f90500f8..e118a86027ff17990293a77399016f2df898393f 100644
+--- a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/AlternativeTransferPathFinder.java
++++ b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/AlternativeTransferPathFinder.java
+@@ -1,6 +1,7 @@
+ package org.opentripplanner.transit.transfer.regular.internal;
+ 
+ import java.util.ArrayList;
++import java.util.Collections;
+ import java.util.Comparator;
+ import java.util.HashMap;
+ import java.util.HashSet;
+@@ -9,18 +10,20 @@ import java.util.Map;
+ import java.util.Set;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.atomic.LongAdder;
++import org.jspecify.annotations.Nullable;
+ import org.opentripplanner.core.model.id.FeedScopedId;
+ import org.opentripplanner.raptor.data.stop.RaptorStopIndex;
+ import org.opentripplanner.transit.transfer.regular.AlternativePath;
+ import org.opentripplanner.transit.transfer.regular.RegularTransferBuildRepository;
+ import org.opentripplanner.transit.transfer.regular.spi.PathCriteria;
++import org.opentripplanner.transit.transfer.regular.spi.TransferPath;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ /**
+  * Finds the alternative paths of the regular transfers whose best path depends on closable
+  * facility ids, at graph build, and stores them in the build repository. An alternative is the
+- * best path of the transfer that avoids some of these ids. The stops may be searched in parallel.
++ * path found by avoiding ids on the best path or its detours. Stops may be searched in parallel.
+  *
+  * @param <P> the street path type
+  * @param <R> the request type
+@@ -30,9 +33,8 @@ class AlternativeTransferPathFinder<P, R> {
+   private static final Logger LOG = LoggerFactory.getLogger(AlternativeTransferPathFinder.class);
+ 
+   /**
+-   * The max number of closable facility ids on a best path to search an alternative for each
+-   * non-empty subset of them: 255 searches. A path with more ids gets one search that avoids all of
+-   * them. Real transfer paths have few, mostly one or two.
++   * The max number of distinct ids to consider together, including detours. A best path with
++   * more ids gets one search that avoids all of them. Most transfers have just one or two ids.
+    */
+   static final int MAX_IDS_FOR_ALL_SUBSETS = 8;
+ 
+@@ -40,8 +42,7 @@ class AlternativeTransferPathFinder<P, R> {
+   private static final int MAX_STOPS_IN_WARNING = 10;
+ 
+   /**
+-   * The order of the alternative paths of a transfer: by the cost of the search of the profile,
+-   * then by duration.
++   * Within the same priority group, order by profile cost, then duration.
+    */
+   private static final Comparator<PathCriteria> PROFILE_COST_ORDER = Comparator.comparingInt(
+     PathCriteria::c1
+@@ -65,7 +66,10 @@ class AlternativeTransferPathFinder<P, R> {
+    */
+   private final LongAdder transfersWithManyIds = new LongAdder();
+ 
+-  /** The stops these transfers start at. */
++  /** Transfers where the detours took the number of distinct ids over the limit. */
++  private final LongAdder detoursOverLimit = new LongAdder();
++
++  /** The stops with many ids on the best path. */
+   private final Set<FeedScopedId> stopsWithManyIds = ConcurrentHashMap.newKeySet();
+ 
+   AlternativeTransferPathFinder(
+@@ -77,23 +81,14 @@ class AlternativeTransferPathFinder<P, R> {
+   }
+ 
+   /**
+-   * Find the alternatives of the transfers from the stop that depend on ids and store all paths of
+-   * these transfers. For each non-empty subset {@code S} of the closable facility ids of a best
+-   * path, the best path of the transfer that avoids {@code S} is an alternative. There is one
+-   * search for each distinct subset, it is shared by all the transfers that need it. A transfer
+-   * without a path that avoids {@code S} has no alternative for {@code S}. If several subsets give
+-   * paths with the same closable facility ids and criteria, only the first is stored: the paths are
+-   * chosen by these alone, so the others would never be used. The number of searches
+-   * grows as 2^n for a path with n closable facility ids, so a path with more than
+-   * {@link #MAX_IDS_FOR_ALL_SUBSETS} ids gets one search that avoids all of them: the transfer then
+-   * uses that path as soon as one of the ids is closed.
++   * Grow the sets of ids to avoid one closure at a time. At the start of round k all paths
++   * discovered by smaller searches are known. A closure of k ids that still blocks every path
++   * can only need a new search if all k ids are known: removing an unknown id blocks exactly
++   * the same stored paths. See {@link Detours#needsSearch}.
+    * <p>
+-   * The paths of a transfer are stored in the cost order of the profile: the best path first, so
+-   * its closable facility ids are known, then the alternatives by the cost the search of this
+-   * profile found them with, then by duration and by their closable facility ids. Choosing the
+-   * first path without a closed facility thus gives the path the profile itself would find if the
+-   * facilities were closed. The alternatives are not shared with other profiles, they are found
+-   * with the search of this profile.
++   * Search all original subsets even if another path works. All targets of a given stop and
++   * profile that need the same closure set share the search. The id limit bounds each transfer
++   * by 255 distinct searches, including the original ones.
+    */
+   void findAndStore(
+     TransferProfileState<P, R> profile,
+@@ -101,68 +96,154 @@ class AlternativeTransferPathFinder<P, R> {
+     int fromStop,
+     Map<Integer, AlternativePath<P>> bestPaths
+   ) {
+-    var bestByToStop = new HashMap<Integer, AlternativePath<P>>();
+-    var foundByToStop = new HashMap<Integer, Map<FoundPathKey, FoundPath<P>>>();
+-    var toStopsByAvoidedIds = new HashMap<Set<String>, List<Integer>>();
+-    for (var entry : bestPaths.entrySet()) {
+-      int toStop = entry.getKey();
+-      var best = entry.getValue();
++    var transfers = new HashMap<Integer, Detours<P>>();
++    bestPaths.forEach((toStop, best) -> {
+       var ids = best.closableFacilityIds();
+-      if (ids.isEmpty()) {
+-        continue;
++      if (!ids.isEmpty()) {
++        transfers.put(toStop, new Detours<>(best));
++        if (ids.size() > MAX_IDS_FOR_ALL_SUBSETS) {
++          transfersWithManyIds.increment();
++          stopsWithManyIds.add(fromStopId);
++        }
+       }
+-      bestByToStop.put(toStop, best);
+-      foundByToStop.put(toStop, new HashMap<>());
+-      for (var subset : idsToAvoid(fromStopId, ids)) {
+-        toStopsByAvoidedIds.computeIfAbsent(subset, k -> new ArrayList<>()).add(toStop);
++    });
++
++    if (transfers.isEmpty()) {
++      return;
++    }
++    for (int size = 1; size <= MAX_IDS_FOR_ALL_SUBSETS; ++size) {
++      var targets = new HashMap<Set<String>, List<Integer>>();
++      for (var entry : transfers.entrySet()) {
++        for (var subset : entry.getValue().closures(size)) {
++          targets.computeIfAbsent(subset, k -> new ArrayList<>()).add(entry.getKey());
++        }
+       }
++      targets.forEach((closed, stops) -> {
++        alternativeSearches.increment();
++        var found = CheapestPathPerStop.find(
++          stopIndex,
++          profile.search().findNearbyStops(fromStopId, profile.maxDurations(), closed)
++        );
++        for (int toStop : stops) {
++          transfers.get(toStop).record(closed, found.get(toStop));
++        }
++      });
+     }
+ 
+-    for (var entry : toStopsByAvoidedIds.entrySet()) {
+-      var avoidedIds = entry.getKey();
+-      var toStops = entry.getValue();
+-      alternativeSearches.increment();
+-      var found = CheapestPathPerStop.find(
+-        stopIndex,
+-        profile.search().findNearbyStops(fromStopId, profile.maxDurations(), avoidedIds)
++    var stored = new HashMap<Integer, List<AlternativePath<P>>>();
++    transfers.forEach((toStop, detours) -> {
++      if (detours.overLimit()) {
++        detoursOverLimit.increment();
++      }
++      var paths = detours.orderedPaths();
++      stored.put(toStop, paths);
++      alternativePaths.add(paths.size());
++    });
++    buildRepository.setAlternativePaths(profile.userPreferences(), fromStop, stored);
++  }
++
++  /** Discovery state of one transfer, discarded after building the ordered path list. */
++  private static final class Detours<P> {
++
++    private final AlternativePath<P> best;
++    private final Set<String> known;
++    private final List<Set<String>> unreachable = new ArrayList<>();
++    private final Map<FoundPathKey, FoundPath<P>> found = new HashMap<>();
++
++    Detours(AlternativePath<P> best) {
++      this.best = best;
++      this.known = new HashSet<>(best.closableFacilityIds());
++    }
++
++    boolean overLimit() {
++      return (
++        best.closableFacilityIds().size() <= MAX_IDS_FOR_ALL_SUBSETS &&
++        known.size() > MAX_IDS_FOR_ALL_SUBSETS
+       );
+-      for (int toStop : toStops) {
+-        var alternative = found.get(toStop);
+-        if (alternative != null) {
+-          foundByToStop
+-            .get(toStop)
+-            .putIfAbsent(
+-              new FoundPathKey(alternative.closableFacilityIds(), alternative.criteria()),
+-              new FoundPath<>(
+-                new AlternativePath<>(alternative.path(), alternative.closableFacilityIds()),
+-                alternative.criteria()
+-              )
+-            );
++    }
++
++    List<Set<String>> closures(int size) {
++      var original = best.closableFacilityIds();
++      if (original.size() > MAX_IDS_FOR_ALL_SUBSETS) {
++        return size == 1 ? List.of(original) : List.of();
++      }
++      // If the union grows past the cap, finish the original subsets only.
++      var ids = overLimit() ? original : known;
++      if (size > ids.size()) {
++        return List.of();
++      }
++      var list = List.copyOf(ids);
++      var result = new ArrayList<Set<String>>();
++      for (int mask = 1; mask < 1 << list.size(); ++mask) {
++        if (Integer.bitCount(mask) != size) {
++          continue;
++        }
++        var subset = new HashSet<String>();
++        for (int i = 0; i < list.size(); ++i) {
++          if ((mask & (1 << i)) != 0) {
++            subset.add(list.get(i));
++          }
++        }
++        if (needsSearch(subset)) {
++          result.add(Set.copyOf(subset));
+         }
+       }
++      return result;
+     }
+ 
+-    var stored = new HashMap<Integer, List<AlternativePath<P>>>();
+-    for (var entry : bestByToStop.entrySet()) {
+-      int toStop = entry.getKey();
+-      var sortedAlternatives = foundByToStop
+-        .get(toStop)
++    /**
++     * Retain the original searches. For any additional search, skip a closure if a stored path
++     * stays open or if even fewer closures already made the transfer impossible.
++     */
++    private boolean needsSearch(Set<String> closed) {
++      var original = best.closableFacilityIds();
++      if (original.containsAll(closed)) {
++        return true;
++      }
++      if (
++        Collections.disjoint(original, closed) || unreachable.stream().anyMatch(closed::containsAll)
++      ) {
++        return false;
++      }
++      return found
++        .keySet()
++        .stream()
++        .noneMatch(p -> Collections.disjoint(p.closableFacilityIds(), closed));
++    }
++
++    void record(Set<String> closed, @Nullable TransferPath<P> path) {
++      if (path == null) {
++        unreachable.add(closed);
++        return;
++      }
++      var ids = path.closableFacilityIds();
++      if (known.size() <= MAX_IDS_FOR_ALL_SUBSETS) {
++        known.addAll(ids);
++      }
++      int rank = best.closableFacilityIds().containsAll(closed) ? 0 : closed.size();
++      found.merge(
++        new FoundPathKey(ids, path.criteria()),
++        new FoundPath<>(new AlternativePath<>(path.path(), ids), path.criteria(), rank),
++        (a, b) -> a.rank() <= b.rank() ? a : b
++      );
++    }
++
++    /** Preserve existing choices. Additional paths for fewer closures come before deeper detours. */
++    List<AlternativePath<P>> orderedPaths() {
++      var paths = new ArrayList<AlternativePath<P>>();
++      paths.add(best);
++      found
+         .values()
+         .stream()
+         .sorted(
+-          Comparator.comparing(FoundPath<P>::criteria, PROFILE_COST_ORDER).thenComparing(f ->
+-            idsKey(f.path())
+-          )
++          Comparator.comparingInt(FoundPath<P>::rank)
++            .thenComparing(FoundPath<P>::criteria, PROFILE_COST_ORDER)
++            .thenComparing(f -> idsKey(f.path()))
+         )
+         .map(FoundPath::path)
+-        .toList();
+-      var paths = new ArrayList<AlternativePath<P>>();
+-      paths.add(entry.getValue());
+-      paths.addAll(sortedAlternatives);
+-      stored.put(toStop, List.copyOf(paths));
+-      alternativePaths.add(paths.size());
++        .forEach(paths::add);
++      return List.copyOf(paths);
+     }
+-    buildRepository.setAlternativePaths(profile.userPreferences(), fromStop, stored);
+   }
+ 
+   /** Log the number of searches and paths, and warn about the transfers with many ids. */
+@@ -172,6 +253,14 @@ class AlternativeTransferPathFinder<P, R> {
+       alternativeSearches.sum(),
+       alternativePaths.sum()
+     );
++    if (detoursOverLimit.sum() > 0) {
++      LOG.warn(
++        "{} transfers exceeded {} distinct facility ids while finding detours. " +
++          "Further searches for these transfers covered only the original path ids.",
++        detoursOverLimit.sum(),
++        MAX_IDS_FOR_ALL_SUBSETS
++      );
++    }
+     if (transfersWithManyIds.sum() > 0) {
+       LOG.warn(
+         "{} transfers have more than {} closable facility ids on the best path. Their only " +
+@@ -194,35 +283,6 @@ class AlternativeTransferPathFinder<P, R> {
+     return path.closableFacilityIds().stream().sorted().toList().toString();
+   }
+ 
+-  /**
+-   * The sets of ids to search an alternative for: each non-empty subset of the ids, or, if there
+-   * are more than {@link #MAX_IDS_FOR_ALL_SUBSETS}, only all of them.
+-   */
+-  private List<Set<String>> idsToAvoid(FeedScopedId fromStopId, Set<String> ids) {
+-    if (ids.size() > MAX_IDS_FOR_ALL_SUBSETS) {
+-      transfersWithManyIds.increment();
+-      stopsWithManyIds.add(fromStopId);
+-      return List.of(ids);
+-    }
+-    return nonEmptySubsets(ids);
+-  }
+-
+-  /** All non-empty subsets of the ids, there are 2^n - 1 of them. */
+-  private static List<Set<String>> nonEmptySubsets(Set<String> ids) {
+-    var list = List.copyOf(ids);
+-    var subsets = new ArrayList<Set<String>>();
+-    for (int mask = 1; mask < 1 << list.size(); ++mask) {
+-      var subset = new HashSet<String>();
+-      for (int i = 0; i < list.size(); ++i) {
+-        if ((mask & (1 << i)) != 0) {
+-          subset.add(list.get(i));
+-        }
+-      }
+-      subsets.add(Set.copyOf(subset));
+-    }
+-    return subsets;
+-  }
+-
+   /**
+    * What an alternative path is chosen and ordered by. The path itself is not part of it: the same
+    * street path found by two searches may not be equal.
+@@ -230,5 +290,5 @@ class AlternativeTransferPathFinder<P, R> {
+   private record FoundPathKey(Set<String> closableFacilityIds, PathCriteria criteria) {}
+ 
+   /** An alternative path and the criteria the search of the profile found it with. */
+-  private record FoundPath<P>(AlternativePath<P> path, PathCriteria criteria) {}
++  private record FoundPath<P>(AlternativePath<P> path, PathCriteria criteria, int rank) {}
+ }
+diff --git a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/OpenTemplatePaths.java b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/OpenTemplatePaths.java
+index 793b04d8c2af65d51837272ce197dec32595fad4..7656a1e2b6dbb32a27c8072ace46cf6644d21bdf 100644
+--- a/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/OpenTemplatePaths.java
++++ b/transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/OpenTemplatePaths.java
+@@ -14,7 +14,7 @@ import org.opentripplanner.transit.transfer.regular.api.preferences.AbstractUser
+  * uses while the facilities are closed.
+  * <p>
+  * The profile decides the path, never the request. The alternative paths of a transfer are stored
+- * in the cost order of the profile, the best path first, see
++ * in preference order, the best path first and additional detours last, see
+  * {@link RegularTransferBuildRepository#setAlternativePaths}.
+  * The open path is the first of them that depends on no closed facility; the pair has no transfer
+  * if every path depends on one. A transfer without alternative paths, including every transfer
+diff --git a/transit/transfer/src/test/java/org/opentripplanner/transit/transfer/regular/internal/DefaultRegularTransferGeneratorAlternativesTest.java b/transit/transfer/src/test/java/org/opentripplanner/transit/transfer/regular/internal/DefaultRegularTransferGeneratorAlternativesTest.java
+index 2a1c7cd0673e72b4922d85d9b396e4e895454d96..b09b056c14fb75919120fb5ee7dbff3a2932fe1b 100644
+--- a/transit/transfer/src/test/java/org/opentripplanner/transit/transfer/regular/internal/DefaultRegularTransferGeneratorAlternativesTest.java
++++ b/transit/transfer/src/test/java/org/opentripplanner/transit/transfer/regular/internal/DefaultRegularTransferGeneratorAlternativesTest.java
+@@ -9,6 +9,7 @@ import java.io.ByteArrayInputStream;
+ import java.io.ByteArrayOutputStream;
+ import java.io.ObjectInputStream;
+ import java.io.ObjectOutputStream;
++import java.util.Collections;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+@@ -56,6 +57,169 @@ class DefaultRegularTransferGeneratorAlternativesTest {
+     assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(Set.of("e1"));
+   }
+ 
++  @Test
++  void eitherFacilityOnTheFirstDetourCanBeClosedAsWell() {
++    var best = provider.addNearby(A, B, 100, 60, Set.of("e4"));
++    var detour = provider.addNearby(A, B, 200, 90, Set.of("e5", "e1"));
++    var viaSix = provider.addNearby(A, B, 300, 120, Set.of("e6", "e1"));
++    var viaTwo = provider.addNearby(A, B, 400, 150, Set.of("e5", "e2"));
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(
++      Set.of("e4"),
++      Set.of("e4", "e5"),
++      Set.of("e4", "e1"),
++      Set.of("e4", "e1", "e2"),
++      Set.of("e4", "e1", "e5"),
++      Set.of("e4", "e5", "e6")
++    );
++    assertThat(subject.openPath("e4", "e5")).isEqualTo(viaSix);
++    assertThat(subject.openPath("e4", "e1")).isEqualTo(viaTwo);
++    assertThat(subject.openPath("e4", "e1", "e5")).isNull();
++    assertThat(subject.openPath("e4")).isEqualTo(detour);
++    assertThat(subject.openPath("e1", "e5")).isEqualTo(best);
++  }
++
++  @Test
++  void aPairNeededBothForADetourAndForAnotherBestPathIsSearchedOnce() {
++    provider.addNearby(A, B, 100, 60, Set.of("e1"));
++    provider.addNearby(A, B, 200, 60, Set.of("e2"));
++    var last = provider.addNearby(A, B, 300, 60);
++    provider.addNearby(A, C, 100, 60, Set.of("e1", "e2"));
++    var other = provider.addNearby(A, C, 200, 60);
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(
++      Set.of("e1"),
++      Set.of("e2"),
++      Set.of("e1", "e2")
++    );
++    assertThat(subject.openPath("e1", "e2")).isEqualTo(last);
++    assertThat(subject.paths(FIRST, C_INDEX)).contains(alternative(other));
++  }
++
++  @Test
++  void oppositeDetoursShareTheSamePairSearch() {
++    provider.addNearby(A, B, 100, 60, Set.of("e1"));
++    provider.addNearby(A, B, 200, 60, Set.of("e2"));
++    provider.addNearby(A, C, 100, 60, Set.of("e2"));
++    provider.addNearby(A, C, 200, 60, Set.of("e1"));
++    provider.addNearby(A, B, 300, 60);
++    provider.addNearby(A, C, 300, 60);
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(
++      Set.of("e1"),
++      Set.of("e2"),
++      Set.of("e1", "e2")
++    );
++    assertThat(subject.paths(FIRST, B_INDEX)).hasSize(3);
++    assertThat(subject.paths(FIRST, C_INDEX)).hasSize(3);
++  }
++
++  @Test
++  void theLimitAppliesToTheUnionOfTheBestAndDetourIds() {
++    int limit = AlternativeTransferPathFinder.MAX_IDS_FOR_ALL_SUBSETS;
++    provider.addNearby(A, B, 100, 60, Set.of("first"));
++    provider.addNearby(A, B, 200, 60, ids(limit - 1));
++    var last = provider.addNearby(A, B, 300, 60);
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).hasSize(limit);
++    assertThat(subject.paths(FIRST, B_INDEX)).hasSize(3);
++    assertThat(subject.openPath("first", "e" + (limit - 1))).isEqualTo(last);
++  }
++
++  @Test
++  void aNewDetourDoesNotReplaceAnOpenAlternativeWithHigherCost() {
++    provider.addNearby(A, B, 100, 60, Set.of("e1", "e2"));
++    provider.addNearby(A, B, 200, 60, Set.of("e2", "e3"));
++    provider.addNearby(A, B, 250, 60, Set.of("e1"));
++    var extra = provider.addNearby(A, B, 300, 90, Set.of("e2", "e5"));
++    var original = provider.addNearby(A, B, 500, 60, Set.of("e4"));
++
++    var subject = generate(true);
++
++    assertThat(subject.openPath("e1", "e3")).isEqualTo(original);
++    assertThat(subject.openPath("e1", "e3", "e4")).isEqualTo(extra);
++  }
++
++  @Test
++  void aDetourOverTheLimitIsStoredButNotExpanded() {
++    int limit = AlternativeTransferPathFinder.MAX_IDS_FOR_ALL_SUBSETS;
++    provider.addNearby(A, B, 100, 60, Set.of("first"));
++    var detour = provider.addNearby(A, B, 200, 60, ids(limit));
++    provider.addNearby(A, B, 300, 60);
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(Set.of("first"));
++    assertThat(subject.openPath("first")).isEqualTo(detour);
++    assertThat(subject.openPath("first", "e1")).isNull();
++  }
++
++  @Test
++  void allClosureSetsOfEightParallelFacilitiesKeepExactlyTheFirstOpenPath() {
++    int limit = AlternativeTransferPathFinder.MAX_IDS_FOR_ALL_SUBSETS;
++    var options = IntStream.rangeClosed(1, limit)
++      .mapToObj(i -> provider.addNearby(A, B, 100 * i, 60, Set.of("e" + i)))
++      .toList();
++
++    var subject = generate(true);
++
++    // One extra search per newly discovered facility, ending with no more paths.
++    assertThat(subject.avoidedIdsOfExtraSearches()).hasSize(limit);
++    for (int mask = 0; mask < 1 << limit; ++mask) {
++      int bits = mask;
++      var closed = IntStream.range(0, limit)
++        .filter(i -> (bits & (1 << i)) != 0)
++        .mapToObj(i -> "e" + (i + 1))
++        .collect(Collectors.toSet());
++      var expected = options
++        .stream()
++        .filter(path -> Collections.disjoint(path.closableFacilityIds(), closed))
++        .findFirst()
++        .orElse(null);
++      assertEquals(expected, subject.openPath(closed.toArray(String[]::new)), closed::toString);
++    }
++  }
++
++  @Test
++  void aFailedSearchPrunesLargerDetourClosuresButNeverAnOriginalSubset() {
++    provider.addNearby(A, B, 100, 60, Set.of("e1", "e2"));
++    provider.addNearby(A, B, 200, 60, Set.of("e2", "e3"));
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(
++      Set.of("e1"),
++      Set.of("e2"),
++      Set.of("e1", "e2"),
++      Set.of("e1", "e3")
++    );
++    assertThat(subject.openPath("e1", "e2", "e3")).isNull();
++  }
++
++  @Test
++  void discoveringTooManyIdsStillCompletesTheOriginalSubsets() {
++    provider.addNearby(A, B, 100, 60, Set.of("a", "b"));
++    provider.addNearby(A, B, 200, 60, ids(AlternativeTransferPathFinder.MAX_IDS_FOR_ALL_SUBSETS));
++    provider.addNearby(A, B, 300, 60);
++
++    var subject = generate(true);
++
++    assertThat(subject.avoidedIdsOfExtraSearches()).containsExactly(
++      Set.of("a"),
++      Set.of("b"),
++      Set.of("a", "b")
++    );
++    assertThat(subject.paths(FIRST, B_INDEX)).hasSize(2);
++  }
++
+   @Test
+   void aPathWithTwoClosableFacilityIdsGetsAnAlternativeForEachNonEmptySubset() {
+     var best = provider.addNearby(A, B, 100, 60, Set.of("e1", "e2"));
+@@ -354,6 +518,10 @@ class DefaultRegularTransferGeneratorAlternativesTest {
+       return paths.alternativePaths(profile, A_INDEX, toStop);
+     }
+ 
++    FakePath openPath(String... closed) {
++      return new OpenTemplatePaths<>(paths, Set.of(closed)).findPath(FIRST, A_INDEX, B_INDEX);
++    }
++
+     FakePath bestPath(WalkPreferences profile, int toStop) {
+       return paths.findPath(profile, A_INDEX, toStop);
+     }

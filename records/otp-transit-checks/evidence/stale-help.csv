@@ -1,0 +1,9 @@
+module,suite,tests,failures,errors,skipped
+application,org.opentripplanner.generate.doc.RouteRequestDocTest,1,0,1,0
+application,org.opentripplanner.generate.doc.RouterConfigurationDocTest,1,0,0,0
+application,org.opentripplanner.routing.api.request.WheelchairPreferencesTest,8,0,0,0
+application,org.opentripplanner.routing.api.request.preference.WheelchairPreferencesTest,3,0,0,0
+application,org.opentripplanner.standalone.config.routerequest.WheelchairConfigTest,10,0,0,0
+application,org.opentripplanner.transfer.streetadapter.DefaultTransferSearchTest,20,0,0,0
+street,org.opentripplanner.street.model.edge.StreetEdgeWheelchairCostTest,29,0,0,0
+transit/transfer,org.opentripplanner.transit.transfer.regular.api.preferences.WheelchairPreferencesTest,7,0,0,0

@@ -1,0 +1,46 @@
+{
+  "development_commit": "127720170ecc3486057053b4146a1c3be82bbdc0",
+  "development_tree": "91be9bb3d38139f6497eddfff994cd0d1ef34fb6",
+  "merged_changes": {
+    "8146": "f007d69c9c0b63e61a2a84546626fa80eb2cce9f",
+    "8258": "2fcc0b8eac9d015b9aefabd1be4af8e1e10373f8"
+  },
+  "release_2_10_0": "521cd5d8acaae628878f43bf5946f4942c118548",
+  "sources_sha256": {
+    "application/src/main/java/org/opentripplanner/apis/gtfs/GraphQLUtils.java": "ba3db55e4a7a1747c793e63191dc0320ac434206400d75bf51c08b7101fa420a",
+    "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": "8de23a604a5b9749e1905b0451128f50f7582c11ed7f8074b4a1df27ec997898",
+    "application/src/main/java/org/opentripplanner/osm/tagmapping/OsmTagMapper.java": "b47e201bc970229a353cc2235fcccabbff0d6390a67f1abdc8b0920b8efabfc7",
+    "application/src/main/java/org/opentripplanner/place/nearbystopfinder/NearbyStopFinderVisitor.java": "a3c477026c5d6a5bf130f0a6116674d944dd38477e48a84213a36f525e5dc8f9",
+    "application/src/main/java/org/opentripplanner/place/nearbystopfinder/StreetNearbyStopFinder.java": "24c940deb6ba984992c8926dfe399618815fc39183d0bfafcddb754a1ce0ca44",
+    "application/src/main/java/org/opentripplanner/routing/algorithm/raptoradapter/router/AccessEgressFetcher.java": "17fea2ee6abffb4fa2b84176167f3c6ba3253d60f090f1738c5d4aa9af9da4dd",
+    "application/src/main/java/org/opentripplanner/routing/algorithm/raptoradapter/router/TransitRouter.java": "d02f76d707d2fdc7758d4c65895fda4281bf7a6e3f25cb17c2d30d6afc2dcc4a",
+    "application/src/main/java/org/opentripplanner/routing/algorithm/raptoradapter/router/street/AccessEgressRouter.java": "cd33cc5ae9031d81c6e5a44776d475a0c8e2271a538e9357c8b7c8b72c36e539",
+    "application/src/main/java/org/opentripplanner/routing/api/request/preference/AccessEgressPreferences.java": "a8b60f4a8caec08665a52999451f7a34763e67075b4e432bf8563cadbad45c4b",
+    "application/src/main/java/org/opentripplanner/routing/api/request/preference/WheelchairPreferences.java": "c677373efbb751d8d5d8ce98c278d8b4a4bc32dcc7f4b56908f81524657bd4fb",
+    "application/src/main/java/org/opentripplanner/standalone/config/RouterConfig.java": "711c0aae5ee2209ab21ea7d2d669f3b43ecc07197b85e99657b30ee847559c7d",
+    "application/src/main/java/org/opentripplanner/standalone/config/routerequest/RouteRequestConfig.java": "bed79da6d4bacb75ec8ae13f8ee162da9b2c6aa20da222a739a60501f654b377",
+    "application/src/main/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfig.java": "a303edb9848aa2c98972402cf744031f2f61c6ad03fe8351231162bfe9231bad",
+    "application/src/main/java/org/opentripplanner/streetadapter/StreetSearchRequestMapper.java": "616de1c36ae97f9f2de338e202aaaac8c1e5e6e2e4516851bce24e428ab63af8",
+    "astar/src/main/java/org/opentripplanner/astar/AStar.java": "cb2806e47956185ad4b841b3950cc3a5f06aa1416e63d13ee9a7838d589690e7",
+    "astar/src/main/java/org/opentripplanner/astar/strategy/DurationSkipEdgeStrategy.java": "661aaec13203f159d62be067cf44e460709a20b4cd8c382da353706d6402e57e",
+    "street/src/main/java/org/opentripplanner/street/geometry/GeometryUtils.java": "452da36caf6bc483334728d75d22f7862de7024d922a3874f61722920b385481",
+    "street/src/main/java/org/opentripplanner/street/geometry/PolylineEncoder.java": "d824d16bf98bea28c7202e1489deb76f7e77fb94878a0dd7e34fe5eb9f088ea9",
+    "street/src/main/java/org/opentripplanner/street/geometry/SphericalDistanceLibrary.java": "7fa8a829ea42e01a76ac7b81b8caed4e0f3be019c86fac80efec7476e8c657fd",
+    "street/src/main/java/org/opentripplanner/street/linking/VertexLinker.java": "7e3420279782801a4fb8e8869381a4e4d011123ed994259a5d836f7e58617ced",
+    "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": "8ad062b221cd598123ef0ad279aa0d4181c13b68b068d97666f1c510f2b27846",
+    "street/src/main/java/org/opentripplanner/street/model/edge/StreetEdge.java": "1ba7855184cd783fcf4432c3fd7e37d84249059f9c613b9606f52d2332d1871c",
+    "street/src/main/java/org/opentripplanner/street/model/edge/StreetEdgeReluctanceCalculator.java": "9866bacce69e28e3b74e89affb1b9e60a6af61ff668095b4ff8e9c2c980ad72f",
+    "street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java": "1499cd45bfab6c801b43bfc0888772a60e8957ed54385eda4b7d9ac3f333670c",
+    "street/src/main/java/org/opentripplanner/street/search/state/State.java": "4271e51329f70052a17d15bee8c1153a8307cabe16324cb904122f39ffc657cf"
+  },
+  "station_kit_sha256": {
+    "field/evidence/original.json.gz": "9b3c8e9137ed704ba1cf5f6afc211050ca961538b7fc01bb9e5d1168ce3ae008",
+    "field/inputs/build-config.json": "c340f5a8ea97ba2741c33e8084e50d78f2660b553cd1064b195b60abddf80e38",
+    "field/inputs/roads.json": "a79669abe32098a72a71543badd9ed34e1331d29c4023390e623e7a04f0d861b",
+    "field/inputs/roads.osm.pbf": "f8f5bc7805f204b6d03a7e14cb081dac55204c3251ee4db74ddb30020664e39f",
+    "field/inputs/s5.zip": "6af6e01e9d0fa49e4227061713382accae944a981f8091ecac92117c4ca123ea",
+    "field/inputs/variables.json": "c0ed8a299f192dc49c607cd8c95b743ff0a12e8fa512e73079daded811f1716f",
+    "field/request.graphql": "364f94bb5ef34e358b51781056c519d3a6cb5d7ed53e1dc00a5f8b1478674ade",
+    "release/evidence/release.json.gz": "14ce6b445098041533b0723bd6dac21b5b678c29eb35830e45602c3c732faafd"
+  }
+}

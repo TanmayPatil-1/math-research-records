@@ -1,0 +1,37 @@
+{
+  "BostonDirections": {
+    "commit": "b15804227d27e67ff6a50f3710d04b531e27a94b",
+    "archive_bytes": 374448,
+    "archive_sha256": "aee1a7114d9d67c0b06c3b45667e4a6b2ede57d4dc8d6a592efd1a67aef6f12e",
+    "manifest_sha256": "a47bb7afaea0cdf12e1fa33e5cd0a54fbaa70eee9f81bf32cf3e42516d1b53d0",
+    "slug": "otp-boston-directions"
+  },
+  "LandingLevels": {
+    "commit": "23302956344a492f1f05a04c85185228cabe9a1c",
+    "archive_bytes": 4091293,
+    "archive_sha256": "e67b442731c50cebfaafb10974b9c9e3d4bf678bc28c6615096942d5d036b57e",
+    "manifest_sha256": "8fe9ceb363946019a5dfecb65f2baf9d0850f5c1d09d471e21fff39b0e54ca2b",
+    "slug": "otp-landing-levels"
+  },
+  "BerlinLifts": {
+    "commit": "ae170b6a3b3b0daaac7d70e5b73e4e609a6998ee",
+    "archive_bytes": 464838,
+    "archive_sha256": "b890a6be7cc6706032821ff1b89413d23d9b74b79b9fcc5415ae3316732698a9",
+    "manifest_sha256": "8fc11d1577cdf7923937d757ab7fe75c695129a744a925cea813bb8cafa7fb3b",
+    "slug": "otp-berlin-lifts"
+  },
+  "StairMode": {
+    "commit": "3b49ade0e1dbd1b87d9728a9e2043b3cbf2f6bd1",
+    "archive_bytes": 417633,
+    "archive_sha256": "cb883c6168de0aa09777a1e37f3335ce10c90893f94f42488c0506445e037297",
+    "manifest_sha256": "ddb2e79e328dffa29d98d297d5015cdb81d991dce1b27be080607da1a463fe95",
+    "slug": "otp-stair-mode"
+  },
+  "StationReview": {
+    "commit": "58c13df409ab6aa1a89878fafad429c6e1ab9464",
+    "archive_bytes": 130609,
+    "archive_sha256": "fe68bcd7f1d331d0c6d1df9b8d501c58372426129311d6e6428a54a7773e7af3",
+    "manifest_sha256": "86a43a88feee98f2f0ff60d07097b2159151683c9581a2f557d4265a7a850f78",
+    "slug": "station-pathway-review"
+  }
+}

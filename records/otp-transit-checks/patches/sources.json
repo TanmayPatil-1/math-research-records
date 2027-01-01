@@ -1,0 +1,69 @@
+{
+  "diffs": {
+    "accessibility-guide": "3eca87145da127a00d7bdb5d55beaab909cfe40c8c621195a9436c49a5e314f7",
+    "closures": "05442f8ebc83fb0c3de7674e4c3dc9248cf13caa729973d7c1108683d73fb1aa",
+    "integrated": "a2ff08233ab571bd0881164c24e91b1e043cc0305810d6bb7d8240a14e8458c3",
+    "landing": "755c3ad7aa1c5b7278364d73dfbc73c0036d11ecd6d80960098bdd2e350abd4b",
+    "mode": "f65f51791679ca543424af02ac35c1dcf9f3082926dd21a05f27cc41b968b2e7"
+  },
+  "paths": {
+    "application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java": {
+      "base": "8de23a604a5b9749e1905b0451128f50f7582c11ed7f8074b4a1df27ec997898",
+      "result": "b1971acc02e54042b7bf2b741d2d609a9bbb863e89e6b497dcb8d42bbdc84d49"
+    },
+    "application/src/main/java/org/opentripplanner/standalone/config/buildconfig/TransferProfilesConfigMapper.java": {
+      "base": "8d6db147a6cc4b63824769d837545efbfd996d5db285b630a615ce133a40169d",
+      "result": "83220e96c354e4adbd2ab35018fbd473f094f0e77eb4267148587ca7b0f41dd6"
+    },
+    "application/src/test/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraphTest.java": {
+      "base": "e62e35dfb23e427bd2286f05726a94e93694c469c2f2d38a4d3d721820bac592",
+      "result": "2ec16b941ac1e39342f9adc86a853b364603fbf3f3b1537d3aa8145fa2564b18"
+    },
+    "application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java": {
+      "base": null,
+      "result": "b691e018a5e3127718279fffe95be9ff7f1ff3d77bea02ca6e6e7abb2f0098ea"
+    },
+    "doc/templates/TransferConfiguration.md": {
+      "base": "dcbdb00343386d65401f72ff18872513d3db1a4e647380c9035ebf8bf7f3d466",
+      "result": "abaa1f87a196d83ac63d795b63fe92482f186c0edec03699387d5450b5c61558"
+    },
+    "doc/user/Accessibility.md": {
+      "base": "98cff2e939d3a315b24c4ed8178d329fad5cb2228928adf3c54921c020b7bd39",
+      "result": "8caacdca35f2417437baecb04e9664b1608e2bec58c53c3574e1f59528b207b6"
+    },
+    "doc/user/TransferConfiguration.md": {
+      "base": "b4956f17b4961238ab1e9d4d361b0f8ebc439e974c0293b1447f5976c1f20c1e",
+      "result": "f5288b63367aae37cef96ad52d083578edfe3e5a8da6bea25a5c983f1044d9bc"
+    },
+    "pom.xml": {
+      "base": "e8c9ed60b4d10f2d026d411911fe2fc12cbce64bc14c3ab6051ff3bd8220a012",
+      "result": "ed358a5bfb2ab02807b32b651c65a02a45cd6748b5c0b24e386d2a29203b7d58"
+    },
+    "street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java": {
+      "base": "8ad062b221cd598123ef0ad279aa0d4181c13b68b068d97666f1c510f2b27846",
+      "result": "e6c0fe726d7b51e22cd8bae3cfe4b6028ee356f1b2eeae94b03ba8bdbc894245"
+    },
+    "transit/transfer/src/main/java/org/opentripplanner/transit/transfer/package.md": {
+      "base": "5be657fdaf0f1041de9430d93aefade2f2770b3037305619931b915e73f76d23",
+      "result": "2ada55174bdc6372640340c8c582f00ccf520816eefa445e9276eaa3c14f74f4"
+    },
+    "transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/RegularTransferBuildRepository.java": {
+      "base": "dfb4676e3f456fdc29a8c7a5d2bc49cc42b7b3b0446057a9ef5e52cf0c360fb4",
+      "result": "cad25ffc4e1f69c139217314e5b665633b0d75c011d18946cf2cb126520e52c3"
+    },
+    "transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/AlternativeTransferPathFinder.java": {
+      "base": "d02cae6ca72384a30c2e924cf73b5b29970da72e406bc5ea1827aeb150688a2a",
+      "result": "a8a6e656661e3540ea1e8d9ae2131e01cb8237b8e3b0124cc5a17685dece720b"
+    },
+    "transit/transfer/src/main/java/org/opentripplanner/transit/transfer/regular/internal/OpenTemplatePaths.java": {
+      "base": "e83da2d4bcb7018593be5155b0904ab33d23ba2bdb49f80f772f8f41333fd5f6",
+      "result": "4d5194e09e76e29d8b43e2e01156924e8c462f299506522ec913fb5905ec142e"
+    },
+    "transit/transfer/src/test/java/org/opentripplanner/transit/transfer/regular/internal/DefaultRegularTransferGeneratorAlternativesTest.java": {
+      "base": "3d3ed0c443c57c823a5edbf4409a791c5e2d40604a0c1d05692e60f4a2e7f55a",
+      "result": "47540c4a7aa326784994c9bd1c3cbdc611c8877913addf05f5ebc803e27eb971"
+    }
+  },
+  "revision": "127720170ecc3486057053b4146a1c3be82bbdc0",
+  "tree": "91be9bb3d38139f6497eddfff994cd0d1ef34fb6"
+}

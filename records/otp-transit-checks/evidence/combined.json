@@ -1,0 +1,22 @@
+{
+  "combined-matrix/after/build.json": "286da2c69fc8dd78f44ac68b854e1eda2762a3992212fb353cdbb2e9a599d143",
+  "combined-matrix/after/crossing.tsv": "c700bfdeab5c878d895a47107e536d0970a1a2d1dd5aff88ab336fc5986d1b63",
+  "combined-matrix/after/matrix.csv": "afff3a15ae6989a574f4ae42a6018971ef373ba3e20a22e8d252ac3a4c024059",
+  "combined-matrix/after/templates.csv": "4e912263366bbe4ffc78ee4ea3d3648d2bc4adaecd78ad2ce2d6c6a5f04095ba",
+  "combined-matrix/before/build.json": "63ad0d503dbf61e6e67dbbc4ce4c5fc67b4adee9c7b2a5c7540ac658bb070aae",
+  "combined-matrix/before/crossing.tsv": "14236e7ac17e5d77335d9136b5af247223af3da398dc2455a489e80b6d4a0cd4",
+  "combined-matrix/before/matrix.csv": "62ad0e190527cc167bf72b080db74f4dafa41d013b53664ad7fb350ad6e0a3ce",
+  "combined-matrix/before/templates.csv": "795890309701e6649c4f3ab37c91f95288187418fa36bda267ad64a94571c663",
+  "combined-outages/after/build.json": "f12439f9b8b357af87e7995d8aee90141e339c92482eb120320a16cc28fa626d",
+  "combined-outages/after/outages.json.gz": "989e2b53b129716cb843751a5cab1e1b30692204c6109bea69b80e10b66375de",
+  "combined-outages/before/build.json": "9db6d83d98909d1558cf051b945362c75d526ab78949e63cf88071739e0b9bbb",
+  "combined-outages/before/outages.json.gz": "861638a78206d9a5e41082215e934ebb3ce3686f17a9704869151ea213f80dc4",
+  "combined-service/evidence/legs.csv": "b6d4d6efc5e7d01ed49f3861bf0092dbb02839cc541d51b37d57c07593ec44b4",
+  "combined-service/evidence/matrix.csv": "c8f6540dcd8791d7f2ebb19dcf1009fe5b4d95e3c3487b8214db65a4c9be7f9d",
+  "combined-service/evidence/responses.csv": "3a8c7fe379de36b46c25d3356a03f267da297f3c7e68cfae8e8a83a57b92fa7f",
+  "combined-service/evidence/scope.json": "57ae95937c6c98b064c4cd3ead59fea012fd055121211f340acef5eff34f036e",
+  "combined-service/service.gtfs.zip": "f209084cb52ad8ecf1ca3f1ce6821b113e3d681120e029e42db28e73980e68f5",
+  "combined-stairs/mode-trace.json.gz": "86ed6dd8ea1db961aac7b82598937b8adc6d79cb0f3d862a91248dc82288d41a",
+  "combined-stairs/mode.json.gz": "90049a7e8fea55b133bd8acec8ee9569a3888eb28c17489a0fbd9dc995042581",
+  "combined-stairs/replies.json": "0e3f8402db6ee77d5616eb1854502e8f9544b9a2a57322ad8b8fe734220c827c"
+}

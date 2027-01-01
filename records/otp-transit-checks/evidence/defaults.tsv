@@ -1,0 +1,8 @@
+input	stairsReluctance	inaccessibleStreetReluctance	stop.strict	stop.unknown	stop.inaccessible	trip.strict	trip.unknown	trip.inaccessible	elevator.strict	elevator.unknown	elevator.inaccessible	timeMs	weight	slope1	slope2
+default	100.0	25.0	true	-	-	true	-	-	false	20	3600	5000	25000.0	19.999999999999996	30.000000000000004
+costs.json	100.0	25.0	false	600	3600	false	600	3600	false	20	3600	5000	25000.0	19.999999999999996	30.000000000000004
+empty.json	100.0	25.0	true	-	-	true	-	-	false	20	3600	5000	25000.0	19.999999999999996	30.000000000000004
+manual.json	25.0	25.0	false	600	3600	false	600	3600	false	20	3600	5000	6250.0	19.999999999999996	30.000000000000004
+revised.json	100.0	25.0	false	600	3600	false	600	3600	false	20	3600	5000	25000.0	19.999999999999996	30.000000000000004
+specified.json	100.0	25.0	false	600	840	false	160	3600	false	23	3600	5000	25000.0	19.999999999999996	30.000000000000004
+strict.json	100.0	25.0	true	-	-	true	-	-	true	-	-	5000	25000.0	19.999999999999996	30.000000000000004

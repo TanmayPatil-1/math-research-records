@@ -1,0 +1,4 @@
+case,scenario,projected_mm,factor,street_ms,total_s,cost
+grid-+0-1,default,2011,5,2011000,2041,60632
+grid-+0-1,factor,2011,1,2011001,2042,12368
+grid-+0-2,wide,4023,5,4023000,4053,120992

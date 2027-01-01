@@ -1,0 +1,74 @@
+diff --git a/application/src/main/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfig.java b/application/src/main/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfig.java
+index 1b525d6c59cdad3e484428bc6bccc514c566903e..c8776f00dadd13981d98cbac0d236564b4dc230b 100644
+--- a/application/src/main/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfig.java
++++ b/application/src/main/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfig.java
+@@ -81,10 +81,10 @@ public class WheelchairConfig {
+           .summary("How much streets with high slope should be avoided.")
+           .description(
+             """
+-            What factor should be given to street edges, which are over the
+-            max slope. The penalty is not static but scales with how much you
+-            exceed the maximum slope. Set to negative to disable routing on
+-            too steep edges.
++            Each percentage point above `maxSlope` adds this factor times
++            the original cost. With a factor of 1, two percentage points above
++            the limit triple the cost. Use 0 to remove the extra cost. Negative
++            values are rejected. A cost penalty still permits steep edges.
+             """
+           )
+           .asDouble(dft.slopeExceededReluctance())
+diff --git a/application/src/test/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfigTest.java b/application/src/test/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfigTest.java
+index 4d8409505a9efa6040d5fbed18a2cc28b79b9eb5..3e6a18216fdd06437c521ca8a99e16d3011cf087 100644
+--- a/application/src/test/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfigTest.java
++++ b/application/src/test/java/org/opentripplanner/standalone/config/routerequest/WheelchairConfigTest.java
+@@ -13,9 +13,31 @@ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.Arguments;
+ import org.junit.jupiter.params.provider.MethodSource;
+ import org.opentripplanner.routing.api.request.preference.AccessibilityPreferences;
++import org.opentripplanner.routing.api.request.preference.WheelchairPreferences;
+ 
+ class WheelchairConfigTest {
+ 
++  @Test
++  void zeroSlopeExceededReluctanceIsAllowed() {
++    assertEquals(0.0, slopeExceededReluctance(0));
++  }
++
++  @Test
++  void negativeSlopeExceededReluctanceIsRejected() {
++    assertThrows(IllegalArgumentException.class, () -> slopeExceededReluctance(-1));
++  }
++
++  private static double slopeExceededReluctance(int value) {
++    var root = newNodeAdapterForTest(
++      """
++      { "wheelchairAccessibility": { "slopeExceededReluctance": %d } }
++      """.formatted(value)
++    );
++    var builder = WheelchairPreferences.of();
++    WheelchairConfig.mapWheelchairPreferences(root, builder, "wheelchairAccessibility");
++    return builder.build().slopeExceededReluctance();
++  }
++
+   static Stream<Arguments> mapAccessibilityPreferencesTestCases() {
+     return Stream.of(
+       Arguments.of(
+diff --git a/doc/user/RouteRequest.md b/doc/user/RouteRequest.md
+index b6db1f614e7c7c42f7c4a3cdc97ab92c98979271..58353a06aa72d18732004e64e080a2eb0b8e6646 100644
+--- a/doc/user/RouteRequest.md
++++ b/doc/user/RouteRequest.md
+@@ -1360,10 +1360,10 @@ safety factor of the street is applied in whole as a multiplier on the cost.
+ 
+ How much streets with high slope should be avoided.
+ 
+-What factor should be given to street edges, which are over the
+-max slope. The penalty is not static but scales with how much you
+-exceed the maximum slope. Set to negative to disable routing on
+-too steep edges.
++Each percentage point above `maxSlope` adds this factor times
++the original cost. With a factor of 1, two percentage points above
++the limit triple the cost. Use 0 to remove the extra cost. Negative
++values are rejected. A cost penalty still permits steep edges.
+ 
+ 
+ <h3 id="rd_wheelchairAccessibility_stairsReluctance">stairsReluctance</h3>
