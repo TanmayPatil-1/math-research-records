@@ -1,0 +1,30 @@
+{
+  "transitServiceStart": "2026-12-27",
+  "transitServiceEnd": "2027-01-02",
+  "islandPruning": {
+    "adaptivePruningFactor": 1
+  },
+  "boardingLocations": {
+    "refTags": [
+      "ref:IFOPT"
+    ],
+    "coordinateSource": "transit"
+  },
+  "elevatorRefTags": [
+    {
+      "tagGroup": [
+        "ref"
+      ]
+    }
+  ],
+  "transfers": {
+    "walk": {},
+    "wheelchair": {
+      "stop": {
+        "unknownCost": 600,
+        "inaccessibleCost": 3600
+      }
+    },
+    "elevatorAlternatives": true
+  }
+}

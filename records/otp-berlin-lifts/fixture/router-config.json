@@ -1,0 +1,10 @@
+{
+  "routingDefaults": {
+    "wheelchairAccessibility": {
+      "stop": {
+        "unknownCost": 600,
+        "inaccessibleCost": 3600
+      }
+    }
+  }
+}

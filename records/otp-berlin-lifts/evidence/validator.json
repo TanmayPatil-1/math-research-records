@@ -1,0 +1,245 @@
+{
+  "connection": {
+    "countryCode": "DE",
+    "counts": {
+      "Agencies": 2,
+      "Blocks": 0,
+      "Routes": 2,
+      "Shapes": 0,
+      "Stops": 7,
+      "Trips": 2
+    },
+    "dateForValidation": "2026-12-28",
+    "notices": [
+      {
+        "code": "big_gap_in_service",
+        "sampleNotices": [
+          {
+            "gapDurationDays": 99,
+            "gapEndDate": "2027-05-16",
+            "gapStartDate": "2027-02-05",
+            "serviceId": "724"
+          }
+        ],
+        "severity": "INFO",
+        "totalNotices": 1
+      },
+      {
+        "code": "missing_recommended_file",
+        "sampleNotices": [
+          {
+            "filename": "feed_info.txt"
+          },
+          {
+            "filename": "shapes.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      },
+      {
+        "code": "service_has_no_active_day_of_the_week",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 2,
+            "serviceId": "724"
+          },
+          {
+            "csvRowNumber": 3,
+            "serviceId": "1101"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      },
+      {
+        "code": "unexpected_enum_value",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 2,
+            "fieldName": "route_type",
+            "fieldValue": 100,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 3,
+            "fieldName": "route_type",
+            "fieldValue": 109,
+            "filename": "routes.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      }
+    ],
+    "system": [],
+    "validatorVersion": "9.0.1"
+  },
+  "platforms": {
+    "countryCode": "DE",
+    "counts": {
+      "Agencies": 3,
+      "Blocks": 0,
+      "Routes": 7,
+      "Shapes": 0,
+      "Stops": 38,
+      "Trips": 14
+    },
+    "dateForValidation": "2026-12-28",
+    "notices": [
+      {
+        "code": "big_gap_in_service",
+        "sampleNotices": [
+          {
+            "gapDurationDays": 37,
+            "gapEndDate": "2027-10-18",
+            "gapStartDate": "2027-09-10",
+            "serviceId": "84"
+          },
+          {
+            "gapDurationDays": 35,
+            "gapEndDate": "2027-10-16",
+            "gapStartDate": "2027-09-10",
+            "serviceId": "91"
+          },
+          {
+            "gapDurationDays": 156,
+            "gapEndDate": "2027-07-12",
+            "gapStartDate": "2027-02-05",
+            "serviceId": "662"
+          },
+          {
+            "gapDurationDays": 35,
+            "gapEndDate": "2027-10-15",
+            "gapStartDate": "2027-09-09",
+            "serviceId": "713"
+          },
+          {
+            "gapDurationDays": 99,
+            "gapEndDate": "2027-05-16",
+            "gapStartDate": "2027-02-05",
+            "serviceId": "724"
+          },
+          {
+            "gapDurationDays": 98,
+            "gapEndDate": "2027-05-15",
+            "gapStartDate": "2027-02-05",
+            "serviceId": "744"
+          },
+          {
+            "gapDurationDays": 37,
+            "gapEndDate": "2027-10-17",
+            "gapStartDate": "2027-09-09",
+            "serviceId": "790"
+          }
+        ],
+        "severity": "INFO",
+        "totalNotices": 7
+      },
+      {
+        "code": "missing_recommended_file",
+        "sampleNotices": [
+          {
+            "filename": "feed_info.txt"
+          },
+          {
+            "filename": "shapes.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 2
+      },
+      {
+        "code": "service_has_no_active_day_of_the_week",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 6,
+            "serviceId": "662"
+          },
+          {
+            "csvRowNumber": 8,
+            "serviceId": "724"
+          },
+          {
+            "csvRowNumber": 9,
+            "serviceId": "744"
+          },
+          {
+            "csvRowNumber": 11,
+            "serviceId": "1101"
+          },
+          {
+            "csvRowNumber": 12,
+            "serviceId": "1439"
+          },
+          {
+            "csvRowNumber": 13,
+            "serviceId": "3457"
+          },
+          {
+            "csvRowNumber": 14,
+            "serviceId": "3463"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 7
+      },
+      {
+        "code": "unexpected_enum_value",
+        "sampleNotices": [
+          {
+            "csvRowNumber": 2,
+            "fieldName": "route_type",
+            "fieldValue": 100,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 3,
+            "fieldName": "route_type",
+            "fieldValue": 100,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 4,
+            "fieldName": "route_type",
+            "fieldValue": 100,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 5,
+            "fieldName": "route_type",
+            "fieldValue": 100,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 6,
+            "fieldName": "route_type",
+            "fieldValue": 100,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 7,
+            "fieldName": "route_type",
+            "fieldValue": 109,
+            "filename": "routes.txt"
+          },
+          {
+            "csvRowNumber": 8,
+            "fieldName": "route_type",
+            "fieldValue": 109,
+            "filename": "routes.txt"
+          }
+        ],
+        "severity": "WARNING",
+        "totalNotices": 7
+      }
+    ],
+    "system": [],
+    "validatorVersion": "9.0.1"
+  },
+  "sha256": {
+    "connection.gtfs.zip": "1000cf67fb546272bd7439a0cd2eae7cdd10f46597fdd9b0a70e045d48b4e456",
+    "gtfs-validator-9.0.1-cli.jar": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+    "platforms.gtfs.zip": "ce704842265770250e8517070be2d70f7f4d1eeb0ae1ae65377e95660ab5da81"
+  }
+}

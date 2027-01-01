@@ -1,0 +1,31 @@
+query LiftDirections(
+  $origin: PlanLabeledLocationInput!
+  $destination: PlanLabeledLocationInput!
+  $departure: OffsetDateTime!
+  $wheelchair: Boolean!
+) {
+  planConnection(
+    origin: $origin
+    destination: $destination
+    dateTime: {earliestDeparture: $departure}
+    first: 3
+    searchWindow: "PT20M"
+    preferences: {accessibility: {wheelchair: {enabled: $wheelchair}}}
+  ) {
+    pageInfo { searchWindowUsed }
+    routingErrors { code }
+    edges { node {
+      legs {
+        mode
+        start { scheduledTime }
+        end { scheduledTime }
+        duration
+        trip { gtfsId }
+        serviceDate
+        from { stop { gtfsId } }
+        to { stop { gtfsId } }
+        steps { lat lon feature { __typename } }
+      }
+    }}
+  }
+}

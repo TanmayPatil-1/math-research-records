@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "passed": 497,
+    "skipped": 0,
+    "suites": 49,
+    "tests": 497
+  },
+  "patch": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "passed": 506,
+    "skipped": 0,
+    "suites": 49,
+    "tests": 506
+  },
+  "reactor": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "passed": 10348,
+    "skipped": 20,
+    "suites": 1456,
+    "tests": 10368
+  },
+  "test-only": {
+    "errors": 0,
+    "failed_cases": [
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.aFailedSearchPrunesLargerDetourClosuresButNeverAnOriginalSubset",
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.aNewDetourDoesNotReplaceAnOpenAlternativeWithHigherCost",
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.aPairNeededBothForADetourAndForAnotherBestPathIsSearchedOnce",
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.allClosureSetsOfEightParallelFacilitiesKeepExactlyTheFirstOpenPath",
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.eitherFacilityOnTheFirstDetourCanBeClosedAsWell",
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.oppositeDetoursShareTheSamePairSearch",
+      "org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest.theLimitAppliesToTheUnionOfTheBestAndDetourIds"
+    ],
+    "failures": 7,
+    "passed": 22,
+    "skipped": 0,
+    "suites": 1,
+    "tests": 29
+  }
+}

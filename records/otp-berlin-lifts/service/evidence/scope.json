@@ -1,0 +1,58 @@
+{
+  "direction_id": {
+    "0": 2893,
+    "1": 2854
+  },
+  "member_boarding_stops": {
+    "Bellevue": 2,
+    "Hauptbahnhof": 23,
+    "Potsdamer Platz": 14
+  },
+  "member_wheelchair_boarding": {
+    "0": 39
+  },
+  "pickup_and_drop_off_type_zero": 151494,
+  "route_type_trip_counts": {
+    "100": 661,
+    "109": 1661,
+    "400": 913,
+    "700": 1434,
+    "900": 1078
+  },
+  "rows": {
+    "agency": 4,
+    "calendar": 573,
+    "calendar_dates": 34267,
+    "levels": 102,
+    "routes": 46,
+    "shapes": 276817,
+    "stop_times": 151494,
+    "stops": 2103,
+    "transfers": 1763,
+    "trips": 5747
+  },
+  "service_date": "20261228",
+  "trip_counts_by_station_pair": {
+    "Bellevue to Hauptbahnhof": 360,
+    "Bellevue to Potsdamer Platz": 0,
+    "Hauptbahnhof to Bellevue": 360,
+    "Hauptbahnhof to Potsdamer Platz": 324,
+    "Potsdamer Platz to Bellevue": 0,
+    "Potsdamer Platz to Hauptbahnhof": 323
+  },
+  "trips_calling_0800_to_1100": 901,
+  "unparented_members": [
+    "de:11000:900003201::4",
+    "de:11000:900003201::5",
+    "de:11000:900003201::8",
+    "de:11000:900003201::9",
+    "de:11000:900100020::1",
+    "de:11000:900100020::3",
+    "de:11000:900100020::4",
+    "de:11000:900100020::5"
+  ],
+  "wheelchair_accessible": {
+    "0": 618,
+    "1": 5129
+  }
+}

@@ -1,0 +1,2 @@
+module,suite,tests,failures,errors,skipped
+transit/transfer,org.opentripplanner.transit.transfer.regular.internal.DefaultRegularTransferGeneratorAlternativesTest,29,7,0,0

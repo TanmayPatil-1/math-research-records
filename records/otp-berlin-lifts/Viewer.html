@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When the backup lift is closed · Berlin Hauptbahnhof</title>
+<style>
+:root{--ink:#132942;--muted:#495f74;--teal:#006553;--line:#c7d3dd;--navy:#102a43;--sky:#eaf1f7;--coral:#af331a;--cream:#f6f5ef;--lime:#ccf46e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.48 system-ui,-apple-system,sans-serif}
+main{width:min(1160px,94%);margin:auto;padding:20px 0 40px}
+header,.spread,.pair,.legend,.inputs,.buttons,.profile,.lookup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding:0 0 12px;border-bottom:1px solid #9babb5;margin:0 0 22px}
+.kicker,header,.stamp{font:700 .75rem/1.48 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+.mark{vertical-align:middle;background:#112a42;color:var(--lime);font:bold 20px/1 monospace;border-radius:5px;padding:4px 7px;margin-right:4px;display:inline-block}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(2.08rem,4.6vw,3.9rem);line-height:1.01;font-weight:730;letter-spacing:-.054em}
+h2{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.16;letter-spacing:-.02em}
+h3{font-size:1.1rem}
+p{max-width:80ch}
+.lead{font-size:1.08rem;color:var(--muted)}
+small,.small,.note,footer{font-size:.88rem;color:var(--muted)}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:42px;border:1px solid #8496a5;border-radius:8px;background:white;padding:8px 12px;cursor:pointer}
+button{font-weight:620}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ab4a07;outline-offset:3px}
+button:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.profile{padding:4px;background:#e0e7eb;gap:4px;border-radius:10px}
+.profile button{border:0;background:transparent;min-height:38px;padding:6px 12px}
+.profile button[aria-pressed=true]{background:var(--navy);color:white}
+.inputs{margin:18px 0 14px;justify-content:space-between}
+.buttons{gap:6px}
+.buttons button{font-size:.9rem}
+.buttons button[aria-pressed=true]{background:#dbeee5;color:#005142;border-color:#12816c}
+.frame{border:1px solid var(--line);border-radius:15px;background:white;padding:clamp(13px,2.1vw,23px);min-width:0}
+#liftlist{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+#liftlist button{text-align:left;padding:9px 12px;font-weight:710;background:#f4f7f8;border:1px solid #afc0cb;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#liftlist small{display:block;font-weight:520;font-size:.78rem;white-space:nowrap;color:var(--muted)}
+#liftlist button[aria-pressed=true]{background:#ffe7de;color:#942409;border:1px solid #c64c30}
+#liftlist button[aria-pressed=true] small{color:#962409}
+.label{margin-bottom:9px}
+.top,.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.top{align-items:stretch}
+.stats{font-size:.91rem;color:var(--muted)}
+.stat,.result{border-radius:11px;padding:13px 16px;overflow-wrap:anywhere}
+.stat{margin-top:11px;background:#f1f4f6}
+.result{background:#e4f3eb;color:#005342;margin-top:12px}
+.blocked{background:#fce9e2;color:#882208}
+.no{background:#edf1f3;color:var(--muted)}
+.big{font-size:clamp(1.28rem,2.2vw,1.76rem);letter-spacing:-.02em;line-height:1.2;margin-top:5px;font-weight:710;font-variant-numeric:tabular-nums}
+.desc{font-size:.92rem;margin-top:4px}
+.train{display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;line-height:1.47}
+.train b{flex:none;display:inline-block;background:#105d49;color:white;padding:3px 7px;border-radius:5px}
+#context{margin:10px 0 0;font-size:.87rem;color:var(--muted)}
+.map{background:#132d44;color:white;border:none;display:flex;flex-direction:column;justify-content:space-between}
+.map .small{color:#d4dfe9}
+#plan{width:100%;max-height:386px;margin:3px auto;display:block}
+.map .stamp{color:#b6cfdf}
+.map .legend{font-size:.84rem;gap:8px 18px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;display:inline-block;border-radius:4px;line-height:15px;text-align:center;font-size:.9rem;font-weight:bold}
+.kept{background:#e0e9f0;color:#344d64}
+.recovered{background:#006653;color:white}
+.absent{background:#f1f0e9;color:#655e51}
+#comparison{border-top:1px solid #aab8c0;padding-top:20px;margin-top:24px}
+#board{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;max-width:525px;margin:12px auto 18px;font-variant-numeric:tabular-nums}
+#board>*{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(.71rem,1.1vw,.85rem);min-height:0;min-width:0;padding:0;margin:0;line-height:1;border:none;border-radius:4px;font-weight:650}
+#board button:hover,#board button[aria-pressed=true]{outline:2px solid #d1550e;outline-offset:1px;z-index:1}
+#board button:focus-visible{outline:3px solid #aa3505;outline-offset:2px;z-index:2}
+#board .row{font-weight:670;color:#40586d}
+#matrix .legend{gap:9px 15px;justify-content:center;font-size:.9rem}
+#focusLine{margin-top:16px;font-size:1.08rem;font-weight:680}
+.lookup{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lookup label{display:flex;gap:9px;align-items:center;font-size:.94rem;font-weight:600}
+#pairResult{margin-bottom:15px}
+#tally{margin-top:14px;color:var(--muted);font-size:.95rem;line-height:1.55}
+#matrixStats{background:#122b43;color:white;padding:13px 17px;border-radius:10px;margin:18px 0 13px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+#matrixStats small{display:block;color:#ebeff1;font-size:.82rem;line-height:1.3}
+#matrixStats strong{font-size:1.65rem;font-variant-numeric:tabular-nums}
+#resCount{color:var(--lime)}
+aside{font-size:.94rem;color:#42586b}
+.foot3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;padding:12px 0 18px}
+.foot3 strong{display:block;font-size:1.55rem;color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:#174d81}
+footer{border-top:1px solid #aab8c0;padding-top:15px}
+footer p{max-width:none;overflow-wrap:anywhere}
+@media(max-width:890px){.top,.bottom{grid-template-columns:1fr}#liftlist{grid-template-columns:repeat(4,1fr)}.lead{font-size:1rem}#plan{max-height:450px}.foot3{gap:14px}.inputs{justify-content:flex-start}}
+@media(max-width:550px){.foot3{grid-template-columns:1fr}.buttons button{padding:6px 9px}.inputs{gap:8px}.buttons{gap:5px}.profile{width:100%}.profile button{flex:auto}#liftlist button{padding:8px}#board{gap:2px}#board>*{font-size:.68rem}#liftlist{gap:5px}header{font-size:.64rem;margin-bottom:16px}.train{font-size:.94rem}#matrixStats{padding:10px 12px;gap:6px}#matrixStats small{font-size:.77rem}.lookup label{font-size:.86rem;gap:5px}}
+@media(max-width:350px){.profile button{padding:4px 7px}.buttons button{font-size:.82rem}#liftlist button{padding:6px 4px}.legend{font-size:.79rem}#matrixStats small{font-size:.69rem}#board{gap:1px}#board>*{font-size:.6rem}}
+</style>
+<main>
+<header><span><span class="mark" aria-hidden="true">↗</span> Macedon / Transit research</span><span>Berlin Hauptbahnhof · Simulated closures</span></header>
+<h1>What if the backup lift is closed?</h1>
+<p class="lead">The usual transfer uses PA4. Its backup uses PA5. With both out, a third route via PA6 can still reach platform 16. Try the closures below to see which routes the planner keeps.</p>
+<div class="inputs">
+<div class="profile" role="group" aria-label="OTP profile"><button data-p="wheelchair">Wheelchair</button><button data-p="walk">Walking</button></div>
+<div class="buttons" role="group" aria-label="Preset closures"><button data-mask="0">All open</button><button data-mask="8">Close PA4</button><button data-mask="24">Close PA4 + PA5</button><button data-mask="56">Close PA4–6</button></div>
+</div>
+<div class="frame">
+<div class="spread label"><span class="kicker">Lift status · select to toggle</span><span class="small" id="status"></span></div>
+<div id="liftlist" role="group" aria-label="Lifts reported out of service"></div>
+</div>
+<div class="top">
+<article class="frame">
+<h2>Platform 6 → Platform 16</h2>
+<div class="stats" id="routeTitle"></div>
+<div id="results" role="status">
+<div class="stat" id="oldCard"><span class="kicker">Original planner</span><div id="oldTime" class="big"></div><div id="oldPath" class="desc"></div></div>
+<div class="result" id="newCard"><span class="kicker">Proposed patch</span><div id="newTime" class="big"></div><div id="newPath" class="desc"></div></div>
+<div class="train"><b id="badge">S9</b><div id="journey"></div></div>
+<p id="context"></p>
+</div>
+</article>
+<div class="frame map">
+<div class="spread"><span class="stamp">Station detail · Plan view</span><span class="small">N ↑</span></div>
+<svg id="plan" viewBox="0 0 610 535" role="img" aria-labelledby="maptitle">
+<title id="maptitle">Transfer from platform 6 to platform 16</title>
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#8cacc2" opacity=".12" fill="none"/></pattern></defs>
+<rect width="610" height="535" fill="url(#grid)" rx="12"/>
+<g id="rails"></g><g id="line"></g><g id="markers"></g>
+<path d="M17 481v9h96v-9" fill="none" stroke="#e0ecf3" stroke-width="2.5"/>
+<text x="17" y="517" font-size="21" fill="#e0ecf3">≈ 20 m</text>
+</svg>
+<div class="legend"><span><i class="sw" style="background:#ccf46e"></i>Proposed route</span><span><i class="sw" style="background:#ff9b81;color:#4e180b">×</i>Closed</span><span><i class="sw" style="background:#e6eff6"></i>Open</span></div>
+<div class="small">Circles 1–6 mark PA1–6. Different levels overlap. Straight segments join the recorded edge endpoints. © OpenStreetMap contributors.</div>
+</div>
+</div>
+<div id="comparison">
+<h2>Explore all 182 platform pairs</h2>
+<p>The same lift settings apply to this grid. Pick a cell or use the two platform menus. Rows start a journey and columns end it.</p>
+</div>
+<div class="bottom">
+<section class="frame" id="matrix">
+<div class="spread"><span class="kicker">From ↓</span><span class="kicker">To →</span></div>
+<div id="board" role="group" aria-label="Ordered platform pairs. Use arrow keys to move, then Enter to select."></div>
+<div class="legend"><span><i class="sw recovered">+</i>Recovered</span><span><i class="sw kept">=</i>Kept</span><span><i class="sw absent">–</i>No route</span></div>
+</section>
+<section class="frame">
+<div class="lookup">
+<label>From<select id="from"></select></label><label>To<select id="to"></select></label>
+<button id="reverse">Swap</button>
+</div>
+<div id="pairResult" aria-live="polite"><div id="focusLine"></div><div id="detail" class="desc"></div><div id="routeFacts" class="desc"></div></div>
+<div id="matrixStats"><div><strong id="resCount"></strong><small>Recovered</small></div><div><strong id="keptCount"></strong><small>Kept</small></div><div><strong id="noneCount"></strong><small>No route</small></div></div>
+<p id="tally"></p>
+<aside>The map always shows 6 → 16. This grid tests street transfers independent of train times. A path can exist here even when no itinerary satisfies a timetable or boarding restriction.</aside>
+</section>
+</div>
+<h2>Across both profiles and every lift setting</h2>
+<div class="foot3">
+<aside><strong>93,184 comparisons</strong>14 platforms, 13 other destinations, 256 lift combinations and two profiles. Each result was checked against a fresh street search in the same model.</aside>
+<aside><strong>6,176 recovered</strong>2,464 wheelchair and 3,712 walking cases. The same platform pair appears under many closure combinations. These are test cases, not passenger counts.</aside>
+<aside><strong>189 → 369 searches</strong>The station graph needed 180 more searches to prepare the extra options. Every original connection remained available in this test.</aside>
+</div>
+<footer>
+<p><strong>Research only.</strong> This is a clipped station model, with simulated SIRI-FM reports and an optional OTP setting enabled. It allows stops with unknown accessibility at a cost. The default wheelchair policy can rule out the journey even with all lifts open. These are modeled paths, with no evidence of a real outage or on-site access.</p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. Powered by VBB: <a href="https://www.vbb.de/">www.vbb.de</a>, Verkehrsverbund Berlin-Brandenburg, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map and timetable data were filtered and combined with model outputs.</p>
+<p>Tanmay Patil directed the work. OpenAI Codex generated the patch and checks. <a href="https://github.com/TanmayPatil-1/math-research-records/tree/main/records/otp-berlin-lifts">Evidence, source and limitations</a></p>
+</footer>
+<noscript>This viewer needs JavaScript. Its data are embedded and stay on your device.</noscript>
+</main>
+<script type="application/json" id="data">{"cases":{"walk/1/11":[1,[[0,376,75100,0,3]]],"walk/1/12":[2,[[4,356,74800,0,1],[0,378,75300,0,3]]],"walk/1/13":[3,[[66,365,77600,0,0],[2,371,77800,0,1],[0,392,77900,0,3]]],"walk/1/14":[3,[[66,359,76300,0,0],[2,364,76500,0,1],[16,377,78400,0,1],[0,392,78200,0,3]]],"walk/1/15":[2,[[1,343,72100,0,1],[0,395,76800,0,4]]],"walk/1/16":[2,[[1,348,73000,0,1],[8,366,76200,0,1],[0,397,77100,0,4]]],"walk/1/2":[1,[[0,35,8000,0,0]]],"walk/1/3":[1,[[0,266,55100,0,2]]],"walk/1/4":[1,[[0,267,55400,0,2]]],"walk/1/5":[1,[[0,267,55900,0,2]]],"walk/1/6":[1,[[0,268,56000,0,2]]],"walk/1/7":[1,[[0,331,68100,0,2]]],"walk/1/8":[1,[[0,328,67600,0,2]]],"walk/11/1":[2,[[68,361,76800,0,0],[0,384,76600,0,3]]],"walk/11/12":[1,[[0,24,5200,0,0]]],"walk/11/13":[1,[[0,197,40000,0,2]]],"walk/11/14":[1,[[0,198,40300,0,2]]],"walk/11/15":[1,[[0,214,43200,0,2]]],"walk/11/16":[1,[[0,216,43500,0,2]]],"walk/11/2":[1,[[0,379,75700,0,3]]],"walk/11/3":[2,[[4,251,53600,0,0],[2,293,60600,0,1],[1,317,65700,0,1],[0,351,68200,0,4]]],"walk/11/4":[2,[[4,250,53300,0,0],[2,291,60200,0,1],[1,316,65500,0,1],[0,353,68400,0,4]]],"walk/11/5":[2,[[32,235,49800,0,0],[16,289,60100,0,1],[8,312,65000,0,1],[0,341,66700,0,4]]],"walk/11/6":[2,[[32,233,49300,0,0],[16,286,59600,0,1],[8,310,64600,0,1],[0,342,66800,0,4]]],"walk/11/7":[2,[[32,351,73500,0,1],[0,409,80500,0,4]]],"walk/11/8":[2,[[32,346,72500,0,1],[0,404,79400,0,4]]],"walk/12/1":[3,[[68,351,74800,0,0],[4,361,75800,0,1],[0,386,76800,0,3]]],"walk/12/11":[1,[[0,24,5200,0,0]]],"walk/12/13":[1,[[0,199,40200,0,2]]],"walk/12/14":[1,[[0,200,40400,0,2]]],"walk/12/15":[1,[[0,214,43400,0,2]]],"walk/12/16":[1,[[0,215,43700,0,2]]],"walk/12/2":[3,[[68,350,74600,0,0],[4,357,74900,0,1],[0,381,75900,0,3]]],"walk/12/3":[2,[[4,241,51600,0,0],[2,293,60800,0,1],[1,317,65800,0,1],[32,326,67800,0,1],[0,353,68400,0,4]]],"walk/12/4":[2,[[4,240,51300,0,0],[2,291,60300,0,1],[1,316,65600,0,1],[32,327,68000,0,1],[0,354,68600,0,4]]],"walk/12/5":[2,[[32,226,48000,0,0],[16,291,60300,0,1],[8,314,65200,0,1],[0,343,66900,0,4]]],"walk/12/6":[2,[[32,224,47500,0,0],[16,288,59700,0,1],[8,312,64800,0,1],[0,344,67000,0,4]]],"walk/12/7":[2,[[32,342,71800,0,1],[0,411,80600,0,4]]],"walk/12/8":[2,[[32,337,70700,0,1],[0,406,79600,0,4]]],"walk/13/1":[3,[[66,365,77600,0,0],[2,370,77700,0,1],[16,380,78900,0,1],[0,399,79300,0,3]]],"walk/13/11":[1,[[0,197,39900,0,2]]],"walk/13/12":[1,[[0,198,40000,0,2]]],"walk/13/14":[1,[[0,21,4400,0,0]]],"walk/13/15":[1,[[0,192,39200,0,2]]],"walk/13/16":[1,[[0,194,39500,0,2]]],"walk/13/2":[2,[[2,368,77300,0,1],[0,394,78400,0,3]]],"walk/13/3":[2,[[2,228,48200,0,0],[1,295,61600,0,1],[4,305,63800,0,1],[0,366,70900,0,4]]],"walk/13/4":[2,[[2,225,47700,0,0],[1,294,61400,0,1],[4,304,63600,0,1],[0,367,71100,0,4]]],"walk/13/5":[2,[[16,214,44800,0,0],[8,294,61200,0,1],[32,305,63800,0,1],[0,356,69400,0,4]]],"walk/13/6":[2,[[16,211,44200,0,0],[8,293,60900,0,1],[32,303,63300,0,1],[0,357,69500,0,4]]],"walk/13/7":[2,[[16,361,74600,0,1],[0,429,82800,0,4]]],"walk/13/8":[2,[[16,358,74000,0,1],[0,419,82100,0,4]]],"walk/14/1":[3,[[66,359,76300,0,0],[2,364,76400,0,1],[16,377,78300,0,1],[0,400,79500,0,3]]],"walk/14/11":[1,[[0,197,40100,0,2]]],"walk/14/12":[1,[[0,199,40300,0,2]]],"walk/14/13":[1,[[0,21,4400,0,0]]],"walk/14/15":[1,[[0,194,39400,0,2]]],"walk/14/16":[1,[[0,195,39700,0,2]]],"walk/14/2":[2,[[2,362,76000,0,1],[16,375,77900,0,1],[0,395,78600,0,3]]],"walk/14/3":[2,[[2,221,46900,0,0],[1,296,61900,0,1],[4,306,64000,0,1],[0,367,71100,0,4]]],"walk/14/4":[2,[[2,219,46400,0,0],[1,295,61700,0,1],[4,305,63800,0,1],[0,368,71400,0,4]]],"walk/14/5":[2,[[16,210,44100,0,0],[8,295,61500,0,1],[32,306,64000,0,1],[0,357,69600,0,4]]],"walk/14/6":[2,[[16,208,43600,0,0],[8,294,61100,0,1],[32,304,63500,0,1],[0,358,69700,0,4]]],"walk/14/7":[2,[[16,357,73900,0,1],[0,430,83000,0,4]]],"walk/14/8":[2,[[16,355,73300,0,1],[0,420,82300,0,4]]],"walk/15/1":[2,[[1,343,72000,0,1],[0,399,77600,0,4]]],"walk/15/11":[1,[[0,215,43400,0,2]]],"walk/15/12":[1,[[0,215,43500,0,2]]],"walk/15/13":[1,[[0,193,39300,0,2]]],"walk/15/14":[1,[[0,194,39500,0,2]]],"walk/15/16":[1,[[0,27,5800,0,0]]],"walk/15/2":[2,[[1,341,71600,0,1],[0,397,77200,0,4]]],"walk/15/3":[2,[[1,223,47500,0,0],[2,283,58700,0,1],[4,317,66300,0,1],[0,382,73400,0,4]]],"walk/15/4":[2,[[1,222,47300,0,0],[2,280,58200,0,1],[4,316,66100,0,1],[0,381,73200,0,4]]],"walk/15/5":[2,[[8,226,47600,0,0],[16,293,60800,0,1],[32,326,68000,0,1],[0,364,69100,0,4]]],"walk/15/6":[2,[[8,224,47200,0,0],[16,291,60300,0,1],[32,324,67500,0,1],[0,358,67900,0,4]]],"walk/15/7":[2,[[8,352,72900,0,1],[0,407,78700,0,4]]],"walk/15/8":[2,[[8,350,72300,0,1],[0,405,78100,0,4]]],"walk/16/1":[2,[[1,347,72900,0,1],[8,365,76100,0,1],[0,401,77900,0,4]]],"walk/16/11":[1,[[0,216,43700,0,2]]],"walk/16/12":[1,[[0,216,43800,0,2]]],"walk/16/13":[1,[[0,194,39600,0,2]]],"walk/16/14":[1,[[0,196,39800,0,2]]],"walk/16/15":[1,[[0,27,5800,0,0]]],"walk/16/2":[2,[[1,346,72500,0,1],[8,363,75700,0,1],[0,399,77500,0,4]]],"walk/16/3":[2,[[1,228,48400,0,0],[2,284,59000,0,1],[4,319,66600,0,1],[8,348,71900,0,1],[0,384,73700,0,4]]],"walk/16/4":[2,[[1,227,48200,0,0],[2,282,58500,0,1],[4,318,66400,0,1],[8,347,71700,0,1],[0,383,73500,0,4]]],"walk/16/5":[2,[[8,220,46400,0,0],[16,295,61300,0,1],[32,328,68500,0,1],[0,365,69400,0,4]]],"walk/16/6":[2,[[8,218,46100,0,0],[16,293,60800,0,1],[32,326,68000,0,1],[0,360,68200,0,4]]],"walk/16/7":[2,[[8,346,71700,0,1],[0,409,79000,0,4]]],"walk/16/8":[2,[[8,343,71200,0,1],[0,407,78400,0,4]]],"walk/2/1":[1,[[0,35,8000,0,0]]],"walk/2/11":[1,[[0,378,75500,0,3]]],"walk/2/12":[3,[[68,350,74600,0,0],[4,358,75200,0,1],[0,380,75700,0,3]]],"walk/2/13":[3,[[66,364,77400,0,0],[2,369,77400,0,1],[16,379,78700,0,1],[0,394,78300,0,3]]],"walk/2/14":[3,[[66,358,76100,0,0],[2,363,76100,0,1],[16,376,78000,0,1],[0,395,78600,0,3]]],"walk/2/15":[2,[[1,342,71800,0,1],[0,394,76400,0,4]]],"walk/2/16":[2,[[1,346,72600,0,1],[8,364,75800,0,1],[0,395,76700,0,4]]],"walk/2/3":[1,[[0,268,55500,0,2]]],"walk/2/4":[1,[[0,269,55800,0,2]]],"walk/2/5":[1,[[0,269,56300,0,2]]],"walk/2/6":[1,[[0,270,56400,0,2]]],"walk/2/7":[1,[[0,329,67700,0,2]]],"walk/2/8":[1,[[0,327,67200,0,2]]],"walk/3/1":[1,[[0,274,56600,0,2]]],"walk/3/11":[2,[[4,251,53600,0,0],[2,293,60500,0,1],[1,316,65500,0,1],[0,350,67900,0,4]]],"walk/3/12":[2,[[4,241,51600,0,0],[2,292,60700,0,1],[1,316,65700,0,1],[32,328,68300,0,1],[0,352,68100,0,4]]],"walk/3/13":[2,[[2,228,48200,0,0],[1,294,61400,0,1],[4,305,64000,0,1],[0,365,70700,0,4]]],"walk/3/14":[2,[[2,221,46900,0,0],[1,295,61700,0,1],[4,307,64200,0,1],[16,344,71500,0,1],[0,366,71000,0,4]]],"walk/3/15":[2,[[1,223,47500,0,0],[2,281,58400,0,1],[4,316,66000,0,1],[0,377,72500,0,4]]],"walk/3/16":[2,[[1,228,48400,0,0],[2,283,58700,0,1],[4,318,66300,0,1],[8,348,71900,0,1],[0,379,72800,0,4]]],"walk/3/2":[1,[[0,269,55700,0,2]]],"walk/3/4":[1,[[0,24,5300,0,0]]],"walk/3/5":[1,[[0,212,44800,0,2]]],"walk/3/6":[1,[[0,213,44900,0,2]]],"walk/3/7":[1,[[0,280,58600,0,2]]],"walk/3/8":[1,[[0,275,57500,0,2]]],"walk/4/1":[1,[[0,270,55900,0,2]]],"walk/4/11":[2,[[4,250,53300,0,0],[2,290,60000,0,1],[1,315,65300,0,1],[0,346,67200,0,4]]],"walk/4/12":[2,[[4,240,51300,0,0],[2,290,60200,0,1],[1,315,65500,0,1],[32,325,67600,0,1],[0,348,67400,0,4]]],"walk/4/13":[2,[[2,225,47700,0,0],[1,293,61200,0,1],[4,304,63800,0,1],[0,362,70000,0,4]]],"walk/4/14":[2,[[2,219,46400,0,0],[1,294,61500,0,1],[4,306,64000,0,1],[16,341,70800,0,1],[0,363,70300,0,4]]],"walk/4/15":[2,[[1,222,47300,0,0],[2,279,57900,0,1],[4,315,65800,0,1],[0,376,72300,0,4]]],"walk/4/16":[2,[[1,227,48200,0,0],[2,280,58200,0,1],[4,317,66100,0,1],[8,347,71700,0,1],[0,378,72600,0,4]]],"walk/4/2":[1,[[0,266,55000,0,2]]],"walk/4/3":[1,[[0,24,5300,0,0]]],"walk/4/5":[1,[[0,209,44100,0,2]]],"walk/4/6":[1,[[0,210,44200,0,2]]],"walk/4/7":[1,[[0,277,57900,0,2]]],"walk/4/8":[1,[[0,272,56800,0,2]]],"walk/5/1":[1,[[0,275,57400,0,2]]],"walk/5/11":[2,[[32,235,49800,0,0],[16,288,60000,0,1],[8,311,64900,0,1],[0,340,66500,0,4]]],"walk/5/12":[2,[[32,226,48000,0,0],[16,290,60200,0,1],[8,313,65100,0,1],[0,342,66600,0,4]]],"walk/5/13":[2,[[16,214,44800,0,0],[8,295,61300,0,1],[32,306,63800,0,1],[0,355,69300,0,4]]],"walk/5/14":[2,[[16,210,44100,0,0],[8,295,61500,0,1],[32,306,64100,0,1],[0,356,69500,0,4]]],"walk/5/15":[2,[[8,226,47600,0,0],[16,293,60800,0,1],[0,357,67500,0,4]]],"walk/5/16":[2,[[8,220,46400,0,0],[16,295,61300,0,1],[0,358,67800,0,4]]],"walk/5/2":[1,[[0,271,56500,0,2]]],"walk/5/3":[1,[[0,213,44800,0,2]]],"walk/5/4":[1,[[0,214,45100,0,2]]],"walk/5/6":[1,[[0,27,6100,0,0]]],"walk/5/7":[1,[[0,248,52500,0,2]]],"walk/5/8":[1,[[0,242,51500,0,2]]],"walk/6/1":[1,[[0,271,56600,0,2]]],"walk/6/11":[2,[[32,233,49300,0,0],[16,286,59500,0,1],[8,310,64600,0,1],[0,336,65600,0,4]]],"walk/6/12":[2,[[32,224,47500,0,0],[16,288,59700,0,1],[8,312,64700,0,1],[0,338,65800,0,4]]],"walk/6/13":[2,[[16,211,44200,0,0],[8,293,60900,0,1],[32,303,63300,0,1],[0,352,68400,0,4]]],"walk/6/14":[2,[[16,208,43600,0,0],[8,294,61100,0,1],[32,304,63600,0,1],[0,353,68700,0,4]]],"walk/6/15":[2,[[8,224,47200,0,0],[16,291,60300,0,1],[32,324,67500,0,1],[0,358,67700,0,4]]],"walk/6/16":[2,[[8,218,46100,0,0],[16,293,60800,0,1],[32,326,68000,0,1],[0,360,68000,0,4]]],"walk/6/2":[1,[[0,267,55700,0,2]]],"walk/6/3":[1,[[0,209,44000,0,2]]],"walk/6/4":[1,[[0,210,44300,0,2]]],"walk/6/5":[1,[[0,27,6100,0,0]]],"walk/6/7":[1,[[0,244,51700,0,2]]],"walk/6/8":[1,[[0,239,50700,0,2]]],"walk/7/1":[1,[[0,330,68000,0,2]]],"walk/7/11":[2,[[32,350,73300,0,1],[0,404,79500,0,4]]],"walk/7/12":[2,[[32,341,71500,0,1],[0,406,79700,0,4]]],"walk/7/13":[2,[[16,361,74500,0,1],[0,424,81800,0,4]]],"walk/7/14":[2,[[16,357,73900,0,1],[0,425,82000,0,4]]],"walk/7/15":[2,[[8,352,72900,0,1],[0,403,77700,0,4]]],"walk/7/16":[2,[[8,346,71700,0,1],[0,404,78000,0,4]]],"walk/7/2":[1,[[0,328,67600,0,2]]],"walk/7/3":[1,[[0,277,57900,0,2]]],"walk/7/4":[1,[[0,278,58100,0,2]]],"walk/7/5":[1,[[0,244,51800,0,2]]],"walk/7/6":[1,[[0,245,51900,0,2]]],"walk/7/8":[1,[[0,50,11700,0,0]]],"walk/8/1":[1,[[0,328,67400,0,2]]],"walk/8/11":[2,[[32,351,73500,0,1],[0,406,79800,0,4]]],"walk/8/12":[2,[[32,342,71800,0,1],[0,408,79900,0,4]]],"walk/8/13":[2,[[16,358,74000,0,1],[0,421,81200,0,4]]],"walk/8/14":[2,[[16,355,73300,0,1],[0,422,81400,0,4]]],"walk/8/15":[2,[[8,349,72300,0,1],[0,400,77200,0,4]]],"walk/8/16":[2,[[8,343,71100,0,1],[0,402,77500,0,4]]],"walk/8/2":[1,[[0,326,67000,0,2]]],"walk/8/3":[1,[[0,278,58100,0,2]]],"walk/8/4":[1,[[0,280,58400,0,2]]],"walk/8/5":[1,[[0,245,52100,0,2]]],"walk/8/6":[1,[[0,246,52200,0,2]]],"walk/8/7":[1,[[0,50,11700,0,0]]],"wheelchair/1/11":[2,[[68,397,204300,0,0],[96,459,215900,0,0]]],"wheelchair/1/12":[2,[[68,382,201600,0,0],[96,447,213500,0,0]]],"wheelchair/1/13":[2,[[66,402,205300,0,0],[80,474,218800,0,0]]],"wheelchair/1/14":[2,[[66,393,203600,0,0],[80,469,217900,0,0]]],"wheelchair/1/15":[2,[[65,402,205200,0,0],[72,489,221900,0,0]]],"wheelchair/1/16":[2,[[65,408,206300,0,0],[72,480,220300,0,0]]],"wheelchair/1/2":[1,[[0,47,130800,0,0]]],"wheelchair/1/3":[2,[[66,335,191300,0,0],[68,348,194700,0,0],[65,366,198000,0,0]]],"wheelchair/1/4":[2,[[66,332,190600,0,0],[68,346,194400,0,0],[65,365,197700,0,0]]],"wheelchair/1/5":[2,[[80,434,211100,0,0],[96,433,211800,0,0],[72,450,214700,0,0]]],"wheelchair/1/6":[2,[[80,430,210300,0,0],[96,430,211200,0,0],[72,447,214200,0,0]]],"wheelchair/1/7":[1,[[192,452,215600,0,0]]],"wheelchair/1/8":[1,[[192,449,214800,0,0]]],"wheelchair/11/1":[2,[[68,397,204300,0,0],[96,459,215900,0,0]]],"wheelchair/11/12":[1,[[0,33,126900,0,0]]],"wheelchair/11/13":[2,[[48,337,191000,0,0],[6,388,203000,0,0],[20,439,212200,0,0],[34,441,212600,0,0]]],"wheelchair/11/14":[2,[[48,333,190100,0,0],[6,380,201300,0,0],[34,432,210800,0,0],[20,434,211300,0,0]]],"wheelchair/11/15":[2,[[40,367,197100,0,0],[5,392,203600,0,0],[33,445,213100,0,0],[12,469,218300,0,0]]],"wheelchair/11/16":[2,[[40,359,195500,0,0],[5,398,204700,0,0],[33,451,214300,0,0],[12,461,216700,0,0]]],"wheelchair/11/2":[2,[[68,396,204000,0,0],[96,458,215700,0,0]]],"wheelchair/11/3":[2,[[4,280,179800,0,0],[34,454,214500,0,0],[33,482,220700,0,0]]],"wheelchair/11/4":[2,[[4,278,179500,0,0],[34,451,213800,0,0],[33,481,220400,0,0]]],"wheelchair/11/5":[2,[[32,258,174700,0,0],[20,479,220500,0,0],[12,509,226900,0,0]]],"wheelchair/11/6":[2,[[32,255,174000,0,0],[20,476,219800,0,0],[12,507,226300,0,0]]],"wheelchair/11/7":[2,[[160,421,208700,0,0],[132,513,228000,0,0]]],"wheelchair/11/8":[2,[[160,417,207900,0,0],[132,509,227200,0,0]]],"wheelchair/12/1":[2,[[68,382,201600,0,0],[96,447,213500,0,0]]],"wheelchair/12/11":[1,[[0,33,126900,0,0]]],"wheelchair/12/13":[2,[[48,325,188600,0,0],[6,374,200300,0,0],[20,425,209500,0,0],[34,429,210200,0,0]]],"wheelchair/12/14":[2,[[48,320,187600,0,0],[6,365,198600,0,0],[34,420,208400,0,0],[20,420,208600,0,0]]],"wheelchair/12/15":[2,[[40,355,194700,0,0],[5,378,200900,0,0],[33,432,210700,0,0],[12,455,215700,0,0]]],"wheelchair/12/16":[2,[[40,347,193100,0,0],[5,384,202000,0,0],[33,439,211900,0,0],[12,446,214100,0,0]]],"wheelchair/12/2":[2,[[68,381,201400,0,0],[96,446,213300,0,0]]],"wheelchair/12/3":[2,[[4,265,177100,0,0],[34,442,212100,0,0],[33,470,218300,0,0]]],"wheelchair/12/4":[2,[[4,264,176800,0,0],[34,438,211400,0,0],[33,469,218000,0,0]]],"wheelchair/12/5":[2,[[32,246,172300,0,0],[20,465,217800,0,0],[12,494,224200,0,0]]],"wheelchair/12/6":[2,[[32,243,171600,0,0],[20,461,217100,0,0],[12,492,223700,0,0]]],"wheelchair/12/7":[2,[[160,409,206300,0,0],[132,498,225300,0,0]]],"wheelchair/12/8":[2,[[160,405,205500,0,0],[132,495,224500,0,0]]],"wheelchair/13/1":[2,[[66,402,205300,0,0],[80,474,218800,0,0]]],"wheelchair/13/11":[2,[[48,337,191000,0,0],[6,388,203000,0,0],[20,439,212200,0,0],[34,441,212600,0,0]]],"wheelchair/13/12":[2,[[48,325,188600,0,0],[6,374,200300,0,0],[20,425,209500,0,0],[34,429,210200,0,0]]],"wheelchair/13/14":[1,[[0,28,125900,0,0]]],"wheelchair/13/15":[2,[[24,337,191000,0,0],[3,359,196800,0,0],[17,419,208000,0,0],[10,441,212800,0,0]]],"wheelchair/13/16":[2,[[24,329,189400,0,0],[3,365,198000,0,0],[17,425,209100,0,0],[10,433,211200,0,0]]],"wheelchair/13/2":[2,[[66,401,205100,0,0],[80,473,218500,0,0]]],"wheelchair/13/3":[2,[[2,248,172500,0,0],[17,453,214700,0,0],[20,466,217700,0,0]]],"wheelchair/13/4":[2,[[2,244,171900,0,0],[17,452,214500,0,0],[20,465,217400,0,0]]],"wheelchair/13/5":[2,[[16,229,167900,0,0],[10,478,220700,0,0],[34,494,224400,0,0]]],"wheelchair/13/6":[2,[[16,226,167200,0,0],[10,476,220200,0,0],[34,491,223700,0,0]]],"wheelchair/13/7":[2,[[144,393,203100,0,0],[130,481,221600,0,0]]],"wheelchair/13/8":[2,[[144,389,202300,0,0],[130,477,220800,0,0]]],"wheelchair/14/1":[2,[[66,393,203600,0,0],[80,469,217900,0,0]]],"wheelchair/14/11":[2,[[48,333,190100,0,0],[6,380,201300,0,0],[34,432,210800,0,0],[20,434,211300,0,0]]],"wheelchair/14/12":[2,[[48,320,187600,0,0],[6,365,198600,0,0],[34,420,208400,0,0],[20,420,208600,0,0]]],"wheelchair/14/13":[1,[[0,28,125900,0,0]]],"wheelchair/14/15":[2,[[24,333,190100,0,0],[3,350,195100,0,0],[17,414,207000,0,0],[10,433,211000,0,0]]],"wheelchair/14/16":[2,[[24,324,188500,0,0],[3,356,196200,0,0],[17,420,208200,0,0],[10,424,209400,0,0]]],"wheelchair/14/2":[2,[[66,392,203300,0,0],[80,468,217600,0,0]]],"wheelchair/14/3":[2,[[2,239,170800,0,0],[17,448,213800,0,0],[20,461,216800,0,0]]],"wheelchair/14/4":[2,[[2,236,170100,0,0],[17,447,213600,0,0],[20,460,216500,0,0]]],"wheelchair/14/5":[2,[[16,224,167000,0,0],[10,470,219000,0,0],[34,486,222600,0,0]]],"wheelchair/14/6":[2,[[16,221,166300,0,0],[10,467,218500,0,0],[34,483,222000,0,0]]],"wheelchair/14/7":[2,[[144,388,202100,0,0],[130,472,219900,0,0]]],"wheelchair/14/8":[2,[[144,384,201400,0,0],[130,469,219100,0,0]]],"wheelchair/15/1":[2,[[65,402,205200,0,0],[72,489,221900,0,0]]],"wheelchair/15/11":[2,[[40,367,197100,0,0],[5,392,203600,0,0],[33,445,213100,0,0],[12,469,218300,0,0]]],"wheelchair/15/12":[2,[[40,355,194700,0,0],[5,378,200900,0,0],[33,432,210700,0,0],[12,455,215700,0,0]]],"wheelchair/15/13":[2,[[24,337,191000,0,0],[3,359,196800,0,0],[17,419,208000,0,0],[10,441,212800,0,0]]],"wheelchair/15/14":[2,[[24,333,190100,0,0],[3,350,195100,0,0],[17,414,207000,0,0],[10,433,211000,0,0]]],"wheelchair/15/16":[1,[[0,36,127800,0,0]]],"wheelchair/15/2":[2,[[65,401,204900,0,0],[72,487,221600,0,0]]],"wheelchair/15/3":[2,[[1,242,171600,0,0],[10,450,213900,0,0],[12,494,223500,0,0]]],"wheelchair/15/4":[2,[[1,241,171400,0,0],[10,447,213200,0,0],[12,493,223200,0,0]]],"wheelchair/15/5":[2,[[8,245,171800,0,0],[17,452,214800,0,0],[33,495,224400,0,0]]],"wheelchair/15/6":[2,[[8,243,171300,0,0],[17,449,214100,0,0],[33,492,223700,0,0]]],"wheelchair/15/7":[2,[[136,381,200800,0,0],[129,444,214000,0,0]]],"wheelchair/15/8":[2,[[136,377,200000,0,0],[129,440,213200,0,0]]],"wheelchair/16/1":[2,[[65,408,206300,0,0],[72,480,220300,0,0]]],"wheelchair/16/11":[2,[[40,359,195500,0,0],[5,398,204700,0,0],[33,451,214300,0,0],[12,461,216700,0,0]]],"wheelchair/16/12":[2,[[40,347,193100,0,0],[5,384,202000,0,0],[33,439,211900,0,0],[12,446,214100,0,0]]],"wheelchair/16/13":[2,[[24,329,189400,0,0],[3,365,198000,0,0],[17,425,209100,0,0],[10,433,211200,0,0]]],"wheelchair/16/14":[2,[[24,324,188500,0,0],[3,356,196200,0,0],[17,420,208200,0,0],[10,424,209400,0,0]]],"wheelchair/16/15":[1,[[0,36,127800,0,0]]],"wheelchair/16/2":[2,[[65,407,206000,0,0],[72,479,220000,0,0]]],"wheelchair/16/3":[2,[[1,248,172800,0,0],[10,442,212300,0,0],[12,486,221900,0,0]]],"wheelchair/16/4":[2,[[1,247,172500,0,0],[10,439,211600,0,0],[12,484,221600,0,0]]],"wheelchair/16/5":[2,[[8,237,170200,0,0],[17,458,216000,0,0],[33,501,225500,0,0]]],"wheelchair/16/6":[2,[[8,235,169700,0,0],[17,455,215300,0,0],[33,498,224900,0,0]]],"wheelchair/16/7":[2,[[136,372,199200,0,0],[129,450,215100,0,0]]],"wheelchair/16/8":[2,[[136,368,198400,0,0],[129,446,214400,0,0]]],"wheelchair/2/1":[1,[[0,47,130800,0,0]]],"wheelchair/2/11":[2,[[68,396,204000,0,0],[96,458,215700,0,0]]],"wheelchair/2/12":[2,[[68,381,201400,0,0],[96,446,213300,0,0]]],"wheelchair/2/13":[2,[[66,401,205100,0,0],[80,473,218500,0,0]]],"wheelchair/2/14":[2,[[66,392,203300,0,0],[80,468,217600,0,0]]],"wheelchair/2/15":[2,[[65,401,204900,0,0],[72,487,221600,0,0]]],"wheelchair/2/16":[2,[[65,407,206000,0,0],[72,479,220000,0,0]]],"wheelchair/2/3":[2,[[66,334,191000,0,0],[68,347,194400,0,0],[65,365,197700,0,0]]],"wheelchair/2/4":[2,[[66,331,190400,0,0],[68,345,194100,0,0],[65,364,197400,0,0]]],"wheelchair/2/5":[2,[[80,432,210800,0,0],[96,432,211500,0,0],[72,449,214400,0,0]]],"wheelchair/2/6":[2,[[80,429,210100,0,0],[96,429,210900,0,0],[72,446,213900,0,0]]],"wheelchair/2/7":[1,[[192,451,215300,0,0]]],"wheelchair/2/8":[1,[[192,448,214500,0,0]]],"wheelchair/3/1":[2,[[66,335,191300,0,0],[68,348,194700,0,0],[65,366,198000,0,0]]],"wheelchair/3/11":[2,[[4,280,179800,0,0],[34,454,214500,0,0],[33,482,220700,0,0]]],"wheelchair/3/12":[2,[[4,265,177100,0,0],[34,442,212100,0,0],[33,470,218300,0,0]]],"wheelchair/3/13":[2,[[2,248,172500,0,0],[17,453,214700,0,0],[20,466,217700,0,0]]],"wheelchair/3/14":[2,[[2,239,170800,0,0],[17,448,213800,0,0],[20,461,216800,0,0]]],"wheelchair/3/15":[2,[[1,242,171600,0,0],[10,450,213900,0,0],[12,494,223500,0,0]]],"wheelchair/3/16":[2,[[1,248,172800,0,0],[10,442,212300,0,0],[12,486,221900,0,0]]],"wheelchair/3/2":[2,[[66,334,191000,0,0],[68,347,194400,0,0],[65,365,197700,0,0]]],"wheelchair/3/4":[1,[[0,33,127100,0,0]]],"wheelchair/3/5":[4,[[9,402,205300,0,0],[10,412,206700,0,0],[17,413,207000,0,0],[18,422,208400,0,0],[20,427,210200,0,0],[36,426,211000,0,0],[34,427,210300,0,0],[12,456,216300,0,0],[33,456,216500,0,0]]],"wheelchair/3/6":[4,[[9,400,204800,0,0],[10,409,206200,0,0],[17,410,206300,0,0],[18,419,207700,0,0],[20,424,209500,0,0],[36,424,210300,0,0],[34,425,209700,0,0],[12,453,215800,0,0],[33,453,215900,0,0]]],"wheelchair/3/7":[2,[[129,405,206200,0,0],[130,414,207600,0,0],[132,459,217500,0,0]]],"wheelchair/3/8":[2,[[129,401,205400,0,0],[130,411,206800,0,0],[132,456,216700,0,0]]],"wheelchair/4/1":[2,[[66,332,190600,0,0],[68,346,194400,0,0],[65,365,197700,0,0]]],"wheelchair/4/11":[2,[[4,278,179500,0,0],[34,451,213800,0,0],[33,481,220400,0,0]]],"wheelchair/4/12":[2,[[4,264,176800,0,0],[34,438,211400,0,0],[33,469,218000,0,0]]],"wheelchair/4/13":[2,[[2,244,171900,0,0],[17,452,214500,0,0],[20,465,217400,0,0]]],"wheelchair/4/14":[2,[[2,236,170100,0,0],[17,447,213600,0,0],[20,460,216500,0,0]]],"wheelchair/4/15":[2,[[1,241,171400,0,0],[10,447,213200,0,0],[12,493,223200,0,0]]],"wheelchair/4/16":[2,[[1,247,172500,0,0],[10,439,211600,0,0],[12,484,221600,0,0]]],"wheelchair/4/2":[2,[[66,331,190400,0,0],[68,345,194100,0,0],[65,364,197400,0,0]]],"wheelchair/4/3":[1,[[0,33,127100,0,0]]],"wheelchair/4/5":[4,[[9,401,205000,0,0],[10,408,206000,0,0],[17,411,206800,0,0],[18,419,207700,0,0],[34,424,209700,0,0],[20,425,209900,0,0],[36,425,210700,0,0],[12,454,216000,0,0],[33,455,216300,0,0]]],"wheelchair/4/6":[4,[[9,398,204500,0,0],[10,406,205500,0,0],[17,408,206000,0,0],[18,416,207000,0,0],[34,421,209000,0,0],[20,422,209200,0,0],[36,422,210000,0,0],[12,452,215500,0,0],[33,452,215600,0,0]]],"wheelchair/4/7":[2,[[129,403,205900,0,0],[130,411,206900,0,0],[132,458,217200,0,0]]],"wheelchair/4/8":[2,[[129,400,205100,0,0],[130,407,206100,0,0],[132,454,216400,0,0]]],"wheelchair/5/1":[2,[[96,433,211800,0,0],[80,434,211100,0,0],[72,450,214700,0,0]]],"wheelchair/5/11":[2,[[32,258,174700,0,0],[20,479,220500,0,0],[12,509,226900,0,0]]],"wheelchair/5/12":[2,[[32,246,172300,0,0],[20,465,217800,0,0],[12,494,224200,0,0]]],"wheelchair/5/13":[2,[[16,229,167900,0,0],[10,478,220700,0,0],[34,494,224400,0,0]]],"wheelchair/5/14":[2,[[16,224,167000,0,0],[10,470,219000,0,0],[34,486,222600,0,0]]],"wheelchair/5/15":[2,[[8,245,171800,0,0],[17,452,214800,0,0],[33,495,224400,0,0]]],"wheelchair/5/16":[2,[[8,237,170200,0,0],[17,458,216000,0,0],[33,501,225500,0,0]]],"wheelchair/5/2":[2,[[96,432,211500,0,0],[80,432,210800,0,0],[72,449,214400,0,0]]],"wheelchair/5/3":[4,[[9,402,205300,0,0],[10,412,206700,0,0],[17,413,207000,0,0],[18,422,208400,0,0],[34,427,210300,0,0],[36,426,211000,0,0],[20,427,210200,0,0],[12,456,216300,0,0],[33,456,216500,0,0]]],"wheelchair/5/4":[4,[[9,401,205000,0,0],[10,408,206000,0,0],[17,411,206800,0,0],[18,419,207700,0,0],[34,424,209700,0,0],[36,425,210700,0,0],[20,425,209900,0,0],[12,454,216000,0,0],[33,455,216300,0,0]]],"wheelchair/5/6":[1,[[0,37,128200,0,0]]],"wheelchair/5/7":[2,[[136,360,197200,0,0],[144,370,198900,0,0],[160,414,208400,0,0]]],"wheelchair/5/8":[2,[[136,356,196400,0,0],[144,367,198100,0,0],[160,410,207600,0,0]]],"wheelchair/6/1":[2,[[96,430,211200,0,0],[80,430,210300,0,0],[72,447,214200,0,0]]],"wheelchair/6/11":[2,[[32,255,174000,0,0],[20,476,219800,0,0],[12,507,226300,0,0]]],"wheelchair/6/12":[2,[[32,243,171600,0,0],[20,461,217100,0,0],[12,492,223700,0,0]]],"wheelchair/6/13":[2,[[16,226,167200,0,0],[10,476,220200,0,0],[34,491,223700,0,0]]],"wheelchair/6/14":[2,[[16,221,166300,0,0],[10,467,218500,0,0],[34,483,222000,0,0]]],"wheelchair/6/15":[2,[[8,243,171300,0,0],[17,449,214100,0,0],[33,492,223700,0,0]]],"wheelchair/6/16":[2,[[8,235,169700,0,0],[17,455,215300,0,0],[33,498,224900,0,0]]],"wheelchair/6/2":[2,[[96,429,210900,0,0],[80,429,210100,0,0],[72,446,213900,0,0]]],"wheelchair/6/3":[4,[[9,400,204800,0,0],[10,409,206200,0,0],[17,410,206300,0,0],[18,419,207700,0,0],[34,425,209700,0,0],[36,424,210300,0,0],[20,424,209500,0,0],[12,453,215800,0,0],[33,453,215900,0,0]]],"wheelchair/6/4":[4,[[9,398,204500,0,0],[10,406,205500,0,0],[17,408,206000,0,0],[18,416,207000,0,0],[34,421,209000,0,0],[36,422,210000,0,0],[20,422,209200,0,0],[12,452,215500,0,0],[33,452,215600,0,0]]],"wheelchair/6/5":[1,[[0,37,128200,0,0]]],"wheelchair/6/7":[2,[[136,357,196700,0,0],[144,367,198200,0,0],[160,411,207800,0,0]]],"wheelchair/6/8":[2,[[136,354,195900,0,0],[144,364,197400,0,0],[160,407,207000,0,0]]],"wheelchair/7/1":[1,[[192,452,215600,0,0]]],"wheelchair/7/11":[2,[[160,421,208700,0,0],[132,513,228000,0,0]]],"wheelchair/7/12":[2,[[160,409,206300,0,0],[132,498,225300,0,0]]],"wheelchair/7/13":[2,[[144,393,203100,0,0],[130,481,221600,0,0]]],"wheelchair/7/14":[2,[[144,388,202100,0,0],[130,472,219900,0,0]]],"wheelchair/7/15":[2,[[136,381,200800,0,0],[129,444,214000,0,0]]],"wheelchair/7/16":[2,[[136,372,199200,0,0],[129,450,215100,0,0]]],"wheelchair/7/2":[1,[[192,451,215300,0,0]]],"wheelchair/7/3":[2,[[129,405,206200,0,0],[130,414,207600,0,0],[132,459,217500,0,0]]],"wheelchair/7/4":[2,[[129,403,205900,0,0],[130,411,206900,0,0],[132,458,217200,0,0]]],"wheelchair/7/5":[2,[[136,360,197200,0,0],[144,370,198900,0,0],[160,414,208400,0,0]]],"wheelchair/7/6":[2,[[136,357,196700,0,0],[144,367,198200,0,0],[160,411,207800,0,0]]],"wheelchair/7/8":[1,[[0,67,135700,0,0]]],"wheelchair/8/1":[1,[[192,449,214800,0,0]]],"wheelchair/8/11":[2,[[160,417,207900,0,0],[132,509,227200,0,0]]],"wheelchair/8/12":[2,[[160,405,205500,0,0],[132,495,224500,0,0]]],"wheelchair/8/13":[2,[[144,389,202300,0,0],[130,477,220800,0,0]]],"wheelchair/8/14":[2,[[144,384,201400,0,0],[130,469,219100,0,0]]],"wheelchair/8/15":[2,[[136,377,200000,0,0],[129,440,213200,0,0]]],"wheelchair/8/16":[2,[[136,368,198400,0,0],[129,446,214400,0,0]]],"wheelchair/8/2":[1,[[192,448,214500,0,0]]],"wheelchair/8/3":[2,[[129,401,205400,0,0],[130,411,206800,0,0],[132,456,216700,0,0]]],"wheelchair/8/4":[2,[[129,400,205100,0,0],[130,407,206100,0,0],[132,454,216400,0,0]]],"wheelchair/8/5":[2,[[136,356,196400,0,0],[144,367,198100,0,0],[160,410,207600,0,0]]],"wheelchair/8/6":[2,[[136,354,195900,0,0],[144,364,197400,0,0],[160,407,207000,0,0]]],"wheelchair/8/7":[1,[[0,67,135700,0,0]]]},"coords":{"F.A 10":[525253263,133697346],"F.A 9":[525248549,133690659],"F.PA1":[525251729,133691925],"F.PA2":[525250088,133693077],"F.PA3":[525248100,133694339],"F.PA4":[525251950,133694928],"F.PA5":[525250280,133696107],"F.PA6":[525248491,133697392]},"hops":{"walk/0":["F.PA4"],"walk/1":["F.PA5","Escalator"],"walk/2":["F.PA6","Escalator"],"walk/3":["Escalator","Escalator","Escalator","Escalator"],"wheelchair/0":["F.PA4"],"wheelchair/1":["F.PA5","F.PA1"],"wheelchair/2":["F.PA6","F.PA1"]},"names":["F.PA1","F.PA2","F.PA3","F.PA4","F.PA5","F.PA6","F.A 9","F.A 10"],"observed":[0,8,16,24,32,40,56],"platforms":[1,2,3,4,5,6,7,8,11,12,13,14,15,16],"traces":{"walk/0":[[525251420,133696120],[525251426,133696142],[525252667,133695293],[525252475,133694575],[525251950,133694928],[525252445,133693959],[525252818,133693882],[525252751,133693097],[525252610,133693130]],"walk/1":[[525251420,133696120],[525251426,133696142],[525250862,133696527],[525250677,133695824],[525250280,133696107],[525250455,133697507],[525251508,133696788],[525252265,133696244],[525252353,133697197],[525252259,133697417],[525252370,133699170],[525252498,133699334],[525252571,133700481],[525253167,133700379],[525253074,133698260],[525252939,133695400],[525252818,133693882],[525252751,133693097],[525252610,133693130]],"walk/2":[[525251420,133696120],[525251426,133696142],[525250862,133696527],[525249114,133697784],[525248928,133697080],[525248491,133697392],[525248611,133698795],[525250455,133697507],[525251508,133696788],[525252265,133696244],[525252353,133697197],[525252259,133697417],[525252370,133699170],[525252498,133699334],[525252571,133700481],[525253167,133700379],[525253074,133698260],[525252939,133695400],[525252818,133693882],[525252751,133693097],[525252610,133693130]],"walk/3":[[525251420,133696120],[525251426,133696142],[525252667,133695293],[525256348,133692715],[525256257,133692347],[525256173,133692018],[525256090,133691697],[525255652,133692001],[525253925,133693198],[525253898,133693603],[525253361,133693959],[525253336,133692877],[525253592,133692690],[525253844,133692886],[525255564,133691708],[525255748,133691187],[525256006,133690505],[525255494,133690279],[525255168,133690116],[525254007,133690902],[525253900,133691374],[525253243,133691818],[525253136,133689338],[525252950,133689460],[525251772,133690235],[525251760,133689515],[525251517,133687858],[525251399,133687689],[525251244,133686748],[525251822,133686484],[525252165,133688669],[525252488,133690853],[525252725,133692795],[525252751,133693097],[525252610,133693130]],"wheelchair/0":[[525251420,133696120],[525251426,133696142],[525252667,133695293],[525252475,133694575],[525251950,133694928],[525252445,133693959],[525252818,133693882],[525252751,133693097],[525252610,133693130]],"wheelchair/1":[[525251420,133696120],[525251426,133696142],[525250862,133696527],[525250677,133695824],[525250280,133696107],[525250572,133697098],[525252202,133695952],[525253401,133695109],[525253361,133693959],[525253336,133692877],[525253308,133691761],[525253272,133690664],[525253233,133689541],[525251457,133690761],[525251729,133691925],[525251636,133691115],[525252488,133690853],[525252725,133692795],[525252751,133693097],[525252610,133693130]],"wheelchair/2":[[525251420,133696120],[525251426,133696142],[525250862,133696527],[525249114,133697784],[525248928,133697080],[525248491,133697392],[525248761,133698370],[525250572,133697098],[525252202,133695952],[525253401,133695109],[525253361,133693959],[525253336,133692877],[525253308,133691761],[525253272,133690664],[525253233,133689541],[525251457,133690761],[525251729,133691925],[525251636,133691115],[525252488,133690853],[525252725,133692795],[525252751,133693097],[525252610,133693130]]},"tracks":{"1":[[525269405,133675058],[525265537,133677763],[525261692,133680448],[525255945,133684468],[525248541,133689654],[525242181,133694118],[525239259,133696217],[525236383,133698516],[525234028,133700561]],"2":[[525234322,133701550],[525236753,133699844],[525242586,133695749],[525248976,133691279],[525256364,133686105],[525262104,133682068],[525269807,133676680]],"3":[[525234608,133702711],[525237049,133700998],[525244653,133695679],[525248343,133693214],[525250097,133691978],[525251879,133690723],[525256648,133687288],[525262420,133683235],[525270133,133677844]],"4":[[525270529,133679465],[525262842,133684861],[525257043,133688920],[525252274,133692271],[525250505,133693480],[525248731,133694732],[525245105,133697368],[525237479,133702724],[525235037,133704414]],"5":[[525270862,133680621],[525263125,133686043],[525255940,133691076],[525252244,133693674],[525250448,133694915],[525248706,133696145],[525245440,133698709],[525240816,133701908],[525237766,133703806],[525235323,133705539]],"6":[[525235778,133707121],[525238184,133705436],[525241150,133703331],[525245805,133700088],[525249114,133697784],[525250862,133696527],[525252667,133695293],[525256348,133692715],[525263567,133687653],[525271247,133682268]],"7":[[525271581,133683400],[525265822,133687452],[525263868,133688828],[525258074,133692876],[525253599,133696004],[525244364,133702477],[525241546,133704456],[525238500,133706584],[525236040,133708304]],"8":[[525236318,133709363],[525238849,133707983],[525240519,133707088],[525241927,133706109],[525244792,133704184],[525254028,133697654],[525258493,133694518],[525264281,133690457],[525264382,133690386],[525266279,133689056],[525268172,133687668],[525271896,133684702]],"11":[[525249024,133717343],[525248925,133713354],[525248826,133710864],[525248660,133708379],[525248406,133704581],[525248350,133703979],[525248275,133702976],[525247673,133696535],[525247356,133693408],[525246910,133689383],[525246532,133686646],[525246048,133683699],[525244730,133676939],[525244169,133674627],[525243384,133671696],[525242810,133669488],[525241885,133666342],[525241104,133663988],[525240653,133662744],[525239554,133659709],[525238725,133657539]],"12":[[525239330,133656890],[525240583,133659839],[525241334,133661749],[525241932,133663433],[525242782,133665882],[525243672,133668634],[525244311,133670992],[525244785,133672862],[525246084,133677917],[525247248,133683103],[525247625,133685074],[525247957,133686738],[525248255,133688990],[525248584,133691567],[525248760,133693055],[525249108,133696206],[525249215,133697474],[525249574,133702712],[525249635,133703632],[525249831,133708200],[525249940,133710739],[525249992,133713340],[525250070,133717360]],"13":[[525250774,133717699],[525250649,133713403],[525250576,133710424],[525250247,133703557],[525250106,133701643],[525249699,133696249],[525249596,133695316],[525249241,133692400],[525248928,133689913],[525248711,133688283],[525248473,133686552],[525247876,133682804],[525246742,133677860],[525246277,133675798],[525245542,133672536],[525244308,133668128],[525243454,133665447],[525242561,133662885],[525241519,133660129],[525241009,133658913],[525240500,133657632]],"14":[[525241140,133656923],[525241471,133657667],[525242382,133659776],[525242853,133660901],[525243828,133663444],[525244529,133665425],[525245270,133667682],[525247646,133675828],[525249144,133682224],[525249839,133686102],[525250087,133687821],[525250403,133689960],[525250620,133691987],[525250861,133694114],[525250928,133694978],[525251337,133700544],[525251405,133701384],[525251470,133702332],[525251691,133706912],[525251774,133710018],[525251820,133713365],[525251819,133717687]],"15":[[525252275,133706357],[525252075,133702370],[525251964,133700585],[525251830,133698848],[525251494,133694154],[525251222,133691242],[525250953,133689119],[525250664,133687013],[525250252,133684472],[525249791,133681947]],"16":[[525250890,133681426],[525251360,133683857],[525251822,133686484],[525252165,133688669],[525252488,133690853],[525252725,133692795],[525252818,133693882],[525252939,133695400],[525253074,133698260],[525253167,133700379],[525253382,133706244]]}}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),put=(id,v)=>{el(id).textContent=v};
+const data=JSON.parse(el('data').textContent), platforms=data.platforms;
+const ids=mask=>data.names.filter((_,i)=>mask&(1<<i));
+const short=id=>id.replace(/^F\./,'');
+const time=s=>Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s';
+let mask=24,profile="wheelchair",a=6,b=16;
+const focusKey=()=>a+'/'+b;
+function result(p,from,to,m){
+ const [limit,choices]=data.cases[p+'/'+from+'/'+to];
+ const rank=choices.findIndex(z=>!(z[0]&m)),now=rank<0?null:choices[rank];
+ const old=rank>=0&&rank<limit?now:null;
+ return {rank,now,old,state:old?'kept':now?'recovered':'absent'};
+}
+const ns='http://www.w3.org/2000/svg';
+function svg(kind,atts,parent,label){
+ const n=document.createElementNS(ns,kind);
+ for(const [k,v]of Object.entries(atts))n.setAttribute(k,v);
+ if(label!==undefined)n.textContent=label;
+ parent.append(n);return n;
+}
+function xy(coord){return [302+(coord[1]-133693500)*.032,260-(coord[0]-525252100)*.0525]}
+function line(points,color,width,base,extra={}){
+ svg("polyline",{points:points.map(p=>xy(p).join(',')).join(' '),fill:'none',stroke:color,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round',...extra},base);
+}
+function write(x,y,content,parent,color,size=19){
+ svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-weight':750,'font-size':size,fill:color},parent,content)
+}
+for(const [n,points]of Object.entries(data.tracks)){
+ line(points,n==6||n==16?'#5c8196':'#33546d',n==6||n==16?6:2.4,el('rails'),n<10?{'stroke-dasharray':'7 7'}:{});
+}
+function map(d){
+ const overlay=el('line'),pins=el('markers');
+ overlay.replaceChildren();pins.replaceChildren();
+ const key=profile+'/'+d.rank;
+ const points=d.now?data.traces[key]:data.traces[profile+'/0'];
+ if(d.now){line(points,'#122640',12,overlay);line(points,'#ccf46e',6,overlay)}
+ const first=xy(points[0]),last=xy(points[points.length-1]);
+ for(const [[x,y],label,dx,dy]of [[first,'6',46,-6],[last,'16',-44,-32]]){
+  svg('line',{x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:'#f7f5df','stroke-width':2},pins);
+  svg('circle',{cx:x,cy:y,r:6,fill:'#fff',stroke:'#071822','stroke-width':2},pins);
+  svg('rect',{x:x+dx-20,y:y+dy-17,width:40,height:34,rx:6,fill:'#f8f4de'},pins);
+  write(x+dx,y+dy,label,pins,'#102334',21);
+ }
+ data.names.forEach((id,i)=>{
+  const [x,y]=xy(data.coords[id]),closed=!!(mask&(1<<i)),used=d.now&&!!(d.now[0]&(1<<i));
+  const g=svg('g',{transform:'translate('+x+' '+y+')'},pins);
+  svg('title',{},g,id+' · '+(closed?'Reported unavailable':used?'Used by this transfer':'Open'));
+  svg('circle',{cx:0,cy:0,r:used?21:18,fill:closed?'#ff9b81':used?'#ccf46e':'#e6eff6',stroke:'#102a43','stroke-width':3},g);
+  write(0,0,short(id).replace('PA','').replace(' ',''),g,closed?'#561606':'#102a43',i>5?15:21);
+  if(closed){
+   svg('circle',{cx:15,cy:-15,r:11,fill:'#9d280d',stroke:'#ff9b81','stroke-width':1.7},g);
+   write(15,-16,'×',g,'white',17);
+  }
+ });
+ put('maptitle','Transfer 6 to 16. '+(d.now?'Route via '+data.hops[key].map(short).join(', '):'No open path for this profile.'));
+}
+function crossing(d){
+ const hops=d.now?data.hops[profile+'/'+d.rank]:[];
+ const transfers=hops.map(short).join(' → ');
+ const marker=profile==='walk'?'Walking':'Wheelchair';
+ put('routeTitle',marker+' profile · Modeled station transfer');
+ for(const [key,row]of [['old',d.old],['new',d.now]]){
+  el(key+'Card').className=(key==='old'?'stat':'result')+(row?'':d.now?' blocked':' no');
+  put(key+'Time',row?time(row[1]):'No stored route');
+  put(key+'Path',row?(hops.length===4?'Four escalator edges':transfers):(d.now?'The original alternatives are both blocked.':'The fresh street search also finds no transfer.'));
+ }
+ const observed=data.observed.includes(mask);
+ put('badge',observed?'S9':'Map');
+ let message;
+ if(!observed)message='This setting was checked at street level only. No train connection is inferred.';
+ else if(!d.now)message='Neither build connects the two trains in the small schedule.';
+ else if(!d.old)message='The patch connects the 09:15 RE3 from Potsdamer Platz to the 09:29:42 S9. Arrival at Bellevue is 09:31:48.';
+ else message='Both builds reach the 09:29:42 S9 from the 09:15 RE3 and arrive at Bellevue at 09:31:48.';
+ put('journey',message);
+ put('context',observed?'Checked with a simulated status update and two trips on 28 December 2026 (CET). The broader schedule includes other services.':'The matrix compares the first available stored path with a fresh street search for the same closed lifts.');
+ map(d);
+}
+const buttons=[],cells=new Map();
+data.names.forEach((id,i)=>{
+ const t=document.createElement('button');
+ t.append(short(id),document.createElement('small'));
+ t.title=id;t.onclick=()=>{mask^=1<<i;draw()};
+ el('liftlist').append(t);buttons.push(t);
+});
+for(const id of ['from','to'])for(const n of platforms)el(id).add(new Option(n,n));
+function createCell(txt,cl){
+ const cell=document.createElement('span');cell.className=cl;cell.textContent=txt;el('board').append(cell);
+}
+createCell('','row');
+for(const z of platforms)createCell(z,'row');
+for(const f of platforms){
+ createCell(f,'row');
+ for(const t of platforms){
+  if(f===t){createCell('·','row');continue}
+  const key=f+'/'+t,cell=document.createElement('button');
+  cells.set(key,cell);cell.onclick=()=>{a=f;b=t;selectPair()};
+  cell.onkeydown=e=>{
+   const dir={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
+   if(!dir)return;
+   e.preventDefault();
+   let y=platforms.indexOf(f),x=platforms.indexOf(t);
+   do{y=(y+dir[0]+14)%14;x=(x+dir[1]+14)%14}while(y===x);
+   cells.get(platforms[y]+'/'+platforms[x]).focus();
+  };
+  el('board').append(cell);
+ }
+}
+function selectPair(){
+ el("from").value=a;el("to").value=b;
+ for(const [k,c]of cells){
+  const on=k===focusKey();c.setAttribute('aria-pressed',String(on));c.tabIndex=on?0:-1;
+ }
+ const z=result(profile,a,b,mask);
+ put('focusLine',a+' → '+b+' · '+({kept:'Same transfer',recovered:'Recovered',absent:'No route'}[z.state]));
+ put('detail','Original '+(z.old?time(z.old[1]):'—')+'  /  Proposed '+(z.now?time(z.now[1]):'—'));
+ const f=z.now;
+ if(f){
+  const used=ids(f[0]).map(short);
+  const facts=[used.length?'Lift references '+used.join(', '):'No tracked lifts'];
+  if(f[3])facts.push('stair edges '+f[3]);
+  if(f[4])facts.push('escalator edges '+f[4]);
+  put('routeFacts',facts.join(' · ')+'.');
+ }else put('routeFacts','The stored results and the fresh street search agree on the absence of a path.');
+}
+function draw(){
+ const closed=ids(mask);
+ put('status',closed.length?closed.length+' closed · '+closed.map(short).join(', '):'All eight open');
+ buttons.forEach((t,i)=>{
+  const flag=!!(mask&(1<<i));t.setAttribute('aria-pressed',String(flag));
+  t.querySelector('small').textContent=flag?'× Closed':'○ Open';
+  t.setAttribute('aria-label',short(data.names[i])+' closure');
+ });
+ document.querySelectorAll('[data-mask]').forEach(t=>t.setAttribute('aria-pressed',String(Number(t.dataset.mask)===mask)));
+ document.querySelectorAll('[data-p]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.p===profile)));
+ crossing(result(profile,6,16,mask));
+ const counts={kept:0,absent:0,recovered:0};
+ for(const [key,btn]of cells){
+  const [f,t]=key.split('/'),d=result(profile,f,t,mask);
+  counts[d.state]++;
+  const desc=f+' to '+t+' · '+({kept:'Kept',recovered:'Recovered',absent:'No route'}[d.state])+(d.now?' · '+time(d.now[1]):'');
+  btn.textContent={kept:'=',recovered:'+',absent:'–'}[d.state];
+  btn.className=d.state;btn.title=desc;btn.setAttribute('aria-label',desc);
+ }
+ put('resCount',counts.recovered);put('keptCount',counts.kept);put('noneCount',counts.absent);
+ put('tally',(profile==='walk'?'Walking':'Wheelchair')+' profile, '+closed.length+' of 8 lifts closed. '+(counts.kept+counts.recovered)+' of 182 transfers have routes. The patch recovers '+counts.recovered+' for this setting.');
+ selectPair();
+}
+el("from").onchange=()=>{const n=+el("from").value;if(n===b)b=a;a=n;selectPair()};
+el("to").onchange=()=>{const n=+el("to").value;if(n===a)a=b;b=n;selectPair()};
+el("reverse").onclick=()=>{[a,b]=[b,a];selectPair()};
+document.querySelectorAll('[data-mask]').forEach(t=>t.onclick=()=>{mask=Number(t.dataset.mask);draw()});
+document.querySelectorAll('[data-p]').forEach(t=>t.onclick=()=>{profile=t.dataset.p;draw()});
+draw();
+
+</script>
+</html>
