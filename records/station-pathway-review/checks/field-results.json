@@ -1,0 +1,141 @@
+{
+  "Edmonton": {
+    "detours": {
+      "counts": {
+        "found": 0,
+        "none": 12,
+        "unavailable": 0
+      },
+      "digest": "9b6377e88729fc3638b5f31b36e8d88d574fcf2ca998d2b241308fe99756a8f4",
+      "longest": 0,
+      "total": 12
+    },
+    "feed_sha256": "3a53175467a37dee366d7013302c4d595c0354232f643e9983b7d1fcaf052100",
+    "flags": {
+      "GAP": 11,
+      "LANDING": 56,
+      "STAIR_COUNT": 6
+    },
+    "lift_check": {
+      "changed_times": 0,
+      "movements": 112,
+      "new_directions": 98,
+      "new_labels": 162,
+      "trial_time_changes": 22,
+      "unknown": 14
+    },
+    "pathways_with_findings": 62,
+    "report_sha256": "8b8b90a0977345c026977ce250a637d4cbe4e5be8ebf7294a9d4246eda1edb7e",
+    "tables": {
+      "elevators": 56,
+      "levels": 6,
+      "pathways": 295,
+      "stairs": 92,
+      "stops": 6848
+    }
+  },
+  "MBTA": {
+    "detours": {
+      "counts": {
+        "found": 0,
+        "none": 0,
+        "unavailable": 0
+      },
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "longest": 0,
+      "total": 0
+    },
+    "feed_sha256": "67db5b985ee95f58d76abd02556658e4b3f2561ae254211ea2a0b55a519abea3",
+    "flags": {
+      "GAP": 0,
+      "LANDING": 498,
+      "STAIR_COUNT": 0
+    },
+    "lift_check": {
+      "changed_times": 0,
+      "movements": 498,
+      "new_directions": 498,
+      "new_labels": 996,
+      "trial_time_changes": 0,
+      "unknown": 0
+    },
+    "pathways_with_findings": 498,
+    "report_sha256": "324b32f5af56f09511a12284b9fa76f71ab62c4c49f0d2f383aa12a1ba7a2b6a",
+    "tables": {
+      "elevators": 498,
+      "levels": 82,
+      "pathways": 9535,
+      "stairs": 910,
+      "stops": 10320
+    }
+  },
+  "S5": {
+    "detours": {
+      "counts": {
+        "found": 6,
+        "none": 0,
+        "unavailable": 0
+      },
+      "digest": "412753c7ea331c2914b804544b9dffac5d40299bce6d331c1d520597f86d9543",
+      "longest": 3,
+      "total": 6
+    },
+    "feed_sha256": "6af6e01e9d0fa49e4227061713382accae944a981f8091ecac92117c4ca123ea",
+    "flags": {
+      "GAP": 0,
+      "LANDING": 0,
+      "STAIR_COUNT": 6
+    },
+    "path_check": {
+      "alternative_seconds": 161,
+      "gate_record": 19,
+      "matching_vbb_stairs": 6,
+      "original_seconds": 30,
+      "walkway_links": 3
+    },
+    "pathways_with_findings": 6,
+    "report_sha256": "62fd5f95f328fa81f88bd8d7cf12f243ce330842f6b19a64a7f204c49837a00d",
+    "tables": {
+      "elevators": 0,
+      "levels": 19,
+      "pathways": 64,
+      "stairs": 6,
+      "stops": 110
+    }
+  },
+  "VBB": {
+    "detours": {
+      "counts": {
+        "found": 2402,
+        "none": 2056,
+        "unavailable": 0
+      },
+      "digest": "5289a8c5bccd9a52b5ce15d3150a748e7c2a7e6dde811ae0bfe8913c6164544a",
+      "longest": 11,
+      "total": 4458
+    },
+    "feed_sha256": "2c676f52f54cd95b2abeb5b882de111ff3475f8fbf15444556e9a77f0d43829f",
+    "flags": {
+      "GAP": 0,
+      "LANDING": 1552,
+      "STAIR_COUNT": 4458
+    },
+    "lift_check": {
+      "changed_times": 0,
+      "movements": 1552,
+      "new_directions": 1552,
+      "new_labels": 3104,
+      "trial_time_changes": 0,
+      "unknown": 0
+    },
+    "pathways_with_findings": 6010,
+    "report_sha256": "be630a02645f1630d5af0a68ef57423090c61232733fc70cc20cfa6bbf228007",
+    "tables": {
+      "elevators": 1552,
+      "levels": 363,
+      "pathways": 128462,
+      "stairs": 4458,
+      "stops": 42292
+    }
+  }
+}

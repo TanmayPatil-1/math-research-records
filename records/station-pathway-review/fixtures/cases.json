@@ -1,0 +1,384 @@
+{
+  "format": "station-review-fixtures/1",
+  "accepted": [
+    {
+      "name": "demo",
+      "archive": "demo.zip",
+      "purpose": "Complete fictional GTFS schedule with three connected stations.",
+      "expected": "demo.expected.json"
+    },
+    {
+      "name": "zero-count",
+      "archive": "zero-count.zip",
+      "purpose": "Compare absent and zero stair counts with both signs and non-stair modes.",
+      "expected": "zero-count.expected.json"
+    },
+    {
+      "name": "roles",
+      "archive": "roles.zip",
+      "purpose": "Test stop types, one known endpoint, equal levels and no implicit parent level.",
+      "expected": "roles.expected.json"
+    },
+    {
+      "name": "exact-gap",
+      "archive": "exact-gap.zip",
+      "purpose": "Keep all 48 characters and compare just below, at and just above a unit.",
+      "expected": "exact-gap.expected.json"
+    },
+    {
+      "name": "large-index",
+      "archive": "large-index.zip",
+      "purpose": "Compare fractional gaps around a very large index without rounding.",
+      "expected": "large-index.expected.json"
+    },
+    {
+      "name": "source-order",
+      "archive": "source-order.zip",
+      "purpose": "Keep both explicitly directed rows and count a two-way record once.",
+      "expected": "source-order.expected.json"
+    },
+    {
+      "name": "seven-modes",
+      "archive": "seven-modes.zip",
+      "purpose": "Use every pathway mode and omit the optional stair_count column.",
+      "expected": "seven-modes.expected.json"
+    },
+    {
+      "name": "missing-levels",
+      "archive": "missing-levels.zip",
+      "purpose": "Level references alone do not establish an index.",
+      "expected": "missing-levels.expected.json"
+    },
+    {
+      "name": "missing-pathways",
+      "archive": "missing-pathways.zip",
+      "purpose": "The level table exists but no pathway assessment is possible.",
+      "expected": "missing-pathways.expected.json"
+    },
+    {
+      "name": "stops-only",
+      "archive": "stops-only.zip",
+      "purpose": "Both optional files are absent. Ignore unrelated compressed schedule data.",
+      "expected": "stops-only.expected.json"
+    },
+    {
+      "name": "header-only",
+      "archive": "header-only.zip",
+      "purpose": "Present header-only tables are different from missing tables.",
+      "expected": "header-only.expected.json"
+    },
+    {
+      "name": "signed-bounds",
+      "archive": "signed-bounds.zip",
+      "purpose": "Accept signed count limits, leading zeros and the largest allowed duration.",
+      "expected": "signed-bounds.expected.json"
+    },
+    {
+      "name": "quoted",
+      "archive": "quoted.zip",
+      "purpose": "Deflated CSV with BOM, reordered fields, escaped quotes, line breaks and Unicode.",
+      "expected": "quoted.expected.json"
+    },
+    {
+      "name": "ascii-trim",
+      "archive": "ascii-trim.zip",
+      "purpose": "Keep a nonbreaking space in a quoted ID while trimming surrounding ASCII space.",
+      "expected": "ascii-trim.expected.json"
+    },
+    {
+      "name": "ordinary",
+      "archive": "ordinary.zip",
+      "purpose": "Complete, recognized inputs can produce no findings.",
+      "expected": "ordinary.expected.json"
+    },
+    {
+      "name": "scalar-limits",
+      "archive": "scalar-limits.zip",
+      "purpose": "Exactly 4,096 ID characters and 65,536 field characters include one non-BMP symbol.",
+      "expected": "scalar-limits.expected.json"
+    },
+    {
+      "name": "column-limit",
+      "archive": "column-limit.zip",
+      "purpose": "Exactly 512 fields are allowed in a record.",
+      "expected": "column-limit.expected.json"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "missing-stops",
+      "archive": "missing-stops.zip",
+      "purpose": "No stops.txt member."
+    },
+    {
+      "name": "nested-stops",
+      "archive": "nested-stops.zip",
+      "purpose": "The required stops table is inside a directory."
+    },
+    {
+      "name": "nested-pathways",
+      "archive": "nested-pathways.zip",
+      "purpose": "A nested optional pathways file cannot be silently ignored."
+    },
+    {
+      "name": "nested-levels",
+      "archive": "nested-levels.zip",
+      "purpose": "A nested level table cannot be silently ignored."
+    },
+    {
+      "name": "mixed-case",
+      "archive": "mixed-case.zip",
+      "purpose": "A watched file lacks the exact lowercase root name."
+    },
+    {
+      "name": "duplicate-member",
+      "archive": "duplicate-member.zip",
+      "purpose": "Two watched members have the same root name."
+    },
+    {
+      "name": "latin1",
+      "archive": "latin1.zip",
+      "purpose": "A watched label uses Latin-1 instead of UTF-8."
+    },
+    {
+      "name": "empty-table",
+      "archive": "empty-table.zip",
+      "purpose": "An optional table is present but lacks its header."
+    },
+    {
+      "name": "empty-header",
+      "archive": "empty-header.zip",
+      "purpose": "One column name contains only ASCII whitespace."
+    },
+    {
+      "name": "duplicate-header",
+      "archive": "duplicate-header.zip",
+      "purpose": "Two trimmed column names match."
+    },
+    {
+      "name": "missing-stop-column",
+      "archive": "missing-stop-column.zip",
+      "purpose": "The stops table lacks stop_id."
+    },
+    {
+      "name": "missing-mode-column",
+      "archive": "missing-mode-column.zip",
+      "purpose": "The pathways table lacks pathway_mode."
+    },
+    {
+      "name": "missing-index-column",
+      "archive": "missing-index-column.zip",
+      "purpose": "The level table lacks level_index."
+    },
+    {
+      "name": "short-record",
+      "archive": "short-record.zip",
+      "purpose": "A quoted comment does not supply a missing field."
+    },
+    {
+      "name": "extra-record-field",
+      "archive": "extra-record-field.zip",
+      "purpose": "An unexpected trailing field changes row width."
+    },
+    {
+      "name": "spaces-line",
+      "archive": "spaces-line.zip",
+      "purpose": "A line with spaces is a record, even between valid rows."
+    },
+    {
+      "name": "quoted-empty",
+      "archive": "quoted-empty.zip",
+      "purpose": "A single quoted empty field is an empty ID record."
+    },
+    {
+      "name": "comma-line",
+      "archive": "comma-line.zip",
+      "purpose": "Two empty fields are a record with a missing ID."
+    },
+    {
+      "name": "unterminated",
+      "archive": "unterminated.zip",
+      "purpose": "An opening field quote must have a closing quote."
+    },
+    {
+      "name": "bare-quote",
+      "archive": "bare-quote.zip",
+      "purpose": "A quote cannot start in the middle of an unquoted field."
+    },
+    {
+      "name": "after-quote",
+      "archive": "after-quote.zip",
+      "purpose": "Text follows the closing field quote."
+    },
+    {
+      "name": "duplicate-stop",
+      "archive": "duplicate-stop.zip",
+      "purpose": "The stop ID is repeated after trimming."
+    },
+    {
+      "name": "duplicate-pathway",
+      "archive": "duplicate-pathway.zip",
+      "purpose": "Two logical rows reuse one pathway ID."
+    },
+    {
+      "name": "duplicate-level",
+      "archive": "duplicate-level.zip",
+      "purpose": "A level ID is repeated with a different index."
+    },
+    {
+      "name": "unknown-start",
+      "archive": "unknown-start.zip",
+      "purpose": "The first endpoint has no matching stop."
+    },
+    {
+      "name": "unknown-end",
+      "archive": "unknown-end.zip",
+      "purpose": "The second endpoint has no matching stop."
+    },
+    {
+      "name": "unknown-level",
+      "archive": "unknown-level.zip",
+      "purpose": "An explicit stop level is absent from a supplied levels table."
+    },
+    {
+      "name": "blank-pathway",
+      "archive": "blank-pathway.zip",
+      "purpose": "The trimmed pathway ID is required."
+    },
+    {
+      "name": "blank-end",
+      "archive": "blank-end.zip",
+      "purpose": "The second endpoint is empty on a non-stair row."
+    },
+    {
+      "name": "blank-index",
+      "archive": "blank-index.zip",
+      "purpose": "Every supplied level must have an index."
+    },
+    {
+      "name": "blank-mode",
+      "archive": "blank-mode.zip",
+      "purpose": "The required mode is empty."
+    },
+    {
+      "name": "blank-level-id",
+      "archive": "blank-level-id.zip",
+      "purpose": "The level identifier is empty."
+    },
+    {
+      "name": "type-outside",
+      "archive": "type-outside.zip",
+      "purpose": "An explicit location_type must be a single digit from 0 to 4."
+    },
+    {
+      "name": "type-leading",
+      "archive": "type-leading.zip",
+      "purpose": "An explicit location_type must be a single digit from 0 to 4."
+    },
+    {
+      "name": "mode-zero",
+      "archive": "mode-zero.zip",
+      "purpose": "A pathway_mode must be a single digit from 1 to 7."
+    },
+    {
+      "name": "mode-eight",
+      "archive": "mode-eight.zip",
+      "purpose": "A pathway_mode must be a single digit from 1 to 7."
+    },
+    {
+      "name": "mode-leading",
+      "archive": "mode-leading.zip",
+      "purpose": "A pathway_mode must be a single digit from 1 to 7."
+    },
+    {
+      "name": "mode-signed",
+      "archive": "mode-signed.zip",
+      "purpose": "A pathway_mode must be a single digit from 1 to 7."
+    },
+    {
+      "name": "count-fraction",
+      "archive": "count-fraction.zip",
+      "purpose": "A supplied stair_count must be a signed 32-bit integer."
+    },
+    {
+      "name": "count-low",
+      "archive": "count-low.zip",
+      "purpose": "A supplied stair_count must be a signed 32-bit integer."
+    },
+    {
+      "name": "count-high",
+      "archive": "count-high.zip",
+      "purpose": "A supplied stair_count must be a signed 32-bit integer."
+    },
+    {
+      "name": "count-units",
+      "archive": "count-units.zip",
+      "purpose": "A supplied stair_count must be a signed 32-bit integer."
+    },
+    {
+      "name": "count-walkway",
+      "archive": "count-walkway.zip",
+      "purpose": "A malformed optional count on a walkway still fails parsing."
+    },
+    {
+      "name": "time-negative",
+      "archive": "time-negative.zip",
+      "purpose": "A supplied traversal_time needs nonnegative digits within the 32-bit bound."
+    },
+    {
+      "name": "time-positive-sign",
+      "archive": "time-positive-sign.zip",
+      "purpose": "A supplied traversal_time needs nonnegative digits within the 32-bit bound."
+    },
+    {
+      "name": "time-high",
+      "archive": "time-high.zip",
+      "purpose": "A supplied traversal_time needs nonnegative digits within the 32-bit bound."
+    },
+    {
+      "name": "time-fraction",
+      "archive": "time-fraction.zip",
+      "purpose": "A supplied traversal_time needs nonnegative digits within the 32-bit bound."
+    },
+    {
+      "name": "index-dot",
+      "archive": "index-dot.zip",
+      "purpose": "A supplied level_index needs a plain decimal of at most 48 characters."
+    },
+    {
+      "name": "index-exponent",
+      "archive": "index-exponent.zip",
+      "purpose": "A supplied level_index needs a plain decimal of at most 48 characters."
+    },
+    {
+      "name": "index-sign",
+      "archive": "index-sign.zip",
+      "purpose": "A supplied level_index needs a plain decimal of at most 48 characters."
+    },
+    {
+      "name": "index-fraction",
+      "archive": "index-fraction.zip",
+      "purpose": "A supplied level_index needs a plain decimal of at most 48 characters."
+    },
+    {
+      "name": "index-long",
+      "archive": "index-long.zip",
+      "purpose": "A supplied level_index needs a plain decimal of at most 48 characters."
+    },
+    {
+      "name": "id-over",
+      "archive": "id-over.zip",
+      "purpose": "A stop ID contains 4,097 Unicode scalar values."
+    },
+    {
+      "name": "text-over",
+      "archive": "text-over.zip",
+      "purpose": "A stop label contains 65,537 Unicode scalar values."
+    },
+    {
+      "name": "columns-over",
+      "archive": "columns-over.zip",
+      "purpose": "A header has 513 columns."
+    }
+  ]
+}

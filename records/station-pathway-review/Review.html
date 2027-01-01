@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Station pathways · Local GTFS review</title>
+<style>
+:root {
+  --ink:#142f34; --muted:#526568; --line:#d8e2e0; --green:#096354; --deep:#10443f;
+  --mint:#e8f5ef; --paper:#f6f8f7; --accent:#cffa87; --soft:#e9f2ef;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after {box-sizing:border-box}
+[hidden] {display:none!important}
+html {font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body {margin:0;line-height:1.45}
+h1,h2,h3,p,ul,dl,dd {margin:0}
+h1,h2,h3 {line-height:1.15;font-weight:700}
+h1,h2 {letter-spacing:-.035em}
+h2 {font-size:24px}
+h3 {font-size:18px;letter-spacing:-.018em}
+code,.mono {font-family:var(--mono);font-size:.94em;overflow-wrap:anywhere}
+::selection {background:#b5dfcb;color:#082621}
+:focus-visible {outline:3px solid #2180c1;outline-offset:3px}
+h1:focus,h2:focus {outline:0}
+#findingTitle:focus-visible {outline:3px solid #2180c1;outline-offset:3px;border-radius:3px}
+svg {display:block}
+.icon {width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.symbols {position:absolute;width:0;height:0;overflow:hidden}
+button,input {font:inherit;color:inherit;min-width:0}
+button {display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;background:transparent;padding:11px 17px;min-height:44px;border-radius:9px;font-size:15px;font-weight:600;line-height:1.3;cursor:pointer;touch-action:manipulation;transition:background-color .15s,border-color .15s}
+button:disabled {cursor:default;opacity:.38}
+button:not(:disabled):active {box-shadow:inset 0 0 0 2px #084b492e}
+.subtle {font-size:14px;padding:7px 10px;min-height:38px}
+.subtle:hover,.link:hover {background:var(--soft)}
+.primary {background:var(--green);color:white}
+.primary:hover {background:#064e43}
+.secondary {background:white;border-color:#bccdc9}
+.secondary:not(:disabled):hover,.square:not(:disabled):hover {background:#edf5f2;border-color:#a1bab5}
+.lime {color:#133b34;background:var(--accent)}
+.lime:hover {background:#e0ffb0}
+.sample {color:#fff;border-color:#92bdb2;background:#ffffff08}
+.sample:hover {background:#ffffff17;border-color:#cadcd7}
+.link {color:var(--green);padding:7px 9px}
+.square {min-height:34px;height:34px;width:34px;padding:5px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.buttons,.tools,.paging,.mast-inner,.brand,.local,.section-head,.report-head,.heading h1,.item-head,.list-heading,.detail-head,.tags,.badge,.input-note,.dialog-head,.notice,#statusRow {display:flex;align-items:center}
+.wrap {width:min(calc(100% - 80px),1120px);margin-inline:auto}
+.mast {background:white;border-bottom:1px solid var(--line)}
+.mast-inner {min-height:73px;justify-content:space-between;gap:20px}
+.brand {font-size:20px;line-height:1;font-weight:700;letter-spacing:-.035em;gap:11px}
+.brand-graphic {display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--accent);background:var(--deep)}
+.brand-graphic svg {width:27px;height:27px;stroke-width:2.5}
+.brand-type {font-size:14px;letter-spacing:0;font-weight:500;color:var(--muted);padding:3px 0 3px 17px;border-left:1px solid #c7d5d1;margin-left:5px}
+.tools {gap:16px}
+.local {font-size:13px;font-weight:600;color:var(--green);gap:6px}
+.local svg {width:15px;height:15px}
+main {padding:35px 0 14px}
+.hero {isolation:isolate;color:white;position:relative;background:linear-gradient(113deg,#103f3d 24%,#15514a);border-radius:22px;padding:45px 50px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.hero::before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 43%,#27655b77,transparent 54%)}
+.intro {max-width:495px}
+.eyebrow {display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:18px}
+.route-mark {width:22px;height:3px;border-radius:2px;background:currentColor}
+.hero h1 {font-size:clamp(42px,4.3vw,57px);line-height:1.01;letter-spacing:-.046em;font-weight:700}
+.hero p {font-size:17px;line-height:1.48;color:#d7ebe6;max-width:430px;margin-top:17px}
+.buttons {gap:12px;flex-wrap:wrap}
+.hero .buttons {margin-top:27px}
+.hero button {min-height:48px;padding:12px 20px}
+.hero button:focus-visible {outline-color:#e8fff3}
+.hero .tip {font-size:14px;line-height:1.4;color:#c6ddd5;margin-top:14px}
+.art {min-width:0;margin:0 -10px 0 0}
+.art svg {width:100%;height:auto}
+.section-head {justify-content:space-between;align-items:baseline;gap:15px;margin:33px 0 16px}
+.section-head p,.input-note,.limits {font-size:14px;line-height:1.55;color:var(--muted)}
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stair {--tone:#94420e;--tint:#ffede1}
+.lift {--tone:#51429c;--tint:#f0edff}
+.gap {--tone:#215e94;--tint:#e8f3ff}
+.rule,.box {min-width:0;border-radius:15px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px #102b2904}
+.rule {padding:22px 23px 24px}
+.rule h3 {display:flex;gap:12px;align-items:center}
+.tile {width:36px;height:36px;flex:none;border-radius:10px;background:var(--tint);color:var(--tone);display:grid;place-items:center}
+.tile svg {width:22px;height:22px}
+.rule p {font-size:15px;line-height:1.52;color:#465e5f;margin-top:13px}
+.input-note {gap:8px;margin-top:22px;justify-content:center}
+.input-note svg {width:17px;color:var(--green)}
+footer {margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 25px;padding:19px 0 26px;color:#5f7372;font-size:12px;border-top:1px solid var(--line)}
+#statusRow {gap:12px}
+#statusRow[data-state="idle"],#statusRow[data-state="ready"] {position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+#statusRow:not([data-state="reading"]) .spinner,#statusRow:not([data-state="reading"]) #cancel,#statusRow:not([data-state="error"]) svg {display:none}
+#statusRow[data-state="error"],.notice {font-size:15px;border-radius:11px;background:#fff3dc;border:1px solid #eed4a1;color:#744317;padding:15px 18px;gap:10px}
+#statusRow[data-state="error"] {margin-bottom:20px}
+#statusRow[data-state="reading"] {padding:110px 12px;justify-content:center;flex-wrap:wrap;font-size:17px}
+#cancel {margin-left:16px}
+.spinner {display:block;width:20px;height:20px;border-radius:50%;border:3px solid #d4e3da;border-top-color:var(--green);animation:turn 1s linear infinite}
+@keyframes turn {to{transform:rotate(360deg)}}
+.drop-hint {display:grid;place-items:center;text-align:center;position:fixed;inset:14px;background:#eefcf7f5;color:var(--deep);border:3px dashed var(--green);border-radius:24px;pointer-events:none;padding:20px;font-size:24px;font-weight:600;z-index:4}
+.report-head {justify-content:space-between;gap:18px;align-items:flex-end}
+.heading {min-width:0}
+.source {font-size:14px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.source bdi {white-space:nowrap;overflow:hidden;display:block;text-overflow:ellipsis}
+.is-sample {color:var(--green);font-weight:600}
+.heading h1 {align-items:baseline;font-size:37px;letter-spacing:-.04em;gap:5px 12px;flex-wrap:wrap}
+.affected {font-size:17px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.report-head .buttons {flex:none;gap:10px}
+.metrics {display:flex;flex-wrap:wrap;gap:6px 0;padding:19px 0;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.metric {display:flex;align-items:baseline;gap:7px;font-size:14px;line-height:1.4;color:var(--muted)}
+.metric strong {color:var(--ink);font-size:16px}
+.metric+.metric {border-left:1px solid #cfd9d6;padding-left:22px;margin-left:22px}
+.notice {margin:-4px 0 20px}
+#toolbar {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 17px}
+#filters {display:flex;flex-wrap:wrap;gap:6px}
+.filter {border-radius:9px;gap:7px;padding:7px 12px;min-height:41px;font-size:14px;border-color:var(--line);background:#fff}
+.filter[aria-pressed="false"]:hover {background:var(--soft)}
+.filter-number {display:inline-flex;align-items:center;background:var(--tint,#edf2f0);color:var(--tone,var(--muted));font-size:12.5px;min-width:22px;padding:2px 6px;line-height:1.4;border-radius:6px;justify-content:center}
+.filter[aria-pressed="true"] {background:var(--deep);color:#fff;border-color:var(--deep)}
+.filter[aria-pressed="true"] .filter-number {color:white;background:#ffffff29}
+.search {background:white;border:1px solid #c8d6d2;border-radius:9px;display:flex;align-items:center;position:relative;min-width:245px;width:31%;height:42px}
+.search svg {position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.search input {font:inherit;font-size:14px;border:0;border-radius:9px;outline:none;background:none;width:100%;height:100%;padding:9px 10px 9px 39px}
+.search input::placeholder {color:#627572;opacity:1}
+.search:focus-within {outline:3px solid #2180c1;outline-offset:2px}
+#layout {display:grid;grid-template-columns:minmax(305px,.83fr) minmax(0,1.36fr);gap:18px;align-items:start}
+.box {border-radius:14px}
+.list-heading,.detail-head {padding:11px 16px 11px 20px;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:500}
+.paging {gap:6px}
+#items {max-height:545px;overflow-y:auto;overscroll-behavior-y:contain;border-radius:0 0 13px 13px;scrollbar-color:#c5d3cd transparent;scrollbar-width:thin}
+.item {width:100%;display:block;text-align:left;position:relative;padding:15px 20px 16px;border:0;border-radius:0;background:white;font-size:15px;font-weight:400}
+.item+.item {border-top:1px solid #e1e8e6}
+.item:hover {background:#f4f8f6}
+.item[aria-pressed="true"] {background:#e6f3ed}
+.item[aria-pressed="true"]::before {position:absolute;content:"";top:0;bottom:0;width:4px;left:0;background:#0b7761}
+.item:focus-visible {outline-offset:-3px}
+.item-head {justify-content:space-between;gap:6px}
+.badge {display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1.28;color:var(--tone);background:var(--tint);gap:5px;padding:4px 8px;border-radius:6px}
+.badge svg {width:15px;height:15px;stroke-width:2}
+.seq {font-size:12px;color:var(--muted);white-space:nowrap}
+.item-id,.item-route {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item-id {margin:8px 0 3px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.item-route {color:var(--muted);font-size:14px}
+#back,.source-line,.on-phone {display:none}
+#content {padding:21px 25px 24px;overflow-wrap:anywhere}
+.tags {gap:7px 12px;flex-wrap:wrap}
+.two-way {font-size:12px;font-weight:500;color:var(--muted)}
+.related {margin-left:auto}
+.related {display:inline-flex;font-size:13px;color:var(--green);padding:3px;gap:6px;min-height:25px}
+.related:hover {text-decoration:underline}
+.finding-id {font-size:26px;line-height:1.24;margin-top:9px}
+.route {margin:19px 0;position:relative}
+.endpoint {display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,34%);position:relative;gap:18px;padding-left:25px}
+.endpoint:first-child {padding-bottom:16px}
+.endpoint:first-child::before {content:"";position:absolute;inset:8px auto -9px 6px;border-left:2px solid #93b6ad}
+.endpoint::after {content:"";width:12px;height:12px;left:1px;top:3px;border-radius:50%;background:white;border:3px solid var(--green);position:absolute}
+.endpoint:last-child::after {border-radius:3px;background:var(--green)}
+.point,.level {display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:2px}
+.level {text-align:right;align-items:flex-end}
+.point-type,.stat dt {font-size:12px;line-height:1.45;font-weight:500;color:var(--muted)}
+.stop-name,.number {font-size:16px;line-height:1.35;font-weight:600}
+.parent,.level-name,.stop-id {font-size:13px;line-height:1.35;color:var(--muted)}
+.stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:13px 16px;background:#f2f6f4;gap:13px;border-radius:10px}
+.stat dd {margin-top:2px;font-size:14px;font-weight:600}
+.explanation {margin-top:18px}
+.explanation h3 {color:var(--tone);font-size:16px;font-weight:650;margin-bottom:6px}
+.explanation p,.next-check {font-size:14px;line-height:1.5;color:#3f5351}
+.next-check {margin-top:14px}
+.next-check h3 {font-size:15px;font-weight:650;color:var(--ink);margin-bottom:5px}
+.limits,.screen-note {margin-top:17px}
+.screen-note {color:var(--green);font-size:14px}
+.screen-note:empty {display:none}
+#empty {padding:45px 22px;text-align:center}
+#empty svg {width:34px;height:34px;margin:0 auto 15px;color:var(--green)}
+#empty h2 {font-size:22px}
+#empty p {color:var(--muted);max-width:530px;margin:10px auto 0;font-size:16px}
+#clearFilters {margin-top:20px}
+dialog {width:min(620px,calc(100% - 30px));border:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 22px 72px #122f3538;max-height:88dvh;padding:0;overflow:hidden}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:#061e20a8}
+body:has(dialog[open]) {overflow:hidden}
+.dialog-head {flex:none;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line)}
+.dialog-text {padding:22px 26px 26px;overflow:auto;overscroll-behavior:contain;font-size:15px;line-height:1.6;color:#405557}
+.dialog-text h3 {margin:20px 0 9px;color:var(--ink)}
+.dialog-text p+p {margin-top:11px}
+.credit {font-size:13px;padding-top:14px;border-top:1px solid var(--line)}
+.credit+.credit {border:0;padding:0}
+@media (max-width:1060px) {
+  .wrap {width:calc(100% - 48px)}
+  .hero {padding:36px;grid-template-columns:1.05fr 1fr;gap:10px}
+  .hero .buttons {gap:8px}
+  .hero button {padding:11px 15px}
+  .hero p {font-size:16px}
+  .hero .tip {font-size:13px}
+  .rule {padding:18px}
+  .rule h3 {font-size:17px;gap:9px}
+  .section-head {align-items:start}
+  .section-head h2 {flex:none}
+  .section-head p {text-align:right;max-width:460px}
+  #content {padding:20px}
+  #layout {gap:14px}
+  .metric+.metric {padding-left:16px;margin-left:16px}
+  .filter {gap:5px;padding-inline:9px}
+  #toolbar {flex-wrap:wrap;gap:10px}
+  .search {flex:auto;max-width:350px}
+  .stats {padding:12px;gap:10px}
+  .item {padding-inline:16px}
+  .detail-head,.list-heading {padding-inline:15px}
+}
+@media (max-width:900px) {
+  .brand-type {display:none}
+  .hero {padding:32px;grid-template-columns:1.12fr 1fr}
+  .hero button {font-size:14px;min-height:45px;padding-inline:13px}
+  .rule {padding:16px}
+  .rule h3 {font-size:16px}
+  .metric+.metric {padding-left:13px;margin-left:13px}
+  .metrics {row-gap:10px}
+  #toolbar {flex-direction:column-reverse;align-items:stretch}
+  .search {max-width:none;width:auto}
+  .list-heading,.detail-head {font-size:13px}
+}
+@media (max-width:800px) {
+  .wrap {width:calc(100% - 40px)}
+  main {padding:22px 0 8px}
+  .mast-inner {min-height:64px}
+  .brand {font-size:18px}
+  .brand-graphic {width:33px;height:33px}
+  .hero {padding:29px;grid-template-columns:minmax(300px,1fr) 40%;gap:12px}
+  .hero h1 {font-size:40px}
+  .hero .buttons {margin-top:20px}
+  .hero p {margin-top:12px;font-size:15px}
+  .hero .tip {font-size:13px}
+  .section-head {margin-top:26px;display:block}
+  .section-head p {margin-top:7px;text-align:left;max-width:none}
+  .cards {gap:12px;grid-template-columns:1fr}
+  .rule {position:relative;padding:17px 18px 17px 68px}
+  .rule h3 {font-size:17px}
+  .tile {position:absolute;left:17px;top:17px}
+  .rule p {margin-top:5px;font-size:14px}
+  .input-note {align-items:flex-start;justify-content:flex-start}
+  .input-note svg {margin-top:3px}
+  .report-head {align-items:start;flex-wrap:wrap}
+  .heading h1 {font-size:31px}
+  .affected {font-size:16px}
+  .metrics {gap:9px 17px;margin-bottom:16px;padding:16px 0}
+  .metric+.metric {border-left:none;margin:0;padding:0}
+  .metric {font-size:13px;gap:5px}
+  .metric strong {font-size:15px}
+  #filters {gap:7px}
+  .search {height:45px;min-width:0}
+  .search input {font-size:16px}
+  #layout {display:block}
+  #items {max-height:none;overflow:visible;border-radius:0 0 14px 14px}
+  .item:last-child {border-radius:0 0 13px 13px}
+  .item[aria-pressed="true"] {background:white}
+  .item[aria-pressed="true"]::before {display:none}
+  .item {padding:15px 18px;}
+  .item-id {margin-top:7px}
+  .square {height:40px;width:40px}
+  .paging {gap:9px}
+  #results[data-view="list"] #detail {display:none}
+  #results[data-view="detail"] :is(.report-head,.metrics,#toolbar,#missing,#listPane) {display:none}
+  #back {display:flex;gap:4px;font-size:15px;margin-left:-8px}
+  .detail-head,.list-heading {font-size:14px}
+  .finding-id {font-size:24px}
+  .endpoint {grid-template-columns:minmax(0,1fr) minmax(90px,32%);gap:12px}
+  .source-line {display:none}
+  .explanation p,.next-check {font-size:15px}
+  footer {margin-top:12px}
+}
+@media (max-width:675px) {
+  .wrap {width:calc(100% - 34px)}
+  .hero {display:block;padding:28px 25px;overflow:hidden}
+  .art,.on-wide {display:none}
+  .on-phone {display:inline}
+  .hero h1 {font-size:clamp(38px,7.5vw,45px)}
+  .hero .buttons {margin-top:22px;gap:11px}
+  .hero button {padding:12px 16px;font-size:15px;min-height:46px}
+  .eyebrow {font-size:11px;margin-bottom:15px}
+  .hero p {font-size:16px}
+  .hero .tip {font-size:13px}
+  .tools {gap:7px}
+  .brand {font-size:17px;gap:8px}
+  .brand-graphic {width:31px;height:31px;border-radius:8px}
+  .brand-graphic svg {width:24px;height:24px}
+  .local {font-size:12px}
+  .subtle {font-size:13px;gap:5px;margin-right:-7px}
+  .long {display:none}
+  .mast-inner {gap:5px}
+  .section-head h2 {font-size:22px}
+  .heading {width:100%}
+  .report-head .buttons {width:100%}
+  .report-head button {flex:1;white-space:nowrap;padding:10px 12px;font-size:14px}
+  .report-head #export {flex:1.55}
+  #toolbar {gap:12px}
+  #filters {display:grid;grid-template-columns:1fr 1fr}
+  .filter {justify-content:space-between;padding:9px 12px}
+  .dialog-head {padding:13px 18px}
+  .dialog-text {padding:18px}
+  .dialog-head h2 {font-size:21px}
+  .input-note,.limits {font-size:13px}
+  .source-line {display:block;margin-top:5px;color:var(--muted);font-size:13px}
+  .detail-crumb {display:none}
+  .detail-head {padding-top:7px;padding-bottom:7px}
+  .explanation h3 {font-size:17px}
+  .number,.stop-name {font-size:15px}
+  .parent,.level-name,.stop-id {font-size:12px}
+  .stats {display:flex;flex-direction:column;gap:7px}
+  .stat {display:grid;grid-template-columns:1fr minmax(0,1fr);gap:10px;align-items:baseline}
+  .stat dd {margin:0;text-align:right}
+  .stat dt {font-size:13px}
+  #content {padding:17px}
+}
+@media (max-width:445px) {
+  .wrap {width:calc(100% - 28px)}
+  .mast-inner {min-height:60px}
+  main {padding-top:15px}
+  .brand {font-size:16px}
+  .tools {gap:3px}
+  .hero {padding:25px 22px;border-radius:17px}
+  .hero .buttons {display:grid;grid-template-columns:1fr 1.07fr;gap:9px}
+  .hero button {font-size:14px;padding-inline:7px;gap:6px}
+  .hero p {font-size:15px}
+  .section-head {margin-top:20px}
+  .section-head p {font-size:13px}
+  .rule {padding:15px 15px 15px 58px}
+  .tile {left:13px;top:14px;width:33px;height:33px}
+  .tile svg {width:20px;height:20px}
+  #content {padding:15px}
+  .endpoint {padding-left:20px;gap:8px}
+  .related {font-size:12px;margin-left:0;padding-left:0}
+  .heading h1 {font-size:28px}
+  .affected {font-size:15px}
+  .notice {font-size:14px;padding:13px}
+}
+@media (max-width:380px) {
+  .local {display:none}
+  .hero {padding:22px 19px}
+  .hero h1 {font-size:34px}
+  .hero button {font-size:13px}
+  .hero button .icon {display:none}
+  .filter {font-size:13px;padding-inline:9px}
+  #content {padding:13px}
+  .item {padding-inline:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+  .spinner {animation:none}
+}
+@media (forced-colors:active) {
+  button {border:1px solid ButtonText}
+  button[aria-pressed="true"] {outline:3px solid Highlight;outline-offset:-3px}
+}
+
+/* Optional stair connectivity check */
+.detour-jump {margin-left:auto;min-height:26px;font-size:13px;gap:4px;color:var(--green);padding:4px}
+.detour-jump .icon {transform:rotate(90deg);width:14px;height:14px}
+.detour-jump:hover {text-decoration:underline}
+#detourTitle {scroll-margin-top:22px}
+.detour-panel {border-top:1px solid var(--line);margin-top:18px;padding-top:17px;font-size:14px;color:#415957;line-height:1.5}
+.detour-panel h3 {color:var(--ink);font-size:18px}
+.detour-head,.target-label,.chain-head,#detourPaging {display:flex;align-items:center;gap:4px 12px;justify-content:space-between;flex-wrap:wrap}
+#reverseOption {display:inline-flex;align-items:center;gap:7px;min-height:30px;font-size:13px;font-weight:600;color:var(--green);cursor:pointer}
+#reverseOption input {margin:0;width:16px;height:16px;accent-color:var(--green)}
+.detour-note {margin-top:6px}
+.start-line {margin-top:13px;display:flex;gap:12px;align-items:baseline;font-weight:600;color:var(--ink)}
+.start-line span {font-size:13px;color:var(--muted);font-weight:500}
+.target-label {margin-top:6px;font-size:13px;color:var(--ink);font-weight:600}
+#detourDefault {font-size:13px;padding:5px 6px;margin-right:-6px;min-height:32px}
+#detourDefault:disabled {visibility:hidden}
+.detour-controls {display:flex;gap:9px;align-items:stretch}
+#detourTarget {flex:1;min-width:0;background:#fff;border:1px solid #b7ccc6;border-radius:8px;font-size:15px;padding:9px 11px;color:var(--ink)}
+#detourTarget[aria-invalid="true"] {border-color:#a1331d}
+#detour {font-size:14px;flex:none}
+#detourError {margin-top:6px;color:#a1331d;font-size:14px}
+#detourPlatforms {display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;font-size:13px;margin-top:6px}
+.target-choice {min-height:30px;max-width:100%;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:4px 0;font-size:13px;text-align:left;overflow-wrap:anywhere}
+.target-choice:hover {color:#133c32;text-decoration-thickness:2px}
+#detourResult:not([data-state="idle"]):not([data-state="invalid"]):not([data-state="error"]) {background:#edf5f3;border-radius:10px;margin-top:12px;padding:13px 16px;color:#143f3b}
+#detourResult:is([data-state="unavailable"],[data-state="none"]) {background:#f6f4ed;border-radius:10px}
+#detourChain {margin:0;padding:0 0 0 20px}
+#detourChain li {border-top:1px solid #cfdfda;padding:8px 0 0 3px;margin-top:8px}
+#detourChain li::marker {font-size:13px;color:#48635e;font-weight:600}
+.chain-head bdi {font-weight:600;color:#0c433d}
+.chain-head span,.chain-stops,.detour-note.hint,#detourCount {font-size:13px;color:#4e6462}
+.chain-stops {margin-top:2px}
+.detour-note.hint {margin-top:12px}
+#detourPaging {margin-top:12px}
+@media (min-width:801px) {
+  #listPane {position:sticky;top:12px}
+  #items {max-height:min(545px,max(260px,calc(100dvh - 96px)))}
+}
+@media (max-width:800px) {
+  .detail-head {position:sticky;top:0;z-index:1;background:white;border-radius:13px 13px 0 0}
+  #detourTarget {font-size:16px;min-height:44px}
+  #detourDefault {min-height:39px}
+  #detourText,#detourTitle,#findingTitle {scroll-margin-top:73px}
+}
+@media (max-width:515px) {
+  .detour-jump {margin-left:0;padding-inline:0;font-size:12px}
+  .detour-controls {flex-direction:column}
+  #detour {width:100%}
+  .detour-panel {font-size:14px}
+  .detour-panel h3 {font-size:17px}
+  .target-label {gap:0 6px}
+  #detourResult:not([data-state="idle"]):not([data-state="invalid"]):not([data-state="error"]) {padding:12px}
+  .chain-head {gap:2px 12px}
+}
+
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="s-brand" viewBox="0 0 32 32"><path d="M5 23h7v-6h7v-6h8M6 8h6m-3-3v7M23 20v7m-3-3 3 3 3-3"/><circle cx="5" cy="23" r="2.8" fill="currentColor"/><circle cx="27" cy="11" r="2.8" fill="currentColor"/></symbol>
+  <symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1 0h2m-1-8v.1"/></symbol>
+  <symbol id="s-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></symbol>
+  <symbol id="s-open" viewBox="0 0 24 24"><path d="M2.5 18V6a2 2 0 0 1 2-2H9l2.4 2.5h7.1a2 2 0 0 1 2 2v1.3"/><path d="M5.6 10.5h16.6l-2.9 8A2.2 2.2 0 0 1 17 20H4.5c-1.5 0-2.4-1.3-1.8-2.8z"/></symbol>
+  <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="s-stair" viewBox="0 0 24 24"><path d="M2 20h5v-5h5v-5h5V5h5M3 10l6-6m-5 0h5v5"/></symbol>
+  <symbol id="s-lift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M5 5.5 8 2l3 3.5"/><path d="M13 5.5 16 2l3 3.5" transform="translate(0,7.5) scale(1,-1)"/></symbol>
+  <symbol id="s-gap" viewBox="0 0 24 24"><path d="M3 3h18M3 21h18M12 7v10m-3-7 3-3 3 3m-6 4 3 3 3-3"/></symbol>
+  <symbol id="s-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="s-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+  <symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="s-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="s-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="s-alert" viewBox="0 0 24 24"><path d="M10.25 4.5a2 2 0 0 1 3.5 0l8.3 14.1a1.6 1.6 0 0 1-1.4 2.4H3.35a1.6 1.6 0 0 1-1.4-2.4zM12 9v5m0 3v.1"/></symbol>
+ </defs>
+</svg>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div class="brand"><span class="brand-graphic"><svg class="icon"><use href="#s-brand"/></svg></span>Station pathways<span class="brand-type">GTFS Schedule</span></div>
+    <div class="tools">
+      <span class="local"><svg class="icon"><use href="#s-lock"/></svg>Local only</span>
+      <button class="subtle" id="method"><svg class="icon"><use href="#s-info"/></svg><span>Method<span class="long"> &amp; limits</span></span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <input hidden id="file" type="file" accept=".zip,.txt,application/zip,text/plain" multiple aria-label="Choose a GTFS ZIP or its tables">
+  <div id="statusRow" data-state="idle">
+    <span class="spinner" aria-hidden="true"></span>
+    <svg class="icon"><use href="#s-alert"/></svg>
+    <span id="status" role="status" aria-live="polite" data-state="idle">Choose a file or try the sample.</span>
+    <button class="secondary compact" id="cancel">Cancel</button>
+  </div>
+  <section id="home" aria-labelledby="intro">
+    <div class="hero" id="dropPanel">
+      <div class="intro">
+        <div class="eyebrow"><span class="route-mark" aria-hidden="true"></span>GTFS Schedule review</div>
+        <h1 id="intro" tabindex="-1">Review stair and<br>elevator data</h1>
+        <p>See how OpenTripPlanner may interpret stair counts and elevator landings in your station pathways.</p>
+        <div class="buttons">
+          <button class="lime" id="open"><svg class="icon"><use href="#s-open"/></svg>Choose files</button>
+          <button class="sample" id="demo">Try the sample<svg class="icon"><use href="#s-arrow"/></svg></button>
+        </div>
+        <p class="tip"><span class="on-wide">Drop a GTFS ZIP here</span><span class="on-phone">Choose a GTFS ZIP</span> or select the tables together.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+<svg viewBox="0 0 490 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#88bcb5" opacity=".38"/></pattern>
+  <linearGradient id="wash" x1="0" x2="1"><stop stop-color="#124842" stop-opacity="0"/><stop offset="1" stop-color="#22635a"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5aaf9d"/><stop offset="1" stop-color="#235f5e"/></linearGradient>
+  <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3f6eb"/><stop offset="1" stop-color="#acd5ce"/></linearGradient>
+ </defs>
+ <rect x="4" y="10" width="478" height="300" fill="url(#dots)"/>
+ <path d="M12 117h34V82h43V57h22v-8h30v68h22V77h61v40h10V59h32v-8h12v66h34V39h94v78h46v168H12Z" fill="url(#wash)"/>
+ <g stroke="#72a99e" stroke-width="1.5" opacity=".65">
+  <path d="M148 118h157m82 0h68M66 285h392M3 289h47m101 8h183M190 65v24m-38-2h139M17 171h112"/>
+  <path stroke-dasharray="4 5" d="M291 91v182m35-214v224m68-224v224M132 125v144"/>
+ </g>
+ <!-- street furniture and canopy -->
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M26 117h133M278 117h173" stroke="#d5ede6" stroke-width="5"/>
+  <path d="M31 123h126l132 141h164" stroke="#6dada3" stroke-width="4"/>
+  <path d="M102 115V64h177v51" stroke="#b5e2d5" stroke-width="5"/>
+  <path d="M85 62h211" stroke="#e8f3dd" stroke-width="7"/>
+  <path d="M87 68h208" stroke="#7bbdb2" stroke-width="2"/>
+  <path d="M85 54h211L258 42H123Z" fill="#629f95"/>
+  <path d="M57 114V87m0 16-8-7m8 1 7-9" stroke="#b4ddbf" stroke-width="3"/>
+  <path d="M42 96C31 89 45 56 56 55c13-3 28 25 19 36-6 9-10 7-18 7z" fill="#91d89d"/>
+  <path d="M57 114V81m0 15-8-7m8 1 7-9" stroke="#367867" stroke-width="2.5"/>
+  <!-- high-contrast stair and handrail -->
+  <path d="M159 117v13h12v13h12v13h12v13h12v13h12v13h12v13h12v13h12v13h12v13h12v13h173" stroke="#d8efdf" stroke-width="4"/>
+  <path d="M144 114V87h23l122 131v40m-84-128v31m46 17v33" stroke="#74c9b7" stroke-width="3"/>
+  <path d="M115 79h55l126 135h65V79h-59" stroke="#d8f582" stroke-width="4" stroke-dasharray="6 8"/>
+  <g fill="#d8f582" stroke="#15463f" stroke-width="4">
+   <circle cx="123" cy="79" r="8"/><circle cx="361" cy="79" r="8"/><circle cx="361" cy="214" r="8"/>
+  </g>
+  <!-- elevator shaft and car -->
+  <path d="M307 258V32h108v226" fill="#113f3e" fill-opacity=".67" stroke="#a8d3c9" stroke-width="3"/>
+  <path d="M319 252v-191m84 191V61M307 62h108M307 142h108" stroke="#6ba799" stroke-width="2"/>
+  <rect x="320" y="69" width="82" height="68" rx="4" fill="url(#glass)" stroke="#92c7bc" stroke-width="2"/>
+  <path d="M361 71v64m-29-36 15-17m27 28 15-17" stroke="#a2dace" stroke-width="2"/>
+  <path d="M361 143v19" stroke="#d8f582" stroke-width="4" stroke-dasharray="5 7"/>
+  <rect x="319" y="161" width="84" height="94" rx="5" fill="#d8f582"/>
+  <rect x="326" y="170" width="70" height="83" rx="2" fill="url(#glass)"/>
+  <path d="M361 171v81m-26-40 15-17m23 22 15-17m-15 25 8-9" stroke="#abdcd3" stroke-width="2.2"/>
+  <path d="M341 51v-11m-5 5 5-5 5 5m25-5v11m-5-5 5 5 5-5" stroke="#d8f582" stroke-width="2.7"/>
+  <!-- railcar with route band -->
+  <path d="M17 220h119M4 231h126M60 242h76" stroke="#53958e" stroke-width="2"/>
+  <g fill="#113a39" stroke="#88bcb5" stroke-width="3"><circle cx="77" cy="262" r="7"/><circle cx="161" cy="262" r="7"/></g>
+  <path d="M41 199h111c18 0 25 16 30 30l4 14c2 10-5 17-16 17H41Z" fill="url(#car)"/>
+  <path d="M41 195h96m-72-4h38" stroke="#7bbdb2" stroke-width="3"/>
+  <path d="M41 238h143l2 8H41Z" fill="#a3cd58"/>
+  <path d="M41 207h19v21H41m30-21h22v21H71m67-21h15c9 0 15 9 18 21h-33Z" fill="#164b4b"/>
+  <rect x="103" y="206" width="25" height="52" rx="3" fill="#377a72"/>
+  <path d="M115.5 206v52m53-11h8" stroke="#eaf8df" stroke-width="2"/>
+  <path d="M41 272h175m-168 6h172" stroke="#8db8b1" stroke-width="2.4"/>
+  <path d="M197 256h64" stroke="#d8f582" stroke-width="3.5" stroke-dasharray="5 7"/>
+  <circle cx="203" cy="256" r="6" fill="#d8f582"/>
+ </g>
+</svg>
+
+      </div>
+    </div>
+    <div class="section-head">
+      <h2>What gets flagged</h2>
+      <p>Each finding is a prompt for review. None establishes physical accessibility.</p>
+    </div>
+    <div class="cards">
+      <article class="rule stair">
+        <h3><span class="tile"><svg class="icon"><use href="#s-stair"/></svg></span>Stair count</h3>
+        <p>A stair pathway has a missing or zero count. Wheelchair routing can miss an extra penalty for stairs.</p>
+      </article>
+      <article class="rule lift">
+        <h3><span class="tile"><svg class="icon"><use href="#s-lift"/></svg></span>Elevator landing</h3>
+        <p>An elevator connects to an entrance, node or boarding area whose level the router may overlook.</p>
+      </article>
+      <article class="rule gap">
+        <h3><span class="tile"><svg class="icon"><use href="#s-gap"/></svg></span>Level gap</h3>
+        <p>A flagged elevator spans more than one level index unit without a positive traversal time.</p>
+      </article>
+    </div>
+    <p class="input-note"><svg class="icon"><use href="#s-lock"/></svg><span>Files stay in this tab. Only <code>stops.txt</code>, <code>pathways.txt</code> and <code>levels.txt</code> are read. The last two are optional.</span></p>
+  </section>
+
+  <section id="results" hidden data-view="list" aria-labelledby="reportTitle">
+    <div class="report-head">
+      <div class="heading">
+        <div class="source" id="source"></div>
+        <h1 id="reportTitle" tabindex="-1"></h1>
+      </div>
+      <div class="buttons">
+        <button class="secondary" id="reset"><svg class="icon"><use href="#s-reset"/></svg>Reset</button>
+        <button class="primary" id="export"><svg class="icon"><use href="#s-save"/></svg>Save full JSON</button>
+      </div>
+    </div>
+    <div id="metrics" class="metrics"></div>
+    <div id="missing" class="notice" hidden><svg class="icon"><use href="#s-info"/></svg><span id="unavailable"></span></div>
+    <div id="review">
+      <div id="toolbar">
+        <div id="filters" role="group" aria-label="Filter by review rule"></div>
+        <label class="search">
+          <svg class="icon"><use href="#s-find"/></svg>
+          <input id="search" type="search" maxlength="4096" placeholder="Search IDs, names or #record" aria-label="Search pathway IDs, stop IDs, station names or exact record numbers starting with a hash" spellcheck="false" autocomplete="off" autocapitalize="off">
+        </label>
+      </div>
+      <div id="layout">
+        <section id="listPane" class="box" aria-label="Findings in source order">
+          <div class="list-heading">
+            <span id="range" role="status" aria-live="polite"></span>
+            <div class="paging">
+              <button class="square" id="previousPage" aria-label="Previous page"><svg class="icon"><use href="#s-prev"/></svg></button>
+              <button class="square" id="nextPage" aria-label="Next page"><svg class="icon"><use href="#s-next"/></svg></button>
+            </div>
+          </div>
+          <div id="items" role="group" aria-label="Select a finding"></div>
+        </section>
+        <article class="box" id="detail" aria-labelledby="findingTitle">
+          <div class="detail-head">
+            <button class="link" id="back"><svg class="icon"><use href="#s-prev"/></svg>Findings</button>
+            <div class="detail-crumb" id="record" aria-live="polite"></div>
+            <div class="paging">
+              <button class="square" id="previous" aria-label="Previous finding"><svg class="icon"><use href="#s-prev"/></svg></button>
+              <button class="square" id="next" aria-label="Next finding"><svg class="icon"><use href="#s-next"/></svg></button>
+            </div>
+          </div>
+          <div id="content"></div>
+        </article>
+      </div>
+    </div>
+    <section id="empty" class="box" hidden>
+      <svg class="icon"><use href="#s-info"/></svg>
+      <h2 id="emptyTitle" aria-live="polite"></h2>
+      <p id="emptyNote"></p>
+      <button class="secondary" id="clearFilters">Clear filters</button>
+    </section>
+    <p class="limits" id="resultsNote">Review the source before making changes. These checks cannot confirm a routing error or a station’s accessibility.</p>
+    <div class="screen-note" role="status" id="saveStatus" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>OpenTripPlanner dev-2.x · <code>12772017</code></span>
+  <span>Directed by Tanmay Patil · Software and analysis by OpenAI Codex</span>
+</footer>
+<dialog id="help" aria-labelledby="methodTitle">
+  <div class="dialog-head">
+    <h2 id="methodTitle">Method &amp; limits</h2>
+    <button id="close" class="square" aria-label="Close method"><svg class="icon"><use href="#s-x"/></svg></button>
+  </div>
+  <div class="dialog-text">
+    <p>This local tool reviews GTFS Schedule records against OpenTripPlanner’s pathway handling. It runs no router or feed validator. Check source records, station evidence and deployment settings before changing data.</p>
+    <h3>Three checks</h3>
+    <p><strong>Stair count</strong> (<code>STAIR_COUNT</code>) covers mode 2 with an omitted, blank or zero count. An omitted count can be valid. MobilityData’s GTFS Schedule Validator 9.0.1 flags an explicit zero as an error. Negative counts describe descents. A missing stair factor may affect wheelchair cost when traversal time or distance is positive.</p>
+    <p><strong>Elevator landing</strong> (<code>LANDING</code>) covers mode 5 when at least one endpoint is an entrance or exit, generic node or boarding area (types 2, 3 or 4) with an explicit level reference resolved in <code>levels.txt</code>. Only the endpoint’s own level counts. Names are optional.</p>
+    <p><strong>Level gap</strong> (<code>GAP</code>) also flags a landing when both levels resolve, their indices differ by more than one and traversal time is absent or zero. This warns about possible timing changes if a router treats the index gap as a floor count. It predicts no duration or direction.</p>
+    <h3>Supplying data</h3>
+    <p>Use a recent Chrome browser. Select one stored or Deflate ZIP with root-level tables, or select the unzipped tables together. Use lowercase file names, UTF-8 and standard CSV quoting. The tool accepts partial data for review. Only <code>stops.txt</code> is required to open a report. Without <code>pathways.txt</code> no pathways can be assessed. Without <code>levels.txt</code> the two elevator checks are unavailable. A conforming GTFS feed with elevators requires that table.</p>
+    <p>The archive limit is 512 MiB and 10,000 entries. Selected tables may contain up to 32 MiB each and 64 MiB together after decompression. Each table allows 250,000 data records and 512 columns. Field and ID limits are 65,536 and 4,096 characters. Level indices use signed plain decimals up to 48 characters.</p>
+    <h3>Reading the report</h3>
+    <p>Search by ID, stop or station name. Enter <code>#5</code> for exactly record 5. Use the up and down arrow keys in the list to select a finding, Enter to read its details and Escape to return to the list.</p>
+    <p>From and To follow source field order. A double arrow (↔) marks a row with <code>is_bidirectional=1</code>. A bidirectional row counts once. One elevator can have two findings. Record numbers start with the header at 1, skip empty physical lines and treat quoted line breaks as part of a field. Long display names may be shortened. The fictional sample is Paper Harbor Transit.</p>
+    <h3>Optional stair detour</h3>
+    <p>Each stair finding offers a connectivity check between its endpoints. Change the destination to another known stop ID, or reverse a bidirectional stair. Suggested stops share a parent. Suggestions create no links.</p>
+    <p>The search follows explicit pathway directions and skips stairs and escalators (modes 2 and 4). It keeps elevators and gates. Breadth-first search returns one chain with the fewest links, using source order to break ties. Every row needs a valid <code>is_bidirectional</code> value for this search.</p>
+    <p>A different route can branch before the start or rejoin after the destination. The search checks neither accessibility nor trip feasibility. Detours stay out of the JSON report.</p>
+    <h3>Privacy and export</h3>
+    <p>No data is sent or saved automatically. Search runs in this tab. Save full JSON creates a file with all findings, IDs, level indices, counts and missing tables, regardless of filters. Review identifiers before sharing. Reset clears the current view and its data. Previously saved files remain on your device.</p>
+    <p class="credit">Reviewed OpenTripPlanner dev-2.x at <code>127720170ecc3486057053b4146a1c3be82bbdc0</code>.</p>
+    <p class="credit">Prepared 1 January 2027 under Tanmay Patil’s direction. Software and analysis by OpenAI Codex. Independent human review is pending.</p>
+  </div>
+</dialog>
+<div class="drop-hint" id="dropHint" hidden>Drop one ZIP or the station tables here</div>
+<template id="detourTemplate">
+  <section class="detour-panel" aria-labelledby="detourTitle">
+    <div class="detour-head">
+      <h3 id="detourTitle">Mapped detour</h3>
+      <label id="reverseOption"><input type="checkbox" id="detourReverse">Reverse this stair</label>
+    </div>
+    <p class="detour-note">Look for the fewest mapped links without stairs or escalators. The search allows elevators, moving walkways and gates.</p>
+    <div class="start-line"><span>Start</span><bdi id="detourSource"></bdi></div>
+    <div class="target-label">
+      <label for="detourTarget">Destination stop ID</label>
+      <button type="button" id="detourDefault" class="link">Use stair end</button>
+    </div>
+    <div class="detour-controls">
+      <input type="text" id="detourTarget" aria-describedby="detourError" list="detourTargets" maxlength="8192" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Enter a stop ID">
+      <datalist id="detourTargets"></datalist>
+      <button type="button" id="detour" class="primary">Check for a detour</button>
+    </div>
+    <p id="detourError" role="alert" hidden></p>
+    <div id="detourPlatforms" hidden></div>
+    <div id="detourResult" data-state="idle">
+      <div id="detourText" role="status" aria-live="polite"></div>
+      <ol id="detourChain"></ol>
+      <div id="detourPaging" hidden>
+        <span id="detourCount"></span>
+        <div class="paging">
+          <button type="button" class="square" id="detourPrev" aria-label="Previous detour links"><svg class="icon"><use href="#s-prev"/></svg></button>
+          <button type="button" class="square" id="detourNext" aria-label="Next detour links"><svg class="icon"><use href="#s-next"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="detour-note hint">A route may branch before the stair or join beyond its end. These links cannot confirm accessibility, operating conditions, travel time or a feasible trip.</p>
+  </section>
+</template>
+<script type="text/plain" id="reader">
+"use strict";
+
+// Runs in a dedicated worker. Only selected table bytes are decompressed.
+const K = 1024, MB = K * K, FILE = 32 * MB, TOTAL = 64 * MB;
+const MAX_RECORDS = 250000, MAX_FIELDS = 512, MAX_VALUE = 65536, MAX_ID = 4096;
+const TABLES = ["stops.txt", "pathways.txt", "levels.txt"];
+class ReviewError extends Error {}
+function requireValue(ok, message) {
+  if (!ok) throw new ReviewError(message);
+}
+function trim(s) {
+  let first = 0, last = s.length;
+  while (first < last && " \t\r\n".includes(s[first])) first++;
+  while (last > first && " \t\r\n".includes(s[last - 1])) last--;
+  return s.slice(first, last);
+}
+function fits(s, n) {
+  if (s.length <= n) return true;
+  if (s.length > 2 * n) return false;
+  let count = 0;
+  for (const _ of s) if (++count > n) return false;
+  return true;
+}
+function short(s) {
+  return fits(s, 160) ? s : Array.from(s.slice(0, 326)).slice(0, 157).join("") + "…";
+}
+function watch(name) {
+  const clean = trim(name.split("\0", 1)[0]).replace(/\\/g, "/").replace(/\/+$/, "");
+  const candidate = trim(clean.slice(clean.lastIndexOf("/") + 1)).toLowerCase();
+  if (!TABLES.includes(candidate)) return "";
+  requireValue(name === candidate, "Use the exact lowercase name " + candidate + " at the ZIP root, outside any folder.");
+  return candidate;
+}
+function addEntry(entries, name, entry) {
+  requireValue(!entries.has(name), "More than one " + name + " was provided. Keep a single copy.");
+  requireValue(entry.size <= FILE, name + " exceeds the 32 MiB uncompressed limit.");
+  entries.set(name, entry);
+  const total = [...entries.values()].reduce((n, e) => n + e.size, 0);
+  requireValue(total <= TOTAL, "The three selected tables together exceed 64 MiB uncompressed.");
+}
+
+const invalidZip = "This ZIP is incomplete or unsupported. Try a single-disk ZIP or select the tables together.";
+function u16(d, i) { return d.getUint16(i, true); }
+function u32(d, i) { return d.getUint32(i, true); }
+function u64(d, i) {
+  const v = Number(d.getBigUint64(i, true));
+  requireValue(Number.isSafeInteger(v), invalidZip);
+  return v;
+}
+async function zipEntries(file) {
+  requireValue(file.size <= 512 * MB, "ZIPs must be at most 512 MiB. You can select the three tables together.");
+  requireValue(file.size >= 22, invalidZip);
+  let buffer = null, base = 0;
+  async function read(offset, length, directoryEnd = 0) {
+    requireValue(offset >= 0 && length >= 0 && offset + length <= file.size, invalidZip);
+    if (!buffer || offset < base || offset + length > base + buffer.byteLength) {
+      base = offset;
+      // Prefetch central-directory metadata only, never adjacent table data.
+      const last = Math.max(base+length, Math.min(base + 128 * K, directoryEnd));
+      buffer = await file.slice(base, last).arrayBuffer();
+    }
+    return new DataView(buffer, offset - base, length);
+  }
+  const footer = await read(file.size-22,22);
+  const noComment = u32(footer,0) === 0x06054b50 && !u16(footer,20);
+  const tailSize = noComment ? 22 : Math.min(file.size, 65557), tailStart = file.size - tailSize;
+  const tail = await read(tailStart, tailSize);
+  let j = tailSize - 22;
+  while (j >= 0 && (u32(tail,j) !== 0x06054b50 || j + 22 + u16(tail,j+20) !== tailSize)) j--;
+  requireValue(j >= 0, invalidZip);
+  let end = tailStart + j, count = u16(tail,j+10), size = u32(tail,j+12), offset = u32(tail,j+16);
+  requireValue(!u16(tail,j+4) && !u16(tail,j+6) && count === u16(tail,j+8), invalidZip);
+  if (end >= 20) {
+    const locator = await read(end - 20, 20);
+    if (u32(locator,0) === 0x07064b50) {
+      requireValue(!u32(locator,4) && u32(locator,16) === 1, invalidZip);
+      end = u64(locator,8);
+      const ext = await read(end,56);
+      requireValue(u32(ext,0) === 0x06064b50 && !u32(ext,16) && !u32(ext,20), invalidZip);
+      count = u64(ext,32);
+      requireValue(count === u64(ext,24), invalidZip);
+      size = u64(ext,40);
+      offset = u64(ext,48);
+    }
+  }
+  requireValue(count <= 10000, "The ZIP has more than 10,000 entries. Select just the three tables.");
+  requireValue(offset + size === end, invalidZip);
+  const entries = new Map(), names = new TextDecoder("windows-1252");
+  for (let idx = 0; idx < count; idx++) {
+    const d = await read(offset,46,end);
+    requireValue(u32(d,0) === 0x02014b50, invalidZip);
+    const n = u16(d,28), x = u16(d,30), comment = u16(d,32);
+    const next = offset + 46 + n + x + comment;
+    requireValue(next <= end, invalidZip);
+    const name = watch(names.decode(await read(offset+46,n,end)));
+    if (name) {
+      const flags = u16(d,8), method = u16(d,10), attrs = u32(d,38);
+      const unix = d.getUint8(5) === 3, kind = (attrs >>> 16) & 0xf000;
+      requireValue(!(attrs & 16) && (!unix || kind === 0 || kind === 0x8000), name + " must be a regular file.");
+      requireValue(!(flags & 0x41), name + " is encrypted. Choose an unencrypted ZIP.");
+      requireValue(method === 0 || method === 8, name + " uses unsupported compression. Choose stored or Deflate.");
+      let bytes = u32(d,24), packed = u32(d,20), start = u32(d,42), disk = u16(d,34);
+      const max = 0xffffffff;
+      if (bytes === max || packed === max || start === max || disk === 65535) {
+        const extra = await read(offset+46+n,x,end);
+        let p = 0;
+        while (p + 4 <= x && u16(extra,p) !== 1) p += 4 + u16(extra,p+2);
+        requireValue(p + 4 <= x && p + 4 + u16(extra,p+2) <= x, invalidZip);
+        const z = await read(offset+46+n+p+4,u16(extra,p+2));
+        let i = 0;
+        if (bytes === max) { bytes = u64(z,i); i += 8; }
+        if (packed === max) { packed = u64(z,i); i += 8; }
+        if (start === max) { start = u64(z,i); i += 8; }
+        if (disk === 65535) disk = u32(z,i);
+      }
+      requireValue(!disk && (method !== 0 || bytes === packed), invalidZip);
+      addEntry(entries,name,{file, size:bytes, packed, method, start, crc:u32(d,16)});
+    }
+    offset = next;
+  }
+  requireValue(offset === end, invalidZip);
+  let boundary = end - size;
+  for (const [name,e] of [...entries].sort((a,b) => b[1].start - a[1].start)) {
+    const d = await read(e.start,30);
+    requireValue(u32(d,0) === 0x04034b50 && !(u16(d,6) & 0x41) && u16(d,8) === e.method, invalidZip);
+    const n = u16(d,26), from = e.start + 30 + n + u16(d,28);
+    requireValue(from + e.packed <= boundary && names.decode(await read(e.start+30,n)) === name, invalidZip);
+    boundary = e.start;
+    e.file = file.slice(from, from + e.packed);
+  }
+  return entries;
+}
+async function selected(files) {
+  requireValue(files.length > 0, "Choose a GTFS ZIP or select your tables together.");
+  if (files.length === 1 && !watch(files[0].name)) return zipEntries(files[0]);
+  const entries = new Map();
+  for (const file of files) {
+    const name = watch(file.name);
+    requireValue(name, "Choose one ZIP or just stops.txt, pathways.txt and levels.txt together.");
+    addEntry(entries,name,{file,size:file.size});
+  }
+  return entries;
+}
+const crcTable = Uint32Array.from({length:256}, (_, i) => {
+  let n = i;
+  for (let b = 0; b < 8; b++) n = (n >>> 1) ^ (n & 1 ? 0xedb88320 : 0);
+  return n;
+});
+async function unpack(name, entry) {
+  const bytes = new Uint8Array(entry.size);
+  let crc = 0xffffffff, total = 0;
+  let stream = entry.file.stream();
+  if (entry.method === 8) {
+    try { stream = stream.pipeThrough(new DecompressionStream("deflate-raw")); }
+    catch { throw new ReviewError("Raw Deflate needs a current browser. Try Chrome or select the unzipped tables together."); }
+  }
+  const reader = stream.getReader();
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      requireValue(total + value.length <= bytes.length, name + " exceeds its declared size.");
+      bytes.set(value,total);
+      total += value.length;
+      if (entry.crc !== undefined) for (const b of value) crc = crcTable[(crc ^ b) & 255] ^ (crc >>> 8);
+    }
+  } catch (error) {
+    try { await reader.cancel(); } catch {}
+    if (error instanceof ReviewError) throw error;
+    throw new ReviewError("Could not read " + name + ". Check the ZIP compression and file integrity.");
+  }
+  requireValue(total === entry.size, name + " differs from its declared size.");
+  if (entry.crc !== undefined) requireValue(((crc ^ 0xffffffff) >>> 0) === entry.crc, name + " failed its ZIP checksum (CRC-32).");
+  let text;
+  try { text = new TextDecoder("utf-8",{fatal:true}).decode(bytes); }
+  catch { throw new ReviewError(name + " must contain valid UTF-8 text."); }
+  requireValue(!text.includes("\0"), name + " contains a null character.");
+  return text;
+}
+
+// A logical record can span physical lines. Only physically empty lines are skipped.
+function parseTable(text, name, required, consume) {
+  let i = 0, record = 0, headings = null;
+  const end = text.length;
+  function fail(reason) { throw new ReviewError(name + " · Record " + record + " · " + reason); }
+  function newline() {
+    if (text[i] === "\r" && text[i+1] === "\n") i++;
+    i++;
+  }
+  function field() {
+    let s;
+    if (text[i] === '"') {
+      let start = ++i, parts;
+      while (true) {
+        const q = text.indexOf('"', i);
+        if (q < 0) fail("An opening quote has no closing quote.");
+        if (q - start > MAX_VALUE * 2) fail("A field exceeds 65,536 characters.");
+        i = q + 1;
+        if (text[i] !== '"') {
+          s = text.slice(start,q);
+          if (parts) { parts.push(s); s = parts.join(""); }
+          if (i < end && !",\r\n".includes(text[i])) fail("Unexpected text after a closing quote.");
+          break;
+        }
+        if (!parts) parts = [];
+        parts.push(text.slice(start, i));
+        if (parts.length > MAX_VALUE) fail("A field exceeds 65,536 characters.");
+        start = ++i;
+      }
+    } else {
+      const start = i;
+      while (i < end && text[i] !== "," && text[i] !== "\r" && text[i] !== "\n") {
+        if (text[i] === '"') fail("Unexpected quote in an unquoted field.");
+        i++;
+      }
+      s = text.slice(start,i);
+    }
+    if (!fits(s,MAX_VALUE)) fail("A field exceeds 65,536 characters.");
+    return trim(s);
+  }
+  while (i < end) {
+    if (text[i] === "\r" || text[i] === "\n") { newline(); continue; }
+    if (++record > MAX_RECORDS + 1) fail("A table may contain at most 250,000 data records.");
+    const values = [];
+    while (true) {
+      if (values.length >= MAX_FIELDS) fail("A table may contain at most 512 columns.");
+      values.push(field());
+      if (i >= end) break;
+      if (text[i] === ",") i++;
+      else { newline(); break; }
+    }
+    if (!headings) {
+      if (values.some(h => h === "")) fail("Column headings must have names.");
+      headings = new Map(values.map((h,n) => [h,n]));
+      if (headings.size !== values.length) fail("Duplicate column heading.");
+      for (const id of required) if (!headings.has(id)) fail("Missing required column " + id + ".");
+    } else {
+      if (values.length !== headings.size) fail("The field count differs from the header.");
+      const read = column => values[headings.get(column)] ?? "";
+      for (const id of required) if (!read(id)) fail("Empty " + id + ".");
+      consume(read,record,fail);
+    }
+  }
+  requireValue(headings, name + " has no header.");
+  return record - 1;
+}
+function identifier(read, key, fail) {
+  const value = read(key);
+  if (!fits(value, MAX_ID)) fail(key + " exceeds 4,096 characters.");
+  return value;
+}
+function whole(s, signed, fail) {
+  if (!s) return null;
+  const pattern = signed ? /^[+-]?[0-9]+$/ : /^[0-9]+$/;
+  const number = Number(s);
+  if (!pattern.test(s) || number < -2147483648 || number > 2147483647)
+    fail(signed ? "Use a signed 32-bit integer for stair_count." : "Use nonnegative digits up to 2147483647 for traversal_time.");
+  return number;
+}
+function decimalGap(a, b) {
+  // Match fractional precision first so a gap of 1.00000000000000000001 stays distinct from 1.
+  const places = s => s.includes(".") ? s.length - s.indexOf(".") - 1 : 0;
+  const scale = Math.max(places(a), places(b));
+  function scaled(s) {
+    const [left,right=""] = s.replace(/^[+-]/,"").split(".");
+    const n = BigInt((left || "0") + right.padEnd(scale,"0"));
+    return s.startsWith("-") ? -n : n;
+  }
+  const signed = scaled(a) - scaled(b);
+  const diff = signed < 0n ? -signed : signed;
+  const digits = String(diff).padStart(scale+1,"0");
+  const value = scale ? (digits.slice(0,-scale) + "." + digits.slice(-scale)).replace(/0+$/,"").replace(/\.$/,"") : digits;
+  return {value, large:diff > 10n ** BigInt(scale)};
+}
+
+// A compact, directed adjacency list built in pathway-file order. No implicit station edges.
+let network = null;
+function neighboursAt(source) {
+  const {stops} = network;
+  const node = stops.get(source);
+  if (!node) return [];
+  const parent = node.parent || (node.type === "1" ? source : "");
+  if (!parent) return [];
+  const platforms = [], rest = [];
+  for (const [id,s] of stops) {
+    if (s.parent !== parent || id === source || /[\r\n]/.test(id)) continue;
+    const bucket = s.type === "0" ? platforms : rest;
+    if (bucket.length < 80) bucket.push({id,name:s.name,type:s.type});
+    if (platforms.length >= 80) break;
+  }
+  return platforms.concat(rest).slice(0,80);
+}
+function searchLinks(source,target,outgoing) {
+  if (source === target) return [];
+  const cameFrom = new Map([[source,null]]);
+  const queue = [source];
+  // Mark stops at enqueue time. The earliest row reaching a stop at this depth wins.
+  for (let i=0; i<queue.length; i++) {
+    const cursor = queue[i];
+    for (const edge of outgoing.get(cursor) || []) {
+      const next = edge.from_stop_id === cursor ? edge.to_stop_id : edge.from_stop_id;
+      if (cameFrom.has(next)) continue;
+      cameFrom.set(next,edge);
+      if (next === target) {
+        const path = [];
+        let to = target;
+        while (to !== source) {
+          const via = cameFrom.get(to);
+          const from = via.from_stop_id === to ? via.to_stop_id : via.from_stop_id;
+          path.push({record:via.record,pathway_id:via.pathway_id,from_stop_id:from,to_stop_id:to,pathway_mode:via.pathway_mode});
+          to = from;
+        }
+        return path.reverse();
+      }
+      queue.push(next);
+    }
+  }
+  return null;
+}
+function checkDetour(request) {
+  const {record,source} = request;
+  const target = trim(request.target);
+  const response = {kind:"detour",token:request.token};
+  if (!target || !network.stops.has(target)) {
+    response.invalid = target ? "No stop has this ID in stops.txt. Match its spelling and leading zeros." : "Enter a destination stop ID.";
+    return response;
+  }
+  let status = "unavailable", links = [];
+  if (!network.badDirection) {
+    const chain = searchLinks(source,target,network.outgoing);
+    status = chain === null ? "none" : "found";
+    links = chain || [];
+  }
+  response.result = {status,record,from_stop_id:source,to_stop_id:target,links};
+  response.reason = network.badDirection;
+  response.targetName = network.stops.get(target).name;
+  return response;
+}
+
+async function review(files, progress) {
+  network = null;
+  let badDirection = 0, hasStairFinding = false;
+  const outgoing = new Map();
+  function addArc(id,edge) {
+    if (!outgoing.has(id)) outgoing.set(id,[]);
+    outgoing.get(id).push(edge);
+  }
+  const entries = await selected(files);
+  requireValue(entries.has("stops.txt"), "Include stops.txt, with a stop_id column, in the selected files.");
+  const counts = {stops:0,pathways:0,levels:0,stairs:0,elevators:0};
+  const unavailable = TABLES.slice(1).filter(name => !entries.has(name));
+  const findings = [], details = new Map();
+  const levels = new Map(), stops = new Map(), ids = new Set(), displayedStops = new Map();
+  const hasLevels = entries.has("levels.txt");
+  async function table(name, required, consume) {
+    if (!entries.has(name)) return 0;
+    progress("Reading " + name + "…");
+    const text = await unpack(name,entries.get(name));
+    return parseTable(text,name,required,consume);
+  }
+  counts.levels = await table("levels.txt",["level_id","level_index"], (read,n,fail) => {
+    const id = identifier(read,"level_id",fail);
+    if (levels.has(id)) fail("Duplicate level_id.");
+    const index = read("level_index");
+    if (index.length > 48 || !/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(index))
+      fail("Use a plain decimal level_index with at most 48 characters.");
+    levels.set(id,{index, name:short(read("level_name"))});
+  });
+  counts.stops = await table("stops.txt",["stop_id"], (read,n,fail) => {
+    const id = identifier(read,"stop_id",fail), type = read("location_type") || "0";
+    const level = identifier(read,"level_id",fail);
+    if (stops.has(id)) fail("Duplicate stop_id.");
+    if (!/^[0-4]$/.test(type)) fail("location_type must be blank or a digit from 0 to 4.");
+    if (level && hasLevels && !levels.has(level)) fail("level_id has no matching entry in levels.txt.");
+    stops.set(id,{type,level,name:short(read("stop_name")),parent:read("parent_station")});
+  });
+  function describe(id) {
+    if (!displayedStops.has(id)) {
+      const s = stops.get(id);
+      const station = stops.get(s.parent);
+      displayedStops.set(id,{name:s.name, type:s.type, station:station?.name || "", parent:short(s.parent),
+        levelId:s.level, levelName:levels.get(s.level)?.name || ""});
+    }
+    return displayedStops.get(id);
+  }
+  counts.pathways = await table("pathways.txt",["pathway_id","from_stop_id","to_stop_id","pathway_mode"],(read,record,fail) => {
+    const pathway_id = identifier(read,"pathway_id",fail);
+    if (ids.has(pathway_id)) fail("Duplicate pathway_id.");
+    ids.add(pathway_id);
+    const from_stop_id = identifier(read,"from_stop_id",fail), to_stop_id = identifier(read,"to_stop_id",fail);
+    const from = stops.get(from_stop_id), to = stops.get(to_stop_id);
+    if (!from || !to) fail((!from ? "from_stop_id" : "to_stop_id") + " has no matching entry in stops.txt.");
+    const mode = read("pathway_mode");
+    if (!/^[1-7]$/.test(mode)) fail("pathway_mode must be a digit from 1 to 7.");
+    const stair = whole(read("stair_count"),true,fail), time = whole(read("traversal_time"),false,fail);
+    const direction = read("is_bidirectional");
+    if (!badDirection) {
+      if (direction !== "0" && direction !== "1") {
+        badDirection = record;
+        outgoing.clear();
+      } else if (mode !== "2" && mode !== "4") {
+        const edge = {record,pathway_id,from_stop_id,to_stop_id,pathway_mode:mode};
+        addArc(from_stop_id,edge);
+        if (direction === "1" && from_stop_id !== to_stop_id) addArc(to_stop_id,edge);
+      }
+    }
+    if (mode === "2") counts.stairs++;
+    if (mode === "5") counts.elevators++;
+    const from_level = levels.get(from.level)?.index || "", to_level = levels.get(to.level)?.index || "";
+    const landing = mode === "5" && ((from_level && from.type >= "2") || (to_level && to.type >= "2"));
+    const missing = mode === "2" && (stair === null || stair === 0);
+    if (!missing && !landing) return;
+    const gap = landing && from_level && to_level ? decimalGap(from_level,to_level) : null;
+    details.set(record,{from:describe(from_stop_id),to:describe(to_stop_id),gap:gap?.value || "",
+      stair,countText:short(read("stair_count")),time,length:read("length"),twoWay:read("is_bidirectional") === "1"});
+    function emit(rule) { findings.push({rule,record,pathway_id,from_stop_id,to_stop_id,from_level,to_level}); }
+    if (missing) { hasStairFinding = true; emit("STAIR_COUNT"); }
+    if (landing) emit("LANDING");
+    if (landing && !time && gap?.large) emit("GAP");
+  });
+  if (hasStairFinding) network = {outgoing,stops,badDirection};
+  return {report:{format:"station-review/1",counts,unavailable,findings},details,hasStairFinding};
+}
+self.onmessage = async ({data}) => {
+  if (data.kind === "targets" || data.kind === "detour") {
+    try {
+      if (data.kind === "targets") {
+        self.postMessage({kind:"targets",token:data.token,choices:neighboursAt(data.source)});
+      } else self.postMessage(checkDetour(data));
+    } catch {
+      self.postMessage({kind:data.kind,token:data.token,failure:true});
+    }
+    return;
+  }
+  try {
+    const result = await review(data.files, text => self.postMessage({status:text}));
+    self.postMessage(result);
+  } catch (error) {
+    self.postMessage({error:error instanceof ReviewError ? error.message : "Could not read this input. Try a standard ZIP or select the tables together."});
+  }
+};
+
+</script>
+<script>
+"use strict";
+(() => {
+  const SAMPLE = "UEsDBBQAAAAAAAAAIV4vYcDyjAAAAIwAAAAKAAAAYWdlbmN5LnR4dGFnZW5jeV9pZCxhZ2VuY3lfbmFtZSxhZ2VuY3lfdXJsLGFnZW5jeV90aW1lem9uZSxhZ2VuY3lfbGFuZw0KUEgsUGFwZXIgSGFyYm9yIFRyYW5zaXQgKGZpY3Rpb25hbCksaHR0cHM6Ly9leGFtcGxlLm9yZy8sQW1lcmljYS9OZXdfWW9yayxlbg0KUEsDBBQAAAAAAAAAIV5xelH7gAAAAIAAAAAMAAAAY2FsZW5kYXIudHh0c2VydmljZV9pZCxtb25kYXksdHVlc2RheSx3ZWRuZXNkYXksdGh1cnNkYXksZnJpZGF5LHNhdHVyZGF5LHN1bmRheSxzdGFydF9kYXRlLGVuZF9kYXRlDQpkYWlseSwxLDEsMSwxLDEsMSwxLDIwMjcwMTAxLDIwMjcxMjMxDQpQSwMEFAAAAAAAAAAhXiNHRiPWAAAA1gAAAA0AAABmZWVkX2luZm8udHh0ZmVlZF9wdWJsaXNoZXJfbmFtZSxmZWVkX3B1Ymxpc2hlcl91cmwsZmVlZF9sYW5nLGZlZWRfc3RhcnRfZGF0ZSxmZWVkX2VuZF9kYXRlLGZlZWRfdmVyc2lvbixmZWVkX2NvbnRhY3RfdXJsDQpQYXBlciBIYXJib3IgVHJhbnNpdCAoZmljdGlvbmFsKSxodHRwczovL2V4YW1wbGUub3JnLyxlbiwyMDI3MDEwMSwyMDI3MTIzMSxkZW1vLTEsaHR0cHM6Ly9leGFtcGxlLm9yZy8NClBLAwQUAAAAAAAAACFe3nK62IYAAACGAAAACgAAAGxldmVscy50eHRsZXZlbF9pZCxsZXZlbF9pbmRleCxsZXZlbF9uYW1lDQpBMCwwLFN0cmVldA0KQU0sLTAuNSxHYWxsZXJ5DQpBUSwtNCxRdWF5DQpCMCwwLE1hcmtldA0KQjEsMSxCYWxjb255DQpDMCwwLFBsYXRmb3JtDQpDMSwxLEZvb3RicmlkZ2UNClBLAwQUAAAAAAAAACFe3DgEz6gCAACoAgAADAAAAHBhdGh3YXlzLnR4dHBhdGh3YXlfaWQsZnJvbV9zdG9wX2lkLHRvX3N0b3BfaWQscGF0aHdheV9tb2RlLGlzX2JpZGlyZWN0aW9uYWwsbGVuZ3RoLHRyYXZlcnNhbF90aW1lLHN0YWlyX2NvdW50LHNpZ25wb3N0ZWRfYXMNCmFyY2FkZS1zdGFpcnMsMDAxLDAwMiwyLDEsOSw4LCxUaWNrZXQgR2FsbGVyeQ0KYXJjYWRlLWxpZnQsMDAxLDAwMiw1LDEsLDEyLCxUaWNrZXQgR2FsbGVyeSBsaWZ0DQpnYWxsZXJ5LXN0YWlycywwMDIsMDAzLDIsMSwyMSwxOCwtMzEsUXVheSBIYWxsDQpnYWxsZXJ5LWxpZnQsMDAyLDAwMyw1LDEsLCwsUXVheSBIYWxsIGxpZnQNCmdhcmRlbi1saWZ0LDAwNSwwMDMsNSwxLCwzMiwsR2FyZGVuIGxpZnQNCnF1YXktd2FsaywwMDMsMDA0LDEsMSwyNywyMSwsVHJhY2sgMQ0KbWFya2V0LXN0YWlycywxMDMsMTAyLDIsMSwxMCwxMCwxOCxXZXN0IEJhbGNvbnkNCm1hcmtldC1saWZ0LDEwMywxMDIsNSwxLCwsLFdlc3QgQmFsY29ueSBsaWZ0DQpsYW50ZXJuLXdhbGssMTAyLDEwMSwxLDEsMjAsMTUsLFRyYWNrIDENCmJyaWRnZS13YWxrLDEwMywxMDQsMSwxLDEyLDEwLCxUcmFjayAyDQpwbGF0Zm9ybS1saWZ0LDEwMSwxMDQsNSwxLCwyNCwsVHJhY2sgMiBsaWZ0DQpwYXJrLXN0YWlycywyMDIsMjAxLDIsMSwxNCwsLFRyYWNrIDENCnBhcmstbGlmdCwyMDIsMjAxLDUsMSwsMTgsLFBhcmsgbGlmdA0KUEsDBBQAAAAAAAAAIV5ikZUMggAAAIIAAAAKAAAAcm91dGVzLnR4dHJvdXRlX2lkLGFnZW5jeV9pZCxyb3V0ZV9zaG9ydF9uYW1lLHJvdXRlX2xvbmdfbmFtZSxyb3V0ZV90eXBlLHJvdXRlX2NvbG9yLHJvdXRlX3RleHRfY29sb3INCkwsUEgsTCxMYW50ZXJuIExpbmUsMCwwMDU2NEMsRkZGRkZGDQpQSwMEFAAAAAAAAAAhXsCpSI32AAAA9gAAAAoAAABzaGFwZXMudHh0c2hhcGVfaWQsc2hhcGVfcHRfbGF0LHNoYXBlX3B0X2xvbixzaGFwZV9wdF9zZXF1ZW5jZQ0Kc2hhcGUtMCw0Mi4xMjM5NTAsLTcyLjQ1Njg5MCwxDQpzaGFwZS0wLDQyLjEyNzU0MCwtNzIuNDM0OTMwLDINCnNoYXBlLTAsNDIuMTMwMDAwLC03Mi40MTQwMDAsMw0Kc2hhcGUtMSw0Mi4xMzAwMDAsLTcyLjQxNDAwMCwxDQpzaGFwZS0xLDQyLjEyNzQ2MCwtNzIuNDM1MDMwLDINCnNoYXBlLTEsNDIuMTIzOTUwLC03Mi40NTY4OTAsMw0KUEsDBBQAAAAAAAAAIV4ww9XJ7woAAO8KAAAOAAAAc3RvcF90aW1lcy50eHR0cmlwX2lkLGFycml2YWxfdGltZSxkZXBhcnR1cmVfdGltZSxzdG9wX2lkLHN0b3Bfc2VxdWVuY2UsdGltZXBvaW50DQpQSC0wLTA3LDA3OjAwOjAwLDA3OjAwOjAwLDAwNCwxLDENClBILTAtMDcsMDc6MDQ6MDAsMDc6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0wNywwNzowODowMCwwNzowODowMCwyMDEsMywxDQpQSC0wLTA4LDA4OjAwOjAwLDA4OjAwOjAwLDAwNCwxLDENClBILTAtMDgsMDg6MDQ6MDAsMDg6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0wOCwwODowODowMCwwODowODowMCwyMDEsMywxDQpQSC0wLTA5LDA5OjAwOjAwLDA5OjAwOjAwLDAwNCwxLDENClBILTAtMDksMDk6MDQ6MDAsMDk6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0wOSwwOTowODowMCwwOTowODowMCwyMDEsMywxDQpQSC0wLTEwLDEwOjAwOjAwLDEwOjAwOjAwLDAwNCwxLDENClBILTAtMTAsMTA6MDQ6MDAsMTA6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xMCwxMDowODowMCwxMDowODowMCwyMDEsMywxDQpQSC0wLTExLDExOjAwOjAwLDExOjAwOjAwLDAwNCwxLDENClBILTAtMTEsMTE6MDQ6MDAsMTE6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xMSwxMTowODowMCwxMTowODowMCwyMDEsMywxDQpQSC0wLTEyLDEyOjAwOjAwLDEyOjAwOjAwLDAwNCwxLDENClBILTAtMTIsMTI6MDQ6MDAsMTI6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xMiwxMjowODowMCwxMjowODowMCwyMDEsMywxDQpQSC0wLTEzLDEzOjAwOjAwLDEzOjAwOjAwLDAwNCwxLDENClBILTAtMTMsMTM6MDQ6MDAsMTM6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xMywxMzowODowMCwxMzowODowMCwyMDEsMywxDQpQSC0wLTE0LDE0OjAwOjAwLDE0OjAwOjAwLDAwNCwxLDENClBILTAtMTQsMTQ6MDQ6MDAsMTQ6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xNCwxNDowODowMCwxNDowODowMCwyMDEsMywxDQpQSC0wLTE1LDE1OjAwOjAwLDE1OjAwOjAwLDAwNCwxLDENClBILTAtMTUsMTU6MDQ6MDAsMTU6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xNSwxNTowODowMCwxNTowODowMCwyMDEsMywxDQpQSC0wLTE2LDE2OjAwOjAwLDE2OjAwOjAwLDAwNCwxLDENClBILTAtMTYsMTY6MDQ6MDAsMTY6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xNiwxNjowODowMCwxNjowODowMCwyMDEsMywxDQpQSC0wLTE3LDE3OjAwOjAwLDE3OjAwOjAwLDAwNCwxLDENClBILTAtMTcsMTc6MDQ6MDAsMTc6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xNywxNzowODowMCwxNzowODowMCwyMDEsMywxDQpQSC0wLTE4LDE4OjAwOjAwLDE4OjAwOjAwLDAwNCwxLDENClBILTAtMTgsMTg6MDQ6MDAsMTg6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xOCwxODowODowMCwxODowODowMCwyMDEsMywxDQpQSC0wLTE5LDE5OjAwOjAwLDE5OjAwOjAwLDAwNCwxLDENClBILTAtMTksMTk6MDQ6MDAsMTk6MDQ6MDAsMTAxLDIsMQ0KUEgtMC0xOSwxOTowODowMCwxOTowODowMCwyMDEsMywxDQpQSC0xLTA3LDA3OjMwOjAwLDA3OjMwOjAwLDIwMSwxLDENClBILTEtMDcsMDc6MzQ6MDAsMDc6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0wNywwNzozODowMCwwNzozODowMCwwMDQsMywxDQpQSC0xLTA4LDA4OjMwOjAwLDA4OjMwOjAwLDIwMSwxLDENClBILTEtMDgsMDg6MzQ6MDAsMDg6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0wOCwwODozODowMCwwODozODowMCwwMDQsMywxDQpQSC0xLTA5LDA5OjMwOjAwLDA5OjMwOjAwLDIwMSwxLDENClBILTEtMDksMDk6MzQ6MDAsMDk6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0wOSwwOTozODowMCwwOTozODowMCwwMDQsMywxDQpQSC0xLTEwLDEwOjMwOjAwLDEwOjMwOjAwLDIwMSwxLDENClBILTEtMTAsMTA6MzQ6MDAsMTA6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xMCwxMDozODowMCwxMDozODowMCwwMDQsMywxDQpQSC0xLTExLDExOjMwOjAwLDExOjMwOjAwLDIwMSwxLDENClBILTEtMTEsMTE6MzQ6MDAsMTE6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xMSwxMTozODowMCwxMTozODowMCwwMDQsMywxDQpQSC0xLTEyLDEyOjMwOjAwLDEyOjMwOjAwLDIwMSwxLDENClBILTEtMTIsMTI6MzQ6MDAsMTI6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xMiwxMjozODowMCwxMjozODowMCwwMDQsMywxDQpQSC0xLTEzLDEzOjMwOjAwLDEzOjMwOjAwLDIwMSwxLDENClBILTEtMTMsMTM6MzQ6MDAsMTM6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xMywxMzozODowMCwxMzozODowMCwwMDQsMywxDQpQSC0xLTE0LDE0OjMwOjAwLDE0OjMwOjAwLDIwMSwxLDENClBILTEtMTQsMTQ6MzQ6MDAsMTQ6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xNCwxNDozODowMCwxNDozODowMCwwMDQsMywxDQpQSC0xLTE1LDE1OjMwOjAwLDE1OjMwOjAwLDIwMSwxLDENClBILTEtMTUsMTU6MzQ6MDAsMTU6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xNSwxNTozODowMCwxNTozODowMCwwMDQsMywxDQpQSC0xLTE2LDE2OjMwOjAwLDE2OjMwOjAwLDIwMSwxLDENClBILTEtMTYsMTY6MzQ6MDAsMTY6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xNiwxNjozODowMCwxNjozODowMCwwMDQsMywxDQpQSC0xLTE3LDE3OjMwOjAwLDE3OjMwOjAwLDIwMSwxLDENClBILTEtMTcsMTc6MzQ6MDAsMTc6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xNywxNzozODowMCwxNzozODowMCwwMDQsMywxDQpQSC0xLTE4LDE4OjMwOjAwLDE4OjMwOjAwLDIwMSwxLDENClBILTEtMTgsMTg6MzQ6MDAsMTg6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xOCwxODozODowMCwxODozODowMCwwMDQsMywxDQpQSC0xLTE5LDE5OjMwOjAwLDE5OjMwOjAwLDIwMSwxLDENClBILTEtMTksMTk6MzQ6MDAsMTk6MzQ6MDAsMTA0LDIsMQ0KUEgtMS0xOSwxOTozODowMCwxOTozODowMCwwMDQsMywxDQpQSwMEFAAAAAAAAAAhXsSI/mX+AgAA/gIAAAkAAABzdG9wcy50eHRzdG9wX2lkLHN0b3BfbmFtZSxzdG9wX2xhdCxzdG9wX2xvbixsb2NhdGlvbl90eXBlLHBhcmVudF9zdGF0aW9uLGxldmVsX2lkDQpBLENhbmFsIEV4Y2hhbmdlLDQyLjEyNDAwMCwtNzIuNDU3MDAwLDEsLA0KMDAxLE5vcnRoIEFyY2FkZSw0Mi4xMjQxODAsLTcyLjQ1NzEwMCwyLEEsQTANCjAwMixUaWNrZXQgR2FsbGVyeSw0Mi4xMjQxMTAsLTcyLjQ1NzA4MCwzLEEsQU0NCjAwMyxRdWF5IEhhbGwsNDIuMTI0MDIwLC03Mi40NTcwNjAsMyxBLEFRDQowMDQsIkNhbmFsIEV4Y2hhbmdlLCBUcmFjayAxIiw0Mi4xMjM5NTAsLTcyLjQ1Njg5MCwwLEEsQVENCjAwNSxHYXJkZW4gRW50cmFuY2UsNDIuMTI0MDMwLC03Mi40NTcxMDAsMixBLEEwDQpCLENvcHBlciBMYW50ZXJuLDQyLjEyNzUwMCwtNzIuNDM1MDAwLDEsLA0KMTAxLCJDb3BwZXIgTGFudGVybiwgVHJhY2sgMSIsNDIuMTI3NTQwLC03Mi40MzQ5MzAsMCxCLEIxDQoxMDIsV2VzdCBCYWxjb255LDQyLjEyNzUyMCwtNzIuNDM1MDkwLDMsQixCMQ0KMTAzLE1hcmtldCBBcmNoLDQyLjEyNzQ4MCwtNzIuNDM1MTYwLDIsQixCMA0KMTA0LCJDb3BwZXIgTGFudGVybiwgVHJhY2sgMiIsNDIuMTI3NDYwLC03Mi40MzUwMzAsMCxCLEIwDQpDLExpZ2h0d2VsbCBQYXJrLDQyLjEyOTk3MCwtNzIuNDE0MDAwLDEsLA0KMjAxLCJMaWdodHdlbGwgUGFyaywgVHJhY2sgMSIsNDIuMTMwMDAwLC03Mi40MTQwMDAsMCxDLEMwDQoyMDIsUGFyayBGb290YnJpZGdlLDQyLjEyOTkzMCwtNzIuNDE0MDUwLDIsQyxDMQ0KUEsDBBQAAAAAAAAAIV5UBrTJhQQAAIUEAAAJAAAAdHJpcHMudHh0cm91dGVfaWQsc2VydmljZV9pZCx0cmlwX2lkLHRyaXBfaGVhZHNpZ24sZGlyZWN0aW9uX2lkLHNoYXBlX2lkDQpMLGRhaWx5LFBILTAtMDcsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMDgsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMDksTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTAsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTEsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTIsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTMsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTQsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTUsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTYsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTcsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTgsTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTAtMTksTGlnaHR3ZWxsIFBhcmssMCxzaGFwZS0wDQpMLGRhaWx5LFBILTEtMDcsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMDgsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMDksQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTAsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTEsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTIsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTMsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTQsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTUsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTYsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTcsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTgsQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpMLGRhaWx5LFBILTEtMTksQ2FuYWwgRXhjaGFuZ2UsMSxzaGFwZS0xDQpQSwECFAMUAAAAAAAAACFeL2HA8owAAACMAAAACgAAAAAAAAAAAAAApIEAAAAAYWdlbmN5LnR4dFBLAQIUAxQAAAAAAAAAIV5xelH7gAAAAIAAAAAMAAAAAAAAAAAAAACkgbQAAABjYWxlbmRhci50eHRQSwECFAMUAAAAAAAAACFeI0dGI9YAAADWAAAADQAAAAAAAAAAAAAApIFeAQAAZmVlZF9pbmZvLnR4dFBLAQIUAxQAAAAAAAAAIV7ecrrYhgAAAIYAAAAKAAAAAAAAAAAAAACkgV8CAABsZXZlbHMudHh0UEsBAhQDFAAAAAAAAAAhXtw4BM+oAgAAqAIAAAwAAAAAAAAAAAAAAKSBDQMAAHBhdGh3YXlzLnR4dFBLAQIUAxQAAAAAAAAAIV5ikZUMggAAAIIAAAAKAAAAAAAAAAAAAACkgd8FAAByb3V0ZXMudHh0UEsBAhQDFAAAAAAAAAAhXsCpSI32AAAA9gAAAAoAAAAAAAAAAAAAAKSBiQYAAHNoYXBlcy50eHRQSwECFAMUAAAAAAAAACFeMMPVye8KAADvCgAADgAAAAAAAAAAAAAApIGnBwAAc3RvcF90aW1lcy50eHRQSwECFAMUAAAAAAAAACFexIj+Zf4CAAD+AgAACQAAAAAAAAAAAAAApIHCEgAAc3RvcHMudHh0UEsBAhQDFAAAAAAAAAAhXlQGtMmFBAAAhQQAAAkAAAAAAAAAAAAAAKSB5xUAAHRyaXBzLnR4dFBLBQYAAAAACgAKADkCAACTGgAAAAA=";
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString("en-US");
+  const plural = (n, word) => fmt(n) + " " + word + (n === 1 ? "" : "s");
+  const mobile = matchMedia("(max-width: 800px)");
+  const pageSize = 12;
+  const rules = {
+    ALL:{label:"All", name:"All findings"},
+    STAIR_COUNT:{label:"Stair count",name:"Stair count",style:"stair"},
+    LANDING:{label:"Landing",name:"Elevator landing",style:"lift"},
+    GAP:{label:"Level gap",name:"Level gap",style:"gap"}
+  };
+  const types = ["Stop or platform","Station","Entrance or exit","Generic node","Boarding area"];
+  let report, details, worker, workerURL, exportURL, searchTimer;
+  let activeRule = "ALL", matches = [], selected = 0, page = 0;
+  let query = "", exactRecord = null, scrolled = 0;
+  const menu = new Map();
+
+  function el(tag, css, text) {
+    const node = document.createElement(tag);
+    if (css) node.className = css;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    const use = document.createElementNS(svg.namespaceURI,"use");
+    use.setAttribute("href","#s-" + name);
+    svg.setAttribute("class","icon");
+    svg.setAttribute("aria-hidden","true");
+    svg.append(use);
+    return svg;
+  }
+  function badge(rule) {
+    const meta = rules[rule], node = el("span","badge "+meta.style);
+    node.append(icon(meta.style),meta.name);
+    return node;
+  }
+  function text(id,value) { $(id).textContent = value; }
+  function state(kind,label) {
+    $("statusRow").dataset.state = $("status").dataset.state = kind;
+    text("status",label);
+    $("home").hidden = kind === "reading" || kind === "ready";
+    $("results").hidden = kind !== "ready";
+    $("main").setAttribute("aria-busy",String(kind === "reading"));
+  }
+  function stopWorker() {
+    if (worker) worker.terminate();
+    worker = null;
+    if (workerURL) URL.revokeObjectURL(workerURL);
+    workerURL = null;
+  }
+  function clearData() {
+    stopWorker();
+    clearTimeout(searchTimer);
+    if (exportURL) URL.revokeObjectURL(exportURL);
+    exportURL = null;
+    report = details = detourView = null;
+    activeRule = "ALL";
+    matches = [];
+    selected = page = scrolled = 0;
+    exactRecord = null;
+    query = $("search").value = $("file").value = "";
+    for (const id of ["source","reportTitle","metrics","items","record","content","saveStatus","range","unavailable","emptyTitle","emptyNote"]) {
+      $(id).replaceChildren();
+    }
+    $("results").dataset.view = "list";
+    for (const {number} of menu.values()) number.textContent = "";
+  }
+  function reset() {
+    clearData();
+    state("idle","Choose a file or try the sample.");
+    $("open").focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  function failed(message) {
+    clearData();
+    state("error",message);
+    window.scrollTo(0,0);
+    $("open").focus({preventScroll:true});
+  }
+  function load(files, sample=false) {
+    if (!files.length) return;
+    const source = sample ? "Sample · Paper Harbor Transit" : files.length === 1 ? files[0].name : "Selected station tables";
+    clearData();
+    state("reading","Opening station tables…");
+    window.scrollTo(0,0);
+    try {
+      const code = new Blob([$("reader").textContent],{type:"text/javascript"});
+      workerURL = URL.createObjectURL(code);
+      const w = worker = new Worker(workerURL);
+      w.onerror = () => {
+        if (worker !== w) return;
+        if (report) { stopWorker(); detourFailure(); }
+        else failed("The local reader could not start or finish. Try a recent Chrome browser or smaller tables.");
+      };
+      w.onmessageerror = () => {
+        if (worker !== w) return;
+        if (report) { stopWorker(); detourFailure(); }
+        else failed("The results could not be displayed. Try a smaller selection.");
+      };
+      w.onmessage = ({data}) => {
+        if (worker !== w) return;
+        if (data.kind) { detourMessage(data); return; }
+        if (data.status) { text("status",data.status); return; }
+        if (!data.hasStairFinding) stopWorker();
+        else { URL.revokeObjectURL(workerURL); workerURL = null; }
+        if (data.error) { failed(data.error); return; }
+        report = data.report;
+        details = data.details;
+        renderReport(source,sample);
+      };
+      w.postMessage({files});
+    } catch {
+      failed("Open this file in a current Chrome browser to use its local reader.");
+    }
+  }
+
+  function renderReport(source,sample) {
+    $("source").classList.toggle("is-sample",sample);
+    const sourceName = el("bdi","",source);
+    $("source").replaceChildren(sourceName);
+    const {counts:c,unavailable:u,findings:f} = report;
+    const noPaths = u.includes("pathways.txt"), noLevels = u.includes("levels.txt");
+    const title = noPaths ? "No pathway assessment" : plural(f.length,"finding");
+    $("reportTitle").replaceChildren(document.createTextNode(title));
+    if (f.length) $("reportTitle").append(el("span","affected","across "+plural(details.size,"pathway")));
+    for (const [key,label,absent] of [["stops","Stops and nodes",false],["pathways","Pathways",noPaths],
+         ["stairs","Stairs",noPaths],["elevators","Elevators",noPaths],["levels","Levels",noLevels]]) {
+      const item = el("div","metric");
+      item.append(el("strong","",absent ? "—" : fmt(c[key])),el("span","",label));
+      $("metrics").append(item);
+    }
+    $("missing").hidden = !u.length;
+    text("unavailable",noPaths ? (noLevels ? "Both pathways.txt and levels.txt are missing." : "The pathways.txt table is missing.") :
+      noLevels ? "No levels.txt was provided. Only the stair count check is available." : "");
+    $("review").hidden = !f.length;
+    if (!f.length) {
+      let title = "No pathways matched these checks";
+      let note = "Other data or routing issues may still need review.";
+      if (noPaths) {
+        title = "Include pathways.txt to review the station links";
+        note = "Select it together with stops.txt. Add levels.txt to check elevator landings and level gaps.";
+      } else if (!c.pathways) {
+        title = "No pathway records to check";
+        note = "The supplied pathways.txt has a header and no data records.";
+      } else if (noLevels) {
+        title = "No matching stair counts";
+        note = "Include levels.txt with the selected tables to review elevator landings and level gaps.";
+      }
+      showEmpty(title,note,false);
+    } else refresh();
+    state("ready",title + ". " + (u.length ? "Missing " + u.join(" and ") + "." : "All three tables read."));
+    $("reportTitle").focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+
+  function showEmpty(title,note,filtered) {
+    $("layout").hidden = true;
+    $("empty").hidden = false;
+    text("emptyTitle",title);
+    text("emptyNote",note);
+    $("clearFilters").hidden = !filtered;
+  }
+  function matchesQuery(f) {
+    if (!query) return true;
+    if (exactRecord !== null) return f.record === exactRecord;
+    const {from:a,to:b} = details.get(f.record);
+    return [f.pathway_id, f.from_stop_id, f.to_stop_id, String(f.record), "#"+f.record, f.from_level, f.to_level,
+            a.name,b.name,a.station,b.station,a.parent,b.parent,a.levelName,b.levelName,a.levelId,b.levelId]
+      .some(v => v && v.toLowerCase().includes(query));
+  }
+  function refresh(target=-1) {
+    if (!report || !report.findings.length) return;
+    clearTimeout(searchTimer);
+    query = $("search").value.trim().toLowerCase();
+    exactRecord = /^#[0-9]+$/.test(query) ? Number(query.slice(1)) : null;
+    const totals = {ALL:0,STAIR_COUNT:0,LANDING:0,GAP:0};
+    matches = [];
+    for (let i=0;i<report.findings.length;i++) {
+      const f = report.findings[i];
+      if (!matchesQuery(f)) continue;
+      totals.ALL++;
+      totals[f.rule]++;
+      if (activeRule === "ALL" || activeRule === f.rule) matches.push(i);
+    }
+    for (const [rule,{button,number}] of menu) {
+      button.setAttribute("aria-pressed",String(activeRule === rule));
+      number.textContent = fmt(totals[rule]);
+    }
+    $("results").dataset.view = "list";
+    if (!matches.length) {
+      showEmpty("No matching findings","Change your search or try another review rule.",true);
+      $("items").replaceChildren();
+      detourView = null;
+      $("content").replaceChildren();
+      return;
+    }
+    $("layout").hidden = false;
+    $("empty").hidden = true;
+    selected = Math.max(0,matches.indexOf(target));
+    page = Math.floor(selected / pageSize);
+    renderPage();
+    renderDetail();
+  }
+  function shortRoute(f,m) {
+    const a = m.from.name || f.from_stop_id, b = m.to.name || f.to_stop_id;
+    const between = m.twoWay ? " ↔ " : " → ";
+    if (a === b) return f.from_stop_id + between + f.to_stop_id;
+    return a + between + b;
+  }
+  function renderPage() {
+    const start = page * pageSize, end = Math.min(matches.length,start+pageSize);
+    text("range",fmt(start+1) + (end === start+1 ? "" : "–"+fmt(end)) + " of " + plural(matches.length,"finding"));
+    $("previousPage").disabled = !page;
+    $("nextPage").disabled = end === matches.length;
+    const rows = document.createDocumentFragment();
+    for (let pos = start; pos < end; pos++) {
+      const f = report.findings[matches[pos]], m = details.get(f.record);
+      const item = el("button","item");
+      item.dataset.index = pos;
+      item.dataset.rule = f.rule;
+      item.setAttribute("aria-pressed",String(pos === selected));
+      const head = el("span","item-head");
+      head.append(badge(f.rule),el("span","seq","Record "+f.record));
+      item.append(head,el("bdi","item-id",f.pathway_id),el("bdi","item-route",shortRoute(f,m)));
+      rows.append(item);
+    }
+    $("items").replaceChildren(rows);
+    $("items").scrollTop = 0;
+    scrollList();
+  }
+  function activeItem() { return $("items").querySelector('[aria-pressed="true"]'); }
+  function scrollList() {
+    const item = activeItem();
+    if (!item || mobile.matches) return;
+    const list = $("items"), box = item.getBoundingClientRect(), frame = list.getBoundingClientRect();
+    if (box.top < frame.top) list.scrollTop -= frame.top-box.top;
+    if (box.bottom > frame.bottom) list.scrollTop += box.bottom-frame.bottom;
+  }
+  function navigate(pos,open=false,focusList=false) {
+    if (pos < 0 || pos >= matches.length) return;
+    const area = $("results");
+    const originalPage = page;
+    const previous = selected;
+    selected = pos;
+    page = Math.floor(pos / pageSize);
+    if (page !== originalPage) renderPage();
+    else {
+      const old = activeItem();
+      if (old) old.setAttribute("aria-pressed","false");
+      $("items").querySelector('[data-index="'+pos+'"]').setAttribute("aria-pressed","true");
+      scrollList();
+    }
+    if (open) {
+      if (area.dataset.view === "list") scrolled = window.scrollY;
+      area.dataset.view = "detail";
+    }
+    if (open || previous !== selected) renderDetail();
+    if (focusList) {
+      area.dataset.view = "list";
+      activeItem().focus({preventScroll:true});
+    }
+    if (mobile.matches && area.dataset.view === "detail") {
+      window.scrollTo(0,0);
+      $("findingTitle").focus({preventScroll:true});
+    }
+  }
+  function back() {
+    $("results").dataset.view = "list";
+    window.scrollTo(0,scrolled);
+    const item = activeItem();
+    if (item) { item.focus({preventScroll:true}); item.scrollIntoView({block:"nearest"}); }
+  }
+
+  function location(label,id,meta,index) {
+    const row = el("div","endpoint");
+    const station = el("div","point");
+    const level = el("div","level");
+    const who = el("div","point-type",label+" · "+types[meta.type]);
+    station.append(who,el("bdi","stop-name",meta.name || id));
+    if (meta.name) station.append(el("bdi","mono stop-id",id));
+    if (meta.parent) station.append(el("bdi","parent",meta.station ? "Parent · "+meta.station+" ("+meta.parent+")" : "Parent · "+meta.parent));
+    const value = index !== "" ? index : meta.levelId ? "Unresolved" : "No reference";
+    level.append(el("span","point-type","Level index"),el("bdi","number",value));
+    if (meta.levelId) level.append(el("bdi","level-name",meta.levelName ? meta.levelName+" · "+meta.levelId : meta.levelId));
+    row.append(station,level);
+    return row;
+  }
+  function fact(term,value) {
+    const field = el("div","stat");
+    field.append(el("dt","",term),el("dd","",value));
+    return field;
+  }
+  function lengthFact(raw) {
+    let value = raw;
+    // Display the exact decimal more compactly, without converting it to a floating-point number.
+    if (/^[+-]?[0-9]*\.[0-9]+$/.test(raw) && raw.endsWith("0")) {
+      let end = raw.length;
+      while (raw[end-1] === "0") end--;
+      value = raw.slice(0,raw[end-1] === "." ? end-1 : end);
+      if (value === "" || value === "+" || value === "-") value += "0";
+    }
+    if (value.length > 320) value = Array.from(value.slice(0,320)).slice(0,156).join("") + "…";
+    const item = fact("Length (m)",value || "Not supplied");
+    if (raw) item.lastElementChild.title = raw;
+    return item;
+  }
+  function explain(f,m) {
+    let label, impact, check;
+    if (f.rule === "STAIR_COUNT") {
+      label = m.stair === null ? "Stair count is missing" : "Stair count is zero";
+      const context = m.stair === null ? "An omitted count can be valid." : "MobilityData’s GTFS Schedule Validator 9.0.1 flags an explicit zero as an error.";
+      impact = context + " With positive time or distance, wheelchair routing may skip an extra stair penalty even when an inaccessibility penalty applies.";
+      check = "Confirm the pathway type. Use a verified signed count if available. Never guess one.";
+      if (!m.time) check += " If time and distance are zero and the coordinates coincide, stair mode alone supplies no traversal time.";
+    } else if (f.rule === "LANDING") {
+      const a = f.from_level !== "" && m.from.type >= "2", b = f.to_level !== "" && m.to.type >= "2";
+      label = "Landing information may be missed";
+      impact = (a && b ? "Both endpoints have levels that a regular-stop lookup can miss." :
+        (a ? "The origin" : "The destination") + " has a level that a regular-stop lookup can miss.") +
+        " This may affect elevator instructions.";
+      check = "Compare the endpoint types, level references and station signs. Level names are optional.";
+      if (!f.from_level || !f.to_level || m.gap === "0") check += " These indices alone cannot establish direction.";
+    } else {
+      label = "Check the level gap before using it for timing";
+      impact = "The index gap is " + m.gap + ". " +
+        (m.time === 0 ? "The supplied time is zero. GTFS requires a positive value when supplied." : "No traversal time is supplied.") +
+        " Treating this gap as a floor count could change a router’s estimate.";
+      check = "Check actual landing order and verified journey times. Index values express relative order. Their difference alone cannot determine travel time.";
+    }
+    const box = el("section","explanation "+rules[f.rule].style);
+    box.append(el("h3","",label),el("p","",impact));
+    const note = el("section","next-check");
+    note.append(el("h3","","Before changing the data"),el("p","",check));
+    return [box,note];
+  }
+  function renderDetail() {
+    if (!matches.length) return;
+    const index = matches[selected], f = report.findings[index], m = details.get(f.record);
+    text("record","pathways.txt · Record "+f.record);
+    $("previous").disabled = !selected;
+    $("next").disabled = selected === matches.length - 1;
+    const h = el("h2","finding-id",f.pathway_id);
+    h.id = "findingTitle"; h.tabIndex = -1; h.dir = "auto";
+    const tagged = el("div","tags");
+    tagged.append(badge(f.rule));
+    const paired = f.rule === "GAP" ? index-1 : index+1, next = report.findings[paired];
+    if (next && next.record === f.record) {
+      const link = el("button","related","Also flagged · "+rules[next.rule].label);
+      link.append(icon("arrow"));
+      link.addEventListener("click",() => {
+        activeRule = "ALL";
+        refresh(paired);
+        navigate(selected,true);
+        $("findingTitle").focus({preventScroll:true});
+      });
+      tagged.append(link);
+    }
+    const path = el("div","route");
+    path.append(location("From",f.from_stop_id,m.from,f.from_level),location("To",f.to_stop_id,m.to,f.to_level));
+    const stats = el("dl","stats");
+    const missing = "Not supplied";
+    const secs = m.time === null ? missing : fmt(m.time)+" s";
+    if (f.rule === "STAIR_COUNT") {
+      stats.append(fact("Stair count",m.stair === null ? missing : m.countText),fact("Traversal time",secs),
+                   lengthFact(m.length));
+    } else {
+      stats.append(fact("Pathway mode","Elevator"),fact("Traversal time",secs),fact("Index gap",m.gap || "Unknown"));
+    }
+    if (m.twoWay) tagged.firstChild.after(el("span","two-way","↔ Bidirectional"));
+    if (f.rule === "STAIR_COUNT") {
+      const jump = el("button","detour-jump","Mapped detour");
+      jump.id = "showDetour";
+      jump.append(icon("arrow"));
+      jump.addEventListener("click",() => {
+        $("detourTitle").scrollIntoView({block:"start"});
+        $("detour").focus({preventScroll:true});
+      });
+      tagged.append(jump);
+    }
+    const source = el("div","source-line","pathways.txt · Record "+f.record);
+    detourView = null;
+    $("content").replaceChildren(tagged,h,source,path,stats,...explain(f,m));
+    if (f.rule === "STAIR_COUNT") mountDetour(f,m);
+  }
+
+  // Optional, ephemeral connectivity check. Nothing here enters the review export.
+  let detourView = null, serial = 0;
+  const modeNames = {"1":"Walkway","3":"Moving walkway","5":"Elevator","6":"Fare gate","7":"Exit gate"};
+  const chainPageSize = 8;
+  window.stationDetourJSON = () => detourView?.answer ? JSON.stringify(detourView.answer) : null;
+
+  function resetAnswer() {
+    detourView.checkToken = ++serial;
+    detourView.answer = null;
+    detourView.offset = 0;
+    $("detourTarget").removeAttribute("aria-invalid");
+    $("detourResult").dataset.state = "idle";
+    $("detourError").hidden = true;
+    $("detourPaging").hidden = true;
+    $("detourChain").replaceChildren();
+    $("detourText").replaceChildren();
+    $("detourDefault").disabled = detourView.preset === detourView.defaultTarget;
+    $("detour").disabled = false;
+  }
+  function chooseTarget(value) {
+    detourView.preset = value;
+    $("detourTarget").value = value;
+    resetAnswer();
+  }
+  function selectDirection() {
+    const {finding:f,meta:m} = detourView;
+    const reverse = m.twoWay && $("detourReverse").checked;
+    const source = reverse ? f.to_stop_id : f.from_stop_id;
+    const name = reverse ? m.to.name : m.from.name;
+    detourView.source = source;
+    detourView.defaultTarget = reverse ? f.from_stop_id : f.to_stop_id;
+    text("detourSource",name ? name+" · "+source : source);
+    chooseTarget(detourView.defaultTarget);
+    $("detourTargets").replaceChildren();
+    $("detourPlatforms").replaceChildren();
+    $("detourPlatforms").hidden = true;
+    detourView.optionsToken = ++serial;
+    worker?.postMessage({kind:"targets",token:detourView.optionsToken,source});
+  }
+  function addChoices(choices) {
+    let offered = 0;
+    for (const option of choices) {
+      const element = el("option");
+      element.value = option.id;
+      element.label = option.name || types[option.type];
+      $("detourTargets").append(element);
+      if (option.type !== "0" || option.id === detourView.defaultTarget || offered >= 2) continue;
+      if (offered++ === 0) {
+        $("detourPlatforms").hidden = false;
+        $("detourPlatforms").append(el("span","","Other stops with this parent"));
+      }
+      const button = el("button","target-choice",option.id);
+      button.dataset.stopId = option.id;
+      button.title = option.name;
+      button.type = "button";
+      button.addEventListener("click",() => {
+        chooseTarget(option.id);
+        $("detourTarget").focus({preventScroll:true});
+      });
+      $("detourPlatforms").append(button);
+    }
+  }
+  function drawChain() {
+    const {offset,answer:{links}} = detourView;
+    const stop = Math.min(offset + chainPageSize,links.length);
+    const nodes = document.createDocumentFragment();
+    for (let i=offset; i<stop; i++) {
+      const link = links[i], item = el("li");
+      item.dataset.pathwayId = link.pathway_id;
+      item.dataset.fromStopId = link.from_stop_id;
+      item.dataset.toStopId = link.to_stop_id;
+      item.dataset.pathwayMode = link.pathway_mode;
+      item.dataset.record = link.record;
+      const head = el("div","chain-head");
+      head.append(el("bdi","",link.pathway_id),el("span","",modeNames[link.pathway_mode]+" · Record "+link.record));
+      const ends = el("div","chain-stops");
+      ends.append(el("bdi","",link.from_stop_id)," → ",el("bdi","",link.to_stop_id));
+      item.append(head,ends);
+      nodes.append(item);
+    }
+    $("detourChain").start = offset+1;
+    $("detourChain").replaceChildren(nodes);
+    $("detourPaging").hidden = links.length <= chainPageSize;
+    text("detourCount",fmt(offset+1)+"–"+fmt(stop)+" of "+fmt(links.length));
+    $("detourPrev").disabled = offset === 0;
+    $("detourNext").disabled = stop === links.length;
+  }
+  function detourFailure() {
+    if (!detourView || !$("detourResult")) return;
+    resetAnswer();
+    text("detourError","The detour search could not finish. The original report is still available.");
+    $("detourError").hidden = false;
+    $("detourResult").dataset.state = "error";
+  }
+  function detourMessage(data) {
+    if (!detourView) return;
+    if (data.kind === "targets") {
+      if (data.token === detourView.optionsToken && data.choices) addChoices(data.choices);
+      return;
+    }
+    if (data.token !== detourView.checkToken) return;
+    if (data.failure) { detourFailure(); return; }
+    $("detour").disabled = false;
+    if (data.invalid) {
+      $("detourTarget").setAttribute("aria-invalid","true");
+      text("detourText","");
+      text("detourError",data.invalid);
+      $("detourError").hidden = false;
+      $("detourResult").dataset.state = "invalid";
+      $("detourError").scrollIntoView({block:"nearest"});
+      return;
+    }
+    detourView.answer = data.result;
+    const {status,links,to_stop_id} = data.result;
+    if (status === "unavailable") {
+      text("detourText","Detour unavailable. The first missing or unsupported is_bidirectional value is at pathways.txt record "+
+        data.reason+". Every row needs 0 or 1 for this optional search.");
+    } else if (status === "none") {
+      text("detourText","No mapped detour between these endpoints under these rules. Try another destination, such as a platform.");
+    } else if (!links.length) {
+      text("detourText","Zero links. The origin and destination are the same stop.");
+    } else {
+      const heading = el("p","chain-summary");
+      const destination = data.targetName ? data.targetName+" · "+to_stop_id : to_stop_id;
+      heading.append(el("strong","",plural(links.length,"mapped link"))," to ",el("bdi","",destination));
+      $("detourText").replaceChildren(heading);
+      drawChain();
+    }
+    $("detourResult").dataset.state = status;
+    if ($("detourResult").getBoundingClientRect().bottom > innerHeight) {
+      $("detourText").scrollIntoView({block:"center"});
+    }
+  }
+  function runDetour() {
+    if (!detourView || !worker) { detourFailure(); return; }
+    resetAnswer();
+    $("detour").disabled = true;
+    $("detourResult").dataset.state = "checking";
+    text("detourText","Checking the mapped links…");
+    // Keep the exact CSV ID for a default endpoint, even if a text input normalizes line breaks.
+    const target = detourView.preset ?? $("detourTarget").value;
+    worker.postMessage({kind:"detour",token:detourView.checkToken,record:detourView.finding.record,
+                        source:detourView.source,target});
+  }
+  function mountDetour(f,m) {
+    detourView = {finding:f,meta:m};
+    $("content").append($("detourTemplate").content.cloneNode(true));
+    $("reverseOption").hidden = !m.twoWay;
+    $("detourReverse").disabled = !m.twoWay;
+    $("detourReverse").addEventListener("change",selectDirection);
+    $("detourTarget").addEventListener("input",() => {
+      detourView.preset = null;
+      resetAnswer();
+    });
+    $("detourTarget").addEventListener("keydown",event => {
+      if (event.key === "Enter") { event.preventDefault(); runDetour(); }
+    });
+    $("detourDefault").addEventListener("click",() => chooseTarget(detourView.defaultTarget));
+    $("detour").addEventListener("click",runDetour);
+    $("detourPrev").addEventListener("click",() => {
+      detourView.offset -= chainPageSize; drawChain();
+      $("detourText").scrollIntoView({block:"nearest"});
+    });
+    $("detourNext").addEventListener("click",() => {
+      detourView.offset += chainPageSize; drawChain();
+      $("detourText").scrollIntoView({block:"nearest"});
+    });
+    selectDirection();
+  }
+
+  // This is also the complete export used by independent offline checks.
+  window.stationReviewJSON = () => report ? JSON.stringify(report,null,2)+"\n" : null;
+  function download() {
+    if (!report) return;
+    try {
+      const parts = [];
+      // Encode large reports in batches, keeping indentation identical to JSON.stringify.
+      if (report.findings.length <= 1024) parts.push(window.stationReviewJSON());
+      else {
+        const head = JSON.stringify({...report, findings:[]},null,2);
+        parts.push(head.slice(0,head.lastIndexOf("[]")) + "[\n");
+        for (let i=0; i<report.findings.length; i+=256) {
+          const rows = report.findings.slice(i,i+256);
+          const batch = "  " + JSON.stringify(rows,null,2).slice(2,-2).replaceAll("\n","\n  ");
+          if (i) parts.push(",\n");
+          parts.push(new Blob([batch]));
+        }
+        parts.push("\n  ]\n}\n");
+      }
+      if (exportURL) URL.revokeObjectURL(exportURL);
+      exportURL = URL.createObjectURL(new Blob(parts,{type:"application/json"}));
+      const a = el("a");
+      a.href = exportURL;
+      a.download = "station-review.json";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      const previousURL = exportURL;
+      setTimeout(() => {
+        if (exportURL === previousURL) { URL.revokeObjectURL(exportURL); exportURL = null; }
+      },30000);
+      text("saveStatus","Requested a JSON download with all "+plural(report.findings.length,"finding")+".");
+    } catch {
+      text("saveStatus","Could not prepare the download. Try a smaller set of station tables.");
+    }
+  }
+  for (const [rule,meta] of Object.entries(rules)) {
+    const button = el("button","filter "+(meta.style || ""));
+    const number = el("span","filter-number");
+    button.dataset.rule = rule;
+    button.append(meta.label,number);
+    button.addEventListener("click",() => {activeRule = rule; refresh();});
+    menu.set(rule,{button,number});
+    $("filters").append(button);
+  }
+  $("file").addEventListener("change",e => load([...e.target.files]));
+  $("open").addEventListener("click",() => $("file").click());
+  $("demo").addEventListener("click",() => {
+    const bytes = Uint8Array.from(atob(SAMPLE), c => c.charCodeAt(0));
+    load([new File([bytes],"demo.zip",{type:"application/zip"})],true);
+  });
+  $("method").addEventListener("click",() => {
+    $("help").showModal();
+    document.querySelector(".dialog-text").scrollTop = 0;
+  });
+  $("close").addEventListener("click",() => $("help").close());
+  $("help").addEventListener("click", e => {
+    if (e.target !== $("help")) return;
+    const box = $("help").getBoundingClientRect();
+    if (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) $("help").close();
+  });
+  $("reset").addEventListener("click",reset);
+  $("cancel").addEventListener("click",reset);
+  $("export").addEventListener("click",download);
+  $("search").addEventListener("input",() => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => refresh(),120);
+  });
+  $("clearFilters").addEventListener("click",() => {
+    $("search").value = "";
+    activeRule = "ALL";
+    refresh();
+    $("search").focus();
+  });
+  $("back").addEventListener("click",back);
+  $("previous").addEventListener("click",() => navigate(selected-1,true));
+  $("next").addEventListener("click",() => navigate(selected+1,true));
+  $("previousPage").addEventListener("click",() => navigate((page-1)*pageSize));
+  $("nextPage").addEventListener("click",() => navigate((page+1)*pageSize));
+  $("items").addEventListener("click",event => {
+    const row = event.target.closest("button[data-index]");
+    if (row) {
+      navigate(Number(row.dataset.index),true);
+      if (!mobile.matches && event.detail === 0) $("findingTitle").focus();
+    }
+  });
+  $("items").addEventListener("keydown",event => {
+    const row = event.target.closest("button[data-index]");
+    if (!row || !["ArrowUp","ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    navigate(Number(row.dataset.index)+(event.key==="ArrowDown" ? 1 : -1),false,true);
+    if (mobile.matches) activeItem()?.scrollIntoView({block:"nearest"});
+  });
+  document.addEventListener("keydown",e => {
+    if (e.key !== "Escape" || e.target.id === "detourTarget" || $("help").open || $("results").dataset.view !== "detail") return;
+    if (mobile.matches) back();
+    else if ($("detail").contains(document.activeElement)) {
+      $("results").dataset.view = "list";
+      activeItem()?.focus();
+    }
+  });
+  let depth = 0;
+  function dragging(e) { return e.dataTransfer && [...e.dataTransfer.types].includes("Files"); }
+  document.addEventListener("dragenter",e => {
+    if (!dragging(e) || $("help").open) return;
+    e.preventDefault(); depth++; $("dropHint").hidden = false;
+  });
+  document.addEventListener("dragover",e => { if (dragging(e)) e.preventDefault(); });
+  document.addEventListener("dragleave",() => {
+    depth = Math.max(0,depth-1);
+    if (!depth) $("dropHint").hidden = true;
+  });
+  document.addEventListener("drop",e => {
+    if (!dragging(e)) return;
+    e.preventDefault(); depth = 0; $("dropHint").hidden = true;
+    if (!$("help").open) load([...e.dataTransfer.files]);
+  });
+})();
+
+</script>
+</body>
+</html>

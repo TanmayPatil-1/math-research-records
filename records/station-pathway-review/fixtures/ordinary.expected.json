@@ -1,0 +1,12 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 2,
+    "pathways": 3,
+    "levels": 2,
+    "stairs": 1,
+    "elevators": 1
+  },
+  "unavailable": [],
+  "findings": []
+}

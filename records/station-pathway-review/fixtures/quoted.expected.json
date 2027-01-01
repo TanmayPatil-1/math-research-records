@@ -1,0 +1,40 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 2,
+    "pathways": 3,
+    "levels": 2,
+    "stairs": 1,
+    "elevators": 1
+  },
+  "unavailable": [],
+  "findings": [
+    {
+      "rule": "STAIR_COUNT",
+      "record": 3,
+      "pathway_id": "Stair, \"Étage\"",
+      "from_stop_id": "1",
+      "to_stop_id": "001",
+      "from_level": "+1.",
+      "to_level": "-.5"
+    },
+    {
+      "rule": "LANDING",
+      "record": 4,
+      "pathway_id": "L💡",
+      "from_stop_id": "001",
+      "to_stop_id": "1",
+      "from_level": "-.5",
+      "to_level": "+1."
+    },
+    {
+      "rule": "GAP",
+      "record": 4,
+      "pathway_id": "L💡",
+      "from_stop_id": "001",
+      "to_stop_id": "1",
+      "from_level": "-.5",
+      "to_level": "+1."
+    }
+  ]
+}

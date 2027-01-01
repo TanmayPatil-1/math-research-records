@@ -1,0 +1,76 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 4,
+    "pathways": 5,
+    "levels": 4,
+    "stairs": 0,
+    "elevators": 5
+  },
+  "unavailable": [],
+  "findings": [
+    {
+      "rule": "LANDING",
+      "record": 2,
+      "pathway_id": "below",
+      "from_stop_id": "z",
+      "to_stop_id": "s",
+      "from_level": "-0.",
+      "to_level": "0.9999999999999999999999999999999999999999999999"
+    },
+    {
+      "rule": "LANDING",
+      "record": 3,
+      "pathway_id": "unit",
+      "from_stop_id": "z",
+      "to_stop_id": "t",
+      "from_level": "-0.",
+      "to_level": "+1.00"
+    },
+    {
+      "rule": "LANDING",
+      "record": 4,
+      "pathway_id": "above",
+      "from_stop_id": "z",
+      "to_stop_id": "u",
+      "from_level": "-0.",
+      "to_level": "1.0000000000000000000000000000000000000000000001"
+    },
+    {
+      "rule": "GAP",
+      "record": 4,
+      "pathway_id": "above",
+      "from_stop_id": "z",
+      "to_stop_id": "u",
+      "from_level": "-0.",
+      "to_level": "1.0000000000000000000000000000000000000000000001"
+    },
+    {
+      "rule": "LANDING",
+      "record": 5,
+      "pathway_id": "reverse",
+      "from_stop_id": "u",
+      "to_stop_id": "z",
+      "from_level": "1.0000000000000000000000000000000000000000000001",
+      "to_level": "-0."
+    },
+    {
+      "rule": "GAP",
+      "record": 5,
+      "pathway_id": "reverse",
+      "from_stop_id": "u",
+      "to_stop_id": "z",
+      "from_level": "1.0000000000000000000000000000000000000000000001",
+      "to_level": "-0."
+    },
+    {
+      "rule": "LANDING",
+      "record": 6,
+      "pathway_id": "timed",
+      "from_stop_id": "z",
+      "to_stop_id": "u",
+      "from_level": "-0.",
+      "to_level": "1.0000000000000000000000000000000000000000000001"
+    }
+  ]
+}

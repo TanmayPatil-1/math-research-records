@@ -1,0 +1,49 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 2,
+    "pathways": 7,
+    "levels": 2,
+    "stairs": 6,
+    "elevators": 0
+  },
+  "unavailable": [],
+  "findings": [
+    {
+      "rule": "STAIR_COUNT",
+      "record": 2,
+      "pathway_id": "blank",
+      "from_stop_id": "a",
+      "to_stop_id": "b",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "STAIR_COUNT",
+      "record": 3,
+      "pathway_id": "zero",
+      "from_stop_id": "a",
+      "to_stop_id": "b",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "STAIR_COUNT",
+      "record": 4,
+      "pathway_id": "plus",
+      "from_stop_id": "a",
+      "to_stop_id": "b",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "STAIR_COUNT",
+      "record": 5,
+      "pathway_id": "minus",
+      "from_stop_id": "b",
+      "to_stop_id": "a",
+      "from_level": "2",
+      "to_level": "0"
+    }
+  ]
+}

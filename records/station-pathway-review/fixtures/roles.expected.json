@@ -1,0 +1,85 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 9,
+    "pathways": 10,
+    "levels": 3,
+    "stairs": 0,
+    "elevators": 10
+  },
+  "unavailable": [],
+  "findings": [
+    {
+      "rule": "LANDING",
+      "record": 5,
+      "pathway_id": "equal",
+      "from_stop_id": "g",
+      "to_stop_id": "b",
+      "from_level": "2",
+      "to_level": "2"
+    },
+    {
+      "rule": "LANDING",
+      "record": 6,
+      "pathway_id": "one-side",
+      "from_stop_id": "g",
+      "to_stop_id": "z",
+      "from_level": "2",
+      "to_level": ""
+    },
+    {
+      "rule": "LANDING",
+      "record": 7,
+      "pathway_id": "boarding",
+      "from_stop_id": "z",
+      "to_stop_id": "d",
+      "from_level": "",
+      "to_level": "2"
+    },
+    {
+      "rule": "LANDING",
+      "record": 8,
+      "pathway_id": "second",
+      "from_stop_id": "a",
+      "to_stop_id": "g",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "GAP",
+      "record": 8,
+      "pathway_id": "second",
+      "from_stop_id": "a",
+      "to_stop_id": "g",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "LANDING",
+      "record": 9,
+      "pathway_id": "entrance",
+      "from_stop_id": "x",
+      "to_stop_id": "b",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "GAP",
+      "record": 9,
+      "pathway_id": "entrance",
+      "from_stop_id": "x",
+      "to_stop_id": "b",
+      "from_level": "0",
+      "to_level": "2"
+    },
+    {
+      "rule": "LANDING",
+      "record": 10,
+      "pathway_id": "both",
+      "from_stop_id": "d",
+      "to_stop_id": "x",
+      "from_level": "2",
+      "to_level": "0"
+    }
+  ]
+}

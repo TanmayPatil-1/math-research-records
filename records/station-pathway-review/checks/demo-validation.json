@@ -1,0 +1,28 @@
+{
+  "validator": "MobilityData GTFS Schedule Validator",
+  "version": "9.0.1",
+  "jar_url": "https://github.com/MobilityData/gtfs-validator/releases/download/v9.0.1/gtfs-validator-9.0.1-cli.jar",
+  "jar_sha256": "59616efa88ea0abe83feb00bc961f925e7ac6ea5629bf5e0ca8a1cc6cc4e2ccb",
+  "demo_sha256": "7f4752380062177ba909dba06a0deb1aef11859e9c1afef72a289979745ed553",
+  "country": "US",
+  "date": "2027-01-01",
+  "publisher": "Paper Harbor Transit (fictional)",
+  "counts": {
+    "Shapes": 2,
+    "Stops": 14,
+    "Routes": 1,
+    "Trips": 26,
+    "Agencies": 1,
+    "Blocks": 0
+  },
+  "system_errors": 0,
+  "validation_errors": 0,
+  "warnings": 4,
+  "notice_code": "missing_recommended_field",
+  "pathway_records": [
+    {"record": 2, "pathway_id": "arcade-stairs", "field": "stair_count"},
+    {"record": 5, "pathway_id": "gallery-lift", "field": "traversal_time"},
+    {"record": 9, "pathway_id": "market-lift", "field": "traversal_time"},
+    {"record": 13, "pathway_id": "park-stairs", "field": "stair_count"}
+  ]
+}

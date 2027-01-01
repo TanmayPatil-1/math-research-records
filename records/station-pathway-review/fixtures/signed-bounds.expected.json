@@ -1,0 +1,22 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 2,
+    "pathways": 3,
+    "levels": 2,
+    "stairs": 2,
+    "elevators": 1
+  },
+  "unavailable": [],
+  "findings": [
+    {
+      "rule": "LANDING",
+      "record": 4,
+      "pathway_id": "lift",
+      "from_stop_id": "a",
+      "to_stop_id": "b",
+      "from_level": "0",
+      "to_level": "2"
+    }
+  ]
+}

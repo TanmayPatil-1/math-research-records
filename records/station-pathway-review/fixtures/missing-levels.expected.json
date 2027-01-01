@@ -1,0 +1,24 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 2,
+    "pathways": 2,
+    "levels": 0,
+    "stairs": 1,
+    "elevators": 1
+  },
+  "unavailable": [
+    "levels.txt"
+  ],
+  "findings": [
+    {
+      "rule": "STAIR_COUNT",
+      "record": 3,
+      "pathway_id": "s",
+      "from_stop_id": "b",
+      "to_stop_id": "a",
+      "from_level": "",
+      "to_level": ""
+    }
+  ]
+}

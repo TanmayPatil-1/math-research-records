@@ -1,0 +1,85 @@
+{
+  "format": "station-review/1",
+  "counts": {
+    "stops": 14,
+    "pathways": 13,
+    "levels": 7,
+    "stairs": 4,
+    "elevators": 6
+  },
+  "unavailable": [],
+  "findings": [
+    {
+      "rule": "STAIR_COUNT",
+      "record": 2,
+      "pathway_id": "arcade-stairs",
+      "from_stop_id": "001",
+      "to_stop_id": "002",
+      "from_level": "0",
+      "to_level": "-0.5"
+    },
+    {
+      "rule": "LANDING",
+      "record": 3,
+      "pathway_id": "arcade-lift",
+      "from_stop_id": "001",
+      "to_stop_id": "002",
+      "from_level": "0",
+      "to_level": "-0.5"
+    },
+    {
+      "rule": "LANDING",
+      "record": 5,
+      "pathway_id": "gallery-lift",
+      "from_stop_id": "002",
+      "to_stop_id": "003",
+      "from_level": "-0.5",
+      "to_level": "-4"
+    },
+    {
+      "rule": "GAP",
+      "record": 5,
+      "pathway_id": "gallery-lift",
+      "from_stop_id": "002",
+      "to_stop_id": "003",
+      "from_level": "-0.5",
+      "to_level": "-4"
+    },
+    {
+      "rule": "LANDING",
+      "record": 6,
+      "pathway_id": "garden-lift",
+      "from_stop_id": "005",
+      "to_stop_id": "003",
+      "from_level": "0",
+      "to_level": "-4"
+    },
+    {
+      "rule": "LANDING",
+      "record": 9,
+      "pathway_id": "market-lift",
+      "from_stop_id": "103",
+      "to_stop_id": "102",
+      "from_level": "0",
+      "to_level": "1"
+    },
+    {
+      "rule": "STAIR_COUNT",
+      "record": 13,
+      "pathway_id": "park-stairs",
+      "from_stop_id": "202",
+      "to_stop_id": "201",
+      "from_level": "1",
+      "to_level": "0"
+    },
+    {
+      "rule": "LANDING",
+      "record": 14,
+      "pathway_id": "park-lift",
+      "from_stop_id": "202",
+      "to_stop_id": "201",
+      "from_level": "1",
+      "to_level": "0"
+    }
+  ]
+}
