@@ -1,0 +1,42 @@
+{
+  "errors": {
+    "LOCATION_NOT_FOUND": 2,
+    "NO_STOPS_IN_RANGE": 68
+  },
+  "new_features_by_pathway": {
+    "139053": 188,
+    "139059": 184,
+    "265312": 6,
+    "265313": 6,
+    "265314": 6,
+    "265315": 6
+  },
+  "per_build_per_sign_variant": {
+    "first_journey_both_street_and_station_stairs": 161,
+    "first_journey_station_markers": 198,
+    "first_journey_wheelchair_with_station_stairs": 2,
+    "first_journey_with_station_stairs": 186,
+    "itineraries": 4078,
+    "new_station_features": 396,
+    "no_journey": 70,
+    "normal_changed_requests": 186,
+    "requests": 2109,
+    "returned_journey": 2039,
+    "station_stair_legs": 372,
+    "trace_changed_requests": 186,
+    "walk_legs": 4074,
+    "walkway_only_legs": 3702
+  },
+  "query_sha256": "7eb73be609de0e710ee1a78c81fc0007f828777be66e2c87aa7b2b7fb3efb4cf",
+  "response_sha256": {
+    "after": {
+      "normal": "b0e08db63d12e3588471a2860a688b379af6552c9c7e64b298d5d55603c9bc9d",
+      "trace": "a3612711613f46afeaa5d844b8b5c4ce61a8d9d5d53d45e39d423512dd310b6e"
+    },
+    "before": {
+      "normal": "ef622cfa5a7c4b79894cb242d32e85634549eee5cf27dd78d09c07cc85a777d3",
+      "trace": "4467a2aaca199c7372442ada2a9edc57ac4185151535452d070ac5ea023b1285"
+    }
+  },
+  "variables_sha256": "e0905280ee80c4f279222e3b032d12e1d7870016a4ff09dac354ceaef89215a5"
+}

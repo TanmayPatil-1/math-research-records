@@ -1,0 +1,42 @@
+{
+  "feeds": {
+    "Edmonton": {
+      "DOWN": 86,
+      "UNKNOWN": 12,
+      "UP": 86,
+      "controls": 200,
+      "links": 384,
+      "positive_length": 172,
+      "positive_time": 6,
+      "signs": 147,
+      "stairs": 184,
+      "zero_metres": 0
+    },
+    "MBTA": {
+      "DOWN": 455,
+      "UP": 455,
+      "controls": 7940,
+      "links": 8850,
+      "positive_length": 0,
+      "positive_time": 0,
+      "signs": 313,
+      "stairs": 910,
+      "zero_metres": 238
+    },
+    "VBB": {
+      "UNKNOWN": 4458,
+      "controls": 121694,
+      "links": 126152,
+      "positive_length": 249,
+      "positive_time": 4456,
+      "signs": 0,
+      "stairs": 4458,
+      "zero_metres": 2
+    }
+  },
+  "sha256": {
+    "after.tsv": "dbce122fd54cd7babb9fbd111221070713ff93c59a2511f3c44c6a14e9d14329",
+    "before.tsv": "19f187aa27e51b2122ca032d7141b70e6a2b5304425c81bd49a31fbd5c2bccfb",
+    "links.tsv": "50280ade41a12033662924f5fd73c0a954284b8737c42cdb314db2bc61828d98"
+  }
+}

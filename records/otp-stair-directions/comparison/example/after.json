@@ -1,0 +1,302 @@
+{
+  "edges": [
+    {
+      "node": {
+        "generalizedCost": 1070,
+        "legs": [
+          {
+            "distance": 161.0,
+            "duration": 117.0,
+            "end": {
+              "scheduledTime": "2026-12-28T10:22:54+01:00"
+            },
+            "from": {
+              "stop": null
+            },
+            "generalizedCost": 236,
+            "legGeometry": {
+              "length": 9,
+              "points": "_zp_IgyrrA?B?fA]FyATO@Cm@TCE_B"
+            },
+            "mode": "WALK",
+            "serviceDate": null,
+            "start": {
+              "scheduledTime": "2026-12-28T10:20:57+01:00"
+            },
+            "steps": [
+              {
+                "distance": 0.0,
+                "feature": {
+                  "__typename": "Entrance",
+                  "entranceId": "1:000300817015",
+                  "wheelchairAccessible": "NO_INFORMATION"
+                },
+                "lat": 52.5201676,
+                "lon": 13.7002072,
+                "relativeDirection": "ENTER_STATION",
+                "streetName": "S Neuenhagen (b Berlin)"
+              },
+              {
+                "distance": 30.0,
+                "feature": null,
+                "lat": 52.520166,
+                "lon": 13.700188,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 11.0,
+                "feature": {
+                  "__typename": "StairsUse",
+                  "verticalDirection": "UNKNOWN"
+                },
+                "lat": 52.520169,
+                "lon": 13.699821,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 51.0,
+                "feature": null,
+                "lat": 52.520312,
+                "lon": 13.699783,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 11.0,
+                "feature": {
+                  "__typename": "StairsUse",
+                  "verticalDirection": "UNKNOWN"
+                },
+                "lat": 52.520762,
+                "lon": 13.699674,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 16.0,
+                "feature": null,
+                "lat": 52.520842,
+                "lon": 13.699662,
+                "relativeDirection": "RIGHT",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 7.0,
+                "feature": {
+                  "__typename": "StairsUse",
+                  "verticalDirection": "UNKNOWN"
+                },
+                "lat": 52.52086,
+                "lon": 13.699894,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 35.0,
+                "feature": null,
+                "lat": 52.520755,
+                "lon": 13.699916,
+                "relativeDirection": "LEFT",
+                "streetName": "pathway"
+              }
+            ],
+            "to": {
+              "stop": {
+                "gtfsId": "1:de:12064:900320007:1:50",
+                "wheelchairBoarding": "POSSIBLE"
+              }
+            },
+            "trip": null
+          },
+          {
+            "distance": 4132.0,
+            "duration": 234.0,
+            "end": {
+              "scheduledTime": "2026-12-28T10:26:48+01:00"
+            },
+            "from": {
+              "stop": {
+                "gtfsId": "1:de:12064:900320007:1:50",
+                "wheelchairBoarding": "POSSIBLE"
+              }
+            },
+            "generalizedCost": 834,
+            "legGeometry": {
+              "length": 38,
+              "points": "{}p_ImzrrADMWuFO{DGaDCcFC{AEaB_Dgt@AWWkFMgBOeB]eDe@{Dc@qDmBmOqAoKc@yDOyAiCa^{@mMiByc@GgCAwCAiAAuX?uUHiM@yB@cBCgBEmBGyA[kI[{H_AaUUiE"
+            },
+            "mode": "RAIL",
+            "serviceDate": "2026-12-28",
+            "start": {
+              "scheduledTime": "2026-12-28T10:22:54+01:00"
+            },
+            "steps": [],
+            "to": {
+              "stop": {
+                "gtfsId": "1:de:12064:900320006:1:50",
+                "wheelchairBoarding": "POSSIBLE"
+              }
+            },
+            "trip": {
+              "gtfsId": "1:314853876",
+              "wheelchairAccessible": "POSSIBLE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "node": {
+        "generalizedCost": 1070,
+        "legs": [
+          {
+            "distance": 161.0,
+            "duration": 117.0,
+            "end": {
+              "scheduledTime": "2026-12-28T10:42:54+01:00"
+            },
+            "from": {
+              "stop": null
+            },
+            "generalizedCost": 236,
+            "legGeometry": {
+              "length": 9,
+              "points": "_zp_IgyrrA?B?fA]FyATO@Cm@TCE_B"
+            },
+            "mode": "WALK",
+            "serviceDate": null,
+            "start": {
+              "scheduledTime": "2026-12-28T10:40:57+01:00"
+            },
+            "steps": [
+              {
+                "distance": 0.0,
+                "feature": {
+                  "__typename": "Entrance",
+                  "entranceId": "1:000300817015",
+                  "wheelchairAccessible": "NO_INFORMATION"
+                },
+                "lat": 52.5201676,
+                "lon": 13.7002072,
+                "relativeDirection": "ENTER_STATION",
+                "streetName": "S Neuenhagen (b Berlin)"
+              },
+              {
+                "distance": 30.0,
+                "feature": null,
+                "lat": 52.520166,
+                "lon": 13.700188,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 11.0,
+                "feature": {
+                  "__typename": "StairsUse",
+                  "verticalDirection": "UNKNOWN"
+                },
+                "lat": 52.520169,
+                "lon": 13.699821,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 51.0,
+                "feature": null,
+                "lat": 52.520312,
+                "lon": 13.699783,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 11.0,
+                "feature": {
+                  "__typename": "StairsUse",
+                  "verticalDirection": "UNKNOWN"
+                },
+                "lat": 52.520762,
+                "lon": 13.699674,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 16.0,
+                "feature": null,
+                "lat": 52.520842,
+                "lon": 13.699662,
+                "relativeDirection": "RIGHT",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 7.0,
+                "feature": {
+                  "__typename": "StairsUse",
+                  "verticalDirection": "UNKNOWN"
+                },
+                "lat": 52.52086,
+                "lon": 13.699894,
+                "relativeDirection": "CONTINUE",
+                "streetName": "pathway"
+              },
+              {
+                "distance": 35.0,
+                "feature": null,
+                "lat": 52.520755,
+                "lon": 13.699916,
+                "relativeDirection": "LEFT",
+                "streetName": "pathway"
+              }
+            ],
+            "to": {
+              "stop": {
+                "gtfsId": "1:de:12064:900320007:1:50",
+                "wheelchairBoarding": "POSSIBLE"
+              }
+            },
+            "trip": null
+          },
+          {
+            "distance": 4132.0,
+            "duration": 234.0,
+            "end": {
+              "scheduledTime": "2026-12-28T10:46:48+01:00"
+            },
+            "from": {
+              "stop": {
+                "gtfsId": "1:de:12064:900320007:1:50",
+                "wheelchairBoarding": "POSSIBLE"
+              }
+            },
+            "generalizedCost": 834,
+            "legGeometry": {
+              "length": 38,
+              "points": "{}p_ImzrrADMWuFO{DGaDCcFC{AEaB_Dgt@AWWkFMgBOeB]eDe@{Dc@qDmBmOqAoKc@yDOyAiCa^{@mMiByc@GgCAwCAiAAuX?uUHiM@yB@cBCgBEmBGyA[kI[{H_AaUUiE"
+            },
+            "mode": "RAIL",
+            "serviceDate": "2026-12-28",
+            "start": {
+              "scheduledTime": "2026-12-28T10:42:54+01:00"
+            },
+            "steps": [],
+            "to": {
+              "stop": {
+                "gtfsId": "1:de:12064:900320006:1:50",
+                "wheelchairBoarding": "POSSIBLE"
+              }
+            },
+            "trip": {
+              "gtfsId": "1:314853915",
+              "wheelchairAccessible": "POSSIBLE"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "pageInfo": {
+    "searchWindowUsed": "PT40M"
+  },
+  "routingErrors": []
+}

@@ -1,0 +1,7 @@
+test,before_status,required_steps,before_steps,single_step_meters
+keepTheSignAndExcludeAShortContinuationFromTheStairDistance,failure,2,1,13
+matchingPathwayNamesDoNotFoldAShortSignIntoTheStair,failure,3,1,47
+ordinaryWalkwaysKeepTheirExistingSteps,pass,2,2,
+signedCountsGiveOppositeDirectionsWithoutInventingFloorLabels,failure,2,1,10
+skippedConnectorDoesNotExtendTheStair,failure,2,1,11
+uncountedStairsBetweenUnnamedWalkways,failure,3,1,68

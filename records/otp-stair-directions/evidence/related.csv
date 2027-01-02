@@ -1,0 +1,9 @@
+module,suite,tests,failures,errors,skipped
+application,org.opentripplanner.graph_builder.module.AddTransitEntitiesToGraphTest,3,0,0,0
+application,org.opentripplanner.graph_builder.module.StairPathwayTest,4,0,0,0
+application,org.opentripplanner.routing.algorithm.mapping.StreetLegMapperTest,19,0,0,0
+application,org.opentripplanner.transfer.streetadapter.DefaultTransferSearchTest,20,0,0,0
+street,org.opentripplanner.street.model.edge.PathwayEdgeTest,16,0,0,0
+street,org.opentripplanner.street.path.step.PathwayStepsTest,6,0,0,0
+street,org.opentripplanner.street.path.step.StatesToStreetStepsMapperTest,20,0,0,0
+street,org.opentripplanner.street.path.step.VerticalTransportationResolverTest,12,0,0,0

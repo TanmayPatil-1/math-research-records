@@ -1,0 +1,267 @@
+diff --git a/street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java b/street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java
+index d734f20cfc2eb84eddf1110a1b285e812a0b25eb..cc1d095d03bb2282ca9b6abe8e25289e904ace2f 100644
+--- a/street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java
++++ b/street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java
+@@ -67,6 +67,11 @@ public class StatesToStreetStepsMapper {
+   private final List<StreetStepBuilder> steps = new ArrayList<>();
+ 
+   private StreetStepBuilder current = null;
++
++  // Keep the most recent station stair isolated from short continuations and zag removal.
++  @Nullable
++  private StreetStepBuilder lastPathwayStair;
++
+   private double lastAngle = 0;
+ 
+   /**
+@@ -209,7 +214,10 @@ public class StatesToStreetStepsMapper {
+     } else if (edge.isEscalator()) {
+       createAndSaveEscalatorWalkStep(backState, forwardState, edge, geom);
+       return;
+-    } else if (edge instanceof StreetEdge streetEdge && streetEdge.isStairs()) {
++    } else if (
++      (edge instanceof StreetEdge streetEdge && streetEdge.isStairs()) ||
++      (edge instanceof PathwayEdge pathway && pathway.isStairs())
++    ) {
+       createAndSaveStairsWalkStep(backState, forwardState, edge, geom);
+       return;
+     } else if (edge instanceof PathwayEdge pwe && pwe.signpostedAs().isPresent()) {
+@@ -228,12 +236,15 @@ public class StatesToStreetStepsMapper {
+     String streetNameNoParens = getNormalizedName(streetName);
+ 
+     boolean modeTransition = forwardState.getBackMode() != backState.getBackMode();
++    // A short or unnamed walkway after a station stair is not part of that staircase.
++    boolean afterPathwayStairs = current != null && current == lastPathwayStair;
+ 
+     if (current == null) {
+       createFirstStep(backState, forwardState);
+       createdNewStep = true;
+     } else if (
+       modeTransition ||
++      afterPathwayStairs ||
+       !continueOnSameStreet(edge, streetNameNoParens) ||
+       // went on to or off of a roundabout
+       edge.isRoundabout() != roundaboutExit > 0 ||
+@@ -254,7 +265,7 @@ public class StatesToStreetStepsMapper {
+       double thisAngle = DirectionUtils.getFirstAngle(geom);
+       var direction = RelativeDirection.calculate(lastAngle, thisAngle, edge.isRoundabout());
+ 
+-      if (!isShortContinueOnDerivedName(forwardState, direction)) {
++      if (afterPathwayStairs || !isShortContinueOnDerivedName(forwardState, direction)) {
+         // start a new step
+         current = createWalkStep(forwardState, backState);
+         createdNewStep = true;
+@@ -318,7 +329,7 @@ public class StatesToStreetStepsMapper {
+           if (isUTurn(twoBack, lastStep)) {
+             steps.remove(lastIndex - 1);
+             processUTurn(lastStep, twoBack);
+-          } else if (canZagBeRemoved(lastStep)) {
++          } else if (canZagBeRemoved(lastStep) && threeBack != lastPathwayStair) {
+             // total hack to remove zags.
+             steps.remove(lastIndex);
+             steps.remove(lastIndex - 1);
+@@ -606,13 +617,20 @@ public class StatesToStreetStepsMapper {
+     Edge edge,
+     Geometry geom
+   ) {
+-    addStep(
++    var step = addStep(
+       createWalkStep(forwardState, backState)
+-        .withRelativeDirection(RelativeDirection.CONTINUE)
++        .withRelativeDirection(
++          edge instanceof PathwayEdge pathway && pathway.signpostedAs().isPresent()
++            ? FOLLOW_SIGNS
++            : CONTINUE
++        )
+         .withAbsoluteDirection(DirectionUtils.getFirstAngle(geom))
+         .addDistance(edge.getDistanceMeters())
+         .withVerticalTransportation(verticalTransportationResolver.stairs(edge))
+     );
++    if (edge instanceof PathwayEdge) {
++      lastPathwayStair = step;
++    }
+ 
+     lastAngle = DirectionUtils.getLastAngle(geom);
+     distance = edge.getDistanceMeters();
+diff --git a/street/src/main/java/org/opentripplanner/street/path/step/VerticalTransportationResolver.java b/street/src/main/java/org/opentripplanner/street/path/step/VerticalTransportationResolver.java
+index 0fccc901f95ea707e560f35ef134b1191c5a2f64..b59dcb8e1e3e5f87b4586c4fd33435a8c77bb869 100644
+--- a/street/src/main/java/org/opentripplanner/street/path/step/VerticalTransportationResolver.java
++++ b/street/src/main/java/org/opentripplanner/street/path/step/VerticalTransportationResolver.java
+@@ -7,6 +7,7 @@ import org.opentripplanner.street.api.path.step.VerticalTransportation;
+ import org.opentripplanner.street.model.edge.Edge;
+ import org.opentripplanner.street.model.edge.ElevatorAlightEdge;
+ import org.opentripplanner.street.model.edge.ElevatorBoardEdge;
++import org.opentripplanner.street.model.edge.PathwayEdge;
+ import org.opentripplanner.street.model.vertex.OsmVertex;
+ import org.opentripplanner.street.service.streetdetails.StreetDetailsService;
+ import org.opentripplanner.street.service.streetdetails.model.Level;
+@@ -48,6 +49,15 @@ class VerticalTransportationResolver {
+   }
+ 
+   VerticalTransportation.Stairs stairs(Edge edge) {
++    if (edge instanceof PathwayEdge pathway) {
++      // GTFS signs the count in the direction of travel. A missing count gives no direction.
++      var direction = switch (Integer.signum(pathway.getStairCount())) {
++        case 1 -> VerticalDirection.UP;
++        case -1 -> VerticalDirection.DOWN;
++        default -> VerticalDirection.UNKNOWN;
++      };
++      return new VerticalTransportation.Stairs(null, null, direction);
++    }
+     return resolveInclined(edge)
+       .map(l -> new VerticalTransportation.Stairs(l.from(), l.to(), l.direction()))
+       .orElseGet(() -> new VerticalTransportation.Stairs(null, null, VerticalDirection.UNKNOWN));
+diff --git a/street/src/test/java/org/opentripplanner/street/path/step/PathwayStepsTest.java b/street/src/test/java/org/opentripplanner/street/path/step/PathwayStepsTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..b78f670e5f9f5a2eb62489237abe0c051175e221
+--- /dev/null
++++ b/street/src/test/java/org/opentripplanner/street/path/step/PathwayStepsTest.java
+@@ -0,0 +1,148 @@
++package org.opentripplanner.street.path.step;
++
++import static com.google.common.truth.Truth.assertThat;
++
++import java.util.List;
++import org.jspecify.annotations.Nullable;
++import org.junit.jupiter.api.Test;
++import org.opentripplanner.core.model.i18n.NonLocalizedString;
++import org.opentripplanner.street.api.path.step.RelativeDirection;
++import org.opentripplanner.street.api.path.step.StreetStep;
++import org.opentripplanner.street.api.path.step.VerticalDirection;
++import org.opentripplanner.street.api.path.step.VerticalTransportation;
++import org.opentripplanner.street.model.StreetModelFactory;
++import org.opentripplanner.street.model.edge.FreeEdge;
++import org.opentripplanner.street.model.edge.PathwayEdge;
++import org.opentripplanner.street.path.DefaultStreetPath;
++import org.opentripplanner.street.search.state.State;
++import org.opentripplanner.street.search.state.TestStateBuilder;
++import org.opentripplanner.street.service.streetdetails.NoopStreetDetailsService;
++
++class PathwayStepsTest {
++
++  private State state = TestStateBuilder.ofWalking().build();
++  private int coordinate = 1;
++
++  @Test
++  void uncountedStairsBetweenUnnamedWalkways() {
++    pathway(null, 26, false, 0);
++    pathway(null, 7, true, 0);
++    pathway(null, 35, false, 0);
++
++    var steps = steps();
++    assertThat(steps).hasSize(3);
++    assertThat(steps.getFirst().distance()).isEqualTo(26);
++    assertThat(steps.getFirst().verticalTransportation()).isNull();
++    var stairs = steps.get(1);
++    assertThat(stairs.distance()).isEqualTo(7);
++    assertThat(stairs.verticalTransportation()).isEqualTo(
++      new VerticalTransportation.Stairs(null, null, VerticalDirection.UNKNOWN)
++    );
++    assertThat(steps.getLast().distance()).isEqualTo(35);
++    assertThat(steps.getLast().verticalTransportation()).isNull();
++  }
++
++  @Test
++  void keepTheSignAndExcludeAShortContinuationFromTheStairDistance() {
++    pathway("Track 1", 7, true, 0);
++    pathway(null, 6, false, 0);
++
++    var steps = steps();
++    assertThat(steps).hasSize(2);
++    var stairs = steps.getFirst();
++    assertThat(stairs.directionText().toString()).isEqualTo("Track 1");
++    assertThat(stairs.relativeDirection()).isEqualTo(RelativeDirection.FOLLOW_SIGNS);
++    assertThat(stairs.distance()).isEqualTo(7);
++    assertThat(stairs.verticalTransportation()).isEqualTo(
++      new VerticalTransportation.Stairs(null, null, VerticalDirection.UNKNOWN)
++    );
++    assertThat(steps.getLast().distance()).isEqualTo(6);
++    assertThat(steps.getLast().verticalTransportation()).isNull();
++  }
++
++  @Test
++  void signedCountsGiveOppositeDirectionsWithoutInventingFloorLabels() {
++    pathway(null, 5, true, 19);
++    pathway(null, 5, true, -19);
++
++    var steps = steps();
++    assertThat(steps).hasSize(2);
++    assertThat(steps.getFirst().verticalTransportation()).isEqualTo(
++      new VerticalTransportation.Stairs(null, null, VerticalDirection.UP)
++    );
++    assertThat(steps.getLast().verticalTransportation()).isEqualTo(
++      new VerticalTransportation.Stairs(null, null, VerticalDirection.DOWN)
++    );
++  }
++
++  @Test
++  void skippedConnectorDoesNotExtendTheStair() {
++    pathway(null, 7, true, 0);
++    var connector = FreeEdge.createFreeEdge(
++      state.getVertex(),
++      StreetModelFactory.intersectionVertex(2, 2)
++    );
++    state = connector.traverse(state)[0];
++    pathway(null, 4, false, 0);
++
++    var steps = steps();
++    assertThat(steps).hasSize(2);
++    assertThat(steps.getFirst().distance()).isEqualTo(7);
++    assertThat(steps.getLast().distance()).isEqualTo(4);
++    assertThat(steps.getLast().verticalTransportation()).isNull();
++  }
++
++  @Test
++  void matchingPathwayNamesDoNotFoldAShortSignIntoTheStair() {
++    pathway(null, 7, true, 0);
++    pathway("Transfer", 5, false, 0);
++    pathway(null, 35, false, 0);
++
++    var steps = steps();
++    assertThat(steps).hasSize(3);
++    assertThat(steps.getFirst().distance()).isEqualTo(7);
++    assertThat(steps.get(1).directionText().toString()).isEqualTo("Transfer");
++    assertThat(steps.get(1).distance()).isEqualTo(5);
++    assertThat(steps.getLast().distance()).isEqualTo(35);
++    assertThat(steps.getLast().verticalTransportation()).isNull();
++  }
++
++  @Test
++  void ordinaryWalkwaysKeepTheirExistingSteps() {
++    pathway(null, 10, false, 0);
++    pathway(null, 7, false, 0);
++    pathway("Exit", 5, false, 0);
++
++    var steps = steps();
++    assertThat(steps).hasSize(2);
++    assertThat(steps.getFirst().distance()).isEqualTo(17);
++    assertThat(steps.getLast().relativeDirection()).isEqualTo(RelativeDirection.FOLLOW_SIGNS);
++    assertThat(steps.getFirst().verticalTransportation()).isNull();
++    assertThat(steps.getLast().verticalTransportation()).isNull();
++  }
++
++  private void pathway(@Nullable String sign, int meters, boolean stairs, int count) {
++    coordinate++;
++    var edge = PathwayEdge.createPathwayEdge(
++      state.getVertex(),
++      StreetModelFactory.intersectionVertex(coordinate, coordinate),
++      NonLocalizedString.ofNullable(sign),
++      5,
++      meters,
++      count,
++      0,
++      !stairs,
++      stairs
++    );
++    state = edge.traverse(state)[0];
++  }
++
++  private List<StreetStep> steps() {
++    return new StatesToStreetStepsMapper(
++      new DefaultStreetPath(state).states(),
++      null,
++      0,
++      new NoopStreetDetailsService()
++    ).generateSteps();
++  }
++}

@@ -1,0 +1,321 @@
+diff --git a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+index a81280ccf3d7e12afcacc0dec7b135609a5129b8..df51964d6e5edda4d4a0babfd1c048f6584de16b 100644
+--- a/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
++++ b/application/src/main/java/org/opentripplanner/graph_builder/module/AddTransitEntitiesToGraph.java
+@@ -32,6 +32,7 @@ import org.opentripplanner.transit.model.network.TripPattern;
+ import org.opentripplanner.transit.model.site.BoardingArea;
+ import org.opentripplanner.transit.model.site.Entrance;
+ import org.opentripplanner.transit.model.site.Pathway;
++import org.opentripplanner.transit.model.site.PathwayMode;
+ import org.opentripplanner.transit.model.site.PathwayNode;
+ import org.opentripplanner.transit.model.site.RegularStop;
+ import org.opentripplanner.transit.model.site.Station;
+@@ -200,6 +201,7 @@ public class AddTransitEntitiesToGraph {
+     StationElementVertex toVertex
+   ) {
+     double distance = pathway.getLengthWithFallback();
++    boolean stairs = pathway.getPathwayMode() == PathwayMode.STAIRS;
+     PathwayEdge.createPathwayEdge(
+       fromVertex,
+       toVertex,
+@@ -208,7 +210,8 @@ public class AddTransitEntitiesToGraph {
+       distance,
+       pathway.getStairCount(),
+       pathway.getSlope(),
+-      pathway.isPathwayModeWheelchairAccessible()
++      pathway.isPathwayModeWheelchairAccessible(),
++      stairs
+     );
+     if (pathway.isBidirectional()) {
+       PathwayEdge.createPathwayEdge(
+@@ -219,7 +222,8 @@ public class AddTransitEntitiesToGraph {
+         distance,
+         -1 * pathway.getStairCount(),
+         -1 * pathway.getSlope(),
+-        pathway.isPathwayModeWheelchairAccessible()
++        pathway.isPathwayModeWheelchairAccessible(),
++        stairs
+       );
+     }
+   }
+diff --git a/application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java b/application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..c2302375cddf36bcfa84e92f4a7d3af32f96007e
+--- /dev/null
++++ b/application/src/test/java/org/opentripplanner/graph_builder/module/StairPathwayTest.java
+@@ -0,0 +1,158 @@
++package org.opentripplanner.graph_builder.module;
++
++import static com.google.common.truth.Truth.assertThat;
++import static org.opentripplanner.core.model.id.FeedScopedIdForTestFactory.id;
++import static org.opentripplanner.graph_builder.issue.api.DataImportIssueStore.NOOP;
++
++import java.util.List;
++import org.junit.jupiter.api.Test;
++import org.opentripplanner.core.model.i18n.NonLocalizedString;
++import org.opentripplanner.model.impl.TransitDataImportBuilder;
++import org.opentripplanner.street.api.request.StreetSearchRequest;
++import org.opentripplanner.street.graph.Graph;
++import org.opentripplanner.street.model.StreetMode;
++import org.opentripplanner.street.model.edge.PathwayEdge;
++import org.opentripplanner.street.search.state.State;
++import org.opentripplanner.street.service.streetdetails.internal.DefaultStreetDetailsRepository;
++import org.opentripplanner.transit.model.site.Pathway;
++import org.opentripplanner.transit.model.site.PathwayMode;
++import org.opentripplanner.transit.model.site.RegularStop;
++import org.opentripplanner.transit.service.SiteRepository;
++import org.opentripplanner.transit.service.SiteRepositoryBuilder;
++import org.opentripplanner.utils.collection.ListUtils;
++
++class StairPathwayTest {
++
++  private final SiteRepositoryBuilder site = SiteRepository.of();
++  // Use the same coordinates so a missing length cannot fall back to a horizontal distance.
++  private final RegularStop start = stop("A");
++  private final RegularStop end = stop("B");
++
++  private RegularStop stop(String name) {
++    return site
++      .regularStop(id(name))
++      .withName(new NonLocalizedString(name))
++      .withCoordinate(60.0, 10.0)
++      .build();
++  }
++
++  @Test
++  void stairsWithoutCountUseWheelchairStairsReluctanceInBothDirections() {
++    // stair_count is optional. Both directions already have an explicit mode and time.
++    var graph = buildGraph(
++      Pathway.of(id("stairs"))
++        .withPathwayMode(PathwayMode.STAIRS)
++        .withFromStop(start)
++        .withToStop(end)
++        .withLength(7)
++        .withTraversalTime(5)
++        .withIsBidirectional(true)
++        .build()
++    );
++
++    var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++    assertThat(edges).hasSize(2);
++    for (var edge : edges) {
++      var wheelchair = traverse(edge, true);
++      assertThat(wheelchair.getElapsedTimeSeconds()).isEqualTo(5);
++      assertThat(wheelchair.getWeight()).isEqualTo(5 * 2 * 25 * 100);
++      assertThat(edge.isStairs()).isTrue();
++      assertThat(edge.getStairCount()).isEqualTo(0);
++      assertThat(edge.isWheelchairAccessible()).isFalse();
++      assertThat(traverse(edge, false).getWeight()).isEqualTo(10);
++    }
++  }
++
++  @Test
++  void stairsWithoutCountUseTheConfiguredPenaltyWhenOnlyLengthIsKnown() {
++    var graph = buildGraph(
++      Pathway.of(id("stairs"))
++        .withPathwayMode(PathwayMode.STAIRS)
++        .withFromStop(start)
++        .withToStop(end)
++        .withLength(7)
++        .build()
++    );
++    var request = StreetSearchRequest.of()
++      .withMode(StreetMode.WALK)
++      .withWalk(b -> b.withSpeed(1).withReluctance(2).build())
++      .withWheelchairEnabled(true)
++      .withWheelchair(b -> b.withStairsReluctance(3).withInaccessibleStreetReluctance(5).build())
++      .build();
++    var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++    assertThat(edges).hasSize(1);
++    var edge = edges.getFirst();
++    var result = edge.traverse(new State(edge.getFromVertex(), request))[0];
++    assertThat(result.getElapsedTimeSeconds()).isEqualTo(7);
++    assertThat(result.getWeight()).isEqualTo(7 * 2 * 5 * 3);
++  }
++
++  @Test
++  void noTimeLengthOrCountDoesNotInventSteps() {
++    var graph = buildGraph(
++      Pathway.of(id("stairs"))
++        .withPathwayMode(PathwayMode.STAIRS)
++        .withFromStop(start)
++        .withToStop(end)
++        .build()
++    );
++    var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++    assertThat(edges).hasSize(1);
++    var edge = edges.getFirst();
++    assertThat(edge.isStairs()).isTrue();
++    assertThat(edge.getStairCount()).isEqualTo(0);
++    var result = traverse(edge, true);
++    assertThat(result.getElapsedTimeSeconds()).isEqualTo(0);
++    assertThat(result.getWeight()).isEqualTo(1);
++  }
++
++  @Test
++  void bothSignsAndWalkwaysKeepTheirCosts() {
++    for (var mode : List.of(PathwayMode.STAIRS, PathwayMode.WALKWAY)) {
++      boolean stairs = mode == PathwayMode.STAIRS;
++      var graph = buildGraph(
++        Pathway.of(id("path"))
++          .withPathwayMode(mode)
++          .withFromStop(start)
++          .withToStop(end)
++          .withTraversalTime(5)
++          .withStairCount(stairs ? 19 : 0)
++          .withIsBidirectional(true)
++          .build()
++      );
++      var edges = ListUtils.ofIterable(graph.findEdges(PathwayEdge.class));
++      assertThat(edges).hasSize(2);
++      int sum = 0;
++      for (var edge : edges) {
++        sum += edge.getStairCount();
++        assertThat(Math.abs(edge.getStairCount())).isEqualTo(stairs ? 19 : 0);
++        assertThat(edge.isStairs()).isEqualTo(stairs);
++        assertThat(traverse(edge, true).getWeight()).isEqualTo(stairs ? 25_000 : 10);
++      }
++      assertThat(sum).isEqualTo(0);
++    }
++  }
++
++  private static State traverse(PathwayEdge edge, boolean wheelchair) {
++    var request = StreetSearchRequest.of()
++      .withMode(StreetMode.WALK)
++      .withWheelchairEnabled(wheelchair)
++      .build();
++    return edge.traverse(new State(edge.getFromVertex(), request))[0];
++  }
++
++  private Graph buildGraph(Pathway pathway) {
++    var builder = new TransitDataImportBuilder(site.build(), NOOP);
++    builder.siteRepository().withRegularStops(List.of(start, end));
++    builder.getPathways().add(pathway);
++    var graph = new Graph();
++    AddTransitEntitiesToGraph.addToGraph(
++      builder.build(),
++      0,
++      graph,
++      new DefaultStreetDetailsRepository()
++    );
++    graph.index();
++    return graph;
++  }
++}
+diff --git a/pom.xml b/pom.xml
+index a16bb23afc65b2da15789ff0e430b3cc842b7b65..fcfc7795456ca2e6028ec6e19b6a179b3e688078 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -58,7 +58,7 @@
+ 
+ 
+     <properties>
+-        <otp.serialization.version.id>302</otp.serialization.version.id>
++        <otp.serialization.version.id>303</otp.serialization.version.id>
+ 
+         <!-- Lib versions - keep list sorted on property name -->
+         <geotools.version>35.2</geotools.version>
+diff --git a/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java b/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
+index 41fbfa423fde24612c43f7d62609f1129b2f4656..0fe9055e72b86efd11ea100d40cca6027b1e0181 100644
+--- a/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
++++ b/street/src/main/java/org/opentripplanner/street/model/edge/PathwayEdge.java
+@@ -27,6 +27,7 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+   private final int traversalTime;
+   private final double distance;
+   private final int stairCount;
++  private final boolean stairs;
+   private final double slope;
+ 
+   private final boolean wheelchairAccessible;
+@@ -39,12 +40,14 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+     double distance,
+     int stairCount,
+     double slope,
+-    boolean wheelchairAccessible
++    boolean wheelchairAccessible,
++    boolean stairMode
+   ) {
+     super(fromv, tov);
+     this.signpostedAs = signpostedAs;
+     this.traversalTime = traversalTime;
+     this.stairCount = stairCount;
++    this.stairs = stairMode || stairCount != 0;
+     this.slope = slope;
+     this.wheelchairAccessible = wheelchairAccessible;
+     this.distance = distance;
+@@ -72,6 +75,34 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+     int stairCount,
+     double slope,
+     boolean wheelchairAccessible
++  ) {
++    return createPathwayEdge(
++      fromv,
++      tov,
++      signpostedAs,
++      traversalTime,
++      distance,
++      stairCount,
++      slope,
++      wheelchairAccessible,
++      false
++    );
++  }
++
++  /**
++   * The GTFS pathway mode can identify stairs even when the optional count is absent.
++   * Keep the count separate so a missing value cannot invent a direction or travel time.
++   */
++  public static PathwayEdge createPathwayEdge(
++    Vertex fromv,
++    Vertex tov,
++    I18NString signpostedAs,
++    int traversalTime,
++    double distance,
++    int stairCount,
++    double slope,
++    boolean wheelchairAccessible,
++    boolean stairMode
+   ) {
+     return connectToGraph(
+       new PathwayEdge(
+@@ -82,7 +113,8 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+         distance,
+         stairCount,
+         slope,
+-        wheelchairAccessible
++        wheelchairAccessible,
++        stairMode
+       )
+     );
+   }
+@@ -101,7 +133,7 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+     if (time_ms == 0) {
+       if (distance > 0) {
+         time_ms = (long) ((1000.0 * distance) / request.walk().speed());
+-      } else if (isStairs()) {
++      } else if (stairCount != 0) {
+         // 1 step corresponds to 20cm, doubling that to compensate for elevation;
+         time_ms = (long) ((1000.0 * 0.4 * Math.abs(stairCount)) / request.walk().speed());
+       }
+@@ -117,11 +149,12 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+           isStairs()
+         );
+       } else {
++        // Retain the existing count-based cost for walking and walking a bicycle.
+         weight *= StreetEdgeReluctanceCalculator.computeReluctance(
+           request,
+           TraverseMode.WALK,
+           s0.currentMode() == TraverseMode.BICYCLE,
+-          isStairs()
++          stairCount != 0
+         );
+       }
+       s1.incrementTimeInMilliseconds(time_ms);
+@@ -198,6 +231,6 @@ public class PathwayEdge extends Edge implements BikeWalkableEdge, WheelchairTra
+   }
+ 
+   public boolean isStairs() {
+-    return stairCount != 0;
++    return stairs;
+   }
+ }

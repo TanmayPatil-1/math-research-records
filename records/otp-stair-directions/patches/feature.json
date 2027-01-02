@@ -1,0 +1,17 @@
+{
+  "paths": {
+    "street/src/main/java/org/opentripplanner/street/path/step/StatesToStreetStepsMapper.java": {
+      "base": "1499cd45bfab6c801b43bfc0888772a60e8957ed54385eda4b7d9ac3f333670c",
+      "result": "2ff26e346f935b06c7ae479f59a84a963d9fdc3bdf62ffb895793c1708838739"
+    },
+    "street/src/main/java/org/opentripplanner/street/path/step/VerticalTransportationResolver.java": {
+      "base": "6cf67756ce1dc3382bdce105af1e86c5a36b33f328e79830cbee1ebb4704bc0d",
+      "result": "d51d49dbcea87f293532fc85177352d2ed146071cf29e263744cb4b3c3ff6afe"
+    },
+    "street/src/test/java/org/opentripplanner/street/path/step/PathwayStepsTest.java": {
+      "base": null,
+      "result": "41eba72fcbd7f6e030976e7474007fe6aa9d4db0346ff4b5d0a9b6a8a722af7f"
+    }
+  },
+  "sha256": "4869ce45cf7479e6c0176d28c092e4589bbb2c9cfbb62fc3a18e5861a3b6af89"
+}

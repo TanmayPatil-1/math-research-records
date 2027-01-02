@@ -1,0 +1,2 @@
+module,suite,tests,failures,errors,skipped
+street,org.opentripplanner.street.path.step.PathwayStepsTest,6,5,0,0
